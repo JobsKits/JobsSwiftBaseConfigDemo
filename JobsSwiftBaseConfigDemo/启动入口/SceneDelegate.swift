@@ -32,7 +32,26 @@ import Flutter
 class SceneDelegate: UIResponder,
                      UIWindowSceneDelegate {
 
-    var window: UIWindow?
+    var window: UIWindow? {
+        didSet {
+            guard let window else {
+                return
+            }
+            JobsThemeCenter.shared.bind(window, slot: "applicationWindow.appearance") { object, center in
+                guard let window = object as? UIWindow else {
+                    return
+                }
+                switch center.currentMode {
+                case .light:
+                    window.overrideUserInterfaceStyle = .light
+                case .dark:
+                    window.overrideUserInterfaceStyle = .dark
+                case .system, .custom:
+                    window.overrideUserInterfaceStyle = .unspecified
+                }
+            }
+        }
+    }
 
     #if canImport(Flutter)
     /// 每个 Scene 独立持有转发器，FlutterViewController 入窗后自动关联其引擎。
@@ -55,6 +74,11 @@ class SceneDelegate: UIResponder,
             return
         }
         JobsThemeCenter.shared.updateSystemAppearance(windowScene.traitCollection.userInterfaceStyle)
+        if #available(iOS 17.0, *) {
+            windowScene.registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (scene: UIWindowScene, _) in
+                JobsThemeCenter.shared.updateSystemAppearance(scene.traitCollection.userInterfaceStyle)
+            }
+        }
         guard JobsDeviceLaunchGate.shared.allowsBusinessInitialization else {
             if let blockedViewController = JobsDeviceLaunchGate.shared.makeBlockedViewController() {
                 window = UIWindow.jobsMake(scene: windowScene,

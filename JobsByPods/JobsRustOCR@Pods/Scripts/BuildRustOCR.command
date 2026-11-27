@@ -407,7 +407,14 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+        printf '%s\n' \
+        'if [ -t 2 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] && [ -z "${NO_COLOR+x}" ] &&' \
+        '   [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&' \
+        '   ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE "^(SOURCETREE|SOURCE_TREE)" >/dev/null; then' \
+        '  printf "\033[1;31m%s\033[0m" "本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：" >&2' \
+        'else' \
+        '  printf "%s" "本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：" >&2' \
+        'fi'
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -544,9 +551,9 @@ USE_COLOR=0
 CARGO_BIN=""
 RUSTUP_BIN=""
 INPUT_SHA=""
-ORT_VERSION="1.24.2"
-ORT_URL="https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.24.2.zip"
-ORT_SHA="f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54"
+ORT_VERSION=""
+ORT_URL=""
+ORT_SHA=""
 typeset -a BUILD_TARGETS
 
 show_intro_and_authorize() {
@@ -580,8 +587,9 @@ show_intro_and_authorize() {
     (( ASSUME_YES )) && return 0
     [[ -t 0 && -t 1 ]] || { printf '%s\n' '无人值守运行必须显式传 --yes 或 --non-interactive。' >&2; return 2; }
     local answer=""
-    if (( USE_COLOR )); then
-        printf '\033[1;32m%s\033[0m\033[1;31m%s\033[0m' '按回车继续；' '输入任意字符后回车取消：'
+    if (( USE_COLOR )) && [[ "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+       ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null; then
+        printf '\033[1;31m%s\033[0m' '按回车继续；输入任意字符后回车取消：'
     else
         printf '%s' '按回车继续；输入任意字符后回车取消：'
     fi
@@ -652,7 +660,7 @@ verify_inputs() {
     [[ -n "$CARGO_BIN" ]] || CARGO_BIN="${CARGO_HOME:-$HOME/.cargo}/bin/cargo"
     RUSTUP_BIN="$(command -v rustup)"
     [[ -n "$RUSTUP_BIN" ]] || RUSTUP_BIN="${CARGO_HOME:-$HOME/.cargo}/bin/rustup"
-    [[ -x "$CARGO_BIN" && -x "$RUSTUP_BIN" ]] || { fail '需要Rust 1.92或更新版本及rustup，请先从https://rustup.rs准备工具链。'; return 1; }
+    [[ -x "$CARGO_BIN" && -x "$RUSTUP_BIN" ]] || { fail '缺少 Cargo 或 rustup。请按 Cargo.toml 的 rust-version 准备 Rust 工具链。'; return 1; }
     run_logged "$CARGO_BIN" --version || return 1
     [[ -f "$SOURCE_ROOT/Cargo.toml" && -f "$SOURCE_ROOT/Cargo.lock" && -f "$SOURCE_ROOT/src/lib.rs" && -f "$SOURCE_ROOT/include/JobsOCRCore.h" ]] || { fail 'Source/JobsOCR源码包不完整。'; return 1; }
     [[ -f "$SOURCE_ROOT/tests/core_contract.rs" && -f "$SOURCE_ROOT/tests/layout_contract.rs" && -f "$SOURCE_ROOT/tests/lm_contract.rs" ]] || { fail '源码包缺少可独立运行的测试。'; return 1; }
@@ -678,6 +686,21 @@ acquire_lock() {
     print -r -- "$$" > "$LOCK_DIR/owner" || return 1
     LOCK_HELD=1
     STAGING_ROOT="$(mktemp -d "$CACHE_ROOT/staging.XXXXXXXX")" || return 1
+}
+
+read_ort_manifest() {
+    local manifest="$SDK_ROOT/Source/ONNXRuntime.json"
+    [[ -f "$manifest" && ! -L "$manifest" ]] || { fail '缺少本项目的 ONNX Runtime 清单。'; return 1; }
+    ORT_VERSION="$(/usr/bin/plutil -extract version raw -o - "$manifest")" &&
+    ORT_URL="$(/usr/bin/plutil -extract url raw -o - "$manifest")" &&
+    ORT_SHA="$(/usr/bin/plutil -extract sha256 raw -o - "$manifest")" ||
+        { fail '无法读取 ONNX Runtime 清单的版本、地址或 SHA256。'; return 1; }
+    if [[ ! "$ORT_VERSION" =~ '^[0-9]+\.[0-9]+\.[0-9]+$' ||
+          "$ORT_URL" != "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-$ORT_VERSION.zip" ||
+          ! "$ORT_SHA" =~ '^[0-9a-f]{64}$' ]]; then
+        fail 'ONNX Runtime 清单的稳定版本、官方归档地址或 SHA256 无效。'
+        return 1
+    fi
 }
 
 prepare_runtime() {
@@ -845,6 +868,7 @@ main() {
     (( authorization_code == 0 )) || return "$authorization_code"
     initialize_runtime || return 1 # 按脚本实际位置解析SDK及本次日志。
     verify_inputs || return 1 # 核对完整源码、Apple工具及Rust目标。
+    read_ort_manifest || return 1
     (( CHECK_ONLY )) && return 0
     acquire_lock || return 1 # 独占构建缓存并保留失败证据。
     calculate_input_sha || return 1 # 缓存同时绑定源码、构建器和目标集合。

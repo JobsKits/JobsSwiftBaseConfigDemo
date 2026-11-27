@@ -27,6 +27,7 @@ public struct JobsSwiftExcelStyle {
     public var headerFont: UIFont
     public var bodyFont: UIFont
     public var showsHorizontalScrollIndicator: Bool
+    /// 仅未冻结任何列时允许横向回弹。
     public var bouncesHorizontally: Bool
 
     public init(defaultColumnWidth: CGFloat = 112,

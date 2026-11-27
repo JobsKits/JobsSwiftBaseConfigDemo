@@ -43,7 +43,7 @@ PODS:
   - Descriptors (0.2.1):
     - Descriptors/Core (= 0.2.1)
   - Descriptors/Core (0.2.1)
-  - DeviceKit (5.9.0)
+  - DeviceKit (5.10.0)
   - Differentiator (5.0.0)
   - ESPullToRefresh (2.9.3)
   - FingerprintJS (1.7.0):
@@ -54,6 +54,9 @@ PODS:
   - Flutter (1.0.0)
   - FlutterPluginRegistrant (0.0.1):
     - Flutter
+  - FMDB/Core (2.7.12)
+  - FMDB/standard (2.7.12):
+    - FMDB/Core
   - FSPopoverView (3.1.6)
   - GKLivePhotoManager (1.0.7)
   - GKNavigationBarSwift (1.7.3)
@@ -178,6 +181,11 @@ PODS:
     - JobsSwiftBaseDefines
     - JobsSwiftDSL
     - JobsSwiftTimer
+  - JobsAvatarHistory (0.0.1):
+    - JobsByUIKit
+    - JobsSwiftDSL
+    - JobsSwiftTimer
+    - SnapKit
   - JobsBluetooth (1.0.0)
   - JobsBluetooth/Stability (1.0.0)
   - JobsBy3rdTools (0.0.1):
@@ -458,7 +466,7 @@ PODS:
   - JobsNetworking/Async (1.0.1):
     - JobsNetworking/Core
   - JobsNetworking/Core (1.0.1):
-    - Alamofire (~> 5.9)
+    - Alamofire
     - JobsSwiftDSL
   - JobsNetworking/Stability (1.0.1)
   - JobsProgressBar (0.1.14):
@@ -831,6 +839,10 @@ PODS:
   - JobsViewPush/Stability (0.0.1):
     - JobsSwiftBaseDefines
     - JobsSwiftDSL
+  - JobsVoicePlayback (0.0.1):
+    - JobsByUIKit
+    - JobsSwiftDSL
+    - SnapKit
   - JobsWalletCard (1.0.0):
     - JobsByUIKit
     - JobsSwiftBaseDefines
@@ -875,7 +887,7 @@ PODS:
   - JXSegmentedView (1.4.1)
   - KakaJSON (1.1.2)
   - KeychainAccess (4.2.2)
-  - Kingfisher (8.14.0)
+  - Kingfisher (8.16.0)
   - KRPresentationKit (0.13.0):
     - KRTimingFunction (~> 1.0.0)
   - KRTimingFunction (1.0.0)
@@ -897,7 +909,7 @@ PODS:
   - LookinServer/Swift (1.2.8):
     - LookinServer/Core
   - lottie-ios (4.6.1)
-  - LunarSwift (1.1.8)
+  - LunarSwift (1.1.9)
   - MJRefresh (3.7.9)
   - Moya (15.0.0):
     - Moya/Core (= 15.0.0)
@@ -920,6 +932,9 @@ PODS:
   - PromiseKit/UIKit (8.2.0):
     - PromiseKit/CorePromise
   - ReactiveSwift (7.2.1)
+  - Realm (20.0.6):
+    - Realm/Headers (= 20.0.6)
+  - Realm/Headers (20.0.6)
   - RxCocoa (6.9.0):
     - RxRelay (= 6.9.0)
     - RxSwift (= 6.9.0)
@@ -961,7 +976,7 @@ PODS:
   - SwiftMessages (10.0.2):
     - SwiftMessages/App (= 10.0.2)
   - SwiftMessages/App (10.0.2)
-  - SwiftProtobuf (1.39.0)
+  - SwiftProtobuf (1.41.0)
   - Texture/Core (3.2.0)
   - TextureSwiftSupport (3.19.0):
     - TextureSwiftSupport/Components (= 3.19.0)
@@ -985,10 +1000,10 @@ PODS:
   - XMLCoder (0.11.1)
   - YTKNetwork (3.0.6):
     - AFNetworking/NSURLSession (~> 4.0)
-  - ZIPFoundation (0.9.20)
+  - ZIPFoundation (0.9.21)
 
 DEPENDENCIES:
-  - Alamofire (~> 5.9)
+  - Alamofire
   - AMPopTip
   - BMPlayer
   - "BRPickerViewSwift (from `JobsByPods/BRPickerViewSwift@Pods`)"
@@ -1001,6 +1016,7 @@ DEPENDENCIES:
   - FingerprintJS
   - Flutter (from `my_flutter/.ios/Flutter`)
   - FlutterPluginRegistrant (from `my_flutter/.ios/Flutter/FlutterPluginRegistrant`)
+  - FMDB/standard
   - FSPopoverView
   - GKNavigationBarSwift
   - GKPhotoBrowser
@@ -1012,6 +1028,7 @@ DEPENDENCIES:
   - "JobsAppIconRibbon (from `JobsByPods/JobsAppIconRibbon@Pods`)"
   - "JobsAudioRecorder (from `JobsByPods/JobsAudioRecorder@Pods`)"
   - "JobsAudioRecorder/Stability (from `JobsByPods/JobsAudioRecorder@Pods`)"
+  - "JobsAvatarHistory (from `JobsByPods/JobsAvatarHistory@Pods`)"
   - "JobsBluetooth (from `JobsByPods/JobsBluetooth@Pods`)"
   - "JobsBluetooth/Stability (from `JobsByPods/JobsBluetooth@Pods`)"
   - "JobsBy3rdTools (from `JobsByPods/JobsBy3rdTools@Pods`)"
@@ -1137,6 +1154,7 @@ DEPENDENCIES:
   - "JobsToast/Stability (from `JobsByPods/JobsToast@Pods`)"
   - "JobsViewPush (from `JobsByPods/JobsViewPush@Pods`)"
   - "JobsViewPush/Stability (from `JobsByPods/JobsViewPush@Pods`)"
+  - "JobsVoicePlayback (from `JobsByPods/JobsVoicePlayback@Pods`)"
   - "JobsWalletCard (from `JobsByPods/JobsWalletCard@Pods`)"
   - "JobsWalletCard/Stability (from `JobsByPods/JobsWalletCard@Pods`)"
   - JXBanner
@@ -1157,6 +1175,7 @@ DEPENDENCIES:
   - Plan
   - PromiseKit
   - ReactiveSwift
+  - Realm
   - RxCocoa
   - RxDataSources
   - RxRelay
@@ -1174,7 +1193,7 @@ DEPENDENCIES:
   - "Texture/Core (from `JobsByPods/ManualBySwiftPods@Pods/Texture`)"
   - "TextureSwiftSupport (from `JobsByPods/ManualBySwiftPods@Pods/TextureSwiftSupport`)"
   - Then
-  - WCDB (= 2.1.16)
+  - WCDB (>= 2.1.16)
   - YTKNetwork
 
 SPEC REPOS:
@@ -1190,6 +1209,7 @@ SPEC REPOS:
     - Differentiator
     - ESPullToRefresh
     - FingerprintJS
+    - FMDB
     - FSPopoverView
     - GKLivePhotoManager
     - GKNavigationBarSwift
@@ -1228,6 +1248,7 @@ SPEC REPOS:
     - Plan
     - PromiseKit
     - ReactiveSwift
+    - Realm
     - RxCocoa
     - RxDataSources
     - RxRelay
@@ -1264,6 +1285,8 @@ EXTERNAL SOURCES:
     :path: "JobsByPods/JobsAppIconRibbon@Pods"
   JobsAudioRecorder:
     :path: "JobsByPods/JobsAudioRecorder@Pods"
+  JobsAvatarHistory:
+    :path: "JobsByPods/JobsAvatarHistory@Pods"
   JobsBluetooth:
     :path: "JobsByPods/JobsBluetooth@Pods"
   JobsBy3rdTools:
@@ -1386,6 +1409,8 @@ EXTERNAL SOURCES:
     :path: "JobsByPods/JobsToast@Pods"
   JobsViewPush:
     :path: "JobsByPods/JobsViewPush@Pods"
+  JobsVoicePlayback:
+    :path: "JobsByPods/JobsVoicePlayback@Pods"
   JobsWalletCard:
     :path: "JobsByPods/JobsWalletCard@Pods"
   Texture:
@@ -1408,12 +1433,13 @@ SPEC CHECKSUMS:
   CocoaLumberjack: 12545b2899dcaeec69b82c27b174042259c1ec27
   CoreXLSX: f9a7a70b509150ceb675b05877b7ac041a587030
   Descriptors: 44f9f316368c2815048b1062e0be49be59c1c696
-  DeviceKit: 90a1ff9c523d856d52a85d3b6088cad30f6234ff
+  DeviceKit: 37fc92e0e41f6b2586b510c4798e89d7b44d7bc4
   Differentiator: e8497ceab83c1b10ca233716d547b9af21b9344d
   ESPullToRefresh: 0d68daa602b343c81753a1b95e09fd0bfcddfd40
   FingerprintJS: afb6185cf6951b60adc334f41d63e2e0a520bcf4
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
-  FlutterPluginRegistrant: 1bf2b93dcc6a731089dfe77f7a867be153c5008f
+  FlutterPluginRegistrant: 03a02e4fd2cb9270025866d78315c89e325ce4a0
+  FMDB: 728731dd336af3936ce00f91d9d8495f5718a0e6
   FSPopoverView: 632d6e3dcd1ba41f941e81a5a0601e51003d01c3
   GKLivePhotoManager: 7fba1ae3eebbbd9323320e137a88a231bc5af5fa
   GKNavigationBarSwift: a7815e2f2b25a3f19b6f6baa49e47a39aa1b2ebd
@@ -1433,6 +1459,7 @@ SPEC CHECKSUMS:
   JobsAppDoor: b416e1cff8cb0b12c6e8907591069a6e91dbe224
   JobsAppIconRibbon: 6257fba2d598029f029e0eeade93702b3f7bc419
   JobsAudioRecorder: 851d8448ac5b9baa4970094ec63608a92d8b2654
+  JobsAvatarHistory: 2cfa5fbf6aeb640565625e49ec729a1dc0d50136
   JobsBluetooth: d4c792a768b0dcc02768ab3646b96ffd90b88ecc
   JobsBy3rdTools: 9344428459d53ebfa41ab648a38bdb411985bc5c
   JobsByPDFKit: 347c4133ce6dabc43171bcc9c1904220583d7096
@@ -1456,7 +1483,7 @@ SPEC CHECKSUMS:
   JobsLuckyEnvelopeRain: 54d24afb25e4693c7a8edd8c4ddcbbd5cc05f14a
   JobsMarqueeView: eed525de43fbf1918ddf1cb14f07729b90a1e63a
   JobsNavBar: 861b1018460a8fd3138cb28c39ab5ff1888a85fd
-  JobsNetworking: 83591d6ee63f1a16138ec392a5efe4fae2a2c9c9
+  JobsNetworking: 55b64fa4aabce03f99d08332233d46caee324751
   JobsProgressBar: 0616b25aaf01fbeab89c12af27cd1d7d1d9f4f40
   JobsRustOCR: 255b2491d6c4c7ae651cbc0a65655103271f3342
   JobsScale: 567a4bbb9bd49508083335fe459eb45456f88402
@@ -1494,13 +1521,14 @@ SPEC CHECKSUMS:
   JobsTextTools: aef23b11dfa4b227f56b1fe9265f52d84f419219
   JobsToast: f37b8872999c3b2bc56b87b983389e6ffdebeae5
   JobsViewPush: 67bd876b5d8edce0851c470bc23addc8a8311c4b
+  JobsVoicePlayback: 0a4e1efdc7c074db6300678258f1e41b1e03892b
   JobsWalletCard: a4e2e1b51ee4ef12f0d23b7a87dbec1f930e63d5
   JXBanner: 348dbef856e786494cbf30fb45d6b84826f2d3c5
   JXPageControl: e9487b39e2e58fc17790833214f3b8e935bef98b
   JXSegmentedView: cd73555ce2134d1656db2cb383ba9c2f36fb5078
   KakaJSON: cc5ff50a8c1cfbb09413db8496cb709a209e6137
   KeychainAccess: c0c4f7f38f6fc7bbe58f5702e25f7bd2f65abf51
-  Kingfisher: 0bc3e46cbca95dcfb48dedfe8607bdd76ae216d9
+  Kingfisher: b329a33a08cbdc616d53629d08b4eef8eacd865a
   KRPresentationKit: 11785469f6011a4743131eba264e24e98ac2ac1e
   KRTimingFunction: f74a7630fb2e7e8daf7e619059cfedce1a76545b
   libwebp: af5937a13536ef73f3784d69cc342b98961acf33
@@ -1508,7 +1536,7 @@ SPEC CHECKSUMS:
   Logboard: 4674a3d86681539a0ad1fca528d888b90871e268
   LookinServer: 1b2b61c6402ae29fa22182d48f5cd067b4e99e80
   lottie-ios: 6467ca7035120c5b0e0acee58bb679cf15875686
-  LunarSwift: 8ad9d06cb1b774755be2f6e9b41c07dcaf82d37d
+  LunarSwift: 5a7586b12099ff01f89ea4bef40a9a9fa038d198
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
   Moya: 138f0573e53411fb3dc17016add0b748dfbd78ee
   "NSObject+Rx": 61cf1f7306a73dcef8b36649198af0813ec18dfd
@@ -1517,6 +1545,7 @@ SPEC CHECKSUMS:
   Plan: e0026af5b3cab93b9077b192911832665b762e44
   PromiseKit: 74e6ab5894856b4762fef547055c809bca91d440
   ReactiveSwift: 4dfa83fbdc2392d1112050411641705412c0c705
+  Realm: e63b3586386f7ab655dc890a9d0878870ebb1837
   RxCocoa: ac16414696ae706516be3e1ab00fcce5bdc9be8a
   RxDataSources: aa47cc1ed6c500fa0dfecac5c979b723542d79cf
   RxRelay: 6b0c930e5cef57d5fe2032571e5e65b78e3cbdb1
@@ -1530,7 +1559,7 @@ SPEC CHECKSUMS:
   swift-collections: ba248ecaf44ef500b27d5cf94d304218c89892ff
   SwiftEntryKit: 61b5fa36f34a97dd8013e48a7345bc4c4720be9a
   SwiftMessages: bfefe945bc05ce7cd328303d53d0d1849e29109d
-  SwiftProtobuf: eb2c3c26d43afb22247593e60e3163cdab2a0b4a
+  SwiftProtobuf: d97cd348d74f50baa3770e19f713f883dd0e66d0
   Texture: 56006b5c8a9ab4b6391e9aa412c49c71ab37bd2f
   TextureSwiftSupport: 84e28da240f0b0c28a3ec4fce4dd51d639201d2c
   Then: 844265ae87834bbe1147d91d5d41a404da2ec27d
@@ -1538,8 +1567,8 @@ SPEC CHECKSUMS:
   WCDBOptimizedSQLCipher: 871994f7f620302fdf87a2729c099a1efa2223da
   XMLCoder: c4638336674de7ba279cd23f2005817d69f538e0
   YTKNetwork: c16be90b06be003de9e9cd0d3b187cc8eaf35c04
-  ZIPFoundation: dfd3d681c4053ff7e2f7350bc4e53b5dba3f5351
+  ZIPFoundation: 615b6d5e72037b6d5d83eb77efcb8b55f0eca272
 
-PODFILE CHECKSUM: 84f9e6888353c73db970069382c644d9897a1eaf
+PODFILE CHECKSUM: fd99403d071f4d5be50ccf4c272c0f5198b44de3
 
 COCOAPODS: 1.17.0

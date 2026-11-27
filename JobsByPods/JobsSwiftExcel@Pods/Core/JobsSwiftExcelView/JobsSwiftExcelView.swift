@@ -19,6 +19,8 @@ public final class JobsSwiftExcelView: UIView {
     public private(set) var rows: [JobsSwiftExcelRow] = []
     /// nil 表示不冻结；N 表示冻结第 0...N 列。
     public private(set) var freezeThroughColumn: Int?
+    /// nil 表示不冻结行；N 表示冻结表头和第 0...N 条数据行。
+    public private(set) var freezeThroughRow: Int?
     public private(set) var style = JobsSwiftExcelStyle()
     public var onSelectCell: ((JobsSwiftExcelCellContext) -> Void)?
     public var onHorizontalOffsetChange: ((CGFloat) -> Void)?
@@ -29,6 +31,22 @@ public final class JobsSwiftExcelView: UIView {
         horizontalScrollView.contentOffset.x
     }
 
+    private lazy var verticalScrollView: UIScrollView = {
+        UIScrollView
+            .jobsMake { _ in }
+            .byDelegate(self)
+            .byAccessibilityIdentifier("jobs.excel.vertical")
+            .byShowsHorizontalScrollIndicator(false)
+            .byShowsVerticalScrollIndicator(false)
+            .byBounces(false)
+            .byDirectionalLockEnabled(true)
+            .byContentInsetAdjustmentBehavior(.never)
+    }()
+    private lazy var verticalContentView: UIView = {
+        UIView
+            .jobsMake { _ in }
+            .byAddTo(verticalScrollView)
+    }()
     private lazy var frozenPaneView: UIView = {
         UIView
             .jobsMake { _ in }
@@ -39,9 +57,11 @@ public final class JobsSwiftExcelView: UIView {
         UIScrollView
             .jobsMake { _ in }
             .byDelegate(self)
+            .byAccessibilityIdentifier("jobs.excel.horizontal")
             .byShowsVerticalScrollIndicator(false)
             .byAlwaysBounceVertical(false)
             .byDirectionalLockEnabled(true)
+            .byContentInsetAdjustmentBehavior(.never)
             .byAddTo(self)
     }()
     private lazy var scrollContentView: UIView = {
@@ -50,6 +70,7 @@ public final class JobsSwiftExcelView: UIView {
             .byAddTo(horizontalScrollView)
     }()
     private var generatedLabels: [UILabel] = []
+    private var frozenLabelCandidates: [(row: Int, label: UILabel)] = []
 
     public override init(frame: CGRect) {
         super.init(frame: frame)
@@ -70,9 +91,25 @@ public final class JobsSwiftExcelView: UIView {
                           rows: [JobsSwiftExcelRow],
                           freezeThroughColumn: Int? = nil,
                           style: JobsSwiftExcelStyle = JobsSwiftExcelStyle()) {
+        configure(columns: columns,
+                  rows: rows,
+                  freezeThroughColumn: freezeThroughColumn,
+                  freezeThroughRow: nil,
+                  style: style)
+    }
+
+    public func configure(columns: [JobsSwiftExcelColumn],
+                          rows: [JobsSwiftExcelRow],
+                          freezeThroughColumn: Int? = nil,
+                          freezeThroughRow: Int?,
+                          style: JobsSwiftExcelStyle = JobsSwiftExcelStyle()) {
         self.columns = columns
         self.rows = rows
         self.freezeThroughColumn = freezeThroughColumn
+        self.freezeThroughRow = freezeThroughRow
+        if frozenRowCount == 0 {
+            setVerticalContentOffset(0, animated: false)
+        }
         self.style = style.normalized
         reloadData()
     }
@@ -107,6 +144,24 @@ public final class JobsSwiftExcelView: UIView {
                                                       y: 0),
                                               animated: animated)
     }
+
+    public func setVerticalContentOffset(_ offset: CGFloat,
+                                         animated: Bool) {
+        guard verticalScrollView.superview === self else {
+            return
+        }
+        layoutIfNeeded()
+        let maximumOffset = max(0,
+                                verticalScrollView.contentSize.height - verticalScrollView.bounds.height)
+        let clampedOffset = offset.isFinite ? min(max(0, offset), maximumOffset) : 0
+        verticalScrollView.setContentOffset(CGPoint(x: 0, y: clampedOffset),
+                                            animated: animated)
+    }
+
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        jobsPositionFrozenRows()
+    }
 }
 
 private extension JobsSwiftExcelView {
@@ -124,6 +179,29 @@ private extension JobsSwiftExcelView {
         }
         return min(freezeThroughColumn,
                    columns.count - 1) + 1
+    }
+
+    var frozenRowCount: Int {
+        guard let freezeThroughRow, freezeThroughRow >= 0, !rows.isEmpty else {
+            return 0
+        }
+        return min(freezeThroughRow, rows.count - 1) + 1
+    }
+
+    func jobsPositionFrozenRows() {
+        guard !frozenLabelCandidates.isEmpty else {
+            return
+        }
+        let available = verticalScrollView.bounds.height - style.headerHeight - 1
+        let rowsThatFit = Int(min(CGFloat(frozenRowCount), max(0, floor(available / style.rowHeight))))
+        let offset = max(0, verticalScrollView.contentOffset.y)
+        for (row, label) in frozenLabelCandidates {
+            let isPinned = rowsThatFit > 0 && row < rowsThatFit
+            label.transform = isPinned ? CGAffineTransform(translationX: 0, y: offset) : .identity
+            if row == -1 {
+                label.isUserInteractionEnabled = isPinned
+            }
+        }
     }
 
     func jobsCommonInit() {
@@ -148,13 +226,34 @@ private extension JobsSwiftExcelView {
             $0.removeFromSuperview()
         }
         generatedLabels.removeAll()
+        frozenLabelCandidates.removeAll()
     }
 
     func jobsApplyStyle() {
+        let gridContainer: UIView
+        if frozenRowCount > 0 {
+            if verticalScrollView.superview == nil {
+                verticalScrollView.byAddTo(self) { make in
+                    make.edges.equalToSuperview()
+                }
+            }
+            verticalScrollView.showsVerticalScrollIndicator = true
+            gridContainer = verticalContentView
+        } else {
+            gridContainer = self
+        }
+        if frozenPaneView.superview !== gridContainer {
+            frozenPaneView.byAddTo(gridContainer)
+            horizontalScrollView.byAddTo(gridContainer)
+        }
+        if gridContainer === self {
+            verticalScrollView.removeFromSuperview()
+        }
+        let allowsBounce = style.bouncesHorizontally && frozenColumnCount == 0
         horizontalScrollView
             .byShowsHorizontalScrollIndicator(style.showsHorizontalScrollIndicator)
-            .byBounces(style.bouncesHorizontally)
-            .byAlwaysBounceHorizontal(style.bouncesHorizontally && columns.count > frozenColumnCount)
+            .byBounces(allowsBounce)
+            .byAlwaysBounceHorizontal(allowsBounce && !columns.isEmpty)
         scrollContentView.byBackgroundColor(style.bodyBackgroundColor)
     }
 
@@ -202,6 +301,9 @@ private extension JobsSwiftExcelView {
                 scrollOffset += width
             }
         }
+        for (_, label) in frozenLabelCandidates.reversed() {
+            label.superview?.bringSubviewToFront(label)
+        }
     }
 
     func jobsAddLabel(cell: JobsSwiftExcelCell,
@@ -218,6 +320,7 @@ private extension JobsSwiftExcelView {
                       selectable: Bool) {
         let label = jobsMakeLabel()
             .byTag(selectable ? row * max(1,columns.count) + column : -1)
+            .byAccessibilityIdentifier("jobs.excel.cell.\(row).\(column)")
             .byText(cell.text)
             .byTextColor(textColor)
             .byFont(font)
@@ -238,6 +341,9 @@ private extension JobsSwiftExcelView {
             make.height.equalTo(height)
         }
         generatedLabels.append(label)
+        if frozenRowCount > 0 && row < frozenRowCount {
+            frozenLabelCandidates.append((row, label))
+        }
     }
 
     func jobsUpdateConstraints() {
@@ -248,6 +354,13 @@ private extension JobsSwiftExcelView {
                                                                      +)
         let contentHeight = max(1,
                                 requiredHeight)
+        if frozenRowCount > 0 {
+            verticalContentView.snp.remakeConstraints { make in
+                make.edges.equalTo(verticalScrollView.contentLayoutGuide)
+                make.width.equalTo(verticalScrollView.frameLayoutGuide)
+                make.height.equalTo(contentHeight)
+            }
+        }
         frozenPaneView.snp.remakeConstraints { make in
             make.top.left.bottom.equalToSuperview()
             make.width.equalTo(frozenWidth).priority(999)
@@ -282,9 +395,13 @@ private extension JobsSwiftExcelView {
 extension JobsSwiftExcelView: UIScrollViewDelegate {
 
     public func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        guard scrollView === horizontalScrollView else {
+        guard let contentParent = scrollView.superview else {
             return
         }
-        onHorizontalOffsetChange?(scrollView.contentOffset.x)
+        if scrollView === verticalScrollView && contentParent === self {
+            jobsPositionFrozenRows()
+        } else if scrollView === horizontalScrollView {
+            onHorizontalOffsetChange?(scrollView.contentOffset.x)
+        }
     }
 }

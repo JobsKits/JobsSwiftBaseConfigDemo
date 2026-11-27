@@ -649,6 +649,11 @@ end
 # pre_install：修复 Unity Bee/Tundra 缓存路径问题（否则此工程项目代码迁移到其他机器会无法编译通过）
 # 官方给的 workaround 就是删掉 Library/Il2cppBuildCache（Unity 2022.1+ 已修，Unity 2021 系列不打算修）
 pre_install do |installer|
+  # FMDB 的导入符号绑定到系统 libsqlite3；WCDB 继续使用其静态 SQLCipher。
+  installer.pod_targets.select { |target| target.root_spec.name == 'FMDB' }.each do |target|
+    target.define_singleton_method(:build_type) { Pod::BuildType.dynamic_framework }
+  end
+
   # CocoaPods 集成前可选触发本地 SPM 门禁；一旦执行，验证失败将停止集成。
   run_spm_validation_script
 
@@ -677,6 +682,15 @@ end
 
 post_install do |installer|
   flutter_post_install(installer) if defined?(flutter_post_install)
+
+  # FMDB 已在自身动态框架中链接系统 SQLite。宿主的 SQLite 符号交给 WCDB 的 SQLCipher。
+  installer.aggregate_targets.select { |target| target.label == 'Pods-JobsSwiftBaseConfigDemo' }.each do |target|
+    target.xcconfigs.each do |configuration, config|
+      next unless config.other_linker_flags.fetch(:libraries).delete?('sqlite3')
+
+      config.save_as(target.xcconfig_path(configuration))
+    end
+  end
 
   # -------- 1、统一工程 build settings（宿主工程 + Pods） --------
   jobs_patch_user_projects!(installer)

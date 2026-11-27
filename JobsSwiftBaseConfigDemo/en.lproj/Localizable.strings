@@ -140,6 +140,7 @@
 "FISHING" = "FISHING";
 "FMDB Demo：新增 / 查询 / 更新首条 / 删除末条 / 清空" = "FMDB Demo: Add / Query / Update First / Delete Last / Empty";
 "FMDB示例" = "FMDB example";
+"Realm 示例" = "Realm example";
 "Feedback" = "Feedback";
 "Fire：触发回调后销毁定时器；\n停止：销毁但不触发回调。" = "Fire: invoke the callback, then destroy the timer;\nStop: destroy the timer without invoking the callback.";
 "FlementalLinkFire" = "FlementalLinkFire";
@@ -1981,6 +1982,7 @@
 "近30日" = "Last 30 days";
 "近7日" = "Last 7 days";
 "返回" = "Back";
+"数据库" = "Database";
 "返回主列表：保持原样" = "Demo list: keep position";
 "返回主列表：回顶部并刷新" = "Demo list: top & refresh";
 "返回后从 TabBar 进入" = "Tab Bar will appear after returning";
@@ -2324,3 +2326,76 @@
 "打开设置" = "Open Settings";
 "复制结果" = "Copy result";
 "已复制识别结果" = "Recognition result copied";
+"CoreData存储说明" = "Core Data manages objects in this demo. An on-device SQLite file stores the records.\n\nSQLite is embedded and suited to local data. Each database allows one write transaction at a time. WAL mode lets reads run alongside a write.\n\nMySQL uses a client/server architecture for shared data. InnoDB can lock individual index records, so transactions on different records can run concurrently.\n\nWCDB pools SQLite connections for concurrent reads and for reading while writing. Writes to the same database remain sequential.";
+"图片 <==> 字符串" = "Image <==> String";
+"加盐" = "Salting";
+"开始压缩" = "Start compression";
+"开始解压" = "Start decompression";
+"字符串压缩" = "Compress string";
+"字符串解压" = "Decompress string";
+"压缩后字符串" = "Compressed string";
+"请求接力" = "Request chain";
+"并发请求" = "Parallel requests";
+"未收到响应" = "No response";
+"请求失败" = "Request failed";
+"客户端或服务器可能拒绝此方法，页面显示实际结果。" = "The client or server may reject this method. This page shows the actual result.";
+
+/* Core Text */
+"Core Text 排版实验" = "Core Text Lab";
+"切换示例和栏宽，打开基线辅助线，看看 Core Text 如何安排每一行。" = "Switch examples, narrow the column, or turn on baselines to see how Core Text lays out each line.";
+"段落" = "Paragraph";
+"行内图片" = "Inline image";
+"窄栏" = "Narrow column";
+"显示基线" = "Show baselines";
+"排版原理" = "How layout works";
+"当绘制区域变窄，Core Text 会重新选择换行位置。同一段文字的字体不变，行数和基线却会随栏宽改变。" = "When the drawing area gets narrower, Core Text chooses new line breaks. The font stays the same, but the number of lines and the positions of their baselines change.";
+"图标与文字共享同一条基线。缩窄栏宽，留意 Core Text 如何让图片和文字一起换行。" = "The icon shares a baseline with the text. Narrow the column and see how Core Text wraps the image and text together.";
+"CTFramesetter 按栏宽生成 CTFrame。每一行是 CTLine，基线决定字形从哪里绘制。每个 CTRun 包含一组使用相同属性的字形。" = "CTFramesetter fits the text into a CTFrame at the chosen width. Each CTLine has a baseline. A CTRun groups glyphs that share attributes.";
+"CTRunDelegate 提供图片宽度和基线高度。Core Text 预留位置，视图找到对应的 CTRun 再绘制图标。" = "CTRunDelegate supplies the image width and the height above the baseline. Core Text reserves the space, and the view draws the icon at the matching run.";
+"排版预览" = "Layout preview";
+
+/* Native-JS Bridge and account isolation demos */
+"%@\nWeb Store：%@" = "%@\nWeb Store: %@";
+"%@\n账户：%@\n原生计数：%ld" = "%@\nAccount: %@\nNative count: %ld";
+"写入当前账户 +1" = "Add 1 to current account";
+"写入当前账户 −1" = "Subtract 1 from current account";
+"已写入 +1" = "Added 1";
+"已写入 −1" = "Subtracted 1";
+"已切换账户" = "Switched account";
+"已读取 #%ld" = "Read #%ld";
+"已退出并清空当前账户" = "Signed out and cleared the current account";
+"当前账户数据" = "Current account data";
+"接入自己的网页｜以 JobsMicroAppLab.bundle/microapp.html 为模板，把 HTML、JS 和资源放进业务包，随 App 构建运行。网页负责界面和参数，宿主负责注册入口、校验来源和写入草稿。" = "Use your own page. Start from JobsMicroAppLab.bundle/microapp.html. Put the HTML, JS, and assets in the package and build it with the app. The page provides the UI and parameters. The host registers the entry point, validates the origin, and writes drafts.";
+"正在清空当前账户…" = "Clearing current account…";
+"消息约定｜JS 调用 window.webkit.messageHandlers.jobsLab.postMessage({action, payload})。例如 action 为 saveDraft，payload 为 {text: \"你好\"}。实现 window.receiveNative({ok, message})，显示宿主回包。" = "Message contract. JS calls window.webkit.messageHandlers.jobsLab.postMessage({action, payload}). For example, use action saveDraft and payload {text: \"Hello\"}. Implement window.receiveNative({ok, message}) to display the host's reply.";
+"直接联调｜点「getHostInfo」查看宿主回包，再点未授权调用和错误参数，观察拒绝原因。也可以在网页输入 1–140 字并点「保存草稿」，结果会同时显示在网页和原生日志。" = "Try the bridge. Tap getHostInfo to see the host reply. Try the unauthorized call and invalid parameters to see why they are denied. Enter 1–140 characters on the page and tap Save Draft to see the result on the page and in the native log.";
+"网页和宿主只需约定白名单能力、参数和回包。当前允许 getHostInfo 和 saveDraft。修改业务包后重新构建，再点「重新加载业务包」。" = "The page and host agree on allowed capabilities, parameters, and replies. This demo allows getHostInfo and saveDraft. After changing the package, rebuild and tap Reload Package.";
+"计数已到达边界。" = "The count has reached its limit.";
+"账号 %@ 的 Web 草稿计数：%@" = "Web draft count for account %@: %@";
+"在 A 点 +1，再切 B 点「读取」并试 −1。切回 A 比较各自的计数和 Web 草稿。原生计数会保留，重新进入页面时 Web 会话重新创建。" = "Tap +1 on account A. Switch to B, tap Read and try −1. Switch back to A to compare the accounts' counts and web drafts. Native counts persist. The web sessions are recreated when you reopen this screen.";
+
+/* Database sections */
+"Core Data本地数据库示例" = "Core Data local database example";
+"WCDB 示例" = "WCDB example";
+"原生数据库" = "Native Database";
+"第三方数据库" = "Third-Party Databases";
+
+// WCDB 控制台与操作。
+"腾讯微信二开：SQLite+SQLCipher" = "WeChat Extension: SQLite+SQLCipher";
+"数据库路径：%@" = "Database path: %@";
+"插入一行" = "Insert one row";
+"查询最近20条数据" = "Query Latest 20 Records";
+"等待数据库操作" = "Waiting for a database operation";
+"已插入一条记录" = "One row inserted";
+"最近查询结果" = "Latest query results";
+"没有查询到记录" = "No rows found";
+"数据库已清空" = "Database cleared";
+"插入失败" = "Insert failed";
+"查询失败" = "Query failed";
+"清空失败" = "Clear failed";
+"下拉头像历史" = "Pull to open avatar history";
+"收起头像历史" = "Collapse avatar history";
+"编辑头像" = "Edit avatar";
+"绿叶" = "Leaf";
+"月亮" = "Moon";
+"纸飞机" = "Paper airplane";

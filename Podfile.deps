@@ -10,8 +10,11 @@ def swiftAppCommon
   pod 'GKPhotoBrowser'                     # https://github.com/QuintGao/GKPhotoBrowser         ❤️ 图片浏览器（仿微信、今日头条）
   pod 'GKNavigationBarSwift'               # https://github.com/QuintGao/GKNavigationBarSwift   ❤️
   pod 'YTKNetwork'                         # https://github.com/kanyun-inc/YTKNetwork           ❤️ 猿题库出品的网络请求框架@Objc
-  pod 'WCDB', '2.1.16'                     # https://github.com/Tencent/wcdb                    ❤️ 腾讯出品的数据库。FMDB 和 WCDB 如果没有做兼容性配置，则无法共存
-#  pod 'FMDB'                               # https://github.com/ccgus/fmdb                     ❤️ FMDB 和 WCDB 如果没有做兼容性配置，则无法共存
+  # WCDB 2.1.16 修复 Xcode 26.4 编译，当前工具链需要该修复。
+  # https://github.com/Tencent/wcdb/releases/tag/v2.1.16
+  pod 'WCDB', '>= 2.1.16'
+  pod 'FMDB/standard'                     # https://github.com/ccgus/fmdb
+  pod 'Realm'                             # https://github.com/realm/realm-swift
 #  pod 'SVGAPlayer'                         # https://github.com/svga/SVGAPlayer-iOS             ❤️ 直播礼物动画播放器
   # --- Swift ---
   pod 'ObjectBox'                          # https://github.com/objectbox/objectbox-swift        ❤️ 高性能的本地嵌入式NoSQL数据库,比 SQLite 更快、更简单、面向对象的本地数据库。
@@ -26,9 +29,9 @@ def swiftAppCommon
   pod 'RxDataSources'                      # https://github.com/RxSwiftCommunity/RxDataSources
   pod 'NSObject+Rx'                        # https://github.com/RxSwiftCommunity/NSObject-Rx     ❤️
   pod 'PromiseKit'                         # https://github.com/mxcl/PromiseKit                  ❤️
-  pod 'Cache', :git => 'https://github.com/hyperoslo/Cache.git' # ,:tag => '2.3.4' # pod没更新只能指向源码
+  pod 'Cache', :git => 'https://github.com/hyperoslo/Cache.git' # CocoaPods 发布版滞后，直接使用上游源码
   pod 'DeviceKit'                          # https://github.com/devicekit/DeviceKit              ❤️ 设备信息/设备系列/模拟器设备识别/电池状态/低功耗模式状态/当前是否为引导式访问会话/调整屏幕亮度/可用磁盘空间
-  pod 'Alamofire', '~> 5.9'                # https://github.com/Alamofire/Alamofire              ❤️
+  pod 'Alamofire'                         # https://github.com/Alamofire/Alamofire              ❤️
   pod 'SwiftMessages'                      # https://github.com/SwiftKickMobile/SwiftMessages    ❤️ 非常灵活的 UIKit 和 SwiftUI 视图和视图控制器展示库
   pod 'SwiftProtobuf'                      # https://github.com/apple/swift-protobuf             ❤️ 多端统一协议（iOS + Android + 后端一个 .proto）。数据量比较大、性能敏感（IM、实时流、离线缓存等）。
   pod 'ScreenProtectorKit'                 # https://github.com/prongbang/ScreenProtectorKit     ❤️ 防止屏幕截图并保护后台应用程序快照
@@ -54,7 +57,7 @@ def swiftAppCommon
   pod 'swift-collections'                  # https://github.com/apple/swift-collections#         ❤️ 有序字典
   pod 'IQKeyboardManagerSwift'             # https://github.com/hackiftekhar/IQKeyboardManager   ❤️
   pod 'HaishinKit'                         # https://github.com/HaishinKit/HaishinKit.swift      ❤️ 音视频采集编码
-  pod 'Texture/Core', :path => 'JobsByPods/ManualBySwiftPods@Pods/Texture' # 本地化 Texture 主体，沿用 JobsOCBaseConfigDemo 的 Manual Pod
+  pod 'Texture/Core',        :path => 'JobsByPods/ManualBySwiftPods@Pods/Texture' # 本地化 Texture 主体，沿用 JobsOCBaseConfigDemo 的 Manual Pod
   pod 'TextureSwiftSupport', :path => 'JobsByPods/ManualBySwiftPods@Pods/TextureSwiftSupport' # 本地化 Swift 扩展层，统一锁到本仓库管理
 #  pod 'ComponentKit'                       # https://github.com/facebook/componentkit            ❤️ Facebook出品的一款UI框架
 #  pod 'Texture'                            # https://github.com/texturegroup/texture             ❤️ Facebook出品的一款UI框架
@@ -79,82 +82,84 @@ end
 # ============================== PodByJobs ==============================
 def byJobs
     pod 'JobsAppIconRibbon',                  :path => 'JobsByPods/JobsAppIconRibbon@Pods'
-    pod 'JobsSwiftWorker',                    :path => 'JobsByPods/JobsSwiftWorker@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftDebugTools',                :path => 'JobsByPods/JobsSwiftDebugTools@Pods', :testspecs => ['Stability']
-#    pod 'JobsNetworking/Core',                :path => 'JobsByPods/JobsNetworking@Pods' # iOS12/13/14... 都能用（主干）
-#    pod 'JobsNetworking/AF4',                 :path => 'JobsByPods/JobsNetworking@Pods'
+    pod 'JobsSwiftWorker',                    :path => 'JobsByPods/JobsSwiftWorker@Pods',           :testspecs => ['Stability']
+    pod 'JobsSwiftDebugTools',                :path => 'JobsByPods/JobsSwiftDebugTools@Pods',       :testspecs => ['Stability']
+#    pod 'JobsNetworking/Core',               :path => 'JobsByPods/JobsNetworking@Pods' # iOS12/13/14... 都能用（主干）
+#    pod 'JobsNetworking/AF4',                :path => 'JobsByPods/JobsNetworking@Pods'
     # Stability 定义在根 spec；功能子规格继续独立选择。
-    pod 'JobsNetworking',                     :path => 'JobsByPods/JobsNetworking@Pods', :testspecs => ['Stability']
+    pod 'JobsNetworking',                     :path => 'JobsByPods/JobsNetworking@Pods',            :testspecs => ['Stability']
     pod 'JobsNetworking/Async',               :path => 'JobsByPods/JobsNetworking@Pods' # 只在 iOS13+ 工程里想用 async/await，再加这个
     pod 'JobsNetworking/AF5',                 :path => 'JobsByPods/JobsNetworking@Pods'
       
-    pod 'JobsSwiftDSL',                       :path => 'JobsByPods/JobsSwiftDSL@Pods', :testspecs => ['Stability']
-    pod 'BRPickerViewSwift',                  :path => 'JobsByPods/BRPickerViewSwift@Pods', :testspecs => ['Stability']
-    pod 'JobsBy3rdTools',                     :path => 'JobsByPods/JobsBy3rdTools@Pods', :testspecs => ['Stability']
-    pod 'JobsByPhotosUI',                     :path => 'JobsByPods/JobsByPhotosUI@Pods', :testspecs => ['Stability']
-    pod 'JobsByUIKit',                        :path => 'JobsByPods/JobsByUIKit@Pods', :testspecs => ['Stability']
+    pod 'JobsSwiftDSL',                       :path => 'JobsByPods/JobsSwiftDSL@Pods',              :testspecs => ['Stability']
+    pod 'BRPickerViewSwift',                  :path => 'JobsByPods/BRPickerViewSwift@Pods',         :testspecs => ['Stability']
+    pod 'JobsBy3rdTools',                     :path => 'JobsByPods/JobsBy3rdTools@Pods',            :testspecs => ['Stability']
+    pod 'JobsByPhotosUI',                     :path => 'JobsByPods/JobsByPhotosUI@Pods',            :testspecs => ['Stability']
+    pod 'JobsByUIKit',                        :path => 'JobsByPods/JobsByUIKit@Pods',               :testspecs => ['Stability']
     jobs_rust_ocr_dir = File.join(__dir__, 'JobsByPods', 'JobsRustOCR@Pods')
     if File.file?(File.join(jobs_rust_ocr_dir, 'JobsRustOCR.podspec')) &&
        !Dir.glob(File.join(jobs_rust_ocr_dir, '**', '*.xcframework', 'Info.plist')).empty?
-      pod 'JobsRustOCR',                        :path => 'JobsByPods/JobsRustOCR@Pods'
+      pod 'JobsRustOCR',                      :path => 'JobsByPods/JobsRustOCR@Pods'
     end
-    pod 'JobsByWebKit',                       :path => 'JobsByPods/JobsByWebKit@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftMarkdown',                  :path => 'JobsByPods/JobsSwiftMarkdown@Pods', :testspecs => ['Stability']
-    pod 'JobsByPDFKit',                       :path => 'JobsByPods/JobsByPDFKit@Pods', :testspecs => ['Stability']
-    pod 'JobsByQuartzCore',                   :path => 'JobsByPods/JobsByQuartzCore@Pods', :testspecs => ['Stability']
-    pod 'JobsInheritance',                    :path => 'JobsByPods/JobsInheritance@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftOpen',                      :path => 'JobsByPods/JobsSwiftOpen@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftSplash',                    :path => 'JobsByPods/JobsSwiftSplash@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftWebSocket',                 :path => 'JobsByPods/JobsSwiftWebSocket@Pods', :testspecs => ['Stability']
-    pod 'JobsAppDoor',                        :path => 'JobsByPods/JobsAppDoor@Pods', :testspecs => ['Stability']
-    pod 'JobsFuseAnimation',                  :path => 'JobsByPods/JobsFuseAnimation@Pods', :testspecs => ['Stability']
-    pod 'Jobsl10n',                           :path => 'JobsByPods/Jobsl10n@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftTimer',                     :path => 'JobsByPods/JobsSwiftTimer@Pods', :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftTimer
-    pod 'JobsImageRotation',                  :path => 'JobsByPods/JobsImageRotation@Pods', :testspecs => ['Stability']
-    pod 'JobsAudioRecorder',                  :path => 'JobsByPods/JobsAudioRecorder@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftTimerMgr',                  :path => 'JobsByPods/JobsSwiftTimerMgr@Pods', :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftTimerMgr
-    pod 'JobsSwiftPatch',                     :path => 'JobsByPods/JobsSwiftPatch@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftTaskCenter',                :path => 'JobsByPods/JobsSwiftTaskCenter@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftDeviceGuard',               :path => 'JobsByPods/JobsSwiftDeviceGuard@Pods', :testspecs => ['Stability']
-    pod 'JobsProgressBar',                    :path => 'JobsByPods/JobsProgressBar@Pods', :testspecs => ['Stability']
-    pod 'JobsViewPush',                       :path => 'JobsByPods/JobsViewPush@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftLinkageMenuView',           :path => 'JobsByPods/JobsSwiftLinkageMenuView@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftComment',                   :path => 'JobsByPods/JobsSwiftComment@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftSearcher',                  :path => 'JobsByPods/JobsSwiftSearcher@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftCountryCodeCtrl',           :path => 'JobsByPods/JobsSwiftCountryCodeCtrl@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftCalendar',                  :path => 'JobsByPods/JobsSwiftCalendar@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftExcel',                     :path => 'JobsByPods/JobsSwiftExcel@Pods', :testspecs => ['Stability']
-    pod 'JobsWalletCard',                     :path => 'JobsByPods/JobsWalletCard@Pods', :testspecs => ['Stability']
-    pod 'JobsNavBar',                         :path => 'JobsByPods/JobsNavBar@Pods', :testspecs => ['Stability']
-    pod 'JobsToast',                          :path => 'JobsByPods/JobsToast@Pods', :testspecs => ['Stability']
-    pod 'JobsTextTools',                      :path => 'JobsByPods/JobsTextTools@Pods', :testspecs => ['Stability']
-    pod 'JobsImageTools',                     :path => 'JobsByPods/JobsImageTools@Pods', :testspecs => ['Stability']
-    pod 'JobsIconfont',                       :path => 'JobsByPods/JobsIconfont@Pods', :testspecs => ['Stability']
-    pod 'JobsScale',                          :path => 'JobsByPods/JobsScale@Pods', :testspecs => ['Stability']
-    pod 'JobsGetWindow',                      :path => 'JobsByPods/JobsGetWindow@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftRefresher',                 :path => 'JobsByPods/JobsSwiftRefresher@Pods', :testspecs => ['Stability']
+    pod 'JobsByWebKit',                       :path => 'JobsByPods/JobsByWebKit@Pods',              :testspecs => ['Stability']
+    pod 'JobsSwiftMarkdown',                  :path => 'JobsByPods/JobsSwiftMarkdown@Pods',         :testspecs => ['Stability']
+    pod 'JobsByPDFKit',                       :path => 'JobsByPods/JobsByPDFKit@Pods',              :testspecs => ['Stability']
+    pod 'JobsByQuartzCore',                   :path => 'JobsByPods/JobsByQuartzCore@Pods',          :testspecs => ['Stability']
+    pod 'JobsInheritance',                    :path => 'JobsByPods/JobsInheritance@Pods',           :testspecs => ['Stability']
+    pod 'JobsSwiftOpen',                      :path => 'JobsByPods/JobsSwiftOpen@Pods',             :testspecs => ['Stability']
+    pod 'JobsSwiftSplash',                    :path => 'JobsByPods/JobsSwiftSplash@Pods',           :testspecs => ['Stability']
+    pod 'JobsSwiftWebSocket',                 :path => 'JobsByPods/JobsSwiftWebSocket@Pods',        :testspecs => ['Stability']
+    pod 'JobsAppDoor',                        :path => 'JobsByPods/JobsAppDoor@Pods',               :testspecs => ['Stability']
+    pod 'JobsFuseAnimation',                  :path => 'JobsByPods/JobsFuseAnimation@Pods',         :testspecs => ['Stability']
+    pod 'Jobsl10n',                           :path => 'JobsByPods/Jobsl10n@Pods',                  :testspecs => ['Stability']
+    pod 'JobsSwiftTimer',                     :path => 'JobsByPods/JobsSwiftTimer@Pods',            :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftTimer
+    pod 'JobsImageRotation',                  :path => 'JobsByPods/JobsImageRotation@Pods',         :testspecs => ['Stability']
+    pod 'JobsAudioRecorder',                  :path => 'JobsByPods/JobsAudioRecorder@Pods',         :testspecs => ['Stability']
+    pod 'JobsSwiftTimerMgr',                  :path => 'JobsByPods/JobsSwiftTimerMgr@Pods',         :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftTimerMgr
+    pod 'JobsSwiftPatch',                     :path => 'JobsByPods/JobsSwiftPatch@Pods',            :testspecs => ['Stability']
+    pod 'JobsSwiftTaskCenter',                :path => 'JobsByPods/JobsSwiftTaskCenter@Pods',       :testspecs => ['Stability']
+    pod 'JobsSwiftDeviceGuard',               :path => 'JobsByPods/JobsSwiftDeviceGuard@Pods',      :testspecs => ['Stability']
+    pod 'JobsProgressBar',                    :path => 'JobsByPods/JobsProgressBar@Pods',           :testspecs => ['Stability']
+    pod 'JobsViewPush',                       :path => 'JobsByPods/JobsViewPush@Pods',              :testspecs => ['Stability']
+    pod 'JobsSwiftLinkageMenuView',           :path => 'JobsByPods/JobsSwiftLinkageMenuView@Pods',  :testspecs => ['Stability']
+    pod 'JobsSwiftComment',                   :path => 'JobsByPods/JobsSwiftComment@Pods',          :testspecs => ['Stability']
+    pod 'JobsSwiftSearcher',                  :path => 'JobsByPods/JobsSwiftSearcher@Pods',         :testspecs => ['Stability']
+    pod 'JobsSwiftCountryCodeCtrl',           :path => 'JobsByPods/JobsSwiftCountryCodeCtrl@Pods',  :testspecs => ['Stability']
+    pod 'JobsSwiftCalendar',                  :path => 'JobsByPods/JobsSwiftCalendar@Pods',         :testspecs => ['Stability']
+    pod 'JobsSwiftExcel',                     :path => 'JobsByPods/JobsSwiftExcel@Pods',            :testspecs => ['Stability']
+    pod 'JobsWalletCard',                     :path => 'JobsByPods/JobsWalletCard@Pods',            :testspecs => ['Stability']
+    pod 'JobsNavBar',                         :path => 'JobsByPods/JobsNavBar@Pods',                :testspecs => ['Stability']
+    pod 'JobsToast',                          :path => 'JobsByPods/JobsToast@Pods',                 :testspecs => ['Stability']
+    pod 'JobsTextTools',                      :path => 'JobsByPods/JobsTextTools@Pods',             :testspecs => ['Stability']
+    pod 'JobsImageTools',                     :path => 'JobsByPods/JobsImageTools@Pods',            :testspecs => ['Stability']
+    pod 'JobsIconfont',                       :path => 'JobsByPods/JobsIconfont@Pods',              :testspecs => ['Stability']
+    pod 'JobsScale',                          :path => 'JobsByPods/JobsScale@Pods',                 :testspecs => ['Stability']
+    pod 'JobsGetWindow',                      :path => 'JobsByPods/JobsGetWindow@Pods',             :testspecs => ['Stability']
+    pod 'JobsSwiftRefresher',                 :path => 'JobsByPods/JobsSwiftRefresher@Pods',        :testspecs => ['Stability']
     pod 'JobsSwiftRefresher/Lottie',          :path => 'JobsByPods/JobsSwiftRefresher@Pods'
     pod 'JobsSwiftRefresher/SDWebImage',      :path => 'JobsByPods/JobsSwiftRefresher@Pods'
-    pod 'JobsSwiftTools',                     :path => 'JobsByPods/JobsSwiftTools@Pods', :testspecs => ['Stability']
-    pod 'JobsCountdownButton',                :path => 'JobsByPods/JobsCountdownButton@Pods', :testspecs => ['Stability']
-    pod 'JobsMarqueeView',                    :path => 'JobsByPods/JobsMarqueeView@Pods', :testspecs => ['Stability']
+    pod 'JobsSwiftTools',                     :path => 'JobsByPods/JobsSwiftTools@Pods',            :testspecs => ['Stability']
+    pod 'JobsCountdownButton',                :path => 'JobsByPods/JobsCountdownButton@Pods',       :testspecs => ['Stability']
+    pod 'JobsMarqueeView',                    :path => 'JobsByPods/JobsMarqueeView@Pods',           :testspecs => ['Stability']
+    pod 'JobsAvatarHistory',                  :path => 'JobsByPods/JobsAvatarHistory@Pods'
+    pod 'JobsVoicePlayback',                  :path => 'JobsByPods/JobsVoicePlayback@Pods'
     pod 'JobsSwiftUILabelScrolling',          :path => 'JobsByPods/JobsSwiftUILabelScrolling@Pods', :testspecs => ['Stability']
-    pod 'JobsEmptyView',                      :path => 'JobsByPods/JobsEmptyView@Pods', :testspecs => ['Stability']
-    pod 'JobsGestureUnlock',                  :path => 'JobsByPods/JobsGestureUnlock@Pods', :testspecs => ['Stability']
-    pod 'JobsCryptoKit',                      :path => 'JobsByPods/JobsCryptoKit@Pods', :testspecs => ['Stability']
-    pod 'JobsLocalNotification',              :path => 'JobsByPods/JobsLocalNotification@Pods', :testspecs => ['Stability']
-    pod 'JobsScreenCapture',                  :path => 'JobsByPods/JobsScreenCapture@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftNumberStepper',             :path => 'JobsByPods/JobsSwiftNumberStepper@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftGraphicCaptcha',            :path => 'JobsByPods/JobsSwiftGraphicCaptcha@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftAppTools',                  :path => 'JobsByPods/JobsSwiftAppTools@Pods', :testspecs => ['Stability']
-    pod 'JobsLuckyEnvelopeRain',              :path => 'JobsByPods/JobsLuckyEnvelopeRain@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftStandardLibrary',           :path => 'JobsByPods/JobsSwiftStandardLibrary@Pods', :testspecs => ['Stability']
-    pod 'JobsBluetooth',                      :path => 'JobsByPods/JobsBluetooth@Pods', :testspecs => ['Stability']
-    pod 'JobsSwiftFoundation',                :path => 'JobsByPods/JobsSwiftFoundation@Pods', :testspecs => ['Stability'] # https://github.com/JobsKits/Jobs.Swift.Foundation.Extensions
-    pod 'JobsSwiftMetalKit',                  :path => 'JobsByPods/MetalKit@Pods', :testspecs => ['Stability'] # https://github.com/JobsKits/Jobs.Swift.MetalKit.Extensions
-    pod 'JobsSwiftBlock',                     :path => 'JobsByPods/JobsSwiftBlock@Pods', :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBlock
-    pod 'JobsSwiftBaseDefines',               :path => 'JobsByPods/JobsSwiftBaseDefines@Pods', :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBaseDefines
-    pod 'JobsSwiftBaseTools',                 :path => 'JobsByPods/JobsSwiftBaseTools@Pods', :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBaseTools
+    pod 'JobsEmptyView',                      :path => 'JobsByPods/JobsEmptyView@Pods',             :testspecs => ['Stability']
+    pod 'JobsGestureUnlock',                  :path => 'JobsByPods/JobsGestureUnlock@Pods',         :testspecs => ['Stability']
+    pod 'JobsCryptoKit',                      :path => 'JobsByPods/JobsCryptoKit@Pods',             :testspecs => ['Stability']
+    pod 'JobsLocalNotification',              :path => 'JobsByPods/JobsLocalNotification@Pods',     :testspecs => ['Stability']
+    pod 'JobsScreenCapture',                  :path => 'JobsByPods/JobsScreenCapture@Pods',         :testspecs => ['Stability']
+    pod 'JobsSwiftNumberStepper',             :path => 'JobsByPods/JobsSwiftNumberStepper@Pods',    :testspecs => ['Stability']
+    pod 'JobsSwiftGraphicCaptcha',            :path => 'JobsByPods/JobsSwiftGraphicCaptcha@Pods',   :testspecs => ['Stability']
+    pod 'JobsSwiftAppTools',                  :path => 'JobsByPods/JobsSwiftAppTools@Pods',         :testspecs => ['Stability']
+    pod 'JobsLuckyEnvelopeRain',              :path => 'JobsByPods/JobsLuckyEnvelopeRain@Pods',     :testspecs => ['Stability']
+    pod 'JobsSwiftStandardLibrary',           :path => 'JobsByPods/JobsSwiftStandardLibrary@Pods',  :testspecs => ['Stability']
+    pod 'JobsBluetooth',                      :path => 'JobsByPods/JobsBluetooth@Pods',             :testspecs => ['Stability']
+    pod 'JobsSwiftFoundation',                :path => 'JobsByPods/JobsSwiftFoundation@Pods',       :testspecs => ['Stability'] # https://github.com/JobsKits/Jobs.Swift.Foundation.Extensions
+    pod 'JobsSwiftMetalKit',                  :path => 'JobsByPods/MetalKit@Pods',                  :testspecs => ['Stability'] # https://github.com/JobsKits/Jobs.Swift.MetalKit.Extensions
+    pod 'JobsSwiftBlock',                     :path => 'JobsByPods/JobsSwiftBlock@Pods',            :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBlock
+    pod 'JobsSwiftBaseDefines',               :path => 'JobsByPods/JobsSwiftBaseDefines@Pods',      :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBaseDefines
+    pod 'JobsSwiftBaseTools',                 :path => 'JobsByPods/JobsSwiftBaseTools@Pods',        :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBaseTools
 end
 # ============================== 目标工程（新工程记得改名） ==============================
 # ❤️ 新工程需要修改这里：把目标名替换为实际 target 名字

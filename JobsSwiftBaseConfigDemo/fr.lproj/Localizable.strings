@@ -140,6 +140,7 @@
 "FISHING" = "PÊCHE";
 "FMDB Demo：新增 / 查询 / 更新首条 / 删除末条 / 清空" = "Démo FMDB : ajouter / rechercher / modifier la première / supprimer la dernière / tout effacer";
 "FMDB示例" = "Exemple de FMDB";
+"Realm 示例" = "Exemple de Realm";
 "Feedback" = "Commentaires";
 "Fire：触发回调后销毁定时器；\n停止：销毁但不触发回调。" = "Fire : appeler le callback, puis détruire le minuteur ;\nArrêter : détruire le minuteur sans appeler le callback.";
 "FlementalLinkFire" = "FlementalLinkFire";
@@ -1981,6 +1982,7 @@
 "近30日" = "Les 30 derniers jours";
 "近7日" = "Les 7 derniers jours";
 "返回" = "Retour";
+"数据库" = "Base de données";
 "返回主列表：保持原样" = "Liste de démonstration: conservez votre position";
 "返回主列表：回顶部并刷新" = "Liste des démos : haut de page et actualisation";
 "返回后从 TabBar 进入" = "La barre d' onglets apparaîtra après retour";
@@ -2324,3 +2326,56 @@
 "打开设置" = "Ouvrir les réglages";
 "复制结果" = "Copier le résultat";
 "已复制识别结果" = "Résultat copié";
+"CoreData存储说明" = "Core Data gère les objets de cette démo. Un fichier SQLite sur l’appareil conserve les enregistrements.\n\nSQLite est un moteur embarqué adapté aux données locales. Chaque base accepte une seule transaction d’écriture à la fois. Le mode WAL permet de lire pendant une écriture.\n\nMySQL repose sur une architecture client-serveur conçue pour le partage des données. InnoDB peut verrouiller des entrées d’index et mettre à jour des enregistrements distincts en parallèle.\n\nWCDB utilise un pool de connexions SQLite pour les lectures concurrentes et la lecture pendant une écriture. Les écritures dans une même base restent séquentielles.";
+"图片 <==> 字符串" = "Image <==> Chaîne";
+"加盐" = "Salage";
+"开始压缩" = "Lancer la compression";
+"开始解压" = "Lancer la décompression";
+"字符串压缩" = "Compresser le texte";
+"字符串解压" = "Décompresser le texte";
+"压缩后字符串" = "Chaîne compressée";
+"请求接力" = "Chaîne de requêtes";
+"并发请求" = "Requêtes en parallèle";
+"未收到响应" = "Aucune réponse";
+"请求失败" = "Échec de la requête";
+"客户端或服务器可能拒绝此方法，页面显示实际结果。" = "Le client ou le serveur peut refuser cette méthode. Le résultat réel est affiché.";
+
+/* Core Text */
+"Core Text 排版实验" = "Atelier Core Text";
+"切换示例和栏宽，打开基线辅助线，看看 Core Text 如何安排每一行。" = "Changez d’exemple ou de largeur, puis affichez les lignes de base pour voir comment Core Text compose le texte.";
+"段落" = "Paragraphe";
+"行内图片" = "Image en ligne";
+"窄栏" = "Colonne étroite";
+"显示基线" = "Afficher les lignes de base";
+"排版原理" = "Principe de composition";
+"当绘制区域变窄，Core Text 会重新选择换行位置。同一段文字的字体不变，行数和基线却会随栏宽改变。" = "Lorsque la zone de dessin se rétrécit, Core Text choisit de nouveaux sauts de ligne. La police reste identique, mais le nombre de lignes et la position des lignes de base changent.";
+"图标与文字共享同一条基线。缩窄栏宽，留意 Core Text 如何让图片和文字一起换行。" = "L’icône partage la ligne de base du texte. Réduisez la largeur pour observer le retour à la ligne de l’image et du texte.";
+"CTFramesetter 按栏宽生成 CTFrame。每一行是 CTLine，基线决定字形从哪里绘制。每个 CTRun 包含一组使用相同属性的字形。" = "CTFramesetter compose le texte dans un CTFrame selon la largeur. Chaque CTLine possède une ligne de base et chaque CTRun regroupe des glyphes aux mêmes attributs.";
+"CTRunDelegate 提供图片宽度和基线高度。Core Text 预留位置，视图找到对应的 CTRun 再绘制图标。" = "CTRunDelegate indique la largeur de l’image et sa hauteur au-dessus de la ligne de base. Core Text réserve l’espace, puis la vue dessine l’icône dans le segment correspondant.";
+"排版预览" = "Aperçu de la composition";
+
+/* Database sections */
+"Core Data本地数据库示例" = "Exemple de base de données locale Core Data";
+"WCDB 示例" = "Exemple WCDB";
+"原生数据库" = "Base de données native";
+"第三方数据库" = "Bases de données tierces";
+
+// WCDB 控制台与操作。
+"腾讯微信二开：SQLite+SQLCipher" = "Extension WeChat : SQLite+SQLCipher";
+"数据库路径：%@" = "Chemin de la base de données : %@";
+"插入一行" = "Insérer une ligne";
+"查询最近20条数据" = "Rechercher les 20 dernières entrées";
+"等待数据库操作" = "En attente d’une opération";
+"已插入一条记录" = "Une ligne insérée";
+"最近查询结果" = "Derniers résultats";
+"没有查询到记录" = "Aucune ligne trouvée";
+"数据库已清空" = "Base de données vidée";
+"插入失败" = "Échec de l’insertion";
+"查询失败" = "Échec de la requête";
+"清空失败" = "Échec du vidage";
+"下拉头像历史" = "Tirer pour afficher l’historique des avatars";
+"收起头像历史" = "Replier l’historique des avatars";
+"编辑头像" = "Modifier l’avatar";
+"绿叶" = "Feuille";
+"月亮" = "Lune";
+"纸飞机" = "Avion en papier";

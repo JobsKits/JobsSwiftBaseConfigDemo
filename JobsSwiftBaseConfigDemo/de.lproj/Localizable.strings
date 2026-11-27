@@ -140,6 +140,7 @@
 "FISHING" = "ANGELN";
 "FMDB Demo：新增 / 查询 / 更新首条 / 删除末条 / 清空" = "FMDB-Demo: Hinzufügen / Abfragen / Ersten ändern / Letzten löschen / Leeren";
 "FMDB示例" = "Beispiel FMDB";
+"Realm 示例" = "Beispiel Realm";
 "Feedback" = "Feedback";
 "Fire：触发回调后销毁定时器；\n停止：销毁但不触发回调。" = "Fire: Callback auslösen, dann den Timer zerstören;\nStopp: Timer ohne Callback zerstören.";
 "FlementalLinkFire" = "FlementalLinkFire";
@@ -1981,6 +1982,7 @@
 "近30日" = "Die letzten 30 Tage";
 "近7日" = "Die letzten 7 Tage";
 "返回" = "Zurück";
+"数据库" = "Datenbank";
 "返回主列表：保持原样" = "Demo-Liste: Position halten";
 "返回主列表：回顶部并刷新" = "Demo-Liste: Nach oben und aktualisieren";
 "返回后从 TabBar 进入" = "Tab Bar erscheint nach der Rückgabe";
@@ -2324,3 +2326,56 @@
 "打开设置" = "Einstellungen öffnen";
 "复制结果" = "Ergebnis kopieren";
 "已复制识别结果" = "Erkennungsergebnis kopiert";
+"CoreData存储说明" = "Core Data verwaltet die Objekte dieser Demo. Eine SQLite-Datei auf dem Gerät speichert die Datensätze.\n\nSQLite ist eine eingebettete Datenbank für lokale Daten. Pro Datenbank kann jeweils eine Schreibtransaktion laufen. Im WAL-Modus kann parallel gelesen werden.\n\nMySQL nutzt eine Client-Server-Architektur für gemeinsam verwendete Daten. InnoDB kann einzelne Indexeinträge sperren, sodass Transaktionen verschiedene Datensätze parallel ändern können.\n\nWCDB verwendet einen SQLite-Verbindungspool für parallele Lesevorgänge und das Lesen während eines Schreibvorgangs. Schreibvorgänge in dieselbe Datenbank laufen nacheinander.";
+"图片 <==> 字符串" = "Bild <==> Zeichenfolge";
+"加盐" = "Salt hinzufügen";
+"开始压缩" = "Komprimierung starten";
+"开始解压" = "Dekomprimierung starten";
+"字符串压缩" = "Text komprimieren";
+"字符串解压" = "Text dekomprimieren";
+"压缩后字符串" = "Komprimierte Zeichenfolge";
+"请求接力" = "Anfragekette";
+"并发请求" = "Parallele Anfragen";
+"未收到响应" = "Keine Antwort";
+"请求失败" = "Anfrage fehlgeschlagen";
+"客户端或服务器可能拒绝此方法，页面显示实际结果。" = "Client oder Server kann diese Methode ablehnen. Das tatsächliche Ergebnis wird angezeigt.";
+
+/* Core Text */
+"Core Text 排版实验" = "Core-Text-Labor";
+"切换示例和栏宽，打开基线辅助线，看看 Core Text 如何安排每一行。" = "Wechseln Sie das Beispiel oder die Spaltenbreite und blenden Sie Grundlinien ein, um den Zeilenumbruch zu vergleichen.";
+"段落" = "Absatz";
+"行内图片" = "Bild im Text";
+"窄栏" = "Schmale Spalte";
+"显示基线" = "Grundlinien anzeigen";
+"排版原理" = "So funktioniert der Textsatz";
+"当绘制区域变窄，Core Text 会重新选择换行位置。同一段文字的字体不变，行数和基线却会随栏宽改变。" = "Wird der Zeichenbereich schmaler, wählt Core Text neue Umbruchstellen. Die Schrift bleibt gleich, aber Zeilenzahl und Grundlinienpositionen ändern sich.";
+"图标与文字共享同一条基线。缩窄栏宽，留意 Core Text 如何让图片和文字一起换行。" = "Symbol und Text teilen eine Grundlinie. Machen Sie die Spalte schmaler und beobachten Sie den gemeinsamen Umbruch von Bild und Text.";
+"CTFramesetter 按栏宽生成 CTFrame。每一行是 CTLine，基线决定字形从哪里绘制。每个 CTRun 包含一组使用相同属性的字形。" = "CTFramesetter setzt Text für die gewählte Breite in einen CTFrame. Jede CTLine hat eine Grundlinie. Ein CTRun gruppiert Glyphen mit gleichen Attributen.";
+"CTRunDelegate 提供图片宽度和基线高度。Core Text 预留位置，视图找到对应的 CTRun 再绘制图标。" = "CTRunDelegate liefert Bildbreite und Höhe über der Grundlinie. Core Text reserviert den Platz, dann zeichnet die Ansicht das Symbol beim zugehörigen Lauf.";
+"排版预览" = "Layoutvorschau";
+
+/* Database sections */
+"Core Data本地数据库示例" = "Beispiel für eine lokale Core-Data-Datenbank";
+"WCDB 示例" = "WCDB-Beispiel";
+"原生数据库" = "Native Datenbank";
+"第三方数据库" = "Datenbanken von Drittanbietern";
+
+// WCDB 控制台与操作。
+"腾讯微信二开：SQLite+SQLCipher" = "WeChat-Erweiterung: SQLite+SQLCipher";
+"数据库路径：%@" = "Datenbankpfad: %@";
+"插入一行" = "Eine Zeile einfügen";
+"查询最近20条数据" = "Letzte 20 Einträge abfragen";
+"等待数据库操作" = "Warte auf einen Datenbankvorgang";
+"已插入一条记录" = "Eine Zeile eingefügt";
+"最近查询结果" = "Letzte Abfrageergebnisse";
+"没有查询到记录" = "Keine Zeilen gefunden";
+"数据库已清空" = "Datenbank geleert";
+"插入失败" = "Einfügen fehlgeschlagen";
+"查询失败" = "Abfrage fehlgeschlagen";
+"清空失败" = "Leeren fehlgeschlagen";
+"下拉头像历史" = "Profilbildverlauf nach unten ziehen";
+"收起头像历史" = "Profilbildverlauf einklappen";
+"编辑头像" = "Profilbild bearbeiten";
+"绿叶" = "Blatt";
+"月亮" = "Mond";
+"纸飞机" = "Papierflieger";

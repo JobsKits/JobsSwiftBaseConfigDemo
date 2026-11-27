@@ -140,6 +140,7 @@
 "FISHING" = "FISHING";
 "FMDB Demo：新增 / 查询 / 更新首条 / 删除末条 / 清空" = "Demo ng FMDB: Idagdag / Query / Update First / Delete Last / Eft";
 "FMDB示例" = "Halimbawa ng FMDB";
+"Realm 示例" = "Halimbawa ng Realm";
 "Feedback" = "Feedback";
 "Fire：触发回调后销毁定时器；\n停止：销毁但不触发回调。" = "Apoy: sirain ang timer matapos maalala;\nTumigil: Magwasak ngunit huwag mag - udyok ng alingawngaw.";
 "FlementalLinkFire" = "FlementalLinkFire";
@@ -1981,6 +1982,7 @@
 "近30日" = "Halos 30 araw";
 "近7日" = "Huling 7 araw";
 "返回" = "Bumalik";
+"数据库" = "Database";
 "返回主列表：保持原样" = "Listahan: panatilihin";
 "返回主列表：回顶部并刷新" = "Listahan: itaas at i-refresh";
 "返回后从 TabBar 进入" = "Lalabas ang Tab Bar pagkabalik";
@@ -2305,3 +2307,56 @@
 "复制结果" = "Kopyahin ang resulta";
 "已复制识别结果" = "Nakopya ang resulta ng pagkilala";
 "识别结果" = "Resulta ng pagkilala";
+"CoreData存储说明" = "Pinamamahalaan ng Core Data ang mga object sa demo. Nasa SQLite file sa device ang mga tala.\n\nAng SQLite ay naka-embed na database para sa lokal na datos. Isang transaksiyon sa pagsulat lang ang maaaring tumakbo sa bawat database sa isang pagkakataon. Sa WAL mode, maaaring magbasa habang nagsusulat.\n\nAng MySQL ay may client/server na arkitektura para sa datos na ginagamit ng maraming client. Maaaring i-lock ng InnoDB ang bawat index record upang sabay na ma-update ang magkakaibang tala.\n\nGumagamit ang WCDB ng pool ng SQLite connection upang magbasa nang sabay-sabay o habang nagsusulat. Sunod-sunod pa rin ang pagsulat sa iisang database.";
+"图片 <==> 字符串" = "Larawan <==> String";
+"加盐" = "Pagdagdag ng salt";
+"开始压缩" = "Simulan ang pag-compress";
+"开始解压" = "Simulan ang pag-decompress";
+"字符串压缩" = "I-compress ang string";
+"字符串解压" = "I-decompress ang string";
+"压缩后字符串" = "Na-compress na string";
+"请求接力" = "Magkasunod na kahilingan";
+"并发请求" = "Sabay-sabay na kahilingan";
+"未收到响应" = "Walang tugon";
+"请求失败" = "Nabigo ang kahilingan";
+"客户端或服务器可能拒绝此方法，页面显示实际结果。" = "Maaaring tanggihan ng client o server ang paraang ito. Ipinapakita ang aktuwal na resulta.";
+
+/* Core Text */
+"Core Text 排版实验" = "Core Text Lab";
+"切换示例和栏宽，打开基线辅助线，看看 Core Text 如何安排每一行。" = "Palitan ang halimbawa o lapad ng kolum. Ipakita ang mga baseline upang makita kung paano inaayos ng Core Text ang bawat linya.";
+"段落" = "Talata";
+"行内图片" = "Larawan sa linya";
+"窄栏" = "Makitid na kolum";
+"显示基线" = "Ipakita ang mga baseline";
+"排版原理" = "Paano inaayos ang teksto";
+"当绘制区域变窄，Core Text 会重新选择换行位置。同一段文字的字体不变，行数和基线却会随栏宽改变。" = "Kapag lumiit ang lapad, pumipili ang Core Text ng ibang putol ng linya. Pareho ang font, ngunit nagbabago ang bilang ng linya at posisyon ng mga baseline.";
+"图标与文字共享同一条基线。缩窄栏宽，留意 Core Text 如何让图片和文字一起换行。" = "Magkasama ang icon at teksto sa isang baseline. Paliitin ang kolum at tingnan kung paano sila lilipat nang magkasama sa kasunod na linya.";
+"CTFramesetter 按栏宽生成 CTFrame。每一行是 CTLine，基线决定字形从哪里绘制。每个 CTRun 包含一组使用相同属性的字形。" = "Inilalagay ng CTFramesetter ang teksto sa isang CTFrame ayon sa lapad. May baseline ang bawat CTLine. Pinagsasama ng CTRun ang mga glyph na may parehong mga attribute.";
+"CTRunDelegate 提供图片宽度和基线高度。Core Text 预留位置，视图找到对应的 CTRun 再绘制图标。" = "Ibinibigay ng CTRunDelegate ang lapad ng larawan at taas nito sa ibabaw ng baseline. Naglalaan ng puwang ang Core Text at iginuguhit ng view ang icon sa katumbas na run.";
+"排版预览" = "Silip sa layout";
+
+/* Database sections */
+"Core Data本地数据库示例" = "Halimbawa ng lokal na database ng Core Data";
+"WCDB 示例" = "Halimbawa ng WCDB";
+"原生数据库" = "Katutubong Database";
+"第三方数据库" = "Mga Database ng Ikatlong Partido";
+
+// WCDB 控制台与操作。
+"腾讯微信二开：SQLite+SQLCipher" = "Ekstensiyon ng WeChat: SQLite+SQLCipher";
+"数据库路径：%@" = "Landas ng database: %@";
+"插入一行" = "Magdagdag ng isang row";
+"查询最近20条数据" = "Hanapin ang huling 20 tala";
+"等待数据库操作" = "Naghihintay ng operasyon sa database";
+"已插入一条记录" = "Nagdagdag ng isang row";
+"最近查询结果" = "Pinakabagong resulta ng query";
+"没有查询到记录" = "Walang nakitang row";
+"数据库已清空" = "Nabura na ang laman ng database";
+"插入失败" = "Hindi naidagdag ang row";
+"查询失败" = "Nabigo ang query";
+"清空失败" = "Hindi nabura ang laman ng database";
+"下拉头像历史" = "Hilahin pababa para buksan ang kasaysayan ng avatar";
+"收起头像历史" = "Isara ang kasaysayan ng avatar";
+"编辑头像" = "I-edit ang avatar";
+"绿叶" = "Dahon";
+"月亮" = "Buwan";
+"纸飞机" = "Eroplanong papel";

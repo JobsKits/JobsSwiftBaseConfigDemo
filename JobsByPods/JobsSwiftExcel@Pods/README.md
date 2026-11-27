@@ -29,8 +29,9 @@
 `JobsSwiftExcel` 是通用 Excel 风格 UI 组件，不负责 `.xlsx` 文件解析。它可以放进普通 View、`UITableViewCell` 或 `UICollectionViewCell`。
 
 - 所有单元格宽高固定。
+- 启用冻结列后，横向滚动在内容边缘停止，冻结列和滚动列的边界始终相接。
 - `freezeThroughColumn = N` 时冻结第 `0...N` 列；传 `nil` 不冻结。
-- 未冻结列由内部 `UIScrollView` 横向滚动，外层列表继续负责纵向滚动。
+- 未冻结列由内部 `UIScrollView` 横向滚动。传入 `freezeThroughRow: N` 时固定表头和第 `0...N` 条数据行，在有限高度中由内部滚动容器展示其余行。原配置方法及传入 `nil` 时由外层列表负责纵向滚动。
 - 每个表头和数据格都能独立使用 `JobsLabelTextDisplayMode` 的四种文字策略。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -56,11 +57,12 @@ let rows = [
 excelView.configure(
     columns: columns,
     rows: rows,
-    freezeThroughColumn: 0
+    freezeThroughColumn: 0,
+    freezeThroughRow: 0
 )
 ```
 
-`requiredHeight` 和 intrinsic content size 由固定表头高、行高与行数共同决定。调用方可以读取或同步 `horizontalContentOffset`。
+`requiredHeight` 和 intrinsic content size 由固定表头高、行高与行数共同决定。调用方可以读取或同步 `horizontalContentOffset`，也可调用 `setVerticalContentOffset(_:animated:)` 同步启用冻结行的内部纵向偏移。有限高度中为未冻结数据保留空间。
 
 <a id="jobs-architecture"></a>
 
@@ -79,7 +81,7 @@ excelView.configure(
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">1.3、关键设计与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 冻结参数 nil 表示不冻结，N 表示冻结第 0 到 N 列，不能沿用 OC 的 NSNotFound 表达。
-- 组件负责横向滚动，宿主列表继续负责纵向滚动，避免重复承担同一方向的滚动。
+- 组件负责横向滚动。只有启用冻结行才由组件承担表格内部的纵向滚动。
 - requiredHeight 与固有高度由表头、行高和行数决定；无效列宽会采用样式默认值。
 - 表头与每个数据格可分别设置文字显示方式，复建不能只给整张表一个统一裁剪规则。
 

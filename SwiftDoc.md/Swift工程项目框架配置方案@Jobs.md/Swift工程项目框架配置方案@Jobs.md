@@ -205,7 +205,7 @@
 - `Podfile.deps` 负责声明 `ObjectBox`，`Podfile.lock` 负责记录实际版本；首次或依赖结构变化后按官方 `Pods/ObjectBox/setup.rb` 结果维护 `[OBX] Update Sourcery Generated Files` 构建阶段。
 - App Target 必须保持 `ENABLE_USER_SCRIPT_SANDBOXING = NO`，否则构建阶段无法更新生成文件。
 - `Human.swift` 的 `// objectbox: entity` 是代码生成标记；`model-JobsSwiftBaseConfigDemo.json` 和 `Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift` 是稳定实体 ID 的工程基线，实体变更时三者一起复核并提交。
-- Demo 代码统一位于 `JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@ObjectBox/`；数据库初始化以 `Result` 暴露失败，不用 `try!` 把存储目录或 Store 初始化错误升级为启动崩溃。
+- Demo 代码统一位于 `JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/`；数据库初始化以 `Result` 暴露失败，不用 `try!` 把存储目录或 Store 初始化错误升级为启动崩溃。
 
 - `swiftAppCommon` 管理通用外部依赖，`byJobs` 管理 Jobs 自建 Pod；新依赖先判断归属，再加入对应函数。
 - 页面已经有 Jobs 封装时，不直接导入第三方实现。确实需要第三方类型作为公开参数时，由功能 Pod 明确承担耦合。
@@ -3782,8 +3782,8 @@ private lazy var collectionView: UICollectionView = { [unowned self] in
 ├── JobsSwiftBaseConfigDemo/        # App 宿主：启动、主业务、资源、多语言
 ├── JobsByPods/                     # Jobs 自建本地 Pods 与手工第三方隔离区
 ├── JobsBySwiftPackageManager/      # 本地 SPM Library、Macro Demo 与验证脚本
-├── JobsWidgetExtension/            # WidgetKit Extension
-├── JobsWidgetShared/               # App 与 Widget 共享状态
+├── JobsSwiftWidgetExtension/            # WidgetKit Extension
+├── JobsSwiftWidgetShared/               # App 与 Widget 共享状态
 ├── ScriptsByPods/                  # Podfile 可选调用的工程脚本
 ├── ScriptsByDevTools/              # 开发机环境与效率脚本
 ├── Podfile                         # 安装策略、脚本、Build Settings、安装钩子
@@ -3880,8 +3880,8 @@ sequenceDiagram
 - 具体 Demo 右上角只保留一个入口：
 
   - 入口按钮始终使用透明背景，不显示额外色块。
-  - 没有业务动作时，入口直接切换主题。
-  - 有业务动作时，入口展开主题与页面动作菜单。
+  - 弹层统一列出白天、黑夜和跟随系统，每项用图标和本地化短标题。
+  - GK 默认返回项绑定 App 语言，系统导航沿用原生返回项并更新标题。
   - 原有业务按钮先配置，再由公共导航层收纳，不能被主题按钮覆盖。
 
 ### <span id="jobs-toc-heading-84" data-jobs-toc="v2">7.4、全局主题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -3999,7 +3999,7 @@ JobsByPods/FeatureName@Pods/
 
 ### <span id="jobs-toc-heading-94" data-jobs-toc="v2">9.1、宿主资源 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- App 通用资源放 `JobsSwiftBaseConfigDemo/Resources/`，按类型分目录；不要把图片、JSON、字体和视频散落在控制器目录。
+- App 通用资源放 `JobsSwiftBaseConfigDemo/其他/Resources/`，按类型分目录；不要把图片、JSON、字体和视频散落在控制器目录。
 - 颜色优先使用语义 Asset 或 `JobsCor`；系统字体使用 `JobsFont`，不拿某个语言字体替代系统 fallback 语义。
 - 本地图、网络图、SVG、Icon Font 和 Unicode 图标优先通过 `JobsImageTools` / `JobsIconfont` 等统一门面访问。
 - 新增入口图标先从 [**iconfont**](https://www.iconfont.cn/) 选择语义匹配资源，落入实际使用的 Assets 或 Pod Resource Bundle；业务代码不散落远程 URL 和 codepoint。
@@ -4028,7 +4028,7 @@ JobsByPods/FeatureName@Pods/
 
 ### <span id="jobs-toc-heading-98" data-jobs-toc="v2">9.5、Widget Extension 与 App Group <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `JobsWidgetExtension/` 承载 WidgetKit target；`JobsWidgetShared/JobsWidgetSharedStore.swift` 是宿主与 Widget 的共享状态入口。
+- `JobsSwiftWidgetExtension/` 承载 WidgetKit target；`JobsSwiftWidgetShared/JobsSwiftWidgetSharedStore.swift` 是宿主与 Widget 的共享状态入口。
 - App 与 Widget 的 Entitlements 必须使用完全相同的 App Group。
 - 宿主写入共享状态后调用 `WidgetCenter.reloadTimelines`；Extension 只读取共享模型并生成 Timeline。
 - Widget target 保持 `APPLICATION_EXTENSION_API_ONLY = YES`，不能引用仅 App 可用的 API 或把宿主 Pod 全量拖入扩展。
@@ -4133,9 +4133,9 @@ git diff --check -- \
 
 plutil -lint \
   JobsSwiftBaseConfigDemo/Info.plist \
-  JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo.entitlements \
-  JobsWidgetExtension/Info.plist \
-  JobsWidgetExtension/JobsWidgetExtension.entitlements
+  JobsSwiftBaseConfigDemo/其他/JobsSwiftBaseConfigDemo.entitlements \
+  JobsSwiftWidgetExtension/Info.plist \
+  JobsSwiftWidgetExtension/JobsSwiftWidgetExtension.entitlements
 
 ruby -c Podfile
 ruby -c Podfile.deps
@@ -4204,6 +4204,8 @@ ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --host-only --configuratio
 
 核心数值、任务、Worker、Patch、加密回归与 UIKit / WebView / Picker 的 XCTest 位于 [.github/tests/JobsPodsUpgrade](<../../.github/tests/JobsPodsUpgrade/>)（从工程根目录定位）。Timer fixture 仅验证上层状态机，实际 Timer 仍由 iOS 模块编译与宿主 XCTest 检查。单元编译、App 编译、模拟器测试与真机行为分别记录，不互相代替。
 
-升级与编译的历史证据见项目相关报告目录《JobsByPods升级与编译验收报告.md》。当前自建模块的空壳排查与清理范围见[双端空壳排查报告](../../项目相关报告/OC新工程与Swift空壳排查报告.md)；历史验收数量不代表当前模块数量。
+升级与编译的历史证据见项目相关报告目录《JobsByPods升级与编译验收报告.md》。当前自建模块的空壳排查与清理范围见[双端空壳排查报告](../../项目相关报告.md/OC新工程与Swift空壳排查报告.md)；历史验收数量不代表当前模块数量。
+
+[JobsAvatarHistory](../../JobsByPods/JobsAvatarHistory@Pods/README.md) 将头像的下拉放大、轮播和长按动作封装为 UIKit 列表头。宿主提供稳定标识、图片 View 和操作回调。计时、布局及手势归组件管理，账户及数据源由宿主持有。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

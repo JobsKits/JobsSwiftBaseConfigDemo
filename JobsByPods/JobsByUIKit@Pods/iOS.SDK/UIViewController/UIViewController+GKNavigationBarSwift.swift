@@ -29,7 +29,6 @@ private var jobsDemoThemeButtonAssociatedKey: UInt8 = 0
 private var jobsDemoThemeBarButtonItemAssociatedKey: UInt8 = 0
 private var jobsDemoBusinessButtonsAssociatedKey: UInt8 = 0
 private var jobsDemoActionMenuOverlayAssociatedKey: UInt8 = 0
-private var jobsDemoThemeButtonOpensMenuAssociatedKey: UInt8 = 0
 
 extension UIViewController {
 
@@ -47,6 +46,10 @@ extension UIViewController {
             .split(separator: ".")
             .last
             .map(String.init) ?? ""
+        // 设置页在正文提供主题切换，导航栏无需再注入快捷入口。
+        if className == "RootListSettingsVC" {
+            return false
+        }
         if className.hasSuffix("DemoVC") {
             return true
         }
@@ -84,18 +87,11 @@ extension UIViewController {
         if let button = objc_getAssociatedObject(self,
                                                  &jobsDemoThemeButtonAssociatedKey) as? UIButton {
             return button
-                .byClearConfigurationBackground()
-                .bySelected(JobsThemeCenter.shared.isDarkMode)
         }
         let button = UIButton.custom()
             .byTag(jobsDemoThemeButtonTag)
             .byTintColor(JobsCor.label)
-            .byThemeImage(.themeToggle,
-                          for: .normal)
-            .byThemeImage(.themeToggle,
-                          for: .selected)
             .byClearConfigurationBackground()
-            .bySelected(JobsThemeCenter.shared.isDarkMode)
             .onTap { [weak self] _ in
                 guard let self else {
                     return
@@ -115,11 +111,22 @@ extension UIViewController {
                                                &jobsDemoThemeBarButtonItemAssociatedKey) as? UIBarButtonItem {
             return item
         }
-        let item = UIBarButtonItem.make(customView: jobsDemoThemeButton)
+        let item = makeJobsNavigationControlItem(jobsDemoThemeButton)
         objc_setAssociatedObject(self,
                                  &jobsDemoThemeBarButtonItemAssociatedKey,
                                  item,
                                  .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        return item
+    }
+
+    private func makeJobsNavigationControlItem(_ button: UIButton) -> UIBarButtonItem {
+        let item = UIBarButtonItem.make(customView: button)
+        #if os(iOS)
+        if #available(iOS 26.0, *) {
+            // UIKit 的共享玻璃在自定义按钮背景之外独立绘制。
+            item.hidesSharedBackground = true
+        }
+        #endif
         return item
     }
     /// 页面业务按钮不再并排占用导航栏，统一由主题入口下拉列表承载。
@@ -156,25 +163,26 @@ extension UIViewController {
                                                     &jobsDemoThemeButtonAssociatedKey) as? UIButton else {
             return
         }
-        objc_setAssociatedObject(button,
-                                 &jobsDemoThemeButtonOpensMenuAssociatedKey,
-                                 true,
-                                 .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
-        JobsThemeCenter.shared.unbind(button,
-                                      slot: "JobsByUIKit.themeButton.presentation")
         let expanded = jobsDemoActionMenuOverlay != nil
-        let image = (
-            expanded ? "ellipsis.circle.fill" : "ellipsis.circle"
-        ).sysImg.withRenderingMode(.alwaysTemplate)
-        button
-            .byImage(image,
-                     for: .normal)
-            .byImage(image,
-                     for: .selected)
-            .bySelected(NO)
-        button.accessibilityLabel = expanded
-            ? "收起主题与页面操作".tr
-            : "展开主题与页面操作".tr
+        let symbol = expanded ? "ellipsis.circle.fill" : "ellipsis.circle"
+        JobsThemeCenter.shared.bind(button,
+                                    slot: "JobsByUIKit.themeButton.presentation") { object, center in
+            guard let trigger = object as? UIButton else {
+                return
+            }
+            let foreground = center.resolvedColor(.textPrimary)
+            trigger
+                .byTintColor(foreground)
+                .byImage(symbol.sysImg.withTintColor(foreground,
+                                                    renderingMode: .alwaysOriginal),
+                         for: .normal)
+        }
+        let label = expanded ? "收起主题与页面操作".tr : "展开主题与页面操作".tr
+        TRBind.bind(button,
+                    translated: label,
+                    slot: "JobsByUIKit.themeButton.accessibilityLabel") { trigger, text in
+            trigger.accessibilityLabel = text
+        }
     }
     /// 仅绑定 GK 导航栏背景色和标题色；主题切换不遍历 Scene，也不改布局层级。
     private func jobsBindGKNavigationTheme() {
@@ -185,6 +193,10 @@ extension UIViewController {
             }
             viewController.gk_navBackgroundColor = center.resolvedColor(.backgroundPrimary)
             viewController.gk_navTitleColor = center.resolvedColor(.textPrimary)
+            if viewController.gk_navTitleView == nil {
+                viewController.gk_navTitleFont = JobsFont.systemFont(ofSize: 17,
+                                                                   weight: .semibold)
+            }
         }
     }
     /// 系统导航栏 Demo 同样只更新背景色和文字色。
@@ -234,6 +246,7 @@ extension UIViewController {
         }
 
         if jobsIsSystemNavigationBarDemo {
+            jobsLocalizeSystemBackButton()
             jobsBindSystemNavigationTheme()
             navigationController?
                 .byNavBarHidden(false)
@@ -271,6 +284,23 @@ extension UIViewController {
         byGKNavBarHidden(false)
         return self
     }
+    private func jobsLocalizeSystemBackButton() {
+        guard let stack = navigationController?.viewControllers,
+              let index = stack.firstIndex(where: { $0 === self }),
+              index > 0 else {
+            return
+        }
+        TRBind.bind(stack[index - 1].navigationItem,
+                    translated: "返回".tr,
+                    slot: "JobsByUIKit.UINavigationItem.backTitle") { item, text in
+            if let backItem = item.backBarButtonItem {
+                backItem.title = text
+            } else if #available(iOS 14.0, *) {
+                item.backButtonTitle = text
+            }
+        }
+    }
+
     /// 为导航栈子页面或模态子页面补齐默认返回按钮；已有自定义左按钮时不覆盖。
     @discardableResult
     public func jobsEnsureNavigationBackButton() -> Self {
@@ -286,7 +316,7 @@ extension UIViewController {
               gk_navLeftBarButtonItems?.isEmpty != false else {
             return self
         }
-        gk_navLeftBarButtonItem = UIBarButtonItem.make(customView: makeDefaultBackButton())
+        gk_navLeftBarButtonItem = makeJobsNavigationControlItem(makeDefaultBackButton())
         return self
     }
     /// 统一配置 GKNav
@@ -301,8 +331,8 @@ extension UIViewController {
         gk_navTitle = title.asString
         // 避免上游用 JobsText("xxx".tr) 这种写法时 marker 串台
         TRBind.consumeMarkerIfNeeded()
-        let btn = leftButton ?? makeDefaultBackButton()
-        gk_navLeftBarButtonItem = UIBarButtonItem.make(customView: btn)
+        gk_navLeftBarButtonItem = leftButton.map { UIBarButtonItem.make(customView: $0) }
+            ?? makeJobsNavigationControlItem(makeDefaultBackButton())
         if let items = rightButtons, !items.isEmpty {
             items.forEach {
                 jobs_prepareNavRightButtonIfNeeded($0)
@@ -329,8 +359,8 @@ extension UIViewController {
         jobsBindGKNavigationTheme()
         // 让 GK 标题也具备自动刷新能力
         tr_setGKNavTitle(title)
-        let btn = leftButton ?? makeDefaultBackButton()
-        gk_navLeftBarButtonItem = UIBarButtonItem.make(customView: btn)
+        gk_navLeftBarButtonItem = leftButton.map { UIBarButtonItem.make(customView: $0) }
+            ?? makeJobsNavigationControlItem(makeDefaultBackButton())
         if let items = rightButtons, !items.isEmpty {
             items.forEach {
                 jobs_prepareNavRightButtonIfNeeded($0)
@@ -392,7 +422,6 @@ extension UIViewController {
             return
         }
         let themeButton = jobsDemoThemeButton
-        themeButton.bySelected(JobsThemeCenter.shared.isDarkMode)
         jobs_prepareNavRightButtonIfNeeded(themeButton)
         let themeItem = jobsDemoThemeBarButtonItem
         if jobsIsSystemNavigationBarDemo {
@@ -623,24 +652,32 @@ extension UIViewController {
                 make.height.equalTo(1 / self.traitCollection.displayScale)
             }
     }
-    // MARK: - 内置：默认“< 返回”按钮（SF Symbol: chevron.left）
+    // MARK: - 默认返回按钮
     private func makeDefaultBackButton() -> UIButton {
-        UIButton.sys()
-            .byFrame(CGRect(x: 0,
-                            y: 0,
-                            width: 32.w,
-                            height: 32.h))
+        let button = UIButton.sys()
             .byTintColor(JobsCor.label)
-            .byImage("chevron.left".sysImg.withRenderingMode(.alwaysTemplate),
+            .byTitleColor(JobsCor.label,
+                          for: .normal)
+            .byTitleFont(JobsFont.systemFont(ofSize: 15,
+                                             weight: .medium))
+            .byImage("chevron.backward".sysImg.withRenderingMode(.alwaysTemplate),
                      for: .normal)
+            .byImagePlacement(.leading,
+                              padding: 4)
             .byContentEdgeInsets(.zero)
-            .byTitleEdgeInsets(.zero)
+            .byClearConfigurationBackground()
             .onTap { [weak self] _ in
-                guard let self else {
-                    return
-                }
-                goBack("") // 系统通用返回
+                self?.goBack("")
             }
+        TRBind.bind(button,
+                    translated: "返回".tr,
+                    slot: "JobsByUIKit.backButton.title") { button, title in
+            button.byTitle(title)
+            button.accessibilityLabel = title
+            button.sizeToFit()
+            button.superview?.setNeedsLayout()
+        }
+        return button
     }
     /// 立即隐藏/显示 GK 的导航栏（并把系统栏同步隐藏，避免双栏）
     @discardableResult

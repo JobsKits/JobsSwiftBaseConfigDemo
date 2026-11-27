@@ -1,0 +1,29 @@
+# JobsVoicePlayback
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+[toc]
+
+---
+
+## 🔥 <span id="前言">前言</span>
+
+`JobsVoicePlayback` 为本地语音文件提供原生播放、暂停、进度、关闭和 1×／2×／3×／5× 倍速。`JobsVoicePlaybackBar` 接收播放状态，宿主提供文字、主题和排版位置。
+
+## 一、<span id="lifecycle">调用与生命周期</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 宿主取得本地文件后调用 `try await play(_:id:from:)`，绑定 `onChange` 刷新顶部控制条及消息气泡。播放条直接调用 `cycleRate()` 循环切换速度。文件下载与授权由宿主管理。
+- `JobsVoiceWaveformView` 根据实际文件振幅绘制波形，显示已播放和剩余进度。宿主将 `onSeek` 接到活跃音频的 `seek(to:)`，未打开的文件可从落点开始播放。控件拖动中只预览，松手重排音频片段，已暂停的音频维持暂停。波形支持辅助功能增减定位。[Apple AVAudioPlayerNode](https://developer.apple.com/documentation/avfaudio/avaudioplayernode)
+- 同一 App 使用录音与播放时，宿主先结束旧操作，再以当次唯一的 `UUID` 调用 `try await JobsVoicePlayback.activateRecording(id)`。重新检查录音授权和触发状态后用 `try await JobsVoicePlayback.startRecording(id, to: url, makeRecorder: factory)` 启动采样。正常结束用 `finishRecording(id, completion:)` 在主线程取得时长，取消用 `deactivateRecording(id)`。录音器创建、采样、停止、音频会话配置与启停共用一条后台串行队列。仍有其它操作占用时新请求会收到错误，过时的释放只作用于其对应的 `UUID`。
+- 同一音频队列独占播放引擎和录音器，从打开文件、建图和启动硬件，到暂停、恢复、定位、变速、读取进度和释放。宿主在主线程接收不可变播放状态，播放中的进度约每 80 毫秒发布一次。自然播完先发布已到达时长的终态，再清除活跃状态。系统中断、后台或设备重配导致引擎停止时清除活跃状态。[Apple 音频引擎启动](https://developer.apple.com/documentation/avfaudio/avaudioengine/start())
+- iOS 27 及以上使用系统的异步激活和停用，等待回调时保持操作顺序。更早系统在音频队列执行兼容启停。关闭或替换语音会使正在准备硬件的旧播放请求失效。[Apple 异步激活](https://developer.apple.com/documentation/avfaudio/avaudiosession/activate(options:completionhandler:))、[Apple 异步停用](https://developer.apple.com/documentation/avfaudio/avaudiosession/deactivate(options:completionhandler:))
+- 宿主离开当前页面或失去消息访问权限时调用 `stop()`。完成播放、关闭和切到新语音时释放原音频引擎。
+- 功能实验室搜索「语音消息」进入 Demo。可试听合成样例，授权后从底部开始及结束录音，播放新增临时语音。录音行从右向左滑后可删除，离页清理 Demo 临时文件。
+
+## 二、<span id="verification">验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+2026-11-27 完整工作区通过 Xcode 27.2 的签名真机目标构建。iOS 27.2 模拟器运行 Demo，验证示例音频播放、暂停和恢复、2×／3×／5× 倍速切换及关闭。实机交互待验。[App 骨架功能盘点](../../项目相关报告.md/App骨架功能盘点.md#voice-playback-20261127)
+
+本次波形与采样改动通过同一工作区 iOS 27.2 模拟器构建。两项 UI 回归实测速率回环、暂停定位、麦克风录音、播放新录音与左滑删除，Xcode 运行时诊断无 `AVAudioSession Hang Risk`。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

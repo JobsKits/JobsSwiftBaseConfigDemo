@@ -3,6 +3,26 @@
 <plist version="1.0">
 <dict>
 
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLName</key>
+            <string>$(PRODUCT_BUNDLE_IDENTIFIER).app-jump</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>jobsswiftdemo</string>
+            </array>
+        </dict>
+    </array>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>jobsocdemo</string>
+        <string>jobsswiftuidemo</string>
+        <string>jobsflutterdemo</string>
+    </array>
+
     <key>UIApplicationSceneManifest</key>
     <dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -38,8 +58,10 @@
 
     <key>NSAppTransportSecurity</key>
     <dict>
-      <!-- ATS 配置：仅放开 WebView 内容的任意加载，其他网络请求仍受 ATS 约束 -->
+      <!-- WebView 内容和局域网联调分别使用 ATS 对应例外 -->
       <key>NSAllowsArbitraryLoadsInWebContent</key>
+      <true/>
+      <key>NSAllowsLocalNetworking</key>
       <true/>
       <!-- 仅对白名单域名放开 HTTP（供 AVPlayer / BMPlayer 使用） -->
       <key>NSExceptionDomains</key>
@@ -66,7 +88,7 @@
 
     <!-- 麦克风权限：用于录音、视频通话、语音消息等需要采集声音的场景 -->
 	<key>NSMicrophoneUsageDescription</key>
-	<string>NSMicrophoneUsageDescription</string>
+	<string>用于在语音消息 Demo 中录制、试听和删除临时语音。</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

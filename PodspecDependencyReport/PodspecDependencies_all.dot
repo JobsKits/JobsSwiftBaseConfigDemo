@@ -40,6 +40,7 @@ digraph PodspecDependencies {
   "JobsNavBar";
   "JobsNetworking";
   "JobsProgressBar";
+  "JobsRustOCR";
   "JobsScale";
   "JobsScreenCapture";
   "JobsSwiftAppTools";
@@ -188,6 +189,7 @@ digraph PodspecDependencies {
   "JobsGestureUnlock" -> "JobsSwiftBlock";
   "JobsGestureUnlock" -> "JobsSwiftDSL";
   "JobsGestureUnlock" -> "SnapKit";
+  "JobsGetWindow" -> "JobsSwiftBlock";
   "JobsIconfont" -> "JobsImageTools";
   "JobsIconfont" -> "JobsSwiftDSL";
   "JobsImageRotation" -> "JobsSwiftDSL";
@@ -236,6 +238,8 @@ digraph PodspecDependencies {
   "JobsProgressBar" -> "JobsSwiftTimer";
   "JobsProgressBar" -> "SnapKit";
   "JobsScale" -> "JobsGetWindow";
+  "JobsScale" -> "JobsSwiftBlock";
+  "JobsScreenCapture" -> "JobsSwiftBlock";
   "JobsScreenCapture" -> "JobsSwiftDSL";
   "JobsScreenCapture" -> "SnapKit";
   "JobsSwiftAppTools" -> "JobsBy3rdTools";
@@ -274,6 +278,7 @@ digraph PodspecDependencies {
   "JobsSwiftComment" -> "SnapKit";
   "JobsSwiftCountryCodeCtrl" -> "JobsByUIKit";
   "JobsSwiftCountryCodeCtrl" -> "JobsSwiftBaseDefines";
+  "JobsSwiftCountryCodeCtrl" -> "JobsSwiftBlock";
   "JobsSwiftCountryCodeCtrl" -> "JobsSwiftDSL";
   "JobsSwiftCountryCodeCtrl" -> "Jobsl10n";
   "JobsSwiftCountryCodeCtrl" -> "SnapKit";
@@ -306,6 +311,7 @@ digraph PodspecDependencies {
   "JobsSwiftMarkdown" -> "JobsSwiftBaseDefines";
   "JobsSwiftMarkdown" -> "JobsSwiftDSL";
   "JobsSwiftMarkdown" -> "SnapKit";
+  "JobsSwiftMetalKit" -> "JobsSwiftBlock";
   "JobsSwiftMetalKit" -> "JobsSwiftDSL";
   "JobsSwiftNumberStepper" -> "JobsByUIKit";
   "JobsSwiftNumberStepper" -> "JobsSwiftBaseDefines";

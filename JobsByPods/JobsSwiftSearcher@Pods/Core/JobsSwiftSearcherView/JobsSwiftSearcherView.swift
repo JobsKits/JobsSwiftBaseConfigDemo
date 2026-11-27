@@ -711,16 +711,21 @@ extension JobsSwiftSearcherView: UITextFieldDelegate,
         let cell = tableView.dequeueReusableCell(withIdentifier: reuseID) ??
             UITableViewCell.make(style: .default, reuseIdentifier: reuseID)
         let text = historySearches[indexPath.row]
+        let deleteTitle = "删除".tr
         let deleteButton = UIButton.sys()
-            .byImage("xmark.circle.fill".sysImg.withRenderingMode(.alwaysTemplate))
-            .byTintColor(JobsCor.secondaryLabel)
-            .byFrame(CGRect(x: 0, y: 0, width: 44, height: 44))
+            .byImage("trash".sysImg.withTintColor(.systemRed, renderingMode: .alwaysOriginal))
+            .byTitle(deleteTitle)
+            .byTitleColor(JobsCor.label)
+            .byTitleFont(JobsFont.systemFont(ofSize: 14))
+            .byImagePlacement(NSDirectionalRectEdge.leading, padding: 6)
+            .byContentInsets(NSDirectionalEdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
             .byClearConfigurationBackground()
-            .byAccessibilityLabel("删除".tr + " " + text)
+            .byAccessibilityLabel(deleteTitle + " " + text)
             .byAccessibilityIdentifier(config.accessibilityIdentifierPrefix + ".history.delete.\(indexPath.row)")
             .onTap { [weak self] _ in
                 self?.deleteHistory(by: text)
             }
+        deleteButton.byFrame(CGRect(x: 0, y: 0, width: max(44, ceil(deleteButton.intrinsicContentSize.width)), height: 44))
         return cell
             .byText(text)
             .byTitleFont(JobsFont.systemFont(ofSize: 16))

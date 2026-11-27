@@ -13,6 +13,7 @@ import UIKit
 
 import Photos
 import PhotosUI
+import ImageIO
 import AVFoundation
 import ObjectiveC
 import JobsByUIKit
@@ -80,6 +81,7 @@ public final class MediaPickerService: NSObject {
                                             maxSelection: Int = 9,
                                             imagesOnly: Bool = true,
                                             loadTimeout: TimeInterval = 30,
+                                            thumbnailMaxPixelSize: Int? = nil,
                                             onFailure: ((MediaPickerError) -> Void)? = nil,
                                             onImages: @escaping ([UIImage]) -> Void) {
         let presentPicker = {
@@ -94,6 +96,7 @@ public final class MediaPickerService: NSObject {
                         .bySelectionLimit(maxSelection <= 0 ? 0 : maxSelection) // 0=不限制
                     .byFilter(imagesOnly ? .images : .any(of: [.images, .livePhotos, .videos]))
                     let proxy = PHPickerProxy(timeout: loadTimeout,
+                                              thumbnailMaxPixelSize: thumbnailMaxPixelSize,
                                               jobsByVoidBlock: onImages)
                     proxy.onFailure = onFailure
                     attachProxy(proxy,
@@ -290,12 +293,15 @@ private final class PHPickerProxy: NSObject,
     private var progress: Progress?
     private var timeoutWork: DispatchWorkItem?
     private let timeout: TimeInterval
+    private let thumbnailMaxPixelSize: Int?
     let jobsByVoidBlock: ([UIImage]) -> Void
 
     init(timeout: TimeInterval,
+         thumbnailMaxPixelSize: Int?,
          jobsByVoidBlock: @escaping ([UIImage]) -> Void) {
         self.timeout = timeout.isFinite && timeout > 0 ? min(timeout,
                                                              300) : 30
+        self.thumbnailMaxPixelSize = thumbnailMaxPixelSize.map { min(max($0, 1), 4_096) }
         self.jobsByVoidBlock = jobsByVoidBlock
     }
 
@@ -358,6 +364,31 @@ private final class PHPickerProxy: NSObject,
             return
         }
         let provider = results[index].itemProvider
+        if let thumbnailMaxPixelSize,
+           let identifier = provider.registeredTypeIdentifiers.first(where: {
+               UTType($0)?.conforms(to: .image) == true
+           }) {
+            progress = provider.loadFileRepresentation(forTypeIdentifier: identifier) { [weak self] url, _ in
+                let image = url.flatMap { Self.thumbnail(at: $0, maxPixelSize: thumbnailMaxPixelSize) }
+                onMainAsync {
+                    guard let self, !self.isFinished else {
+                        return
+                    }
+                    if let image {
+                        self.appendImage(image, results: results, index: index)
+                    } else {
+                        self.loadImageObject(provider, results: results, index: index)
+                    }
+                }
+            }
+            return
+        }
+        loadImageObject(provider, results: results, index: index)
+    }
+
+    private func loadImageObject(_ provider: NSItemProvider,
+                                 results: [PHPickerResult],
+                                 index: Int) {
         guard provider.canLoadObject(ofClass: UIImage.self) else {
             fail(.decodingFailed)
             return
@@ -371,20 +402,39 @@ private final class PHPickerProxy: NSObject,
                     self.fail(.decodingFailed)
                     return
                 }
-                let cost = image.cgImage.map {
-                    $0.bytesPerRow.multipliedReportingOverflow(by: $0.height)
-                }
-                guard let cost, !cost.overflow,
-                      cost.partialValue <= 64 * 1024 * 1024 - self.decodedBytes else {
-                    self.fail(.decodedMemoryBudgetExceeded)
-                    return
-                }
-                self.decodedBytes += cost.partialValue
-                self.decodedImages.append(image)
-                self.loadNext(results,
-                              index: index + 1)
+                self.appendImage(image, results: results, index: index)
             }
         }
+    }
+
+    private func appendImage(_ image: UIImage, results: [PHPickerResult], index: Int) {
+        let cost = image.cgImage.map {
+            $0.bytesPerRow.multipliedReportingOverflow(by: $0.height)
+        }
+        guard let cost, !cost.overflow,
+              cost.partialValue <= 64 * 1024 * 1024 - decodedBytes else {
+            fail(.decodedMemoryBudgetExceeded)
+            return
+        }
+        decodedBytes += cost.partialValue
+        decodedImages.append(image)
+        loadNext(results, index: index + 1)
+    }
+
+    private nonisolated static func thumbnail(at url: URL, maxPixelSize: Int) -> UIImage? {
+        let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, sourceOptions) else {
+            return nil
+        }
+        let thumbnailOptions = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize
+        ] as CFDictionary
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbnailOptions) else {
+            return nil
+        }
+        return UIImage(cgImage: image)
     }
 }
 // 老系统相册（单选）

@@ -13,13 +13,9 @@
 		A10C00012F20000100C0DE01 /* JobsSPMDemoKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10C00042F20000100C0DE01 /* JobsSPMDemoKit */; };
 		A20C00012F21000100C0DE01 /* UnityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20C00022F21000100C0DE01 /* UnityManager.swift */; };
 		CA1AB66293B2D0C38DCC3324 /* Pods_JobsSwiftBaseConfigDemoTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 140B3E01398C641BD81B6112 /* Pods_JobsSwiftBaseConfigDemoTests.framework */; };
-		F10000012F22000100C0DE01 /* JobsWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F10000042F22000100C0DE01 /* JobsWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F10000012F22000100C0DE01 /* JobsSwiftWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F10000042F22000100C0DE01 /* JobsSwiftWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F10000122F22000100C0DE01 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000142F22000100C0DE01 /* SwiftUI.framework */; };
 		F10000132F22000100C0DE01 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000152F22000100C0DE01 /* WidgetKit.framework */; };
-		F20000012F23000100C0DE01 /* JobsAlternateComposerIcon-Shake.icon in Resources */ = {isa = PBXBuildFile; fileRef = F20000112F23000100C0DE01 /* JobsAlternateComposerIcon-Shake.icon */; };
-		F20000022F23000100C0DE01 /* JobsAlternateComposerIcon-Gyroscope.icon in Resources */ = {isa = PBXBuildFile; fileRef = F20000122F23000100C0DE01 /* JobsAlternateComposerIcon-Gyroscope.icon */; };
-		F20000032F23000100C0DE01 /* JobsAlternateComposerIcon-Rocket.icon in Resources */ = {isa = PBXBuildFile; fileRef = F20000132F23000100C0DE01 /* JobsAlternateComposerIcon-Rocket.icon */; };
-		F20000042F23000100C0DE01 /* JobsAlternateComposerIcon-Planet.icon in Resources */ = {isa = PBXBuildFile; fileRef = F20000142F23000100C0DE01 /* JobsAlternateComposerIcon-Planet.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -42,7 +38,7 @@
 			containerPortal = C59C652E2F1BFB190060EEAD /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = F100000A2F22000100C0DE01;
-			remoteInfo = JobsWidgetExtension;
+			remoteInfo = JobsSwiftWidgetExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -53,7 +49,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				F10000012F22000100C0DE01 /* JobsWidgetExtension.appex in Embed App Extensions */,
+				F10000012F22000100C0DE01 /* JobsSwiftWidgetExtension.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -61,82 +57,78 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		008CFEE4A86F6DDB91950AF7 /* JobsSPMDemoKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/JobsSPMDemoKitTests/JobsSPMDemoKitTests.swift; sourceTree = "<group>"; };
+		008CFEE4A86F6DDB91950AF7 /* JobsSPMDemoKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = JobsSPMDemoKitTests.swift; path = Tests/JobsSPMDemoKitTests/JobsSPMDemoKitTests.swift; sourceTree = "<group>"; };
 		04F18521264F05298682B3DA /* 【MacOS】🌐CocoaPods源自动选择.command */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "【MacOS】🌐CocoaPods源自动选择.command"; sourceTree = "<group>"; };
 		066C613E90CD604EDE80B8B6 /* 【MacOS@Xcode】🫘当前工程Pod Install.command */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "【MacOS@Xcode】🫘当前工程Pod Install.command"; sourceTree = "<group>"; };
-		08639405A0F945C7353658C8 /* 【MacOS】run_regression.zsh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "【MacOS】run_regression.zsh/【MacOS】run_regression.zsh"; sourceTree = "<group>"; };
+		08639405A0F945C7353658C8 /* 【MacOS】run_regression.zsh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = "【MacOS】run_regression.zsh"; path = "【MacOS】run_regression.zsh/【MacOS】run_regression.zsh"; sourceTree = "<group>"; };
 		0B62B8D777CD2849905E248F /* Pods-JobsSwiftBaseConfigDemoTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsSwiftBaseConfigDemoTests.debug.xcconfig"; path = "Target Support Files/Pods-JobsSwiftBaseConfigDemoTests/Pods-JobsSwiftBaseConfigDemoTests.debug.xcconfig"; sourceTree = "<group>"; };
 		0DD861BAFBC3689CC1E7C538 /* JobsUIKitRegression.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobsUIKitRegression.swift; sourceTree = "<group>"; };
 		0EE3EF414B9F119AFDDAE8CB /* Acceptance-2026-10-05.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Acceptance-2026-10-05.json"; sourceTree = "<group>"; };
 		10DB764D70F11D65B3279C03 /* Pods-JobsSwiftBaseConfigDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsSwiftBaseConfigDemo.release.xcconfig"; path = "Target Support Files/Pods-JobsSwiftBaseConfigDemo/Pods-JobsSwiftBaseConfigDemo.release.xcconfig"; sourceTree = "<group>"; };
-		13EB1E6629EDC0DC4FC1A999 /* JobsSPMDemoMacroTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacroDemo/Tests/JobsSPMDemoMacroTests/JobsSPMDemoMacroTests.swift; sourceTree = "<group>"; };
+		13EB1E6629EDC0DC4FC1A999 /* JobsSPMDemoMacroTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = JobsSPMDemoMacroTests.swift; path = MacroDemo/Tests/JobsSPMDemoMacroTests/JobsSPMDemoMacroTests.swift; sourceTree = "<group>"; };
 		140B3E01398C641BD81B6112 /* Pods_JobsSwiftBaseConfigDemoTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_JobsSwiftBaseConfigDemoTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1743D821923F963954B5C272 /* CryptoRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoRegression.swift; sourceTree = "<group>"; };
 		18ABF2140FF1062CEE365914 /* JobsWorkerTaskRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsWorkerTaskRegression.swift; sourceTree = "<group>"; };
 		1AA39F5845904DE5F8D0D6EC /* JobsL10nRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsL10nRegression.swift; sourceTree = "<group>"; };
 		1C95C941FADEFB3E9B961631 /* TimerFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerFixture.swift; sourceTree = "<group>"; };
 		1F1732FD4DE97FF2E76DB220 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		24FFD8531660F6135F798EBC /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = podfile_readiness.rb/README.md; sourceTree = "<group>"; };
-		2AC6C3AC8FC8E502AD90585F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "【MacOS】run_regression.zsh/README.md"; sourceTree = "<group>"; };
-		2DCF230112720AC726E35690 /* interaction_regression.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = interaction_regression.rb/interaction_regression.rb; sourceTree = "<group>"; };
+		24FFD8531660F6135F798EBC /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = podfile_readiness.rb/README.md; sourceTree = "<group>"; };
+		2AC6C3AC8FC8E502AD90585F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = "【MacOS】run_regression.zsh/README.md"; sourceTree = "<group>"; };
+		2DCF230112720AC726E35690 /* interaction_regression.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = interaction_regression.rb; path = interaction_regression.rb/interaction_regression.rb; sourceTree = "<group>"; };
 		2F16D9FEE3068F2888A6C241 /* Pods-JobsSwiftBaseConfigDemoTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsSwiftBaseConfigDemoTests.release.xcconfig"; path = "Target Support Files/Pods-JobsSwiftBaseConfigDemoTests/Pods-JobsSwiftBaseConfigDemoTests.release.xcconfig"; sourceTree = "<group>"; };
 		34998114A0CA715D378B5528 /* EntityInfo-JobsSwiftBaseConfigDemo.generated.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "EntityInfo-JobsSwiftBaseConfigDemo.generated.swift"; sourceTree = "<group>"; };
 		35D9BB6770311DA85DAD50E3 /* LockReleaseRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockReleaseRegression.swift; sourceTree = "<group>"; };
-		399F30C6FF734FD829D2908E /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = interaction_workflow_test.rb/README.md; sourceTree = "<group>"; };
+		399F30C6FF734FD829D2908E /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = interaction_workflow_test.rb/README.md; sourceTree = "<group>"; };
 		3F44E70AB9E8506B07E8DE3B /* JobsNumericRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsNumericRegression.swift; sourceTree = "<group>"; };
 		415F5D4A9D39DFCE245D0A19 /* BluetoothRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothRegression.swift; sourceTree = "<group>"; };
 		41613135DB0FDC7A1536E72D /* WebSocketRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketRegression.swift; sourceTree = "<group>"; };
-		41B58E254382FFA3CAE201B6 /* init_workflow_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = init_workflow_test.rb/init_workflow_test.rb; sourceTree = "<group>"; };
-		4523D15F68BF4467EE6BD482 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = interaction_regression.rb/README.md; sourceTree = "<group>"; };
-		4785F4B5B6B9FFD89E3B7FCA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "【MacOS】run_regression.zsh/README.md"; sourceTree = "<group>"; };
+		41B58E254382FFA3CAE201B6 /* init_workflow_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = init_workflow_test.rb; path = init_workflow_test.rb/init_workflow_test.rb; sourceTree = "<group>"; };
+		4523D15F68BF4467EE6BD482 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = interaction_regression.rb/README.md; sourceTree = "<group>"; };
+		4785F4B5B6B9FFD89E3B7FCA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = "【MacOS】run_regression.zsh/README.md"; sourceTree = "<group>"; };
 		4BEFB3256A0A37F9C57A999A /* JobsMarkdownWebKitRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsMarkdownWebKitRegression.swift; sourceTree = "<group>"; };
 		4F7C3EA9E643835903274F2A /* ByUIKitFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByUIKitFixture.swift; sourceTree = "<group>"; };
-		56B472B47706802BD5C1F1DF /* 【MacOS】run_regression.zsh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "【MacOS】run_regression.zsh/【MacOS】run_regression.zsh"; sourceTree = "<group>"; };
+		56B472B47706802BD5C1F1DF /* 【MacOS】run_regression.zsh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = "【MacOS】run_regression.zsh"; path = "【MacOS】run_regression.zsh/【MacOS】run_regression.zsh"; sourceTree = "<group>"; };
 		573F6660DDD8BBE50B0E3C72 /* DSLFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSLFixture.swift; sourceTree = "<group>"; };
-		5AFB9DF86A397F0BAA5B05FA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = download_fallback_test.rb/README.md; sourceTree = "<group>"; };
-		63FC302E3E04DE9C64F92442 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = interaction_test.rb/README.md; sourceTree = "<group>"; };
+		5AFB9DF86A397F0BAA5B05FA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = download_fallback_test.rb/README.md; sourceTree = "<group>"; };
+		63FC302E3E04DE9C64F92442 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = interaction_test.rb/README.md; sourceTree = "<group>"; };
 		66443D6262DD5A893FC83C1C /* run_regressions.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = run_regressions.rb; sourceTree = "<group>"; };
-		6A3663768065C75522A66EAB /* podfile_integration_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = podfile_integration_test.rb/podfile_integration_test.rb; sourceTree = "<group>"; };
+		6A3663768065C75522A66EAB /* podfile_integration_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = podfile_integration_test.rb; path = podfile_integration_test.rb/podfile_integration_test.rb; sourceTree = "<group>"; };
 		6BE34C2C9C454783B0CD026B /* select_simulator.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = select_simulator.rb; sourceTree = "<group>"; };
 		7977D20315A41758FCE68B77 /* selection_regression.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = selection_regression.rb; sourceTree = "<group>"; };
-		7D09893C2C2E4A4088B49E70 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = interaction_test.rb/README.md; sourceTree = "<group>"; };
+		7D09893C2C2E4A4088B49E70 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = interaction_test.rb/README.md; sourceTree = "<group>"; };
 		7E74FE1001061F1EAC8CBE5B /* Pods-JobsSwiftBaseConfigDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsSwiftBaseConfigDemo.debug.xcconfig"; path = "Target Support Files/Pods-JobsSwiftBaseConfigDemo/Pods-JobsSwiftBaseConfigDemo.debug.xcconfig"; sourceTree = "<group>"; };
 		7EEA2F78EF2921979366497A /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		7F1220EDCE7EA72532F089A2 /* JobsSwiftBlockRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsSwiftBlockRegression.swift; sourceTree = "<group>"; };
-		82C4F64541D22D40F537692B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = network_test.rb/README.md; sourceTree = "<group>"; };
+		82C4F64541D22D40F537692B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = network_test.rb/README.md; sourceTree = "<group>"; };
 		840CC8CA213C28D0D874755C /* JobsBlockStorageRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsBlockStorageRegression.swift; sourceTree = "<group>"; };
 		847A218358097FE8D1EB9932 /* Pods_JobsSwiftBaseConfigDemo.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_JobsSwiftBaseConfigDemo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		88BBAE4F90B766EF1FCF99DD /* run_regression.rb */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; path = run_regression.rb/run_regression.rb; sourceTree = "<group>"; };
+		88BBAE4F90B766EF1FCF99DD /* run_regression.rb */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; name = run_regression.rb; path = run_regression.rb/run_regression.rb; sourceTree = "<group>"; };
 		89A7AE1DAE7B78E055CA6394 /* run_regressions.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = run_regressions.rb; sourceTree = "<group>"; };
 		9346F68FE977B983E41E932C /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		937E2BD84B6F744760F20F6E /* WebKitRuntimeProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebKitRuntimeProbe.swift; sourceTree = "<group>"; };
 		93A8AE49676734982A779CF6 /* validate_builds.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = validate_builds.rb; sourceTree = "<group>"; };
-		93CD0CD2170B13EADF5E4973 /* interaction_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = interaction_test.rb/interaction_test.rb; sourceTree = "<group>"; };
+		93CD0CD2170B13EADF5E4973 /* interaction_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = interaction_test.rb; path = interaction_test.rb/interaction_test.rb; sourceTree = "<group>"; };
 		974C946127E0CE9B45504B1E /* 【MacOS@Xcode】🫘当前工程Pod Update.command */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "【MacOS@Xcode】🫘当前工程Pod Update.command"; sourceTree = "<group>"; };
-		A16DCABE801373C5D17084C9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = podfile_integration_test.rb/README.md; sourceTree = "<group>"; };
+		A16DCABE801373C5D17084C9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = podfile_integration_test.rb/README.md; sourceTree = "<group>"; };
 		A20C00022F21000100C0DE01 /* UnityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JobsByPods/JobsSwiftTools@Pods/UnityManager.swift"; sourceTree = SOURCE_ROOT; };
 		AB72A8CB716FDFF7AE82AFC8 /* NativeDSLFactoryFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeDSLFactoryFixture.swift; sourceTree = "<group>"; };
 		AD63C294F64E822D656202F9 /* NetworkRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkRegression.swift; sourceTree = "<group>"; };
 		B08AF47F6F7FDC98A150F076 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		B7DC10DD3DE4B6B0DCA7498D /* download_fallback_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = download_fallback_test.rb/download_fallback_test.rb; sourceTree = "<group>"; };
-		BCDA2FC979F6F82B70032FD6 /* interaction_workflow_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = interaction_workflow_test.rb/interaction_workflow_test.rb; sourceTree = "<group>"; };
+		B7DC10DD3DE4B6B0DCA7498D /* download_fallback_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = download_fallback_test.rb; path = download_fallback_test.rb/download_fallback_test.rb; sourceTree = "<group>"; };
+		BCDA2FC979F6F82B70032FD6 /* interaction_workflow_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = interaction_workflow_test.rb; path = interaction_workflow_test.rb/interaction_workflow_test.rb; sourceTree = "<group>"; };
 		C59C65362F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobsSwiftBaseConfigDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C59C65452F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JobsSwiftBaseConfigDemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C59C654F2F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JobsSwiftBaseConfigDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE4786AC19CD89DA6B9729FF /* NetworkHTTPRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkHTTPRegression.swift; sourceTree = "<group>"; };
 		D366928565BC1831AE8811F1 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		DE3D64F65113914D85311661 /* podfile_readiness.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = podfile_readiness.rb/podfile_readiness.rb; sourceTree = "<group>"; };
-		E4C27DCC8BA50F3AC5B5F458 /* interaction_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = interaction_test.rb/interaction_test.rb; sourceTree = "<group>"; };
+		DE3D64F65113914D85311661 /* podfile_readiness.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = podfile_readiness.rb; path = podfile_readiness.rb/podfile_readiness.rb; sourceTree = "<group>"; };
+		E4C27DCC8BA50F3AC5B5F458 /* interaction_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = interaction_test.rb; path = interaction_test.rb/interaction_test.rb; sourceTree = "<group>"; };
 		F09D19105A925ED1F132E7C3 /* jobs_cocoapods_source.rb */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; path = jobs_cocoapods_source.rb/jobs_cocoapods_source.rb; sourceTree = "<group>"; };
-		F10000042F22000100C0DE01 /* JobsWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = JobsWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000042F22000100C0DE01 /* JobsSwiftWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = JobsSwiftWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F10000142F22000100C0DE01 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		F10000152F22000100C0DE01 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
-		F1162ABB37666ED1C8761810 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = init_workflow_test.rb/README.md; sourceTree = "<group>"; };
-		F20000112F23000100C0DE01 /* JobsAlternateComposerIcon-Shake.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "JobsAlternateComposerIcon-Shake.icon"; sourceTree = "<group>"; };
-		F20000122F23000100C0DE01 /* JobsAlternateComposerIcon-Gyroscope.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "JobsAlternateComposerIcon-Gyroscope.icon"; sourceTree = "<group>"; };
-		F20000132F23000100C0DE01 /* JobsAlternateComposerIcon-Rocket.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "JobsAlternateComposerIcon-Rocket.icon"; sourceTree = "<group>"; };
-		F20000142F23000100C0DE01 /* JobsAlternateComposerIcon-Planet.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "JobsAlternateComposerIcon-Planet.icon"; sourceTree = "<group>"; };
-		F5A674ECE1158EF5E175C212 /* network_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = network_test.rb/network_test.rb; sourceTree = "<group>"; };
+		F1162ABB37666ED1C8761810 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = init_workflow_test.rb/README.md; sourceTree = "<group>"; };
+		F5A674ECE1158EF5E175C212 /* network_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = network_test.rb; path = network_test.rb/network_test.rb; sourceTree = "<group>"; };
 		F8216EACC06A83049C7A8F70 /* validate_builds_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = validate_builds_test.rb; sourceTree = "<group>"; };
 		F90100032026110300000001 /* 【MacOS】🧪iOS自动巡检.command */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "【MacOS】🧪iOS自动巡检.command"; path = "ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command"; sourceTree = SOURCE_ROOT; };
 		F910911ADEF943EBEFB90357 /* JobsPatchRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsPatchRegression.swift; sourceTree = "<group>"; };
@@ -147,32 +139,49 @@
 		C59C67882F1BFD620060EEAD /* Exceptions for "JobsSwiftBaseConfigDemo" folder in "JobsSwiftBaseConfigDemo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"其他/配置info.plist/Info.plist.bak",
+				"其他/配置info.plist/README.md",
+				"其他/Sys.lib/icon.png",
+				"其他/Sys.lib/iOS模拟器.md",
+				"其他/Sys.lib/Libarclite/libarclite_appletvos.a",
+				"其他/Sys.lib/Libarclite/libarclite_appletvsimulator.a",
+				"其他/Sys.lib/Libarclite/libarclite_iphoneos.a",
+				"其他/Sys.lib/Libarclite/libarclite_iphonesimulator.a",
+				"其他/Sys.lib/Libarclite/libarclite_macosx.a",
+				"其他/Sys.lib/Libarclite/libarclite_watchos.a",
+				"其他/Sys.lib/Libarclite/libarclite_watchsimulator.a",
+				"其他/Sys.lib/Libarclite/README.md",
+				"其他/Sys.lib/libstdc++/assets/image-20240430112026271.png",
+				"其他/Sys.lib/libstdc++/iPhone-Device/libstdc++.6.0.9.tbd",
+				"其他/Sys.lib/libstdc++/iPhone-Device/libstdc++.6.tbd",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.0.9.dylib",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.0.9.tbd",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.dylib",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.tbd",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.dylib",
+				"其他/Sys.lib/libstdc++/libstdc++.md/README.md",
 				"启动入口/JobsDeviceLaunchGate/README.md",
-				"主业务流程/VC/SubVC/Demo@ARKit/README.md",
-				"主业务流程/VC/TODO/Demo@自定义注解.swift",
+				"业务逻辑/控制器/Demo@功能列表根目录/Demo@ARKit/README.md",
+				"业务逻辑/控制器/TODO/Demo@自定义注解.swift",
 				Info.plist,
-				"Resources/AppIcons/JobsAlternateComposerIcon-Gyroscope.icon",
-				"Resources/AppIcons/JobsAlternateComposerIcon-Planet.icon",
-				"Resources/AppIcons/JobsAlternateComposerIcon-Rocket.icon",
-				"Resources/AppIcons/JobsAlternateComposerIcon-Shake.icon",
 			);
 			target = C59C65352F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */;
 		};
-		F10000072F22000100C0DE01 /* Exceptions for "JobsWidgetExtension" folder in "JobsWidgetExtension" target */ = {
+		F10000072F22000100C0DE01 /* Exceptions for "JobsSwiftWidgetExtension" folder in "JobsSwiftWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = F100000A2F22000100C0DE01 /* JobsWidgetExtension */;
+			target = F100000A2F22000100C0DE01 /* JobsSwiftWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		C51D9D1330124DD800ACBEEE /* JobsWidgetShared */ = {
+		C51D9D1330124DD800ACBEEE /* JobsSwiftWidgetShared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 			);
-			path = JobsWidgetShared;
+			path = JobsSwiftWidgetShared;
 			sourceTree = "<group>";
 		};
 		C59C65382F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */ = {
@@ -197,19 +206,19 @@
 			path = JobsSwiftBaseConfigDemoUITests;
 			sourceTree = "<group>";
 		};
-		F10000082F22000100C0DE01 /* JobsWidgetExtension */ = {
+		F10000082F22000100C0DE01 /* JobsSwiftWidgetExtension */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				F10000072F22000100C0DE01 /* Exceptions for "JobsWidgetExtension" folder in "JobsWidgetExtension" target */,
+				F10000072F22000100C0DE01 /* Exceptions for "JobsSwiftWidgetExtension" folder in "JobsSwiftWidgetExtension" target */,
 			);
-			path = JobsWidgetExtension;
+			path = JobsSwiftWidgetExtension;
 			sourceTree = "<group>";
 		};
-		F71515152026111500000001 /* 项目相关报告 */ = {
+		F71515152026111500000001 /* 项目相关报告.md */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 			);
-			path = "项目相关报告";
+			path = "项目相关报告.md";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -458,16 +467,15 @@
 		C59C652D2F1BFB190060EEAD = {
 			isa = PBXGroup;
 			children = (
-				F71515152026111500000001 /* 项目相关报告 */,
+				F71515152026111500000001 /* 项目相关报告.md */,
 				C59C65382F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */,
+				F10000082F22000100C0DE01 /* JobsSwiftWidgetExtension */,
+				C51D9D1330124DD800ACBEEE /* JobsSwiftWidgetShared */,
 				D577F5E586CD239693B0DDEF /* 自动化测试 */,
-				F10000082F22000100C0DE01 /* JobsWidgetExtension */,
-				C51D9D1330124DD800ACBEEE /* JobsWidgetShared */,
 				C59C65372F1BFB1A0060EEAD /* Products */,
 				A015FC91762D3615F9A4CAC5 /* Pods */,
 				0F6B5FF2C1DF6D4E9EDE8980 /* Frameworks */,
 				A20C00032F21000100C0DE01 /* Unity Host Support */,
-				F20000202F23000100C0DE01 /* Alternate App Icons */,
 				BE84CCA99B4FD97FE1349FAC /* Generated */,
 				5B141295F0C5966F6AE2F453 /* ScriptsByPods */,
 			);
@@ -479,7 +487,7 @@
 				C59C65362F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo.app */,
 				C59C65452F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoTests.xctest */,
 				C59C654F2F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoUITests.xctest */,
-				F10000042F22000100C0DE01 /* JobsWidgetExtension.appex */,
+				F10000042F22000100C0DE01 /* JobsSwiftWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -548,18 +556,6 @@
 			path = JobsPodsUpgrade;
 			sourceTree = "<group>";
 		};
-		F20000202F23000100C0DE01 /* Alternate App Icons */ = {
-			isa = PBXGroup;
-			children = (
-				F20000112F23000100C0DE01 /* JobsAlternateComposerIcon-Shake.icon */,
-				F20000122F23000100C0DE01 /* JobsAlternateComposerIcon-Gyroscope.icon */,
-				F20000132F23000100C0DE01 /* JobsAlternateComposerIcon-Rocket.icon */,
-				F20000142F23000100C0DE01 /* JobsAlternateComposerIcon-Planet.icon */,
-			);
-			name = "Alternate App Icons";
-			path = JobsSwiftBaseConfigDemo/Resources/AppIcons;
-			sourceTree = SOURCE_ROOT;
-		};
 		F273CD3FC2D02AC9B215EDA6 /* 【MacOS】🔍查询Xcode工程依赖关系.command */ = {
 			isa = PBXGroup;
 			children = (
@@ -608,7 +604,7 @@
 				F100000D2F22000100C0DE01 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				C51D9D1330124DD800ACBEEE /* JobsWidgetShared */,
+				C51D9D1330124DD800ACBEEE /* JobsSwiftWidgetShared */,
 				C59C65382F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */,
 			);
 			name = JobsSwiftBaseConfigDemo;
@@ -662,9 +658,9 @@
 			productReference = C59C654F2F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		F100000A2F22000100C0DE01 /* JobsWidgetExtension */ = {
+		F100000A2F22000100C0DE01 /* JobsSwiftWidgetExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F10000102F22000100C0DE01 /* Build configuration list for PBXNativeTarget "JobsWidgetExtension" */;
+			buildConfigurationList = F10000102F22000100C0DE01 /* Build configuration list for PBXNativeTarget "JobsSwiftWidgetExtension" */;
 			buildPhases = (
 				F100000C2F22000100C0DE01 /* Sources */,
 				F10000092F22000100C0DE01 /* Frameworks */,
@@ -675,12 +671,12 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				C51D9D1330124DD800ACBEEE /* JobsWidgetShared */,
-				F10000082F22000100C0DE01 /* JobsWidgetExtension */,
+				C51D9D1330124DD800ACBEEE /* JobsSwiftWidgetShared */,
+				F10000082F22000100C0DE01 /* JobsSwiftWidgetExtension */,
 			);
-			name = JobsWidgetExtension;
-			productName = JobsWidgetExtension;
-			productReference = F10000042F22000100C0DE01 /* JobsWidgetExtension.appex */;
+			name = JobsSwiftWidgetExtension;
+			productName = JobsSwiftWidgetExtension;
+			productReference = F10000042F22000100C0DE01 /* JobsSwiftWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -740,7 +736,7 @@
 				C59C65352F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */,
 				C59C65442F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoTests */,
 				C59C654E2F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoUITests */,
-				F100000A2F22000100C0DE01 /* JobsWidgetExtension */,
+				F100000A2F22000100C0DE01 /* JobsSwiftWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -750,10 +746,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F20000012F23000100C0DE01 /* JobsAlternateComposerIcon-Shake.icon in Resources */,
-				F20000022F23000100C0DE01 /* JobsAlternateComposerIcon-Gyroscope.icon in Resources */,
-				F20000032F23000100C0DE01 /* JobsAlternateComposerIcon-Rocket.icon in Resources */,
-				F20000042F23000100C0DE01 /* JobsAlternateComposerIcon-Planet.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -900,7 +892,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/zsh;
-			shellScript = "/bin/zsh \"${SRCROOT}/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\n";
+			shellScript = "if [[ \"${JOBS_SKIP_BUILD_IPA:-NO}\" == \"YES\" ]]; then\n    echo \"Skipping IPA packaging for this build.\"\n    exit 0\nfi\n/bin/zsh \"${SRCROOT}/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\n";
 			showEnvVarsInLog = 0;
 		};
 		C57D6A082F1DD7D00093F898 /* Build UnityFramework (Device Only) */ = {
@@ -1012,7 +1004,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/zsh;
-			shellScript = "# Xcode 自动构建阶段：在 CocoaPods 覆盖 Assets.car 后，重新合并主工程、Pods 资源和备用 App 图标。\n# 初始化非交互构建所需的 zsh 严格模式。\ninitialize_shell() {\n  set -euo pipefail\n  setopt NO_NOMATCH\n}\n# 收集 CocoaPods 既有图集和主工程 Icon Composer 资源。\ncollect_asset_inputs() {\n  typeset -ga JOBS_ASSET_INPUTS\n  JOBS_ASSET_INPUTS=()\n\n  local bmplayer_assets=\"${PODS_ROOT}/BMPlayer/Source/Pod_Asset_BMPlayer.xcassets\"\n  if [[ -d \"${bmplayer_assets}\" ]]; then\n    JOBS_ASSET_INPUTS+=(\"${bmplayer_assets}\")\n  fi\n\n  local asset_path=\"\"\n  while IFS= read -r -d '' asset_path; do\n    JOBS_ASSET_INPUTS+=(\"${asset_path}\")\n  done < <(\n    /usr/bin/find -L \"${SRCROOT}\" \\\n      \\( -path \"${PODS_ROOT}\" -o -name .git -o -name node_modules -o -name .dart_tool -o -name build -o -name DerivedData -o -name .build -o -name .DerivedDataUnity \\) -prune -o \\\n      -type d -name \"*.xcassets\" -print0\n  )\n\n  local icon_path=\"\"\n  while IFS= read -r -d '' icon_path; do\n    JOBS_ASSET_INPUTS+=(\"${icon_path}\")\n  done < <(\n    /usr/bin/find \"${SRCROOT}/JobsSwiftBaseConfigDemo/Resources/AppIcons\" \\\n      -maxdepth 1 -type d -name \"*.icon\" -print0\n  )\n\n  if (( ${#JOBS_ASSET_INPUTS[@]} == 0 )); then\n    echo \"error: 未找到可编译的 xcassets 或 Icon Composer 资源。\"\n    return 1\n  fi\n}\n# 根据当前 Target 构建 actool 参数，确保 Debug 和 Release 共用同一流程。\nbuild_actool_arguments() {\n  typeset -ga JOBS_ACTOOL_ARGUMENTS\n  JOBS_ACTOOL_ARGUMENTS=(\n    --output-format human-readable-text\n    --notices\n    --warnings\n    --platform \"${PLATFORM_NAME}\"\n    --minimum-deployment-target \"${IPHONEOS_DEPLOYMENT_TARGET}\"\n    --compress-pngs\n    --compile \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\n    --app-icon \"${ASSETCATALOG_COMPILER_APPICON_NAME}\"\n    --output-partial-info-plist \"${TARGET_TEMP_DIR}/assetcatalog_generated_info_jobs_alternate_icons.plist\"\n  )\n\n  if [[ \",${TARGETED_DEVICE_FAMILY},\" == *,1,* ]]; then\n    JOBS_ACTOOL_ARGUMENTS+=(--target-device iphone)\n  fi\n  if [[ \",${TARGETED_DEVICE_FAMILY},\" == *,2,* ]]; then\n    JOBS_ACTOOL_ARGUMENTS+=(--target-device ipad)\n  fi\n\n  local alternate_icon_names=\"${ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES:-}\"\n  local icon_name=\"\"\n  local icon_count=0\n  for icon_name in ${=alternate_icon_names}; do\n    JOBS_ACTOOL_ARGUMENTS+=(--alternate-app-icon \"${icon_name}\")\n    icon_count=$((icon_count + 1))\n  done\n\n  if (( icon_count == 0 )); then\n    echo \"error: ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES 为空。\"\n    return 1\n  fi\n}\n# 在 CocoaPods 资源阶段之后生成包含备用图标的最终 Assets.car。\nrecompile_asset_catalog() {\n  echo \"▶︎ AppIcon：合并 ${#JOBS_ASSET_INPUTS[@]} 组资源并重新生成 Assets.car\"\n  /usr/bin/xcrun actool \"${JOBS_ACTOOL_ARGUMENTS[@]}\" \"${JOBS_ASSET_INPUTS[@]}\"\n  echo \"✅ AppIcon：备用图标已写入最终 Assets.car\"\n}\n# 编排 Xcode 非交互构建流程。\nmain() {\n  initialize_shell # 启用严格模式并避免空通配符中断资源扫描。\n  collect_asset_inputs # 汇总 CocoaPods 既有图集与主工程 Icon Composer 包。\n  build_actool_arguments # 绑定当前配置、设备族、主图标和全部备用图标名。\n  recompile_asset_catalog # 在 CocoaPods 覆盖后生成最终完整 Assets.car。\n}\n\nmain \"$@\"\n";
+			shellScript = "# Xcode 自动构建阶段：在 CocoaPods 覆盖 Assets.car 后，重新合并主工程、Pods 资源和备用 App 图标。\n# 初始化非交互构建所需的 zsh 严格模式。\ninitialize_shell() {\n  set -euo pipefail\n  setopt NO_NOMATCH\n}\n# 收集 CocoaPods 既有图集和主工程 Icon Composer 资源。\ncollect_asset_inputs() {\n  typeset -ga JOBS_ASSET_INPUTS\n  JOBS_ASSET_INPUTS=()\n\n  local bmplayer_assets=\"${PODS_ROOT}/BMPlayer/Source/Pod_Asset_BMPlayer.xcassets\"\n  if [[ -d \"${bmplayer_assets}\" ]]; then\n    JOBS_ASSET_INPUTS+=(\"${bmplayer_assets}\")\n  fi\n\n  local asset_path=\"\"\n  while IFS= read -r -d '' asset_path; do\n    JOBS_ASSET_INPUTS+=(\"${asset_path}\")\n  done < <(\n    /usr/bin/find -L \"${SRCROOT}\" \\\n      \\( -path \"${PODS_ROOT}\" -o -name .git -o -name node_modules -o -name .dart_tool -o -name build -o -name DerivedData -o -name .build -o -name .DerivedDataUnity \\) -prune -o \\\n      -type d -name \"*.xcassets\" -print0\n  )\n\n  local icon_path=\"\"\n  while IFS= read -r -d '' icon_path; do\n    JOBS_ASSET_INPUTS+=(\"${icon_path}\")\n  done < <(\n    /usr/bin/find \"${SRCROOT}/JobsSwiftBaseConfigDemo/其他/Resources/AppIcons\" \\\n      -maxdepth 1 -type d -name \"*.icon\" -print0\n  )\n\n  if (( ${#JOBS_ASSET_INPUTS[@]} == 0 )); then\n    echo \"error: 未找到可编译的 xcassets 或 Icon Composer 资源。\"\n    return 1\n  fi\n}\n# 根据当前 Target 构建 actool 参数，确保 Debug 和 Release 共用同一流程。\nbuild_actool_arguments() {\n  typeset -ga JOBS_ACTOOL_ARGUMENTS\n  JOBS_ACTOOL_ARGUMENTS=(\n    --output-format human-readable-text\n    --notices\n    --warnings\n    --platform \"${PLATFORM_NAME}\"\n    --minimum-deployment-target \"${IPHONEOS_DEPLOYMENT_TARGET}\"\n    --compress-pngs\n    --compile \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\n    --app-icon \"${ASSETCATALOG_COMPILER_APPICON_NAME}\"\n    --output-partial-info-plist \"${TARGET_TEMP_DIR}/assetcatalog_generated_info_jobs_alternate_icons.plist\"\n  )\n\n  if [[ \",${TARGETED_DEVICE_FAMILY},\" == *,1,* ]]; then\n    JOBS_ACTOOL_ARGUMENTS+=(--target-device iphone)\n  fi\n  if [[ \",${TARGETED_DEVICE_FAMILY},\" == *,2,* ]]; then\n    JOBS_ACTOOL_ARGUMENTS+=(--target-device ipad)\n  fi\n\n  local alternate_icon_names=\"${ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES:-}\"\n  local icon_name=\"\"\n  local icon_count=0\n  for icon_name in ${=alternate_icon_names}; do\n    JOBS_ACTOOL_ARGUMENTS+=(--alternate-app-icon \"${icon_name}\")\n    icon_count=$((icon_count + 1))\n  done\n\n  if (( icon_count == 0 )); then\n    echo \"error: ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES 为空。\"\n    return 1\n  fi\n}\n# 在 CocoaPods 资源阶段之后生成包含备用图标的最终 Assets.car。\nrecompile_asset_catalog() {\n  echo \"▶︎ AppIcon：合并 ${#JOBS_ASSET_INPUTS[@]} 组资源并重新生成 Assets.car\"\n  /usr/bin/xcrun actool \"${JOBS_ACTOOL_ARGUMENTS[@]}\" \"${JOBS_ASSET_INPUTS[@]}\"\n  echo \"✅ AppIcon：备用图标已写入最终 Assets.car\"\n}\n# 编排 Xcode 非交互构建流程。\nmain() {\n  initialize_shell # 启用严格模式并避免空通配符中断资源扫描。\n  collect_asset_inputs # 汇总 CocoaPods 既有图集与主工程 Icon Composer 包。\n  build_actool_arguments # 绑定当前配置、设备族、主图标和全部备用图标名。\n  recompile_asset_catalog # 在 CocoaPods 覆盖后生成最终完整 Assets.car。\n}\n\nmain \"$@\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1064,7 +1056,7 @@
 		};
 		F100000D2F22000100C0DE01 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = F100000A2F22000100C0DE01 /* JobsWidgetExtension */;
+			target = F100000A2F22000100C0DE01 /* JobsSwiftWidgetExtension */;
 			targetProxy = F10000032F22000100C0DE01 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -1073,7 +1065,7 @@
 		C59C65572F1BFB1A0060EEAD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = C59C65382F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */;
-			baseConfigurationReferenceRelativePath = JobsConfig.xcconfig;
+			baseConfigurationReferenceRelativePath = "其他/JobsConfig.xcconfig";
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -1139,7 +1131,7 @@
 		C59C65582F1BFB1A0060EEAD /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = C59C65382F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */;
-			baseConfigurationReferenceRelativePath = JobsConfig.xcconfig;
+			baseConfigurationReferenceRelativePath = "其他/JobsConfig.xcconfig";
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -1203,7 +1195,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "JobsAppIconRibbon-Debug";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
-				CODE_SIGN_ENTITLEMENTS = JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "JobsSwiftBaseConfigDemo/其他/JobsSwiftBaseConfigDemo.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K5692KLW75;
@@ -1222,7 +1214,9 @@
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/JobsSwiftBaseConfigDemo/Resources/.lib/libstdc++/iPhone-Simulator",
+					"$(PROJECT_DIR)/JobsSwiftBaseConfigDemo/其他/Sys.lib/Libarclite",
+					"$(PROJECT_DIR)/JobsSwiftBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Simulator",
+					"$(PROJECT_DIR)/JobsSwiftBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Device",
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo;
@@ -1245,7 +1239,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "JobsAppIconRibbon-Release";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
-				CODE_SIGN_ENTITLEMENTS = JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "JobsSwiftBaseConfigDemo/其他/JobsSwiftBaseConfigDemo.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K5692KLW75;
@@ -1264,7 +1258,9 @@
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/JobsSwiftBaseConfigDemo/Resources/.lib/libstdc++/iPhone-Simulator",
+					"$(PROJECT_DIR)/JobsSwiftBaseConfigDemo/其他/Sys.lib/Libarclite",
+					"$(PROJECT_DIR)/JobsSwiftBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Simulator",
+					"$(PROJECT_DIR)/JobsSwiftBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Device",
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo;
@@ -1347,6 +1343,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1368,6 +1365,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1379,13 +1377,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = JobsWidgetExtension/JobsWidgetExtension.entitlements;
+				CODE_SIGN_ENTITLEMENTS = JobsSwiftWidgetExtension/JobsSwiftWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K5692KLW75;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = JobsWidgetExtension/Info.plist;
+				INFOPLIST_FILE = JobsSwiftWidgetExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				JOBS_UNITY_FRAMEWORK_SEARCH_PATHS = "";
 				JOBS_UNITY_OTHER_LDFLAGS = "";
@@ -1409,13 +1407,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = JobsWidgetExtension/JobsWidgetExtension.entitlements;
+				CODE_SIGN_ENTITLEMENTS = JobsSwiftWidgetExtension/JobsSwiftWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K5692KLW75;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = JobsWidgetExtension/Info.plist;
+				INFOPLIST_FILE = JobsSwiftWidgetExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				JOBS_UNITY_FRAMEWORK_SEARCH_PATHS = "";
 				JOBS_UNITY_OTHER_LDFLAGS = "";
@@ -1474,7 +1472,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F10000102F22000100C0DE01 /* Build configuration list for PBXNativeTarget "JobsWidgetExtension" */ = {
+		F10000102F22000100C0DE01 /* Build configuration list for PBXNativeTarget "JobsSwiftWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F100000E2F22000100C0DE01 /* Debug */,

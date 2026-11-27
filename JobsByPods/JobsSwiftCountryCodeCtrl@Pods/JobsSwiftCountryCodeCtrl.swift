@@ -28,6 +28,27 @@ public protocol JobsSwiftCountryCodeCtrlDelegate: AnyObject {
 
 public final class JobsSwiftCountryCodeCtrl: UIViewController {
 
+    public struct Appearance {
+        let background: UIColor
+        let row: UIColor
+        let title: UIColor
+        let detail: UIColor
+        let separator: UIColor
+        let index: UIColor
+        let selection: UIColor
+
+        public init(background: UIColor, row: UIColor, title: UIColor, detail: UIColor,
+                    separator: UIColor, index: UIColor, selection: UIColor) {
+            self.background = background
+            self.row = row
+            self.title = title
+            self.detail = detail
+            self.separator = separator
+            self.index = index
+            self.selection = selection
+        }
+    }
+
     public struct Country {
 
         public let countryName: String
@@ -69,6 +90,14 @@ public final class JobsSwiftCountryCodeCtrl: UIViewController {
     public weak var countryCodeDelegate: JobsSwiftCountryCodeCtrlDelegate?
     public var countryCodeHandler: JobsSwiftCountryCodeHandler?
     public var countrySelectionHandler: ((Country) -> Void)?
+    public var appearance: Appearance? {
+        didSet {
+            if isViewLoaded {
+                applyAppearance()
+                tableView.byReloadData()
+            }
+        }
+    }
 
     public static var selectedCountry: Country? {
         let userDefaults = UserDefaults.standard
@@ -118,11 +147,7 @@ public final class JobsSwiftCountryCodeCtrl: UIViewController {
             .bySeparatorStyle(.singleLine)
             .byShowsVerticalScrollIndicator(false)
             .byShowsHorizontalScrollIndicator(false)
-            .bySeparatorColor(JobsCor.separator)
-            .bySectionIndexColor(JobsCor.systemBlue)
             .bySectionIndexBackgroundColor(JobsCor.clear)
-            .bySectionIndexTrackingBackgroundColor(JobsCor.tertiarySystemFill)
-            .byBackgroundColor(JobsCor.systemGroupedBackground)
             .byAddTo(view) { [unowned self] make in
                 make.left.right.bottom.equalToSuperview()
                 make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
@@ -131,18 +156,23 @@ public final class JobsSwiftCountryCodeCtrl: UIViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
-        view.byBackgroundColor(JobsCor.systemGroupedBackground)
         sortedNameDict = loadCountryCodeDictionary()
-        tableView.byVisible(true)
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
-            tableView.byAccessibilityIdentifier("jobs.country.list")
-        }
-        #endif
+        applyAppearance()
+        tableView.byAccessibilityIdentifier("jobs.country.list")
+            .byVisible(true)
     }
 }
 
 private extension JobsSwiftCountryCodeCtrl {
+
+    func applyAppearance() {
+        let background = appearance?.background ?? JobsCor.systemGroupedBackground
+        view.byBackgroundColor(background)
+        tableView.byBackgroundColor(background)
+            .bySeparatorColor(appearance?.separator ?? JobsCor.separator)
+            .bySectionIndexColor(appearance?.index ?? JobsCor.systemBlue)
+            .bySectionIndexTrackingBackgroundColor(appearance?.selection ?? JobsCor.tertiarySystemFill)
+    }
 
     var plistName: String {
         let language = LanguageManager.shared.currentLanguageCode.lowercased()
@@ -325,22 +355,23 @@ extension JobsSwiftCountryCodeCtrl: UITableViewDataSource {
             cell.byAccessibilityIdentifier(country.map { "jobs.country.option." + $0.regionCode })
         }
         #endif
+        let background = appearance?.row ?? JobsCor.secondarySystemGroupedBackground
         return cell
             .bySelectionStyle(.none)
-            .byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
+            .byBackgroundColor(background)
             .byContentView {
-                $0.byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
+                $0.byBackgroundColor(background)
             }
             .byText(country?.displayName)
             .byTitleFont(JobsFont.systemFont(ofSize: 16,
                                              weight: .regular))
-            .byTitleCor(JobsCor.label)
+            .byTitleCor(appearance?.title ?? JobsCor.label)
             .byDetailText(country.map {
             "+\($0.code)"
         })
             .byDetailTitleFont(JobsFont.systemFont(ofSize: 12,
                                                    weight: .regular))
-            .byDetailTitleCor(JobsCor.secondaryLabel)
+            .byDetailTitleCor(appearance?.detail ?? JobsCor.secondaryLabel)
     }
 
     public func sectionIndexTitles(for tableView: UITableView) -> [String]? {
@@ -355,6 +386,20 @@ extension JobsSwiftCountryCodeCtrl: UITableViewDataSource {
 }
 
 extension JobsSwiftCountryCodeCtrl: UITableViewDelegate {
+
+    public func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
+        guard let appearance, let header = view as? UITableViewHeaderFooterView,
+              indexArray.indices.contains(section) else {
+            return
+        }
+        var content = header.defaultContentConfiguration()
+        content.text = indexArray[section]
+        content.textProperties.color = appearance.detail
+        header.contentConfiguration = content
+        var background = UIBackgroundConfiguration.clear()
+        background.backgroundColor = appearance.background
+        header.backgroundConfiguration = background
+    }
 
     public func tableView(_ tableView: UITableView,
                           heightForHeaderInSection section: Int) -> CGFloat {

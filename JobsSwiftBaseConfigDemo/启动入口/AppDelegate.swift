@@ -668,13 +668,13 @@ extension AppDelegate {
 
     @objc private func syncWidgetLanguage() {
         let bundle = LanguageManager.shared.localizedBundle
-        let strings = Dictionary(uniqueKeysWithValues: JobsWidgetSharedStore.localizationKeys.map { key in
+        let strings = Dictionary(uniqueKeysWithValues: JobsSwiftWidgetSharedStore.localizationKeys.map { key in
             (key, bundle.localizedString(forKey: key, value: key, table: nil))
         })
-        JobsWidgetSharedStore.saveLocalization(languageCode: LanguageManager.shared.currentLanguageCode,
+        JobsSwiftWidgetSharedStore.saveLocalization(languageCode: LanguageManager.shared.currentLanguageCode,
                                                strings: strings)
         #if canImport(WidgetKit)
-        WidgetCenter.shared.reloadTimelines(ofKind: JobsWidgetSharedStore.widgetKind)
+        WidgetCenter.shared.reloadTimelines(ofKind: JobsSwiftWidgetSharedStore.widgetKind)
         #endif
     }
 

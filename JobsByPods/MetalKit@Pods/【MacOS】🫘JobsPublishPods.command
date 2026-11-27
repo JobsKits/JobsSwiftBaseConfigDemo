@@ -219,7 +219,14 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+        printf '%s\n' \
+            'if [ -t 2 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] && [ -z "${NO_COLOR+x}" ] &&' \
+            '   [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&' \
+            '   ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE "^(SOURCETREE|SOURCE_TREE)" >/dev/null; then' \
+            '  printf "\033[1;31m%s\033[0m" "本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：" >&2' \
+            'else' \
+            '  printf "%s" "本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：" >&2' \
+            'fi'
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -329,140 +336,66 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # ================================== 路径 & 日志 ==================================
 # 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
-# 只展示提示选项；不读取答案、不改变默认值、返回码或业务环境。
+# 判定当前环境是否允许终端着色。
 jobs_prompt_color_ready() {
   [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null
 }
-# 原生 awk 分段着色；任意/非空输入优先，括号内外沿用同一个选项。
+# 去掉原有 SGR，提示整段着色并在换行前复位。
 jobs_prompt_format() {
-  /usr/bin/awk -v color="${1:-0}" -v lines="${2:-0}" -v keep="${3:-0}" '
-    function typedEnter(value, start, prefix) {
-      prefix = substr(value, 1, start - 1)
-      gsub(/[“”‘’「」『』"]/, "", prefix)
-      gsub(sprintf("%c", 39), "", prefix)
-      if (prefix ~ /(空格|[Ss][Pp][Aa][Cc][Ee])[[:space:]]*(后|再|并|[Tt][Hh][Ee][Nn])?[[:space:]]*$/) return 1
-      return prefix ~ /(输入|键入|填写|[Tt]ype)[^；;|]*[[:alnum:]_+-]+[[:space:]]*(后|再|并)?[[:space:]]*$/
-    }
-    function greenPosition(value, token, start) {
-      if (match(value, /(直接|仅|只需|只|按下|按)?[[:space:]]*(回车|回車)/)) {
-        start = RSTART
-        return typedEnter(value, start) ? 0 : start
-      }
-      if (!match(value, /(^|[^[:alnum:]_])([Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn])([^[:alnum:]_]|$)/)) return 0
-      start = RSTART
-      token = substr(value, RSTART, RLENGTH)
-      match(token, /[Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn]/)
-      start += RSTART - 1
-      return typedEnter(value, start) ? 0 : start
-    }
-    function segment(value, inherited, start, kind, prefix, body, red, green, connector, left, right, splitAt) {
-      if (value == "") return value
-      kind = inherited
-      start = 1
-      if (!kind) {
-        if (match(value, /(输入)?(任意|任何)(非空)?(字符|内容|输入|键)|非空(字符|内容|输入)?|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key/)) {
-          red = RSTART
-        }
-        green = greenPosition(value)
-        if (red && green && green < red) {
-          left = substr(value, 1, red - 1)
-          right = substr(value, red)
-          connector = ""
-          if (match(left, /(或者|或)[[:space:]]*$/)) {
-            connector = substr(left, RSTART)
-            left = substr(left, 1, RSTART - 1)
-          }
-          return segment(left, 0) connector segment(right, 31)
-        }
-        if (red && green && red < green && match(value, /或[[:space:]]*(直接|仅|只需|只|按下|按)?(回车|回車)/)) {
-          splitAt = RSTART
-          return segment(substr(value, 1, splitAt - 1), 31) "或" segment(substr(value, splitAt + length("或")), 0)
-        }
-        if (red) {
-          kind = 31
-          start = red
-        } else if (green) {
-          kind = 32
-          start = green
-        }
-      }
-      if (!kind || !color) return value
-      prefix = substr(value, 1, start - 1)
-      body = substr(value, start)
-      return prefix esc "[1;" kind "m" body esc "[0m"
-    }
-    function render(value, output, part, boundary, inherited, kind, consumed, depth, original) {
-      original = value
+  /usr/bin/awk -v mode="$1" '
+    function render(value) {
+      if (mode == "display") return value
       gsub(esc "\\[[0-9;]*m", "", value)
-      if (color && keep && !greenPosition(value) && value !~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) return original
-      output = ""
-      inherited = 0
-      depth = 0
-      while (match(value, /[；;\/|，,、？?：:=＝（）()\[\]【】]/)) {
-        part = substr(value, 1, RSTART - 1)
-        boundary = substr(value, RSTART, RLENGTH)
-        consumed = RSTART + RLENGTH
-        output = output segment(part, inherited) boundary
-        if (boundary ~ /[（(\[【]/) {
-          depth++
-          if (part ~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) inherited = 31
-          else if (greenPosition(part)) inherited = 32
-        } else if (boundary ~ /[）)\]】]/) {
-          if (depth) depth--
-        } else if (boundary ~ /[：:=＝]/) {
-          if (!inherited) {
-            if (part ~ /(任意|任何|非空|其它输入|其他输入)/) inherited = 31
-            else if (greenPosition(part)) inherited = 32
-          }
-        } else if (!depth) inherited = 0
-        value = substr(value, consumed)
-      }
-      return output segment(value, inherited)
+      if (mode == "prompt" && value != "") return esc "[1;31m" value esc "[0m"
+      return value
     }
-    BEGIN { esc = sprintf("%c", 27); first = 1 }
+    BEGIN { esc = sprintf("%c", 27); marker = sprintf("%c", 1) }
     {
-      if (lines == 2) {
-        if (!first) printf "%s\n", render(pending)
-        pending = $0
-        first = 0
-        next
-      }
-      if (!lines && !first) printf "\n"
-      printf "%s", render($0)
-      if (lines) printf "\n"
-      first = 0
+      if (NR > 1) printf "%s\n", render(pending)
+      pending = $0
     }
     END {
-      if (lines == 2 && !first) {
-        sub(sprintf("%c", 1) "$", "", pending)
+      if (NR) {
+        sub(marker "$", "", pending)
         printf "%s", render(pending)
       }
     }
   '
 }
-# read 的命令替换会使 stdout 成为管道，按输入与提示所在 stderr 判断终端。
+# 输出 read 内置提示；Xcode Pod 日志管道中的提示直接交给控制终端。
 jobs_prompt_render() {
-  local jobs_prompt_color=0
-  if [ -t 0 ] && [ -t 2 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  printf "%s" "$1" | jobs_prompt_format "$jobs_prompt_color" 0
+  if [ -t 0 ] && jobs_prompt_color_ready; then
+    if [ -t 2 ]; then
+      printf '\033[1;31m%s\033[0m' "$1"
+      return
+    fi
+    if [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p /dev/fd/2 ] &&
+       { printf '\033[1;31m%s\033[0m' "$1" > /dev/tty; } 2>/dev/null; then
+      return 0
+    fi
+  fi
+  printf '%s' "$1"
 }
-# 仅放在显示链末端；tee 在此函数之前接收纯文本，不把 ANSI 写入日志。
-jobs_prompt_stream() {
-  local jobs_prompt_color=0
-  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  jobs_prompt_format "$jobs_prompt_color" 1 1
-}
-# 显示管道保留原末尾换行；只删除本轮追加的最后一个结束标记。
+# 接收纯文本提示，按实际输出流决定直接显示或转到 Xcode Pod 控制终端。
 jobs_prompt_filter() {
-  local jobs_prompt_color=0
-  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color" 2 1
+  local jobs_prompt_mode=plain
+  if [ "${1:-0}" = 1 ] && jobs_prompt_color_ready; then
+    if [ -t 1 ]; then
+      jobs_prompt_mode=prompt
+    elif [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p /dev/fd/1 ] && ( : > /dev/tty ) 2>/dev/null; then
+      { /bin/cat; printf '\001'; } | jobs_prompt_format prompt > /dev/tty
+      return $?
+    fi
+  fi
+  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_mode"
 }
-# 仅包装原 printf/echo/print 展示，原参数、尾换行与显示命令退出码保持不变。
+# 渲染与读入配对的提示，支持 zsh print 的显式 stderr 参数。
 jobs_prompt_output() {
-  local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_arg="" jobs_prompt_previous=""
-  if [ "${1:-}" = print ]; then
+  local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_input_tty=0 jobs_prompt_arg="" jobs_prompt_previous=""
+  if [ -t 0 ]; then jobs_prompt_input_tty=1; fi
+  if [ -n "${ZSH_VERSION:-}" ] && [ "$1" = print ]; then
     for jobs_prompt_arg in "$@"; do
       case "$jobs_prompt_arg" in -?*u2*|-u2) jobs_prompt_stderr=1 ;; esac
       if [ "$jobs_prompt_previous" = -u ] && [ "$jobs_prompt_arg" = 2 ]; then jobs_prompt_stderr=1; fi
@@ -472,35 +405,45 @@ jobs_prompt_output() {
   fi
   if [ -n "${ZSH_VERSION:-}" ]; then
     if [ "$jobs_prompt_stderr" = 1 ]; then
-      "$@" 2>&1 | jobs_prompt_filter >&2
+      "$@" 2>&1 | jobs_prompt_filter "$jobs_prompt_input_tty" >&2
       jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
     else
-      "$@" | jobs_prompt_filter
+      "$@" | jobs_prompt_filter "$jobs_prompt_input_tty"
       jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
     fi
   elif [ -n "${BASH_VERSION:-}" ]; then
-    "$@" | jobs_prompt_filter
+    "$@" | jobs_prompt_filter "$jobs_prompt_input_tty"
     jobs_prompt_status=$(( ${PIPESTATUS[0]} != 0 ? ${PIPESTATUS[0]} : ${PIPESTATUS[1]} ))
   else
-    "$@" | jobs_prompt_filter
+    "$@" | jobs_prompt_filter "$jobs_prompt_input_tty"
     jobs_prompt_status=$?
   fi
   return "$jobs_prompt_status"
 }
-# 仅替换日志 primitive 的 tee：磁盘同步追加纯文，终端保留非选项原色。
+# 普通日志保留原终端样式，落盘只写无 ANSI 文本。
 jobs_prompt_tee() {
-  local jobs_prompt_log="$1" jobs_prompt_line="" jobs_prompt_newline=0
+  local jobs_prompt_log="$1" jobs_prompt_line="" jobs_prompt_newline=0 jobs_prompt_mode=plain
+  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_mode=display; fi
   while :; do
     jobs_prompt_line=""
     if IFS= read -r jobs_prompt_line; then jobs_prompt_newline=1; else jobs_prompt_newline=0; [ -n "$jobs_prompt_line" ] || break; fi
     if [ "$jobs_prompt_newline" = 1 ]; then
-      { printf '%s\n' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format 0 2 >> "$jobs_prompt_log" || return $?
-      printf '%s\n' "$jobs_prompt_line" | jobs_prompt_filter || return $?
+      { printf '%s\n' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format plain >> "$jobs_prompt_log" || return $?
+      { printf '%s\n' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format "$jobs_prompt_mode" || return $?
     else
-      { printf '%s' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format 0 2 >> "$jobs_prompt_log" || return $?
-      printf '%s' "$jobs_prompt_line" | jobs_prompt_filter || return $?
+      { printf '%s' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format plain >> "$jobs_prompt_log" || return $?
+      { printf '%s' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format "$jobs_prompt_mode" || return $?
+      break
     fi
   done
+}
+# fzf 从管道读取候选项，界面能力按实际提示输出终端判断。
+jobs_prompt_fzf() {
+  if [ -t 2 ] && jobs_prompt_color_ready; then
+    "$@" --color='prompt:1:bold,header:1:bold'
+  else
+    "$@" --color=bw
+  fi
 }
 # JOBS_INPUT_CHOICE_STYLE_END
 
@@ -732,7 +675,7 @@ select_podspec_in_script_dir() {
 
   local selected_basename
   selected_basename=$(printf '%s\n' "${podspec_files[@]##"$search_dir"/}" | \
-    fzf --prompt="选择 podspec: " --height=40%) || {
+    jobs_prompt_fzf fzf --prompt="选择 podspec: " --height=40%) || {
     error_echo "未选择任何 podspec，发布流程中断。"
     exit 1
   }
@@ -745,7 +688,7 @@ select_podspec_in_script_dir() {
 ask_podspec_from_user() {
   while :; do
     jobs_prompt_output warm_echo "请手动输入要发布的 .podspec 文件路径（可直接将文件拖入终端后回车）："
-    printf "> "
+    jobs_prompt_output printf "> "
     local input
     IFS= read -r input
 
@@ -902,8 +845,8 @@ maybe_trunk_register() {
 
   warm_echo "当前环境尚未登录 CocoaPods trunk（pod trunk me 失败）。"
   warm_echo "通常只在首次使用该邮箱时需要执行 pod trunk register。"
-  echo "是否现在执行 pod trunk register? [y/N]"
-  printf "> "
+  jobs_prompt_output echo "是否执行 pod trunk register？输入 y 或 Y 确认（不区分大小写），直接回车跳过："
+  jobs_prompt_output printf "> "
   local ans
   IFS= read -r ans
   if [[ ! "$ans" =~ ^[Yy]$ ]]; then
@@ -913,8 +856,8 @@ maybe_trunk_register() {
 
   local email
   while :; do
-    warm_echo "请输入用于 CocoaPods trunk 的注册邮箱："
-    printf "> "
+    jobs_prompt_output warm_echo "请输入用于 CocoaPods trunk 的注册邮箱："
+    jobs_prompt_output printf "> "
     IFS= read -r email
     if [[ -n "$email" ]]; then
       break
@@ -946,7 +889,7 @@ maybe_run_pod_lib_lint() {
   warm_echo "是否先执行 pod lib lint --allow-warnings？"
   jobs_prompt_output echo "👉 直接按 [Enter]：先执行 pod lib lint（推荐，确保本地能通过）"
   jobs_prompt_output echo "👉 输入任意内容后回车：跳过 lint，直接进行 trunk 发布流程（风险自负）"
-  printf "> "
+  jobs_prompt_output printf "> "
   local ans
   IFS= read -r ans
   echo
@@ -984,7 +927,7 @@ push_to_trunk() {
     echo
     jobs_prompt_output warm_echo "按 [Enter] 继续执行后续步骤（本次 push 失败，但脚本不会中断）；"
     jobs_prompt_output warm_echo "或者输入任意字符后回车：立刻结束脚本。"
-    printf "> "
+    jobs_prompt_output printf "> "
     local ans
     IFS= read -r ans
     if [[ -z "$ans" ]]; then

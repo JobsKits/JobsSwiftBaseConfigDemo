@@ -227,7 +227,14 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+        printf '%s\n' \
+            'if [ -t 2 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] && [ -z "${NO_COLOR+x}" ] &&' \
+            '   [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&' \
+            '   ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE "^(SOURCETREE|SOURCE_TREE)" >/dev/null; then' \
+            '  printf "\033[1;31m%s\033[0m" "本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：" >&2' \
+            'else' \
+            '  printf "%s" "本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：" >&2' \
+            'fi'
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -333,6 +340,87 @@ jobs_terminal_style_bootstrap() {
 }
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
+
+# JOBS_INPUT_CHOICE_STYLE_BEGIN
+# 判定当前环境是否允许终端着色。
+jobs_prompt_color_ready() {
+  [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null
+}
+# 去掉原有 SGR，提示整段着色并在换行前复位。
+jobs_prompt_format() {
+  /usr/bin/awk -v mode="$1" '
+    function render(value) {
+      if (mode == "display") return value
+      gsub(esc "\\[[0-9;]*m", "", value)
+      if (mode == "prompt" && value != "") return esc "[1;31m" value esc "[0m"
+      return value
+    }
+    BEGIN { esc = sprintf("%c", 27); marker = sprintf("%c", 1) }
+    {
+      if (NR > 1) printf "%s\n", render(pending)
+      pending = $0
+    }
+    END {
+      if (NR) {
+        sub(marker "$", "", pending)
+        printf "%s", render(pending)
+      }
+    }
+  '
+}
+# 接收纯文本提示，按实际输出流决定直接显示或转到 Xcode Pod 控制终端。
+jobs_prompt_filter() {
+  local jobs_prompt_mode=plain
+  if [ "${1:-0}" = 1 ] && jobs_prompt_color_ready; then
+    if [ -t 1 ]; then
+      jobs_prompt_mode=prompt
+    elif [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p /dev/fd/2 ] && ( : > /dev/tty ) 2>/dev/null; then
+      { /bin/cat; printf '\001'; } | jobs_prompt_format prompt > /dev/tty
+      return $?
+    fi
+  fi
+  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_mode"
+}
+# 渲染与读入配对的提示，支持 zsh print 的显式 stderr 参数。
+jobs_prompt_output() {
+  local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_input_tty=0 jobs_prompt_arg="" jobs_prompt_previous=""
+  if [ -t 0 ]; then jobs_prompt_input_tty=1; fi
+  if [ -n "${ZSH_VERSION:-}" ] && [ "$1" = print ]; then
+    for jobs_prompt_arg in "$@"; do
+      case "$jobs_prompt_arg" in -?*u2*|-u2) jobs_prompt_stderr=1 ;; esac
+      if [ "$jobs_prompt_previous" = -u ] && [ "$jobs_prompt_arg" = 2 ]; then jobs_prompt_stderr=1; fi
+      jobs_prompt_previous="$jobs_prompt_arg"
+      [ "$jobs_prompt_arg" != -- ] || break
+    done
+  fi
+  if [ -n "${ZSH_VERSION:-}" ]; then
+    if [ "$jobs_prompt_stderr" = 1 ]; then
+      "$@" 2>&1 | jobs_prompt_filter "$jobs_prompt_input_tty" >&2
+      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
+    else
+      "$@" | jobs_prompt_filter "$jobs_prompt_input_tty"
+      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
+    fi
+  elif [ -n "${BASH_VERSION:-}" ]; then
+    "$@" | jobs_prompt_filter "$jobs_prompt_input_tty"
+    jobs_prompt_status=$(( ${PIPESTATUS[0]} != 0 ? ${PIPESTATUS[0]} : ${PIPESTATUS[1]} ))
+  else
+    "$@" | jobs_prompt_filter "$jobs_prompt_input_tty"
+    jobs_prompt_status=$?
+  fi
+  return "$jobs_prompt_status"
+}
+# fzf 从管道读取候选项，界面能力按实际提示输出终端判断。
+jobs_prompt_fzf() {
+  if [ -t 2 ] && jobs_prompt_color_ready; then
+    "$@" --color='prompt:1:bold,header:1:bold'
+  else
+    "$@" --color=bw
+  fi
+}
+# JOBS_INPUT_CHOICE_STYLE_END
 
 # 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
 jobs_intro_style() {
@@ -633,7 +721,7 @@ pick_scheme() {
 
   if have_cmd fzf; then
     local chosen
-    chosen="$(printf "%s\n" "$schemes_text" | fzf --prompt="选择 Scheme > " --height=40% --reverse --cycle --query="$auto" --select-1 --exit-0)" || true
+    chosen="$(printf "%s\n" "$schemes_text" | jobs_prompt_fzf fzf --prompt="选择 Scheme > " --height=40% --reverse --cycle --query="$auto" --select-1 --exit-0)" || true
     [[ -n "$chosen" ]] || chosen="$auto"
     echo "$chosen"
     return 0
@@ -790,7 +878,7 @@ confirm_or_exit() {
   echo "  Scheme：$SCHEME"
   echo "  配置：$CONFIG"
   echo "  输出：$OUT_DIR"
-  echo -n "继续 (y/N)："
+  jobs_prompt_output echo -n "继续 (y/N)："
   read -r ans
   [[ "$ans" == "y" || "$ans" == "Y" ]] || { warn_echo "已取消"; exit 0; }
 }

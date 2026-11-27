@@ -35,7 +35,7 @@
 - 每个国家 / 地区显示对应 Unicode 旗帜；台湾固定使用 `🇹🇼`。
 - 支持 delegate 和旧 closure 回传 `countryName`、`code`，也支持 `countrySelectionHandler` 回传包含 `flag`、`regionCode` 的完整选择结果。
 - 选择结果由 Pod 持久化；`selectedCountry` 可供宿主读取，`localizedName` / `displayName` 会按当前语言实时计算国家名。
-- 列表背景、Cell、文字、分割线和索引条使用动态系统色，可随调用页面的白天 / 黑夜主题切换。
+- 默认使用动态系统色。宿主可通过 `appearance` 提供成对的动态主题颜色，覆盖页面、行、分组、文字、分割线和索引条。
 - 依赖 `JobsSwiftBaseDefines`、`JobsSwiftDSL`、`JobsByUIKit`、`Jobsl10n`、`SnapKit`；动态系统色统一从 `JobsCor` 获取。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">选择结果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -1,0 +1,307 @@
+# Swift App骨架功能盘点
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+[toc]
+
+---
+
+## 🔥 <span id="前言">前言</span>
+
+核查日期：2026-11-15，验证状态更新于2026-11-16。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**不统计 Demo 子页面内的业务功能**；菜单目的页只核对是否真正路由进入。实际验证范围见第三节，实体交互尚待验收。
+
+## 一、<span id="matrix">资产矩阵</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 编号 | 入口／资产 | 当前行为 | 默认／边界 | 持久化／状态键 | 状态 | 实际源码证据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| SKEL-01 | 启动风险门禁 | App启动先设备风险判断；阻断时不初始化业务，Scene展示拦截页 | 按设备决策；实体风险效果待验 | `JobsDeviceLaunchGate` | 已核查接线 | [AppDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/AppDelegate.swift>) 第 81 行（`evaluateAtLaunch`） |
+| SKEL-02 | Scene／独立Window | 正常启动、恢复activity、巡检路由分别建根；每Scene持Window并转发Flutter生命周期 | 正常使用设置决定根入口；恢复分支跳过普通开屏 | `UISceneSession.persistentIdentifier / NSUserActivity` | 已核查接线 | [SceneDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/SceneDelegate.swift>) 第 51 行（`willConnectTo`） |
+| SKEL-03 | 根入口／TabBar | 直接Demo列表与TabBar可切；TabBar包含Demo、消息、我的三个导航容器 | 默认直接列表；设置返回后重建根 | `RootList.usesTabBarEntry` | 已实现 | [RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>) 第 142 行（`makeAppRootViewController`） |
+| SKEL-04 | 开屏显示／退出 | 根容器上展示，倒计时5秒并可跳过；点／摇可打开配置链接；结束应移除开屏层 | 默认启用；本地图片／GIF／远程图片／本地视频／远程视频 | `JobsSwiftSplash.isEnabledForNextLaunch / com.jobs.splash.contentTypeForNextLaunch` | 宿主已接线；Presenter终态与离线缓存实体待验 | [SceneDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/SceneDelegate.swift>) 第 112 行（`byCountdownSeconds(5)`） |
+| SKEL-05 | 导航返回与目录连续性 | Root进入独立子页；返回可回顶部刷新或保持列表 | 默认回顶部并刷新 | `RootList.returnToTopAndRefresh` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`performDemoListAppearanceUpdate`） |
+| SKEL-06 | 右上唯一菜单 | 32×32 ellipsis.circle／fill；圆角8的独立阴影卡片，宽度最小112按翻译测量、48行高、上下8内边距，无行分隔线；三项原动作保留 | 默认收起；真实button转换到内容view坐标锚定，safeArea内右对齐钳制；布局／语言／主题更新重定位，外点及离开首页收起 | `内存` | 最终隔离arm64构建及11.374秒实体菜单短链通过；3项菜单在触发按钮下方且不越屏，圆角／表面层次／阴影已实看；其它语言／主题菜单待验 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`functionMenuSurface / layoutFunctionMenuIfVisible`） |
+| SKEL-07 | 搜索独占与取消恢复 | 菜单进入；隐藏导航／3浮控／Bug，禁侧缘手势；取消恢复滚动位置／展开组／显示状态；键盘收起不退出 | 首页无常驻搜索；空查询是历史落地页 | `com.BSports.JobsSwiftDemoSearchHistoryUserDefaultsKey` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`setSearchEnabled`） |
+| SKEL-08 | 搜索匹配、关键词高亮与空态 | 匹配标题／组名／VC 类型，非空结果组展开。组名、行标题及实际显示的副标题按匹配区间逐处高亮，白天黄底白字，黑夜灰底白字。结果随查询和有效主题重绘，搜索空态与首页隔离 | 默认空查询，无高亮；清空、取消和复用后按当前查询渲染，组计数沿用原颜色 | `历史 key 见 07；查询和高亮仅在内存` | 源码已实现；当前验证见[搜索关键词高亮](#search-highlight) | [搜索过滤](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)、[组与行渲染](<../JobsSwiftBaseConfigDemo/业务逻辑/Commons/View/RootFoldTableCell.swift>) |
+| SKEL-09 | 侧栏入口与路由 | 左上及左缘打开JobsMeCenterVC；用户信息／崩溃日志／最近使用／设置／关于 | 用户信息／崩溃日志／最近使用进入页面，设置／关于仍为Toast | `侧栏选择无新存储` | 最近使用已接入；两项原占位保留 | [JobsMeCenterVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/个人中心占位/JobsMeCenterVC.swift>)（`didSelectRowAt`） |
+| SKEL-10 | 侧栏跟随／固定 | 配置following会连带主导航内容右移，fixed保持内容；设置切模式 | 默认following，根入口presentedRatio 0.5；首页无全宽比例选择器 | `RootList.sideDrawerContentMode` | 两模式接入；全宽选择缺失 | [RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>) 第 194 行（`presentedRatio: 0.5`） |
+| SKEL-11 | 组展开／收缩 | 每组点按展开收起，菜单批量切；默认只展开第一组；搜索展开匹配组 | 展开集合内存，非跨启动记忆 | `expandedGroups（内存）` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`setAllDemoGroupsExpanded`） |
+| SKEL-12 | 组拖放与记忆 | 组拖放后改顺序，同步展开集合；其他组固定最后；终点持久化恢复 | 有记忆，无“不记忆／重启还原”显式设置 | `com.BSports.JobsSwiftDemoListSectionOrderUserDefaultsKey` | 持久排序实现；记忆开关缺失 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`saveDemoSectionOrder`） |
+| SKEL-13 | 功能项置顶／取消 | 顶部独立section，移出原组；取消回原组并展开；pin后滚到顶部 | 默认无置顶；稳定类名key | `com.BSports.JobsSwiftPinnedDemoUserDefaultsKey` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`pinDemoItem`） |
+| SKEL-14 | 时间浮控 | `#1565C0`深蓝白字（白字对比约5.746）、圆角10；本地化标题＋等宽 `HH:mm:ss`，基准18pt粗体随系统字号；按实际字体测量，两侧各16／上下各10；可用安全区限制宽度，窄屏／大字换行增高，不缩字；全屏可拖、nearestEdge；短按push世界时钟、长按0.45秒后拖动吸边；设置显隐保留 | 默认显示；设置可恢复；秒值更新不改变宽度或拖后坐标；语言／字号／安全区变化重新测量并保留原吸附边、钳制到可用区域 | `com.jobs.demoList.showsSuspendTimeButton；坐标内存` | 源码已实现；语法通过；11项真实iOS字体／首布局／时区／12h回归与最终隔离arm64整包通过；首次UI导航遮挡失败后已修，中下部／导航区长按拖动及短tap push已实测通过；世界详情现代入口已修，46.677秒完整物理链通过；最后深蓝纯色版小构建与11.374秒初始钟／菜单截图短链通过；真实RGB #1565C0＋白字，对比5.746；实际多语／大字画面待验 | [RootListVC](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>) 的 `suspendBtn`／`layoutSuspendTimeButton`；[测量与边界](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootFloatingClockLayout.swift>) |
+| SKEL-15 | 时间计时与显隐 | 首页24h每秒刷新；隐藏／离开首页暂停Timer，恢复显示resume；原长按隐藏弹窗已撤掉，显隐仅由既有设置管理 | 不影响其它悬浮按钮 | `com.jobs.demoList.showsSuspendTimeButton` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`refreshSuspendTimeButtonVisibility`） |
+| SKEL-16 | 左下“按” | 紫50×50；短按声音＋切列表首尾；长按0.8秒触发1.2秒环进度及1.18缩放；结束／取消停止、吞冒出的短按 | 默认显示，可拖／吸边；按钮文字字体10 | `suspendFuseLongPressConsumed（内存）` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`private lazy var suspendFuseBtn`） |
+| SKEL-17 | 右下旋转计时 | 橙50×50、22粗体秒数；每秒加1，点按同时启停旋转与计时＋触觉，长按Toast | 默认显示并运行；不跨启动保存秒数 | `RootListVC.suspendSpinBtn.timer（TimerID）` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`private lazy var suspendSpinBtn`） |
+| SKEL-18 | Bug调试入口 | 独立overlay；56×56 Bug背景图，可拖；长按0.8秒隐藏，摇动恢复；再次点返回之前页面；搜索临时抑制 | Debug初始隐藏，摇动后显示；隐藏保留位置 | `显示与位置内存；选中环境见19` | 已核查组件；实体摇动待验 | [JobsDebugPanel.swift](<../JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift>) 第 327 行（`floatingEntryHidden`） |
+| SKEL-19 | 调试环境与网络 | 注册local／httpbin／postman；选择回写JobsNetworking调试baseURL；查看当前环境等动作 | Debug默认首个有效local，优先恢复已存URL；Release不启动 | `JobsDebugPanel.Debug.SelectedEnvironmentURL` | 已实现；服务连通未验 | [AppDelegate+JobsDebugPanel.swift](<../JobsSwiftBaseConfigDemo/启动入口/AppDelegate+JobsDebugPanel.swift>) 第 19 行（`byEnvironments`） |
+| SKEL-20 | 首页右上角菜单 → 设置 | 设置页导航栏保留标题和返回，右侧留空；正文提供开屏、返回行为、时间显隐、主题、侧栏模式、启动入口、销毁提示；开屏内容／语言／文字策略分区展开 | 按各Preferences；入口切换返回后生效；开屏下次启动生效 | `RootList.*；其它key见对应行` | 2026-11-24 UIKit 公共导航与 App Swift 类型检查及 iPhoneOS 27.2 arm64 增量链接通过，实触待验 | [RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>)（`GeneralSettingItem`）、[UIViewController+GKNavigationBarSwift.swift](<../JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift>)（`jobsIsStandaloneDemoPage`） |
+| SKEL-21 | 主题／语言 | 设置主题行显示当前模式，点按一次直接应用、保存并刷新为下一项。跟随系统 → 白天 → 黑夜 → 跟随系统；不展示弹层。演示页快捷菜单仍提供三项。语言简繁藏英日法西德俄韩Tagalog | 新安装默认跟随系统；旧自定义主题原样恢复，设置行第一次点按进入白天；Scene连接、trait变化和回前台更新system有效色；不强制Window外观；长菜单可视区压缩到safeArea内并滚动完整内容 | `LanguageManager／JobsTheme.selectionKind＋JobsTheme.currentMode；旧JobsTheme.currentStyle迁移保留` | 2026-11-24 类型检查与 iOS 27.2 模拟器隔离循环、主题通知及跨进程恢复通过，完整页面实触待验；既有三态持久化6项隔离XCTest及11词库检查于2026-11-17通过 | [RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>)（`handleGeneralItem`）、[JobsTheme.swift](<../JobsByPods/JobsSwiftBaseDefines@Pods/JobsTheme.swift>)、[SceneDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/SceneDelegate.swift>) |
+| SKEL-22 | 文字表现策略 | 一般／省略号／缩小字体／连续跑马灯／往返，设置回写并刷新 | 未配置默认continuous | `com.jobs.demoList.cellTextDisplayStrategy` | 已实现 | [RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>) 第 128 行（`cellTextDisplayStrategyKey`） |
+| SKEL-23 | 刷新／空态／手势 | Window挂载后安装上下刷新；空列表提供空态；侧缘仅首页可开；搜索抑制其手势 | 本地目录，无服务端分页承诺；空结果由Searcher处理 | `刷新内存` | 已核查接线；取消竞态／无障碍待验 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`installTableRefreshControlsIfNeeded`） |
+| SKEL-24 | 前后台／离屏计时 | Root销毁stop并移除Timer；Scene记录前后台；首页viewWillDisappear只显式pause进度图标Timer | 时间／旋转Timer后台及离屏策略需结合公共Timer实测 | `TimerID，无新偏好` | 部分核查，不能宣称已全停 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`override func viewWillDisappear`） |
+| SKEL-25 | 全局通知／日志／Flutter | App启用崩溃监控、主题资源、本地通知、语言、日志、Debug工具；Flutter条件导入创建引擎与桥 | 风险门禁放行后初始化；权限和服务单独验收 | `进程资源／本地通知与崩溃状态` | 宿主接线已核，实体未验 | [AppDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/AppDelegate.swift>) 第 250 行（`func SA()`） |
+| SKEL-26 | 最近使用 | 侧栏真实独立列表；普通组／置顶／搜索与最近列表打开真实Demo时记录；去重前插最多30个稳定类标识，按当前注册表过滤已移除项，重启恢复 | 默认空；重载动作与JobsEmptyAuto完整空态，返回列表保留视图与当前位置；全局主题／十语和原tl响应，目的页标题按当前语言解析 | `com.BSports.JobsSwiftRecentDemoUserDefaultsKey` | 存储隔离7项、11套文案解析与隔离副本arm64完整构建通过；实触待验 | [RootRecentDemoStore.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootRecentDemoStore.swift>)、[RootRecentDemosVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootRecentDemosVC.swift>) |
+| SKEL-27 | `项目相关报告.md/` 的 [**Xcode**](https://developer.apple.com/xcode/) 物理目录入口 | 根导航使用蓝色 `PBXFileSystemSynchronizedRootGroup`，按磁盘自动发现文件与子目录，增删报告不需逐个维护引用 | 仅导航，不属于任何 target，不进入 Sources／Resources／Copy Files | `磁盘文件；无App偏好或运行时生命周期` | 同步组与无target归属已只读核对；实际Xcode已实看蓝色目录展开并显示5份物理报告；文件增删跟随未实测，不扩写为其它三工程界面已验 | [project.pbxproj](<../JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj>) 的 `项目相关报告` 同步组与根导航 |
+
+## 二、<span id="gaps">已知缺口与比对口径</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- 侧栏原“收藏”Toast占位已替换为真实“最近使用”；“设置／关于”仍为Toast。右上菜单设置确实进入RootListSettingsVC，两种入口不能混为一谈。
+- 组排序记忆已实现，但未找到“不记忆”开关。根Drawer默认半宽，可配置比例不等于首页已提供全宽选择。
+- 首页时间浮控必须全屏拖动，沿用最近边吸附；不得改成限制在头部的拖动范围。
+- 2026-11-17三态主题源码与6项隔离回归通过。2026-11-24 设置页进入后右上角留空，主题行直接循环；实屏计划覆盖无弹层、三次点按回到原模式、重启恢复、系统外观热切换和返回后的首页菜单。所有十语与后台Timer行为仍需各自验证。
+- 本批实际模块检查：当前15份`JobsSwiftBaseDefines`生产源已用iPhoneOS27.2 SDK重发模块，当前163份`JobsByUIKit`生产源（含三选菜单与滚动边界）消费该新模块后成功重发；当前完整Settings／Scene源再配实际宿主缓存模块、头映射与工程MainActor设置通过类型检查，没有接口桩。这里没有App链接、签名或整包运行，完整验收仍以新提交CI工件和实屏为准。隔离主题6项XCTest在专用iOS27.2模拟器执行，包含旧style迁移、system/style:system/system:dark字面主题冷恢复与JSON往返、首个三态版本迁移、system冷热持久化、手动模式、通知与弱绑定生命周期，以及旧setStyle在回调重入时的返回合同。证据保存在OCR仓`work/Validation/SwiftUIKitThemeMode`；首轮自动释放池夹具失败记录保留，第二轮5项全过，第三轮兼容边界与最终第四轮6项均全过（最终`ThemeMode-4.xcresult`、`compatibility-module-summary-2.log`）。
+- 与OC同一SKEL编号表达同类骨架资产；开屏倒计时、TabBar个数、时间按钮尺寸及侧栏占位情况属于实际实现差异，不能据此推导两套OC需求。
+
+## 三、<span id="verification">验证边界与复测清单</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+2026-11-24 设置页交互回归。使用当前工程的真实 iPhoneOS 27.2 构建参数和缓存依赖，完整 App Swift 源码及 `JobsByUIKit` 分别通过类型检查。独立重编本次修改的设置和导航源文件，以其他缓存对象增量重链接 arm64 Debug dylib 与 App 启动二进制，链接映射确认两份更新后的对象均已进入 Debug dylib。原构建记录中的 Metal 工具链搜索路径已失效，链接仍通过。iPhone 17 Pro／iOS 27.2 模拟器中，用生产主题中心及从设置事件提取的循环分支验证三态顺序、当前配色、变更通知、旧同名自定义主题及新进程恢复。整包资源组装、签名、安装及设置页右上角和表格点按的实屏确认待验。
+
+2026-11-21 路径迁移回归。Xcode 解析的 Debug／Release 模拟器与真机构建设置均指向迁移后的 Entitlements。隔离副本的 Debug arm64 模拟器完整构建通过，产物包含四个备用图标、Core Data 模型、Storyboard 与字体。链接命令已核对迁移后的旧系统库成员关系。真机签名与运行待验。
+
+当前已完成源码核查、四个改动Swift文件语法解析、最近使用独立存储7项断言，以及11套主工程本地化文件的`plutil -lint`。主App完整构建和模拟器实触状态如下，未全跑设备巡检。
+
+- 原workspace的arm64构建被既有嵌入模块`my_flutter`阻断：依赖元数据由Flutter 3.41.6生成，但其`stable`路径已指向Flutter 3.50.0／Dart 3.14.0。原目录离线`pub get --enforce-lockfile`拒绝7项SDK传递依赖差异，原`pubspec.yaml`、`pubspec.lock`及4个生成元数据／环境文件的前后SHA-256均一致。
+- 隔离验证副本的arm64完整构建已`BUILD SUCCEEDED`（exit0），正常执行Flutter、ObjectBox Sourcery、主App Swift编译与链接、Markdown打包、图标及嵌入阶段。工程／workspace复制到验证目录，Pods仍引用原工程；为支持Sourcery遍历，App原生源码采用495文件真实快照，复制时逐文件hash一致。最近使用约束闭包的两处显式`self`修正已进入成功产物；本轮4个责任源码在副本与原目录的hash一致。并发用户工作产生的Core Data两文件差异保持原状，本次构建不作为其当前专项版本验收。
+- 原嵌入模块未改；仅验证副本离线解析SDK传递依赖，差异为clock `1.1.2→1.1.3`、新增listen `1.0.1`、matcher `0.12.19→0.12.20`、meta `1.17.0→1.19.0`、stack_trace `1.12.1→1.12.2`、test_api `0.7.10→0.7.14`、vector_math `2.2.0→2.4.4`。构建使用`ARCHS=arm64 ONLY_ACTIVE_ARCH=YES INDEX_ENABLE_DATA_STORE=NO COMPILER_INDEX_STORE_ENABLE=NO`，AppIconRibbon输出指向副本。原6个元数据文件的最终hash仍与快照一致，未改原Pods或手改生成环境。系统盘曾耗尽、验证目录symlink曾导致Sourcery无输入，均已在隔离验证中解除；原workspace的SDK依赖元数据问题仍需其维护流程处理。
+- 当前构建命令、依赖差异、hash与日志位置保存在本次验证产物的`swift-uikit-validation-evidence.txt`，4个责任源码hash见`swift-uikit-source-snapshot-hashes.txt`。成功产物已在iPhone 18 Pro／iOS 27.2模拟器安装并正常进入主首页，截图可见左右导航按钮；自动化AX树未暴露其自定义按钮，尝试菜单时再次返回`noWindowsAvailable`，未取得菜单展开画面。菜单层次／点击／边界／最近入口、列表返回与重启恢复仍待实触，不能由首页启动、构建或存储单测替代。
+- 文档普通Git差异检查当前受本机Node动态库缺失影响，目录过滤器无法执行；原生源码差异检查与本轮所改文档段落的原文空白检查单独执行，未因此修改Node、Homebrew或过滤器配置。
+- 菜单表面明色`#E8EFEB`、暗色`#232C28`；外壳黑色柔影透明度0.18／0.42、偏移`(0, 4)`、半径8，0.5pt白色边线透明度0.6／0.1。文字沿用全局主文字角色；长翻译按16pt字体实际测量拓宽，按钮下4pt，safeArea内另留8pt边距。以上为源码参数，主题／横竖屏／长翻译及触点表现尚待模拟器实测。
+
+文档迁移的巡检边界：Swift原有 `Coverage/routes.json`／`Flows.json` 仍冻结旧 `未尽事宜.md` 文档路径与ID；这些是生成输入，本次未手改或重生成，后续应通过相同Markdown打包规则更新文档路由，再执行计划验证。根Xcode工程中的文件引用已指向 `项目相关报告.md/未尽事宜.md`，报告与普通Markdown入链也已修正。后续逐项验证开屏移除和返回、搜索取消恢复、侧栏跟随与固定及手势取消、组拖动重启恢复、置顶归属、浮控长按／拖动／隐藏恢复、Bug摇动、多Scene、后台计时、空态和大字体。所有涉及系统权限、媒体下载、通知与外部服务的结果单列，不能由代码接线替代。
+
+- 2026-11-15 菜单视觉与锚定需求：用户确认以 [**Flutter**](https://flutter.dev/) 首页菜单为参考，将三原生首页菜单整理为紧凑圆角卡片、柔和投影与可辨识的表面层次；保留唯一圆圈省略号触发、搜索／批量展开收缩／设置三项动作及外点关闭。菜单必须将真实按钮坐标转换到承载浮层后定位，核对右侧对齐、按钮下方间距、安全区与屏幕边界；明暗主题、长翻译及布局变化下避免偏位或裁切。本项为用户已确认合同；当前源码参数与实际验证边界已在上文回填，主App构建和模拟器表现继续据实更新。
+
+## 四、<span id="coredata-assets">Core Data 专项接入资产</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+2026-11-16 用户明确要求现有模型“接入、使用”，本节仅为本轮新增的 [**Core Data**](https://developer.apple.com/documentation/coredata) 专项资产，不将其它 Demo 子页纳入原骨架盘点范围。原空模型已补为实际 `User` 实体并接入页面；下表记录当前源码，不以源码存在替代运行验收。
+
+| 编号 | 入口／资产 | 当前行为与默认值 | 持久化／生命周期／差异 | 代码位置 | 验证状态 |
+| --- | --- | --- | --- | --- | --- |
+| CD-01 | 首页、搜索与最近使用 | 「首页 → 数据库 → 原生数据库 → Core Data本地数据库示例」直达 `JobsCoreDataDemoVC`；沿用首页共同注册表 | 搜索／最近使用复用同一控制器；稳定路由 `JobsCoreDataDemoVC` | [首页注册](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)、[页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataDemoVC.swift>) | 最终同源隔离App安装／启动／重启成功；原workspace仍因既有Flutter冲突失败；普通入口点击未验 |
+| CD-02 | `.xcdatamodeld` 模型 | `User(name: String, age: Int32)`；手动 `NSManagedObject`，不新增生成源码 | 原无实体模型已由此替代；姓名与年龄在写前验证 | [模型](<../JobsSwiftBaseConfigDemo/其他/Resources/CoreData/JobsSwiftBaseConfigDemo.xcdatamodeld/JobsSwiftBaseConfigDemo.xcdatamodel/contents>) | momd在最终隔离包，实际App自行创建Users.sqlite，模型已加载；原workspace未通过 |
+| CD-03 | 实际数据库 | 默认空库、不自动插入示例；用户新增表单姓名为空、年龄默认18 | 沙盒 `Application Support/JobsSwiftBaseConfigDemo/Users.sqlite`，非缓存目录；按姓名、年龄升序查询 | [存储适配层](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataUserStore.swift>) 的 `init / fetchUsers` | 同源SQLite／跨进程／跨容器测试通过；实际App建库、同源程序seed、重启成功，Probe数量1；业务页显示读回未验 |
+| CD-04 | 增删改查与失败处理 | 添加、点行编辑、左滑删除；清空须确认。姓名去两端空白后不能为空，年龄须为0～150整数 | 每次修改事务立即 `save`，失败 `rollback`；页面呈现错误，不清库掩盖加载错误 | [页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataDemoVC.swift>) 的 `showEditor / performMutation`、[存储层](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataUserStore.swift>) 的 `validatedInput / mutate` | 实际Store的CRUD／输入拒绝／持久化回归通过；iOS按钮CRUD、清空取消／确认未验，不由存储测试替代 |
+| CD-05 | 加载与生命周期 | 进入页面创建存储，出现时读回，重载可重试初次加载失败 | `performAndWait`约束上下文队列；离页前操作已保存，不给 App 启动和退后台新增数据库副作用 | 同上 `reloadUsers / viewDidAppear / fetchUsers / mutate` | 最终Store刷新补测及隔离构建通过，VC按钮仅注册一次；实际App重启及Probe数量1已验，前后台／离页UI未验 |
+| CD-06 | 空态、语言与主题 | `JobsEmptyAuto`完整空态含数据库图标、说明和重载；失败态含错误及重试；沿用全局语言、主题通知 | 不增加页内语言／外观开关；本页专门演示本地数据库，不请求业务API，不用假数据或网络图片 | [页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataDemoVC.swift>) 的 `makeEmptyButton / refreshAppearance` | App已启动；swift-readback.png仅见系统通知弹窗、未展示完整业务页，不计页面读回通过；完整按钮／十语三主题未验 |
+| CD-07 | 本地图标与主词库 | `CoreDataDatabaseIcon`矢量模板图标；11份现有语言资源各增24键，共同32键完整 | 仅追加缺失键；旧字节前缀与全部旧字典值保留；`%@`占位符一致 | [图标](<../JobsSwiftBaseConfigDemo/其他/Resources/xcassets/Assets.xcassets/CoreDataDatabaseIcon.imageset/Contents.json>)、主工程各语言 `Localizable.strings` | 最终App11份完整词典与当前源解析字典逐项一致，momd在包；隔离native490/490文件与真源SHA256一致（忽略.DS_Store）；图标UI待验 |
+
+数据库图标于2026-11-16复用上一轮已取得的 [**iconfont**「迈鼎icon」集合](https://www.iconfont.cn/collections/detail?cid=51731)中 `charts_数据库_data`（ID `43964161`，作者 `G_G曉楠`）；取得时为原创、免费素材，使用依据见[平台法律声明第三节第4条](https://terms.alicdn.com/legal-agreement/terms/product/20220705100131999/20220705100131999.html)，不推断为开源许可证。从同一原始SVG重新导出44×44pt矢量PDF，仅调整逻辑页尺寸以适配UIKit按钮，不改变图形路径；原图与最终版同尺寸渲染已实看无差异、无裁切。保留矢量与模板渲染，随本工程既有Assets目录打包。
+
+2026-11-16本轮验证：原workspace到主target后因既有内嵌Flutter依赖metadata与SDK冲突，在`kernel_snapshot_program`失败，原日志`coredata-native/swift-workspace-build.log`保留。复用此前已离线准备的Flutter隔离入口，将最新native源码／模型／资源作为同源物理快照参与整包构建，最终`swift-isolated-final-build.log`对应进程exit0；原项目Flutter锁文件与generated未修改，原workspace仍未构建通过。最后再次更新隔离副本的两份生产Swift文件：Store SHA-256为`ba091b8094368c697bd472e67041e745fd94d941ea32a97becf513c44c38fe14`（仅新增四条`///`分支注释，与已验3342版本去除注释后的代码逐字一致），VC为`7154ca8bdbc9e72d727acaa6bbddd3aa26a939a839717ef2667a31ba57cb414f`；分别包含跨容器查询刷新及按钮事件仅注册一次的修正。
+
+同源Store的真实SQLite CRUD、输入拒绝、持久化／跨进程读回测试通过；再次使用另一容器修改同库字段后，原实例重新fetch能读到新值的补测也通过。最终同源隔离App已安装、启动并自行创建Application Support/JobsSwiftBaseConfigDemo/Users.sqlite；先停止App，再用最终生产Store与包内momd向该独立库写入Jobs Swift CoreData runtime／42，swift-runtime-probe.log写入后查询为数量1，随后重启成功。种子来自同源程序，未实际点击App新增按钮；swift-readback.png仅展示系统通知弹窗、未展示完整业务页，页面读回显示仍未验，不作为通过图。最终隔离native与真实主工程490/490文件SHA256一致（忽略.DS_Store），App内11份完整词典与当前源解析字典逐项一致，momd在包。实际菜单／按钮CRUD、清空取消／确认及十语三主题遍历仍未验，界面操作受Mac锁定影响。
+
+## 五、<span id="reports">报告目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+本目录归集根层报告与待办文档；根README仍为仓库入口，SwiftDoc与源码旁README保持原位，原报告正文仅迁移并修正相对链接。
+
+## 六、<span id="world-clock-assets">世界时钟追加需求（2026-11-16）</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+| 编号 | 入口／行为 | 默认／生命周期与边界 | 状态 |
+| --- | --- | --- | --- |
+| SKEL-CLOCK-01 | 首页标题为“功能实验室”，保留项目来源副标题；短按时间浮控 push 世界时钟；长按后拖动并吸边 | 仍通过设置显隐；不计入Demo条目或最近使用；撤掉原长按隐藏弹窗 | 首页标题／来源副标题已实看；首布局／层级修正版最终隔离构建通过；全首页中下部／导航区拖动及短tap实际通过；标题、Back保浮钟位置、12↔24离屏回看和冷启恢复均已实测通过 |
+| SKEL-CLOCK-02 | 当前本地时区独立圆角强调卡片置顶、大号时间；世界按当前有效UTC偏移每组1个知名代表，巴黎／纽约优先，保留与本地相同偏移的世界代表 | 系统IANA数据库包含30／45分钟偏移；Foundation knownIDs未列但可解析的 `Etc/GMT+12` 补贝克岛无人常住区，世界范围UTC−12…+14；城市按当前语言，行含IANA、UTC偏移、当地日期星期和HH:mm:ss；DST由系统计算 | 源码已实现；冬夏有效偏移／巴黎纽约／半及45分钟／本地独立4项回归通过；隔离arm64构建通过；实体world首测发现legacy副标题API导致IANA／日期／秒值未显示，已改现代secondaryText入口，单行修复后构建与46.677秒完整物理链通过，城市／IANA／日期星期／秒值已实看 |
+| SKEL-CLOCK-03 | 页面可见且App active时每秒以同一绝对Date重算全部时区偏移、代表分组与时间；退出／后台停止，时区／日期事件也刷新；外地DST变化不依赖本地时区通知 | 复用JobsSwiftTimerMgr；无服务端数据和持久历史；全局十语与白天／黑夜／系统主题 | 源码已实现；生命周期实看待验 |
+| SKEL-CLOCK-04 | 原生UISwitch左标题随当前值显示“24小时制／12小时制”，默认关为24h；开为12h并明确大写AM／PM，立即更新全部本地／世界行，保持滚动位置 | 独立键 `com.jobs.worldClock.uses12HourFormat`，退出重进／重启恢复；只影响世界页，首页仍24h | 源码已实现；十语午夜12AM／中午12PM及同formatter往返切换2项回归通过；开关到1已实触；world详情渲染修后12↔24／离屏回看／Back保位／冷启均已实测通过 |
+
+本次世界页源码为 [RootWorldClockVC](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootWorldClockVC.swift>)、[有效偏移目录](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/WorldClockCatalog.swift>) 和 [12h格式／偏好](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/WorldClockDisplayFormat.swift>)。前版10项真实iOS字体／Foundation XCTest通过；首次UI回归发现浮钟初始中心被导航栏挡住，长按位移断言为0。已修为仅首次真实布局在导航下定位、浮钟位于导航之上，仍允许整个可见首页自由拖动；未改成内容区限制。新增第11项首布局／全屏边界回归已通过，修正版普通App最终构建通过，最终46.677秒完整物理链与11.374秒深蓝／菜单短链通过，原失败记录保留，末轮物理UI已通过；模型／语法结果与实际交互证据分别记录。Foundation已知ID列表实证不列 `Etc/GMT+12`，但可解析这一固定IANA时区；与优先canonical候选合并后，冬夏探针均为38组，系统版本变化可改变分组，未硬编码夏令时。城市用系统ICU exemplar-city按语言本地化；藏文城市名可能由系统回退英文，界面词条仍有完整藏文。新页次文字／日期／时区详情与自适应组头使用72%主文字；按标准light白底与dark卡片背景合成对比约9.23／9.30，dark页底组头约10.54，实际三主题画面仍待验，首页来源副标题不改。原嵌入Flutter模块6份pubspec／锁／生成metadata哈希未改，最终App只在既有artifact副本构建；原workspace旧SDK／锁不匹配边界继续保留。
+
+2026-11-16环境中断说明：首共享设备 `3C312E15-FE8E-46E0-96DD-7EB3C9E4B10E` 及其它设备一度从device set消失，用户明确确认“模拟器我已经清理了，你需要重新建立”；该段记为用户清理环境中断，不算App或工具故障。按新授权仅重建唯一共享 `JobsWorldClockFinal2`（`609B5874-7F24-443E-9247-89E346EBA284`、iPhone18Pro／iOS27.2），各工程串行使用。本工程在Final2的首物理链已通过中下部／导航区长按移动、导航区短tap进入、正确世界标题与原生开关到1；随后真实截图确认legacy副标题入口未展示IANA／日期／秒值，已改当前现代 `bySecondaryText` 单行调用并重建，完整格式／返回／冷启在修正版46.677秒物理链中0失败通过。原失败及环境中断记录均保留。
+
+最终限定验收：11项真实iOS XCTest零失败；完整世界时钟实体链1项、46.677秒零失败（中下部及导航区长按／不误push、导航区短tap、世界标题、12↔24全部行与离屏回看、Back保浮钟落点、再次进入与冷启偏好）；最后首页纯色／右上菜单实体链1项、11.374秒零失败。合计13项非零通过，两个UI结果独立保留；最终纯色版相对完整链仅首页背景色一处变化，有源码反向hash证明，未重跑无关gesture。首页初始钟、深蓝裁图、菜单展开及world完整IANA／日期星期／AMPM截图已导出；初始钟像素确认(21,101,192)和(255,255,255)，对比5.746，world次字／组头主笔画(71,71,71)对白底约9.29。UI限定iPhone18Pro／iOS27.2、当前简中浅色；大字和十语格式由真实字体／formatter小测覆盖，不扩写为十语三主题画面或真机穷举。后台停表为源码门禁与复用计时器边界，本批未做独立后台观测。console导出接口返回No console log available，不据此宣称运行时约束日志全无。共享Final2按用户要求保留，未关停／删除。
+
+
+## 当前时区卡片与制式标题合同（2026-11-16）
+
+用户明确要求原生世界页向Flutter学习：开关下方独立圆角当前时区卡片，以适配白天／黑夜的柔和强调底色、清晰主副文字和大号当前时间形成层级；卡内保留城市／IANA／UTC偏移、日期及星期，支持大字换行。全球列表仍在卡片之后。开关左侧标题反映已持久化的实际制式：ON为12小时制，OFF为24小时制，即时切换且十语完整。仅表现层增量，不改变偏好键、AM／PM、时区模型、生命周期、Demo注册或最近记录。
+
+盘点：三个UIKit工程原为普通首分组行；SwiftUI虽为insetGrouped首分组，但没有独立强调底色与大号当前时间。实施前状态为待补齐；现四端生产源码已改，Swift语法通过，35份原生词典与SwiftUI十语言制式词条有效；实际UIKit字体／生产formatter小测1项0失败（160组合）通过。卡片主／副字浅色与深色四对对比均≥4.5。字体测量不代替实际AutoLayout接线；本工程当前合并普通arm64模拟器构建通过，23.557秒真实当前时区卡片用例1项0失败：独立卡片完整IANA／UTC／星期、大号时间、24／12小时标题即时变换与AM／PM、秒值推进不改卡片frame，已捕获两态并实看12h图；测试结束恢复原格式。当前实际画面限iPhone18Pro／iOS27.2简中浅色，其它语言／深色／极端字号仍待验。
+
+
+## <span id="home-return-sidebar-20261116">首页返回、侧栏与开屏浮控增量</span>
+
+2026-11-16用户新需求，先登记后实现：设置增加真实开关“返回首页时收缩分组”，默认开；只从具体Demo返回主首页时自动收缩，关闭后保留离开时展开与滚动位置，手动单组／批量收缩仍可用。选择持久保存，不能被既有“返回回顶部并刷新”间接覆盖；设置、搜索、最近列表和世界时钟返回不冒充具体Demo返回。首页分组展开与浮钟坐标仍属视图内存，不泛称所有状态均跨启动保存。
+
+用户报告左上侧栏点击无反应，并补充Swift疑似异常、OC正常：优先核查Swift实际按钮事件、宿主查找与呈现链路，OC只回归既有路径；没有既有侧栏的工程不额外创造侧栏入口。用户还报告浮钟盖住开屏：实际开屏呈现期间隐藏且不接收触摸，真正结束且首页可交互后恢复；重播／根切换／多Scene以当前owner的生命周期为准，不使用固定延迟。
+
+收口复核补充：三UIKit时间Timer原先使用全局固定注册ID，两个首页实例会共用同一个Timer，按ID暂停可能影响另一Scene。现仅时间Timer改为每首页实例唯一ID：两OC懒注册`ViewController_1.suspendTimeBtn.<实例地址>`，Swift为`RootListVC.suspendBtn.<UUID>`；恢复／暂停／销毁使用自己的ID，旋转Timer与手势不扩围。原单Scene首页／开屏真实用例证据保留。另以生产源码逐字提取的两个ID及实际JobsTimerMgr／JobsSwiftTimerMgr后端验证暂停、恢复与移除隔离，独立XCTest两项／零失败；OC新旧Manager源码哈希相同。收口ID增量先受并行RustOCR集成阻断，旧失败日志保留；OCRowner修复guarded调用方及旧target membership后，两OC final6普通arm64增量均构建通过，独立冻结App及逐文件哈希，在A3以冻结包完成最终开屏短验：新10.225秒／旧7.214秒，两项／零失败；两端倒计时画面均无浮钟，skip后恢复可命中，四张截图已实看。该包未集成OCR Apple SDK，不代表OCR识别已验。Swift隔离副本已同步guarded OCR类与适配，唯一ID普通增量构建通过，在新共享设备A3（JobsDemoSharedFinal3）真实开屏短验1项／零失败（13.072秒），倒计时画面无浮钟、skip后恢复可命中且截图实看通过。各阶段包和证据明确对应，实际多Scene窗口组合仍待验。
+
+起始缺口：新返回收缩开关尚未提供；UIKit原有返回刷新可能重建展开集合；SwiftUI当前只有一个未提供收缩交互的“系统 UI Demo”分组、没有侧栏，也没有独立开屏。新增开关须在SwiftUI补齐该既有组的手动展开／收缩语义；不新增侧栏或开屏。三个UIKit工程的侧栏按钮及开屏期间浮控命中需要本轮复测。当前源码已接入新开关及具体Demo返回门禁：OC新旧键com.BSports.JobsOCDemoListCollapseOnDemoReturn、Swift键RootList.collapseOnDemoReturn、SwiftUI键JobsSwiftUIBaseConfigDemo.collapseOnDemoReturn，均NSUserDefaults／UserDefaults，缺值默认开。三个UIKit的开屏以当前宿主树呈现前抑制、真实finish移除后的下一主队列恢复，首页不可交互时仍隐藏并暂停；不缩小原全屏拖动范围。Swift左菜单改factory显式注入真实drawer owner，避免可选祖先查找静默无动作。HOME-04：两OC/SUI首页按Swift卡片圆角14／H10V8留白、组17/13与内行17/12、基准行56及多行标题测高对齐，保留目录稳定ID和交互。当前源码、构建与限定真实UI验证均已完成，范围见下表；完整矩阵继续单列待验。
+
+
+| 资产 | 当前行为／存储 | 本轮验证与边界 |
+| --- | --- | --- |
+| HOME-01 返回收缩开关 | 设置的原生UISwitch／Toggle；缺值默认开，只在本首页实际推入具体Demo后返回时处理；关闭优先保留离开前展开和滚动，普通设置／世界页及最近列表返回不当作Demo。新键UserDefaults落盘；展开集合与浮钟位置仍内存 | 四端实际开关ON／OFF、普通设置返回、具体Demo返回、冷启动新键恢复通过；当前只简中浅色，不冒称所有历史设置都已重新冷启验证 |
+| HOME-02 左上侧栏 | Swift由根工厂把实际JobsSideDrawerVC弱引用注入首页，点按不再只依赖可选祖先查找；两OC未改正常侧栏实现；SwiftUI本无侧栏，不新增 | 三UIKit实际按钮点击、首页平移及收回通过并留图；用户信息／最近／设置等其它侧栏目的页不借本次入口测试冒称全验 |
+| HOME-03 开屏浮钟 | 当前开屏宿主树中逐个抑制首页时间控件；skip／倒计时实际finish移除后下一主队列恢复，首页未可交互仍隐藏并暂停；多Scene只作用于该owner，不以秒数硬延迟，不限制既有全屏拖动 | 三UIKit实际开屏倒计时画面中控件AX不存在、结束后真实恢复且可点击通过；SwiftUI无开屏。实际多Scene／重播／根切换组合未穷举，源码按同一宿主树门禁处理 |
+| HOME-04 首页目录视觉 | 两OC/SUI参照Swift：圆角14、卡片左右10／上下8；组17/13、内行17/12、基准行56，动态字号／自然增高与明暗语义色；两OC标题支持多行，代理高度和点按命中阈值同步；稳定Demo ID、拖排／置顶／最近入口不变 | OC收缩页与SwiftUI展开页实际简中浅色实看；SUI副文字改显式Color.primary的72%以消除控件层级继承变浅，最后纯色包另跑1真实用例；完整语言／主题／设备矩阵待验 |
+
+当前代码入口：[Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)、[RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>)、[SceneDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/SceneDelegate.swift>)。
+
+新增开关实际保存位置已逐App只读核验：App沙盒`Library/Preferences/<bundleID>.plist`核验时对应新键为true，未读取／展示其它偏好；CLI证据在本机任务产物`native-home-settings/preferences-on-disk.json`。UI通过的是正常主应用，没有`--jobs-coverage-route`或新测试探针；仅语言／旧开屏／旧入口／旧浮钟显隐使用临时launch arguments，新增收缩键没有用启动参数覆盖，冷启动读取的是实际落盘值。已恢复测试前该新开关选择；测试没有清空用户排序或最近记录。 这些四App落盘与冷启证据采自原609设备；随后用户授权的其它任务清理了整个设备集，原设备及其沙盒已不存在，历史证据继续保留。Root按原授权重建的A3为全新沙盒，本轮三UIKit最终开屏短验未改新增收缩键，也未用旧数据冒称新设备已保存；四App在A3的当前值均不由旧证据推断。 A3首次启动的Swift及两OC都在系统通知授权框选择了“不允许”（Runner记录Swift8.45秒、新OC6.62秒、旧OC3.71秒）；该测试选择仅属于新设备的通知许可，不能称所有偏好未变。未为恢复未询问状态而卸载或重置App。两OC短验后已恢复现装最终Flutter首页并截图确认，设备明确交还Root。
+
+本工程bundle为`com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo`，新增键`RootList.collapseOnDemoReturn`。首页完整链45.385秒／1test／0失败；开屏8.947秒／1test／0失败；责任源码一致的隔离副本普通构建通过，原嵌入Flutter SDK／锁不匹配边界仍保留。
+
+失败历史保留：外部Runner首轮误选离屏侧栏同名“设置”，改已有稳定菜单panel／cellID后真实补轮通过；早期Swift开屏夹具查询不存在控件的isHittable会自动等待，恰好跨过5秒开屏结束，已改为skip存在同帧检查clock.exists。末轮五用例批次共5项／0失败（105.043秒）。最后SUI颜色新增短case首Runner编译错误导致一次0tests，明确排除；修正坐标类型、确认非零后11.001秒通过。生产未因夹具修改而放宽门禁或修改开屏时长。
+
+
+
+## Rust OCR 独立 Demo 接线（2026-11-16）
+
+入口为“系统能力与硬件通信 → Rust OCR 离线识别”，页面位于 `JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@RustOCR/JobsRustOCRDemoVC.swift`，核心本地 Pod 归 `JobsByPods/JobsRustOCR@Pods`。内置真实样例／选照片、识别／取消、结果与空态重试均已接线；图片和结果仅页面内存，离开取消并忽略过期回调，十语与宿主三主题同步。缺模块明确错误，不冒充识别成功。规范 SDK 已完整装配且纯 pod install 成功；原 workspace Debug arm64 模拟器构建通过。专用 iPhone 17 Pro／iOS 27.2 真实样例已识别 35 行、1326 字符，约 711 ms，JSON 和实看页面截图已保存；截图有宿主既有首启通知弹窗，不冒称无遮挡全交互。真机与完整十语三主题矩阵仍待验。详细入口、行为、默认、生命周期和验证状态见[OCR 接入盘点](./RustOCR接入盘点.md)。
+
+## 七、<span id="mixed-script-source-20261117">中英混排核心与源码状态</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+当前[随仓源码](<../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../OCR/项目相关报告/混排回归/README.md>)。
+
+本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
+
+
+## <span id="app-jump-20261123">应用间跳转、功能实验室图标与 Widget 命名</span>
+
+核对日期 2026-11-23。
+
+| 资产 | 入口与行为 | 默认值、持久化与生命周期 |
+| --- | --- | --- |
+| 应用间跳转 | 功能实验室 → 系统能力与硬件通信 → 应用间跳转，显示 OC、SwiftUI、Flutter。系统无法打开时在原页面提示。 [Demo 源码](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@应用间跳转/JobsAppJumpDemoVC/JobsAppJumpDemoVC.swift>) | 三行默认可点。进入页面沿用 Demo 的目录及最近使用机制。目标打开操作由 iOS 执行，无额外持久化。模拟器已实际打开 OC、SwiftUI、Flutter，也被 OC 新旧、Flutter 及 SwiftUI 唤起。 |
+| App URL Scheme | `jobsswiftdemo://launch` 由系统唤起 Swift/UIKit。 [Info.plist](../JobsSwiftBaseConfigDemo/Info.plist) | 冷启动沿用宿主正常入口。应用已运行时，保留导航现场。 |
+| 功能实验室图标 | 目录首页标题前显示 App 图标，沿用现有预览资源。 [首页源码](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>) | 图标随首页导航显示，无独立持久化。根据实际主图标配置或备用图标预览加载，已查看模拟器首页。 |
+| Widget 命名 | 源码目录、target、内嵌扩展产物及共享存储类型分别改为 `JobsSwiftWidgetExtension`、`JobsSwiftWidgetShared` 与 `JobsSwiftWidgetSharedStore`。 [扩展](../JobsSwiftWidgetExtension/) [共享代码](../JobsSwiftWidgetShared/) | 既有 Bundle ID、App Group、Widget kind 与偏好键继续用于已安装小组件。扩展独立 arm64 模拟器构建通过，已确认宿主包中嵌入重命名后的扩展，原 Widget Bundle ID 保持。 |
+
+
+宿主在隔离副本完成 arm64 模拟器构建。验证副本补入本机 Pods 工程缺少的 ZIPFoundation 和 Kingfisher 编译引用，原仓的 Pods 工程保持原状。小组件重命名已另以原仓 target 独立构建核验。真机运行待验。
+
+## 八、<span id="search-highlight">搜索关键词高亮</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+2026-11-24 核查。三处搜索沿用各自的筛选、路由及存储规则。[共同富文本实现](<../JobsSwiftBaseConfigDemo/业务逻辑/Commons/View/SearchResultHighlight.swift>)按现有本地化、不区分大小写的匹配方式标记每处命中。白天底色为 `#927000`，黑夜底色为 `#616161`，文字均为白色。空查询及未命中区间使用原样式。
+
+| 搜索入口 | 高亮字段 | 默认、持久化与生命周期 | 源码 |
+| --- | --- | --- | --- |
+| 首页菜单 → 搜索 | 组名、Demo 标题、可见副标题 | 默认空查询；沿用首页搜索历史；查询和主题变化重绘，取消后恢复首页 | [RootFoldTableCell.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/Commons/View/RootFoldTableCell.swift>) |
+| JobsSwiftSearcher 示例 | 结果标题、已本地化的摘要 | 默认空查询；沿用账号隔离和仅内存的历史选项；当前结果随查询、语言和有效主题更新 | [JobsSwiftSearcherDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift>) |
+| Markdown 文档浏览器 | 文档标题、工程相对路径 | 默认展示全部文档；查询仅存在页面状态；清空恢复全部，主题变化重绘当前结果 | [JobsMarkdownDocumentsDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift>) |
+
+五个修改或新增 Swift 文件的语法解析通过。真实 iOS 27.2 模拟器用生产高亮源码和主题实现核验了 `UILabel`、`UIListContentView` 的明暗配色，截图像素对应两套底色。组件断言覆盖重复中文命中、emoji 邻接、英文大小写、组合附标、清空和无匹配。现有工作区构建遇到 CocoaPods 的 ZIPFoundation／Kingfisher 源文件引用缺失，整包构建和三处真实入口的 UI 验收待完成。
+
+## <span id="native-demo-fixes-20261124">2026-11-24 原生 Demo 修复与数据库目录</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 入口 | 源码行为与状态 | 源码 |
+| --- | --- | --- |
+| 公共导航 | 普通 Demo 右上角进入同一个菜单，白天／黑夜／跟随系统用图标和短标题，设置页继续在正文切换。普通导航标题采用统一字号，默认返回项按当前 App 语言刷新。沿用主题和语言偏好。 | [UIViewController+GKNavigationBarSwift.swift](<../JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift>) |
+| 首页搜索与抽屉 | 搜索空态有图标。抽屉打开后顶部显示 App 图标和 Documents 创建时间，按设备时区格式化为 `yyyy.MM.dd HH:mm:ss`，菜单图标统一使用系统蓝。Documents 创建时间可随恢复和迁移变化。抽屉原手势及持久设置继续生效。 | [JobsSwiftSearcherView.swift](<../JobsByPods/JobsSwiftSearcher@Pods/Core/JobsSwiftSearcherView/JobsSwiftSearcherView.swift>) · [JobsMeCenterVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/个人中心占位/JobsMeCenterVC.swift>) |
+| Excel 演示 | 冻结区域和滚动区域始终相邻，启用冻结后关闭非冻结区的边界回弹。首张示例可同时冻结表头、首条数据行和首列，在限定高度内纵向查看后续行。未指定冻结行的调用继续沿用已有布局。iPhone 13 已实测纵拖时下一行发生位移，表头及冻结行固定并保持相邻。保留普通表格的回弹配置信息。 | [JobsSwiftExcelView.swift](<../JobsByPods/JobsSwiftExcel@Pods/Core/JobsSwiftExcelView/JobsSwiftExcelView.swift>) |
+| 用户与设备信息 | 分隔线跟随 App 生效主题，复制后复用 1.5 秒自动消失的提示。读取设备信息和写入剪贴板的路径沿用现有封装。 侧栏进入后在采集表头前增加 12 pt 顶部间距。数据行无披露箭头。iPhone 13 模拟器已从实际侧栏入口核对顶部留白。 | [JobsSwiftUserInfoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/个人中心占位/JobsSwiftUserInfoVC.swift>) |
+| 图片与字符串 | 页面导航主标题为「图片 <==> 字符串」，副标题为「加盐」。系统导航标题使用同一主标题。iOS 27.2 模拟器从首页搜索并进入后已核对两行。六项编码列表行高至少 72 点。详情两按钮均使用功能副标题，选图走系统照片选择器，显示有限长度的预览并保留完整编码供解码。本页状态随页面生命周期释放。 | [JobsOCParitySaltedImageDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParitySaltedImageDemoVC/JobsOCParitySaltedImageDemoVC.swift>) |
+| 数据库目录 | 功能实验室 → 数据库。列表有 FMDB、Realm、Core Data 和 WCDB 四个独立入口。FMDB、Realm 支持新增、查询、修改、删除及回到页面后重新读取，样例记录保存在各自本地文件。FMDB 使用系统 SQLite 的独立动态框架，WCDB 继续使用其原连接与存储。Core Data 沿用原模型和同页说明。FMDB 的 Mach-O 导入绑定系统 SQLite，宿主内 WCDB 保有独立 SQLCipher。iPhone 13／iOS 27.2 已验同一 App 内分别写入和查询 FMDB、WCDB，以及 FMDB 和 Realm 的修改、重启回读与删除。 | [JobsCoreDataDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataDemoVC.swift>) · [Demo@FMDB.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@FMDB/Demo@FMDB.swift>) · [ManDB.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@FMDB/ManDB.swift>) · [JobsRealmUserStore.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Realm/JobsRealmUserStore.swift>) |
+| 手势解锁 | 从功能实验室进入，设置／重置与验证保留原分段控件。生效主题即时更新滑块、轨道和两种文字，手势与验证数据沿用原存储。 iPhone 13 模拟器已验两个分段和亮暗往返切换的色彩对比及选中状态。 | [手势解锁 Demo](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@九宫格手势解锁/Demo@九宫格手势解锁.swift>) |
+| Unity | 从功能实验室进入。宿主 Debug 和 Release 使用同一个桥接头，并导入 Realm 模型声明。iOS 设备构建继续接入 Unity 类型和 Mach-O Header，编译阶段构建并嵌入 UnityFramework 和 Data。模拟器沿用无 Unity 运行时的提示。窗口显示、隐藏、卸载及临时状态由 UnityManager 管理。2026-11-25，Xcode 27.2 的 Debug 设备构建和 arm64 模拟器构建均通过。设备产物已核验 Unity Framework、Data 和 App 签名。模拟器 SDK 已核对可导入 Realm 的宿主声明。Release 已核对实际桥接头路径，真机运行待验。 | [宿主桥接头](<../JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo-Bridging-Header.h>) · [UnityManager.swift](<../JobsByPods/JobsSwiftTools@Pods/UnityManager.swift>) |
+| 首页区组编号 | 按当前可见区组计算。置顶组存在时排在首位，搜索结果独立从 1 开始。拖动落定后刷新号码，持久排序仍使用原组标识。 数量保持单行并紧跟组标题。标题和状态副标题可随卡片可用宽度及系统字号换行，由卡片内的约束计算完整行高，并保留副标题与组头底边的间距。 iPhone 13 模拟器已验实际卡片边界、第 1、4、6、11 组的常规与最大辅助字号、明暗主题及第 4 组展开收起。 | [RootFoldTableCell.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/Commons/View/RootFoldTableCell.swift>) · [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>) |
+| 字符串压缩与解压 | 两个可横滑标签分别承载可纵向滚动的操作页，每页包含输入、输出和开始按钮。使用带 `JobsZlib1:` 标记的 DEFLATE 与 Base64，仍可读取旧归档。页面离开后释放临时输入输出。跨语言互解、旧格式和无效输入验证通过。 | [JobsOCParityStringCompressionDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityStringCompressionDemoVC/JobsOCParityStringCompressionDemoVC.swift>) |
+| YTKNetwork | 九种 HTTP 方法各有独立页面和请求构造方法。接力把实际回显或状态传给下一步，并发启动两项独立请求，显示分段结果。请求期间复用 Jobs 等待指示器，离页取消。 CONNECT 使用本次请求专属的回环监听端口，实际建立到 httpbin.org:443 的隧道。隧道内用系统 TLS 校验并访问公共回显，分别展示 CONNECT 和 HTTPS 响应状态。请求完成、超时或离页时关闭监听和连接。 | [Demo@YTKNetwork.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/Demo@YTKNetwork.swift>) · [DemoConnectURLProtocol.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/DemoConnectURLProtocol.swift>) |
+| 设备安全入口 | 首页入口盾牌按 18 pt 渲染为模板图，继续使用原设备检测入口与策略。 | [RootFoldTableCell.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/Commons/View/RootFoldTableCell.swift>) |
+| 仪表盘 | 拖动滑块时，既有表盘的指针、圆弧和数字即时同步。仪表盘、轻量提示和系统弹框只展示原生操作反馈。 | [Demo@仪表盘.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@仪表盘/Demo@仪表盘.swift>) |
+| 键盘输入与手写板 | 键盘处理与输入框的占位随 App 主题与语言即时更新。手写板随主题更新画纸、边框和已有笔迹，已有保存生命周期继续生效。 | [Demo@键盘.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@键盘.swift>) · [Demo@输入框.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@输入框.swift>) · [JobsHandwritingCanvasView.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@手写板/JobsHandwritingCanvasView.swift>) |
+| 骨架屏加载 | 进入自动加载，重载和离开页面时取消待执行任务。尚未完成的加载在重新出现时恢复。 | [Demo@骨架屏视图.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@骨架屏视图/Demo@骨架屏视图.swift>) |
+| 长按点赞冒泡 | 短按切换点赞，长按开始冒泡。松手、取消及离页从同一停止入口清理。可选 runner 在未启动或重复停止时安全跳过，源码已核对。 | [UIView+JobsFuseBubbleAnimation.swift](<../JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift>) |
+| Rust OCR | 开始识别后才启用取消，闲置、完成和取消后置灰。沿用本机识别、原取消及离页清理路径。 | [JobsRustOCRDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@RustOCR/JobsRustOCRDemoVC.swift>) |
+
+数据库说明区分 SQLite 单写事务与 WAL 下读写并行、InnoDB 按索引记录加锁、WCDB 连接池中的复用和读写并行。[SQLite 隔离](https://sqlite.org/isolation.html) · [InnoDB 锁](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [WCDB](https://github.com/Tencent/wcdb)
+
+Swift UIKit 隔离副本 Debug arm64 模拟器构建通过，含导航、抽屉、设备信息、图片、数据库目录、Excel、OCR 与字符串双 Tab。Core Data 生产存储覆盖新增、重开、查询、更新、删除及清空。字符串格式兼容性检查 15 项通过。 iPhone 13／iOS 27.2 模拟器从猿题库列表进入 CONNECT，接力的两步和并发的两项都实际取得 CONNECT 200、HTTPS 200 和期望回显。[httpbin](https://httpbin.org/)
+
+重启后使用最新源码的隔离副本完成 Swift UIKit 最终 Debug arm64 模拟器构建。确认包内有编译后的 Core Data 模型与原有 Widget、Flutter 资源，YTK 源码与工作区逐字一致。iOS 27.2 模拟器实测 HTTP 方法列表共有九项、进入 GET 页实际执行两步接力、第二步携带参数并返回 HTTP 200。
+
+## <span id="websocket-lan">WebSocket 双向通信</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 资产 | 当前行为 | 源码 |
+| --- | --- | --- |
+| 入口与默认值 | 在「功能实验室」搜索「WebSocket 双向通信」。初始为未连接，固定只读地址 `ws://192.168.1.15:8765`，消息初始内容为 `Hello WebSocket`。 | [JobsWebSocketDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift>) |
+| 按钮与生命周期 | 可用动作分别使用蓝、红、绿，禁用态、页面、输入框、状态和日志随 App 有效主题刷新。空闲、失败或断开时可连接，握手、重连等待和已连接时可断开。已连接且消息非空白时可发送，发送结果和收到的文本分别写入日志。消息和日志只保存在页面实例，主动断开取消重连，离页关闭活动连接。 | [JobsSwiftWebSocketClient.swift](<../JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift>) |
+| 局域网联调 | UIKit 宿主通过 `URLSessionWebSocketTask` 连接。App 声明本地网络权限和 ATS 本地网络例外。 | [Info.plist](../JobsSwiftBaseConfigDemo/Info.plist) |
+| WebSocket 终端工具 | 本工程可独立启动。启动器体检 Dart，缺失时经确认安装官方独立 SDK。前台监听，默认使用 `8765`。macOS 上，新实例接管同一端口上归属可核实的本工具旧实例，其他占用会报告冲突。关闭运行终端或按 `Ctrl+C` 结束服务。消息只用于当前会话。 | [本工程联调工具](../tools/【MacOS】websocket_chat.command/README.md) |
+
+此前版本已完成 arm64 iOS Simulator 类型检查与独立 UIKit 验证宿主链接。终端工具此前已在 Mac 的回环和 Wi‑Fi IPv4 地址上核验中文文本双向传输及断开重连。2026-11-25，Swift UIKit Demo 已更新固定地址、有效主题配色和发送状态。实际 Swift WebSocket 客户端与本工程 Dart 终端已通过 Mac 回环握手和中文文本双向收发，发送结果已确认。当前版本的实体 iPhone 页面及同一 Wi‑Fi 双向收发待验。
+
+同源终端工具的 macOS 验证覆盖复制改名后启动、复用现有 Dart 和 Wi‑Fi IPv4 中文双向收发。本轮实测已核实旧实例接管原端口、并发启动只保留一个监听、体检与取消保留旧实例、同名无关监听保留，以及关闭伪终端、信号和父进程异常退出时向活跃客户端发送关闭帧并释放端口。
+
+## <span id="six-demo-interactions-20261124">Core Text、ARKit 与四项交互 Demo</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 首页 Demo 入口 | 当前行为、默认值与生命周期 | 源码 |
+| --- | --- | --- |
+| Core Text 排版实验 | 初始展示段落，窄栏和基线辅助线默认关闭。切换段落或行内图片，实时重排并切换 CTFrame、CTLine、CTRun 和 CTRunDelegate 的说明。选项随页面实例重置。 | [CoreTextLearningDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreText/CoreTextLearningDemoVC.swift>) |
+| ARKit 空间实验室 | 首次为未启动状态，按会话与模型状态启用操作。按钮及状态面板在白天和黑夜下为常态、选中、禁用分别着色，主题切换即时生效。 | [JobsARKitDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ARKit/JobsARKitDemoVC.swift>) |
+| 微应用 / Native-JS Bridge | App 加载内置业务包，页内自述包含运行步骤、接入文件和 `jobsLab` 的 `action/payload` 与 `receiveNative` 回包。可试读宿主信息、提交草稿、权限拒绝和错误参数，成功草稿写进宿主固定沙箱。 | [JobsMicroApplicationDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsMicroApplicationDemoVC/JobsMicroApplicationDemoVC.swift>) |
+| 多账户 / 会话隔离 | 默认 A，点读显示操作次数和当前值。+1／−1 仅修改当前账户。原生计数缺省为 0 并按账户持久化，Web localStorage 按账户临时隔离，重新打开页面时创建新会话。 | [JobsMultiSessionDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsMultiSessionDemoVC/JobsMultiSessionDemoVC.swift>) |
+| 朋友圈图文与预览 | 首条顶部间距减半，缩小赞与评论控件，回复继承背景，示例作者使用本地头像。评论面板从底部弹出，无导航标题和返回按钮，点遮罩关闭。互动属于当前演示数据。 | [Demo@UIKIit朋友圈ByGKPhotoBrowser.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UIKIit朋友圈ByGKPhotoBrowser/Demo@UIKIit朋友圈ByGKPhotoBrowser.swift>) · [Texture 入口](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift>) |
+| 编辑个人资料 | 前两处间距减半。头像直接进入系统相册，确认后将方向校正的图片保存在当前安装的 Application Support。生日通过 BRPickerViewSwift 年月日滚轮确认并保存，取消保留已有值。 | [LGOEditProfileDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/编辑个人资料/VC/LGOEditProfileDemoVC.swift>) |
+
+Swift UIKit 在隔离的现有 Flutter 构建副本中完成 Debug arm64 模拟器构建。iOS 27.2 模拟器已实点 Core Text 示例、窄栏和基线，切换 ARKit 明暗并保留所选模型，验证 Bridge 自述及宿主响应、A/B 加减与连续读取、UIKit 和 Texture 两种朋友圈蒙板连续两次开关，以及头像和生日修改后的重启读回。 ARKit 真机摄像头和空间追踪待验。Bridge 和多账户本次新增文案含简体中文、繁体中文和英文，其余语言沿用简体中文回退。
+
+## <span id="native-jx-navigation-20261125">2026-11-25 下拉列表、JX 与导航 Demo</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 入口 | 行为、默认与生命周期 | 验证 | 源码 |
+| --- | --- | --- | --- |
+| 站内信 | 普通点按进入详情，导航标题和正文来自选中消息。原编辑模式继续用于多选。切页不改消息持久化。 | arm64 模拟器整包通过。iPhone 13 已验第一条消息进入详情后标题和正文。 | [MessageListDemoVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/经典的消息页面/MessageListDemoVC.swift>) |
+| JX 首页目录 | 首页独立 JXSegmentedView 组，直接打开对应的首页联动 Demo「返现」。沿用首页展开、编号及排序保存。 | arm64 模拟器整包通过。iPhone 13 已从首页展开该组并打开返现 Demo。 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>) · [Demo@首页联动.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动/VC/Demo@首页联动.swift>) |
+
+## <span id="ios-search-drawer-20261126">2026-11-26 搜索历史与首页抽屉</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 条目 | 行为、默认与持久化 | 验证 | 源码 |
+| --- | --- | --- | --- |
+| SEARCH-1126 搜索历史单项删除 | 历史行尾显示红色垃圾桶图标和本地化删除文案，长关键词截断时给删除操作留出空间。删除仅移除当前记录，点按关键词提交搜索，「清空」清除全部历史。 原有滑动删除继续可用。空历史显示原有占位，首页沿用 `com.BSports.JobsSwiftDemoSearchHistoryUserDefaultsKey` 存储。 | iPhone 13／iOS 27.2 实测两条记录、单删保留邻项、清空到空历史。截图确认垃圾桶在文案左侧并整体靠右。 | [JobsSwiftSearcherView.swift](<../JobsByPods/JobsSwiftSearcher@Pods/Core/JobsSwiftSearcherView/JobsSwiftSearcherView.swift>) · [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>) |
+| DRAWER-1126 首页抽屉开启范围 | 仅在功能实验室首页可见且可交互时允许边缘滑动打开。进入子页、弹出模态页、独占搜索或切到其他 Tab 时停用抽屉的开启手势。子页沿用该页可用的导航返回手势，已打开的抽屉可通过遮罩或反向拖动关闭。 `RootList.sideDrawerContentMode` 保存抽屉模式，缺省使用内容跟随。抽屉显隐属于当前首页容器。 | 使用 iPhone 13／iOS 27.2 通过首页左缘开抽屉、蒙层关闭、真实 PWA Demo 左缘返回以及回到首页后再开。 | [RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>) · [JobsSideDrawer.swift](<../JobsByPods/JobsViewPush@Pods/Core/JobsSideDrawer/JobsSideDrawer.swift>) |
+
+同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
+
+## <span id="database-home-20261126">2026-11-26 首页圆圈编号与数据库直达</span>
+
+| 条目 | 当前入口、行为与状态 | 验证 | 源码 |
+| --- | --- | --- | --- |
+| 首页编号 | 区组标题左侧用 22 pt 蓝色圆圈显示同色数字，按当前可见顺序计算。置顶、折叠、搜索及拖动沿用同一编号位置，顺序沿用既有本机偏好。字号变化时标题仍可换行。 | iOS 27.2 模拟器截图核对圆圈数字及长标题换行；本轮拖动与最大辅助字号待实测。 | [RootFoldTableCell.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/Commons/View/RootFoldTableCell.swift>) |
+| 数据库分组 | 首页展开「数据库」直达四个示例：原生组为 Core Data，第三方组依次为 FMDB、Realm、WCDB。搜索可按组名或示例名查找，置顶和最近使用沿用各控制器标识。原独立列表入口移除。 | 模拟器展开数据库卡片核对两个组和四项顺序，从第四项直达 WCDB。 | [首页注册](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>) |
+| FMDB／Realm 计数 | 共享页面的记录数量来自当前读取的记录数组，主题和语言通知随页面生命周期注册、释放。查询、修改、删除和本地存储路径沿用原实现。 | 两页均从导航主题菜单实际切到黑夜，白天和黑夜的计数标签已截图核对。 | [FMDB 与 Realm 共用页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@FMDB/Demo@FMDB.swift>) |
+| WCDB | 导航主标题 WCDB、副标题腾讯微信二开：SQLite+SQLCipher；内容区用 App 当前语言。点击数据库路径复制完整路径，并显示当前语言的复制成功提示。上排左侧「插入一行」、右侧「查询最近20条数据」，两键等宽。下排「清空数据库」左右对齐上排外边缘。按键背景和文字使用 App 当前主题。打印台采用主题背景及主文字，无边框。进入时等待操作，插入成功立即展示该行数据库 ID、时间和文本。查询最近 20 条时按写入顺序展示，可清空；继续使用沙盒 `Documents/demo_wcdb.sqlite`。 | iOS 27.2 已测中英文标题、按钮标签、上排等宽和下排对边、立即插入回显及导航菜单切换明暗后保留原回显。查看明暗截图并核对背景和文字。点击路径的中英文复制提示已实测，剪贴板逐字比对为数据库完整路径。11 个语言文件通过语法检查。真机待验。 | [WCDB 页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WCDB/Demo@WCDB.swift>) · [DemoDB.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WCDB/DemoDB.swift>) |
+
+## <span id="demo-menu-theme-20261126">2026-11-26 Demo 首页菜单与 UIKit 外观修复</span>
+
+| 条目 | 当前行为 | 验证 |
+| --- | --- | --- |
+| 首页菜单 | 右上角展开搜索、整组展开或收缩、设置。图标在文字前。按压样式覆盖整行，末行与卡片底部相接。菜单打开状态仅保存在当前页面。 | 实测三个入口跳转或切换，截图确认两种主题的图标和末行高亮贴底。 |
+| 设置 | 首行与导航栏的基准间距由 35 pt 减至 17.5 pt。设置组内采用相同主题色、相同宽度的分割线。主题行继续直接轮换，选择保持全局持久化。 | 模拟器前后测得 35 pt 与 17.5 pt。实点「白天」切至「黑夜」，截图确认分割线一致。 |
+| 导航与主题 | 公共二级 GK 导航返回、主题按钮使用主题前景，并隐藏系统叠加的共享背景。UIKit 窗口在手动模式下继承 App 生效外观，系统模式释放覆盖并订阅 Scene 外观变化。图标库导航标题为「阿里巴巴矢量图标库」，列表与文字配对主题色。 | 在系统为黑夜时实切 App 白天、黑夜及跟随系统；应用在前台随系统由黑夜切至白天。截图确认图标库标题、导航按钮及内容背景。 |
+| 数据库 | FMDB、Realm、Core Data 的添加、查询操作各显示主题渐变背景图和对应图标。空态提示提高白天对比。沿用各数据库路径与原操作。 | 三个数据库 Demo 的明暗按钮、空态和查询交互通过模拟器检查。FMDB 空态提示截图的文字与背景对比度为 21∶1。 |
+| 数字标签与 Label | 数字动效默认演示 2.5 秒。停止冻结当前值并显示「继续」，继续向原结束值推进。Label 表现列表的区组标题取 App 生效主题色。 | 实点启动、停止及继续，并断言停止时数值冻结、继续后到达 0。两组标题的截图对比度为白天 19.31∶1、黑夜 21∶1。 |
+| 下拉菜单与直播留言 | 右上弹出示例从可见导航右侧控件锚定。直播评论编辑框高 38 pt，发送按钮至少 72 × 44 pt，保留横排单行文案。 | 实测从右边缘弹出并关闭。实测评论编辑框和按钮尺寸，发送多行留言后出现在列表。 |
+| Swift 内容区主题 | 修正 BMPlayer 菜单和列表、钱包卡片、马赛克菜单及编辑界面的固定或系统错配底色，补齐 Alamofire、Moya 中性状态按钮的主题色。视频和图像预览沿用媒体本身的显示语义。 | 模拟器四项用例通过，覆盖播放器菜单明暗切换和加载列表、钱包卡片、整图马赛克主题和粗细控件、局部马赛克。Alamofire、Moya 按钮通过源码与构建检查。 |
+
+源码见 [首页注册及菜单](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)、[设置页](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>)、[Scene 主题绑定](<../JobsSwiftBaseConfigDemo/启动入口/SceneDelegate.swift>)、[GK 导航](<../JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift>)、[图标库](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontDemoListVC.swift>)与[数据库按钮图稿](<../JobsSwiftBaseConfigDemo/业务逻辑/Commons/View/JobsDatabaseActionArtwork/JobsDatabaseActionArtwork.swift>)。
+
+## 九、<span id="pull-avatar-history-20261126">下拉头像历史</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+| 入口 | 行为、默认值与生命周期 | 源码 | 验证 |
+| --- | --- | --- | --- |
+| 功能实验室 → JobsSwiftTimer系列衍生产品 → 下拉头像历史 | 默认显示当前头像。列表顶端继续下拉会连续放大，达阈值松手展开。支持左右滑、点位、长按指定图后选择删除、向上滚动或选择收起。历史为 Demo 内存样例。组件以每个头部自己的定时器轮播，单张、折叠、离页和后台停止自动切换。 | [Demo](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@下拉头像历史/JobsAvatarHistoryDemoVC/JobsAvatarHistoryDemoVC.swift>)、[JobsAvatarHistory 本地 Pod](../JobsByPods/JobsAvatarHistory@Pods/README.md) | 本地 Pod 安装成功。完整 Swift 工作区已在 iPhone 17／iOS 27.2 模拟器构建并通过 XCUITest（1 项，0 失败）。覆盖下拉展开、手动翻页、长按指定头像、点删除和收起。后台暂停、减少动态效果和真机互动待逐项复核。 |
+
+整套工程的设备构建验收要求 `JobsSwiftBaseConfigDemo` Scheme 在设备 SDK 上完整编译、链接和装配 Debug arm64 App。构建验收使用新的 DerivedData，可通过 `JOBS_SKIP_BUILD_IPA=YES` 保留现有 IPA。模拟器手势、设备 SDK 构建和真机运行分别记录。[打包构建阶段](<../ScriptsByDevTools/save_device_ipa_after_build.command/README.md>)
+
+2026-11-27 新版 Demo 区分当前头像与历史项。历史项无圆角，包含静态图片、静音视频和帧动画。上滑收起采用可见项并在内存中更新当前头像，程序收起只还原布局。媒体在离页、切页、后台和减少动态效果设置时停止。新版通过 iPhone 17 模拟器实际 App 的下拉、横滑、长按删除和程序收起 XCUITest。[媒体视图](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@下拉头像历史/JobsAvatarDemoMediaView/JobsAvatarDemoMediaView.swift>)
+
+2026-11-27 使用 Xcode 27.2 执行工作区的 Debug `iphoneos` arm64 构建，关闭签名的编译检查和使用本机描述文件的签名构建均通过。已核对 App、Widget 扩展和 UnityFramework 的 arm64 架构、Unity Data、两份嵌入描述文件及 App 的递归严格签名。验收跳过 IPA 快照，现有 `build/模拟器.ipa` 的 SHA-256 一致。实体设备运行待验。
+
+2026-11-27 收起动效沿展开的头像尺寸路径反向变化。上拖不足返回展开态，完整收起后才将拖动起点的可见项设为当前头像。iPhone 17 模拟器扩充原 UI 回归，实测短上拖仍保留轮播，长上拖收起，重新展开可确认所选项已成为当前头像。减少动态效果与真机触感尚待核验。
+
+## 十、<span id="voice-playback-20261127">语音消息播放</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 入口 | 行为、默认值与生命周期 | 源码 | 验证 |
+| --- | --- | --- | --- |
+| 功能实验室 → 语音消息播放 | 点击示例音频，在导航下显示播放条。默认 1×，可暂停恢复，倍速按 2×、3×、5× 顺次切换，可随时关闭。本地合成样例，离页停止并清理临时文件。系统音频中断和后台停止。 | [UIKit Demo](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift>)、[JobsVoicePlayback 本地 Pod](../JobsByPods/JobsVoicePlayback@Pods/README.md) | Xcode 27.2 签名工作区 `Debug-iphoneos` arm64 构建成功。iOS 27.2 同工作区两项模拟器回归通过，分别覆盖头像链路及语音条播放、暂停／恢复、切至 2×／3×／5×、关闭。 |
+
+2026-11-27 播放进度按约 80 毫秒更新，播完发布终态。控制按钮和秒级文案只在对应值发生变化时更新。最新版工作区重新通过 iOS 27.2 模拟器的播放、暂停／恢复、倍速、关闭 UI 回归。
+
+语音播放异步取得音频会话。会话类别、启用与停用在专用后台串行队列执行，播放与宿主录音通过各自操作 ID 管理所有权。离页会取消等待中的播放并释放当次会话，迟到结果不会覆盖当前播放。iOS 27.2 模拟器通过后台停用版本的播放、暂停／恢复、倍速和关闭流程。关闭时的后台优先级诊断归并至音频系统默认服务优先级，具体运行时诊断以 JobsIM 回归记录为准。
+
+本轮新增可拖动、支持辅助功能的真实振幅波形，直接切换 1×、2×、3×、5×，暂停拖动保持暂停。Demo 支持麦克风授权、录音、试听及录音行左滑删除，临时音频退出时清理。iOS 27.2 模拟器 2 项 UI 回归通过，覆盖倍速回到 1×、保持暂停的拖动定位、打开麦克风、新录音播放与左滑删除，Xcode 运行时诊断无 `AVAudioSession Hang Risk`。[本地 Pod](../JobsByPods/JobsVoicePlayback@Pods/README.md)
+
+共享播放器的文件读取、硬件启动、图控制、进度取样及销毁全部由音频串行队列持有。iOS 27 起用异步会话启停，iOS 15 和 16 等早期系统在后台走兼容路径。宿主继续用原有播放和录音入口接收状态。本轮 iOS 27.2 模拟器实际通过播放／拖动／倍速与录音／回放／左滑删除用例。[播放实现](../JobsByPods/JobsVoicePlayback@Pods/Core/JobsVoicePlayback/JobsVoicePlayback.swift)
+
+<a id="🔚" href="#前言">返回首页</a>
+

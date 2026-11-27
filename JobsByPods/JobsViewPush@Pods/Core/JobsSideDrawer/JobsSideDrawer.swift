@@ -468,6 +468,11 @@ public final class JobsSideDrawerVC: UIViewController {
 
 extension JobsSideDrawerVC: UIGestureRecognizerDelegate {
 
+    public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                                  shouldReceive touch: UITouch) -> Bool {
+        gestureRecognizer !== openGesture || (configuration.shouldBeginOpeningGesture?() ?? true)
+    }
+
     public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         guard let panGesture = gestureRecognizer as? UIPanGestureRecognizer else {
             return true
