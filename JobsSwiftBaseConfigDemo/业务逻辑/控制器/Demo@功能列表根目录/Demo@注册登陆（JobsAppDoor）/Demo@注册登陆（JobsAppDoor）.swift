@@ -14,6 +14,7 @@ import UIKit
 import Jobsl10n
 #endif
 
+import AudioToolbox
 import GKNavigationBarSwift
 import JobsAppDoor
 import JobsSwiftGraphicCaptcha
@@ -24,6 +25,17 @@ import JobsSwiftDSL
 import SnapKit
 
 final class JobsAppDoorDemoVC: BaseVC {
+
+    private static let modeSound: SystemSoundID? = {
+        guard let url = Bundle.main.url(forResource: "JobsAvatarHistoryWhoosh", withExtension: "wav") else {
+            return nil
+        }
+        var sound: SystemSoundID = 0
+        guard AudioServicesCreateSystemSoundID(url as CFURL, &sound) == kAudioServicesNoError else {
+            return nil
+        }
+        return sound
+    }()
 
     private lazy var titleLabel: UILabel = {
         UILabel
@@ -109,6 +121,16 @@ final class JobsAppDoorDemoVC: BaseVC {
 private extension JobsAppDoorDemoVC {
 
     func openAppDoor(_ controller: JobsAppDoorBaseVC) {
+        controller.usernameSuggestions = { query in
+            ["JobsDemo", "JobsTester"].filter {
+                query.isEmpty || $0.localizedStandardContains(query)
+            }
+        }
+        controller.onModeChanged = { _ in
+            if let modeSound = Self.modeSound {
+                AudioServicesPlaySystemSound(modeSound)
+            }
+        }
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
             controller.configureGraphicCaptcha = { captcha in

@@ -13,4 +13,12 @@ Pod::Spec.new do |spec|
   spec.dependency 'JobsByUIKit'
   spec.dependency 'JobsSwiftDSL'
   spec.dependency 'SnapKit'
+
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*Tests.swift'
+    test_spec.exclude_files = []
+    test_spec.frameworks = 'XCTest'
+    test_spec.ios.deployment_target = '15.6'
+    test_spec.dependency 'JobsByUIKit'
+  end
 end

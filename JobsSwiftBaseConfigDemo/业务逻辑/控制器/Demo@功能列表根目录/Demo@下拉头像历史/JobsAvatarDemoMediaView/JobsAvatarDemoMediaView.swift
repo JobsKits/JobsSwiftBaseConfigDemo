@@ -5,18 +5,28 @@
 //  Created by Jobs on 2026年11月27日，星期五.
 //
 
-import AVFoundation
+import JobsAvatarHistory
 import JobsByUIKit
 import JobsSwiftDSL
+import Jobsl10n
+import SnapKit
 import UIKit
 
 @MainActor
 final class JobsAvatarDemoMediaView: UIImageView {
     private var active = false
-    private var playerLayer: AVPlayerLayer?
+    private var stagedMovie: URL?
+    private lazy var video = JobsAvatarHistoryVideoView(frame: .zero)
 
     init() {
         super.init(frame: .zero)
+        byUserInteractionEnabled(true)
+        video.downloadingTitle = "下载中".tr
+        video.enableSoundTitle = "开启视频声音".tr
+        video.disableSoundTitle = "关闭视频声音".tr
+        video.byHidden(true).byAddTo(self) { make in
+            make.edges.equalToSuperview()
+        }
         for name in [UIApplication.didBecomeActiveNotification, UIApplication.willResignActiveNotification,
                      UIAccessibility.reduceMotionStatusDidChangeNotification] {
             NotificationCenter.default.addObserver(self, selector: #selector(applicationChanged(_:)), name: name, object: nil)
@@ -27,9 +37,10 @@ final class JobsAvatarDemoMediaView: UIImageView {
         fatalError("init(coder:) is unavailable")
     }
 
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        playerLayer?.frame = bounds
+    deinit {
+        if let stagedMovie {
+            try? FileManager.default.removeItem(at: stagedMovie)
+        }
     }
 
     override func didMoveToWindow() {
@@ -38,25 +49,44 @@ final class JobsAvatarDemoMediaView: UIImageView {
     }
 
     func show(poster: UIImage?, frames: [UIImage], movie: URL?) {
-        if let item = playerLayer?.player?.currentItem {
-            NotificationCenter.default.removeObserver(self, name: .AVPlayerItemDidPlayToEndTime, object: item)
-        }
-        playerLayer?.player?.pause()
-        playerLayer?.removeFromSuperlayer()
-        playerLayer = nil
         stopAnimation()
             .byImage(poster)
             .byAnimationImages(frames.isEmpty ? nil : frames)
             .byAnimationDuration(1.2)
-        if let movie {
-            let video = AVPlayerLayer.avatarSample(movie)
-            video.frame = bounds
-            layer.addSublayer(video)
-            playerLayer = video
-            NotificationCenter.default.addObserver(self, selector: #selector(movieFinished(_:)),
-                                                   name: .AVPlayerItemDidPlayToEndTime, object: video.player?.currentItem)
-        }
+        video.byHidden(movie == nil)
+        video.configure(identifier: movie?.lastPathComponent, download: { [weak self] progress in
+            guard let self, let movie else {
+                throw CancellationError()
+            }
+            return try await self.stageSample(movie, progress: progress)
+        })
         updatePlayback()
+    }
+
+    private func stageSample(_ sample: URL, progress: @escaping JobsAvatarHistoryVideoView.Progress) async throws -> URL {
+        if let stagedMovie, FileManager.default.fileExists(atPath: stagedMovie.path) {
+            return stagedMovie
+        }
+        let source = try Data(contentsOf: sample, options: .mappedIfSafe)
+        let target = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("mp4")
+        try Data().write(to: target)
+        let handle = try FileHandle(forWritingTo: target)
+        defer {
+            try? handle.close()
+            if stagedMovie != target {
+                try? FileManager.default.removeItem(at: target)
+            }
+        }
+        progress(nil)
+        for offset in stride(from: 0, to: source.count, by: max(1, source.count / 12)) {
+            try await Task.sleep(nanoseconds: 65_000_000)
+            let end = min(offset + max(1, source.count / 12), source.count)
+            try handle.write(contentsOf: source[offset..<end])
+            progress(Double(end) / Double(source.count))
+        }
+        try Task.checkCancellation()
+        stagedMovie = target
+        return target
     }
 
     func setVisible(_ visible: Bool) {
@@ -66,40 +96,21 @@ final class JobsAvatarDemoMediaView: UIImageView {
 
     @objc private func applicationChanged(_ notification: Notification) {
         if notification.name == UIApplication.willResignActiveNotification {
-            playerLayer?.player?.pause()
+            video.setVisible(false)
             stopAnimation()
         } else {
             updatePlayback()
         }
     }
 
-    @objc private func movieFinished(_ notification: Notification) {
-        guard let item = notification.object as? AVPlayerItem, item === playerLayer?.player?.currentItem else {
-            return
-        }
-        playerLayer?.player?.seek(to: .zero)
-        updatePlayback()
-    }
-
     private func updatePlayback() {
-        if active, window != nil, UIApplication.shared.applicationState == .active, !UIAccessibility.isReduceMotionEnabled {
-            playerLayer?.player?.play()
-            if animationImages?.isEmpty == false {
-                startAnimation()
-            }
+        let playing = active && window != nil && UIApplication.shared.applicationState == .active
+            && !UIAccessibility.isReduceMotionEnabled
+        video.setVisible(playing && !video.isHidden)
+        if playing, animationImages?.isEmpty == false {
+            startAnimation()
         } else {
-            playerLayer?.player?.pause()
             stopAnimation()
         }
-    }
-}
-
-private extension AVPlayerLayer {
-    static func avatarSample(_ url: URL) -> AVPlayerLayer {
-        let player = AVPlayer(url: url)
-        player.isMuted = true
-        let layer = AVPlayerLayer(player: player)
-        layer.videoGravity = .resizeAspectFill
-        return layer
     }
 }

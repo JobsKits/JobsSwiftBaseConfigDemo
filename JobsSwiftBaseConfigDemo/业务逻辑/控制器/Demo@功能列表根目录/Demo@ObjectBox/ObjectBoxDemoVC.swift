@@ -234,6 +234,8 @@ final class ObjectBoxDemoVC: BaseVC {
             .byDataSource(self)
             .byDelegate(self)
             .byRegisterCell(UITableViewCell.self)
+            .byRowHeight(UITableView.automaticDimension)
+            .byEstimatedRowHeight(64)
             .byNoContentInsetAdjustment()
             .bySeparatorStyle(.singleLine)
             .byNoSectionHeaderTopPadding()
@@ -327,8 +329,11 @@ extension ObjectBoxDemoVC: UITableViewDataSource {
         return tableView
             .byDequeueReusableCell(withType: UITableViewCell.self,
                                    for: indexPath)
-            .byText("\(human.name) - \(human.age)岁")
-            .bySecondaryText("id: \(human.id)")
+            .byListConfig {
+                $0
+                    .byText("\(human.name) - \(human.age)岁")
+                    .bySecondaryText("id: \(human.id)")
+            }
             .byAccessoryType(human.id == selectedPerson?.id ? .checkmark : .none)
     }
 }
@@ -344,10 +349,5 @@ extension ObjectBoxDemoVC: UITableViewDelegate {
         nameTextField.byText(human.name)
         ageTextField.byText("\(human.age)")
         tableView.reloadData()
-    }
-
-    func tableView(_ tableView: UITableView,
-                   heightForRowAt indexPath: IndexPath) -> CGFloat {
-        56
     }
 }

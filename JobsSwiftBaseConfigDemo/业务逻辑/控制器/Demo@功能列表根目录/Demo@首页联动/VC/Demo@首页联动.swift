@@ -33,7 +33,7 @@ final class CashbackRootVC: BaseVC {
         JXSegmentedTitleDataSource()
             .byTitles(segments)
             .byTitleNormalColor(JobsCor.secondaryLabel)
-            .byTitleSelectedColor(JobsCor.systemOrange)
+            .byTitleSelectedColor(HomeLinkageAppearance.accent(JobsThemeCenter.shared))
             .byTitleNormalFont(JobsFont.systemFont(ofSize: 16,
                                                    weight: .regular))
             .byTitleSelectedFont(JobsFont.systemFont(ofSize: 16,
@@ -51,7 +51,7 @@ final class CashbackRootVC: BaseVC {
         JXSegmentedIndicatorLineView()
             .byIndicatorWidth(28)
             .byIndicatorHeight(3)
-            .byIndicatorColor(JobsCor.systemOrange)
+            .byIndicatorColor(HomeLinkageAppearance.accent(JobsThemeCenter.shared))
             .byVerticalOffset(3)
             .byLineStyle(.normal)
     }()
@@ -107,6 +107,20 @@ final class CashbackRootVC: BaseVC {
         segmentedView.byVisible(YES)
         segmentedHairline.byVisible(YES)
         listContainer.byVisible(YES)
+        JobsThemeCenter.shared.bind(self,
+                                    slot: "cashbackTabs") { object, theme in
+            guard let controller = object as? CashbackRootVC else {
+                return
+            }
+            let accent = HomeLinkageAppearance.accent(theme)
+            controller.segmentedDataSource
+                .byTitleNormalColor(theme.resolvedColor(.textPrimary))
+                .byTitleSelectedColor(accent)
+            controller.indicator.byIndicatorColor(accent)
+            if controller.view.window != nil {
+                controller.segmentedView.reloadDataWithoutListContainer()
+            }
+        }
     }
 
     override func viewDidLayoutSubviews() {

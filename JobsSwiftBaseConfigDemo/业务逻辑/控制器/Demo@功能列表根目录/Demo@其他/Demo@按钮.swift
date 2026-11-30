@@ -49,9 +49,22 @@ final class UIButtonDemoVC: BaseVC {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
-        jobsSetupGKNav(
-            title: "UIButton 语法糖 Demo".tr
-        )
+        jobsSetupGKNav(title: "UIButton")
+        gk_navTitleView = UIStackView.jobsMake { _ in }
+            .byAxis(.vertical)
+            .byAlignment(.center)
+            .bySpacing(1)
+            .byAddArrangedSubview(UILabel.jobsMake { _ in }
+                .byText("UIButton")
+                .byFont(JobsFont.systemFont(ofSize: 17, weight: .semibold))
+                .byThemeTextColor(.textPrimary))
+            .byAddArrangedSubview(UILabel.jobsMake { _ in }
+                .tr_setText("语法糖 Demo".tr)
+                .byFont(JobsFont.systemFont(ofSize: 12, weight: .medium))
+                .byTextAlignment(.center)
+                .byAdjustsFontSizeToFitWidth(true)
+                .byMinimumScaleFactor(0.74)
+                .byThemeTextColor(.textSecondary))
         setupLayout()
         buildDemos()
     }
@@ -83,7 +96,7 @@ extension UIButtonDemoVC {
         // 1) 基础链式：标题 / 颜色 / 字体 / 图片 / 背景图
         do {
             let btnBasic = UIButton.sys()
-                .byTitle("1) 基础链式：Title / Color / Font / Image / BG".tr)
+                .byTitle(numbered(1, "1) 基础链式：Title / Color / Font / Image / BG".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -109,7 +122,7 @@ extension UIButtonDemoVC {
         // 2) 按 state 的链式代理：for(.highlighted).title(...) / 背景色
         do {
             let btnState = UIButton.sys()
-                .byTitle("2) StateProxy：Normal / Highlighted",
+                .byTitle(numbered(2, "2) StateProxy：Normal / Highlighted"),
                          for: .normal)
                 .byTitleColor(JobsCor.white,
                               for: .normal)
@@ -125,7 +138,7 @@ extension UIButtonDemoVC {
                     print("StateProxy tapped")
                 }
             btnState
-                .for(.highlighted).title("2) Highlighted 标题")
+                .for(.highlighted).title(numbered(2, "2) Highlighted 标题"))
                 .for(.highlighted).titleColor(JobsCor.yellow)
                 .for(.highlighted).backgroundColor(JobsCor.systemPurple)
             addDemoButton(btnState)
@@ -133,7 +146,7 @@ extension UIButtonDemoVC {
         // 3) 背景色兜底：iOS15+ 走 configuration；其它/非 normal state 用 1×1 背景图
         do {
             let btnBG = UIButton.sys()
-                .byTitle("3) 背景色兜底（Normal / Disabled）".tr)
+                .byTitle(numbered(3, "3) 背景色兜底（Normal / Disabled）".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -152,7 +165,7 @@ extension UIButtonDemoVC {
         // 4) 内容内边距：byContentInsets / byContentEdgeInsets（兼容 iOS15-）
         do {
             let btnInsets = UIButton.sys()
-                .byTitle("4) ContentInsets / EdgeInsets（左右 24）".tr)
+                .byTitle(numbered(4, "4) ContentInsets / EdgeInsets（左右 24）".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -166,7 +179,7 @@ extension UIButtonDemoVC {
         // 5) 图片与标题的相对位置：byImagePlacement(.leading/.trailing/.top/.bottom) + padding
         do {
             let btnPlacement = UIButton.sys()
-                .byTitle("5) imagePlacement = .trailing, padding=8")
+                .byTitle(numbered(5, "5) imagePlacement = .trailing, padding=8"))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -188,7 +201,7 @@ extension UIButtonDemoVC {
         // 6) 副标题（iOS15+）：bySubtitle；低版本退化为主标题换行
         do {
             let btnSubtitle = UIButton.sys()
-                .byTitle("6) 主标题".tr)
+                .byTitle(numbered(6, "6) 主标题".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .semibold))
@@ -205,7 +218,7 @@ extension UIButtonDemoVC {
         // 7) 菜单（iOS14+）：byMenu + byShowsMenuAsPrimaryAction
         do {
             let btnMenu = UIButton.sys()
-                .byTitle("7) 菜单作为主动作（点我弹出）".tr)
+                .byTitle(numbered(7, "7) 菜单作为主动作（点我弹出）".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -240,7 +253,7 @@ extension UIButtonDemoVC {
         // 8) 指针交互（iOS13.4+）：byPointerInteractionEnabled
         do {
             let btnPointer = UIButton.sys()
-                .byTitle("8) Pointer Interaction（iPad/悬停设备）".tr)
+                .byTitle(numbered(8, "8) Pointer Interaction（iPad/悬停设备）".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -260,7 +273,7 @@ extension UIButtonDemoVC {
         // 9) Role（iOS14+）
         do {
             let btnRole = UIButton.sys()
-                .byTitle("9) Role = .destructive（删除）".tr)
+                .byTitle(numbered(9, "9) Role = .destructive（删除）".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .semibold))
@@ -280,7 +293,7 @@ extension UIButtonDemoVC {
         // 10) 主动作切换 selected（iOS15+）
         do {
             let btnToggle = UIButton.sys()
-                .tr_setTitle("10) 点击切换 selected".tr, for: .normal)
+                .tr_setTitle(numbered(10, "10) 点击切换 selected".tr), for: .normal)
                 .byTitleColor(JobsCor.white,
                               for: .normal)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
@@ -291,7 +304,7 @@ extension UIButtonDemoVC {
                                                   left: 12,
                                                   bottom: 10,
                                                   right: 12))
-                .for(.selected).title("10) ✅ 已选择")
+                .for(.selected).title(numbered(10, "10) ✅ 已选择"))
                 .for(.selected).backgroundColor(JobsCor.systemGreen)
             if #available(iOS 15.0, *) {
                 _ = btnToggle.byChangesSelectionAsPrimaryAction(true)
@@ -305,7 +318,7 @@ extension UIButtonDemoVC {
         // 11) Configuration Update（iOS15+）
         do {
             let btnUpdate = UIButton.sys()
-                .byTitle("11) configurationUpdateHandler：高亮时降透明".tr)
+                .byTitle(numbered(11, "11) configurationUpdateHandler：高亮时降透明".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -332,7 +345,7 @@ extension UIButtonDemoVC {
         // 12) 旋转动画：startRotating / stopRotating + 防连点
         do {
             let btnRotate = UIButton.sys()
-                .byTitle("12) 旋转动画（点击切换）".tr)
+                .byTitle(numbered(12, "12) 旋转动画（点击切换）".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -367,7 +380,7 @@ extension UIButtonDemoVC {
         // 13) 长按事件
         do {
             let btnLong = UIButton.sys()
-                .byTitle("13) 长按 0.8s 触发（含手势对象回调）".tr)
+                .byTitle(numbered(13, "13) 长按 0.8s 触发（含手势对象回调）".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -396,7 +409,7 @@ extension UIButtonDemoVC {
         // 14) onTap 统一封装（UIAction / addTarget 兜底）
         do {
             let btnAction = UIButton.sys()
-                .byTitle("14) onTap：iOS14+走UIAction，低版本走 addAction 兜底".tr)
+                .byTitle(numbered(14, "14) onTap：iOS14+走UIAction，低版本走 addAction 兜底".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -413,7 +426,7 @@ extension UIButtonDemoVC {
         // 15) per-state Symbol 配置
         do {
             let btnSymbol = UIButton.sys()
-                .byTitle("15) per-state Symbol 配置（Normal/Highlighted）".tr)
+                .byTitle(numbered(15, "15) per-state Symbol 配置（Normal/Highlighted）".tr))
                 .byTitleColor(JobsCor.white)
                 .byTitleFont(JobsFont.systemFont(ofSize: 15,
                                                  weight: .medium))
@@ -443,7 +456,7 @@ extension UIButtonDemoVC {
                                                   bottom: 10,
                                                   right: 14))
                 .byRichTitle(JobsRichText.make([
-                        JobsRichRun(.text("¥99")).font(JobsFont.systemFont(ofSize: 18,
+                        JobsRichRun(.text("⑯ ¥99")).font(JobsFont.systemFont(ofSize: 18,
                                                                            weight: .semibold)).color(JobsCor.systemRed),
                         JobsRichRun(.text(" /月")).font(JobsFont.systemFont(ofSize: 16)).color(JobsCor.white)
                     ]))         // ✅ 主标题富文本：一个入参
@@ -457,6 +470,15 @@ extension UIButtonDemoVC {
                 }
             addDemoButton(btnRich)
         }
+    }
+
+    private func numbered(_ number: Int, _ localizedTitle: String) -> String {
+        let prefixes = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭", "⑮", "⑯"]
+        let oldPrefix = "\(number)) "
+        let title = localizedTitle.hasPrefix(oldPrefix)
+            ? String(localizedTitle.dropFirst(oldPrefix.count))
+            : localizedTitle
+        return prefixes[number - 1] + " " + title
     }
 
     private func addDemoButton(_ button: UIButton) {

@@ -14,6 +14,7 @@ import UIKit
 import GKNavigationBarSwift
 import JobsByUIKit
 import JobsInheritance
+import Jobsl10n
 import JobsScale
 import JobsSwiftBaseDefines
 import JobsSwiftDSL
@@ -68,22 +69,38 @@ final class JobsButtonCoverCellDemoListVC: BaseVC {
             .byDataSource(self)
             .byDelegate(self)
             .bySeparatorStyle(.singleLine)
-            .byRowHeight(86.h)
+            .byNoContentInsetAdjustment()
+            .byNoSectionHeaderTopPadding()
+            .byRowHeight(UITableView.automaticDimension)
+            .byEstimatedRowHeight(56)
             .byRegisterCell(UITableViewCell.self)
             .byAddTo(view) { [unowned self] make in
-                if view.jobs_hasVisibleTopBar() {
-                    make.top.equalTo(gk_navigationBar.snp.bottom)
-                } else {
-                    make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
-                }
-                make.left.right.bottom.equalToSuperview()
+                make.top.equalTo(gk_navigationBar.snp.bottom)
+                make.leading.trailing.bottom.equalTo(view.safeAreaLayoutGuide)
             }
     }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
-        jobsSetupGKNav(title: "按钮完全覆盖在 Cell 上".tr)
+        jobsSetupGKNav(title: "按钮完全覆盖".tr)
+        gk_navTitleView = UIStackView(arrangedSubviews: [
+            UILabel.jobsMake { _ in }
+                .tr_setText("按钮完全覆盖".tr)
+                .byFont(JobsFont.systemFont(ofSize: 17, weight: .semibold))
+                .byThemeTextColor(.textPrimary),
+            UILabel.jobsMake { _ in }
+                .byText("UITableViewCell / UICollectionViewCell")
+                .byTextAlignment(.center)
+                .byFont(JobsFont.systemFont(ofSize: 11, weight: .medium))
+                .byAdjustsFontSizeToFitWidth(true)
+                .byMinimumScaleFactor(0.65)
+                .byThemeTextColor(.textSecondary),
+        ])
+        .byAxis(.vertical)
+        .byAlignment(.center)
+        .bySpacing(1)
+        tableView.tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: 1, height: 16))
         tableView.byVisible(YES)
     }
 }
@@ -113,6 +130,11 @@ extension JobsButtonCoverCellDemoListVC: UITableViewDataSource,
                     .bySecondaryFont(JobsFont.systemFont(ofSize: 13,
                                                          weight: .regular))
                     .bySecondaryLines(0)
+            }
+            .byContentConfiguration { configuration in
+                configuration.directionalLayoutMargins.top = 7
+                configuration.directionalLayoutMargins.bottom = 7
+                configuration.textToSecondaryTextVerticalPadding = 2
             }
     }
 

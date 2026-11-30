@@ -14,6 +14,13 @@ import SnapKit
 
 public final class JobsSwiftSearcherView: UIView {
 
+    private static let historyDeleteImage: UIImage = {
+        let symbol = "trash".sysImg.withTintColor(.systemRed, renderingMode: .alwaysOriginal)
+        return UIGraphicsImageRenderer(size: CGSize(width: 44, height: 44)).image { _ in
+            symbol.draw(in: CGRect(x: 12, y: 12, width: 20, height: 20))
+        }
+    }()
+
     public private(set) var config: JobsSwiftSearcherConfig
     public private(set) var historySearches: [String] = []
     public private(set) var normalizedQuery = ""
@@ -167,7 +174,7 @@ public final class JobsSwiftSearcherView: UIView {
             .byTitleFont(JobsFont.systemFont(ofSize: 15))
             .byClearConfigurationBackground()
             .onTap { [weak self] _ in
-                self?.clearHistory()
+                self?.confirmClearHistory()
             }
             .byAddTo(historyHeader) { make in
                 make.right.equalToSuperview().inset(16)
@@ -356,7 +363,11 @@ public final class JobsSwiftSearcherView: UIView {
     public func reloadHistorySearches() {
         historySearches = readHistorySearches()
         if historyTableView.window != nil {
+            if historySearches.isEmpty {
+                historyTableView.visibleCells.forEach { $0.accessibilityElementsHidden = true }
+            }
             historyTableView.byReloadData()
+            historyTableView.layoutIfNeeded()
         }
         updatePresentation()
         config.historyChangedBlock?(historySearches)
@@ -395,6 +406,27 @@ public final class JobsSwiftSearcherView: UIView {
 }
 
 private extension JobsSwiftSearcherView {
+
+    func confirmClearHistory() {
+        guard !historySearches.isEmpty,
+              let presenter = sequence(first: self as UIResponder, next: { $0.next })
+                .compactMap({ $0 as? UIViewController }).first,
+              presenter.presentedViewController == nil else {
+            return
+        }
+        let storageKey = config.effectiveHistoryStorageKey
+        let storage = config.historyUserDefaults
+        let alert = UIAlertController(title: "确认清空搜索历史？".tr, message: nil, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "清空".tr, style: .destructive) { [weak self] _ in
+            guard let self, self.config.effectiveHistoryStorageKey == storageKey,
+                  self.config.historyUserDefaults === storage else {
+                return
+            }
+            self.clearHistory()
+        })
+        alert.addAction(UIAlertAction(title: "取消".tr, style: .default))
+        presenter.present(alert, animated: true)
+    }
 
     var effectiveHistoryCapacity: Int {
         max(1, min(config.maxHistoryCount, 1_000))
@@ -711,21 +743,16 @@ extension JobsSwiftSearcherView: UITextFieldDelegate,
         let cell = tableView.dequeueReusableCell(withIdentifier: reuseID) ??
             UITableViewCell.make(style: .default, reuseIdentifier: reuseID)
         let text = historySearches[indexPath.row]
+        cell.accessibilityElementsHidden = false
         let deleteTitle = "删除".tr
         let deleteButton = UIButton.sys()
-            .byImage("trash".sysImg.withTintColor(.systemRed, renderingMode: .alwaysOriginal))
-            .byTitle(deleteTitle)
-            .byTitleColor(JobsCor.label)
-            .byTitleFont(JobsFont.systemFont(ofSize: 14))
-            .byImagePlacement(NSDirectionalRectEdge.leading, padding: 6)
-            .byContentInsets(NSDirectionalEdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
-            .byClearConfigurationBackground()
+            .byBackgroundImage(Self.historyDeleteImage)
             .byAccessibilityLabel(deleteTitle + " " + text)
             .byAccessibilityIdentifier(config.accessibilityIdentifierPrefix + ".history.delete.\(indexPath.row)")
             .onTap { [weak self] _ in
                 self?.deleteHistory(by: text)
             }
-        deleteButton.byFrame(CGRect(x: 0, y: 0, width: max(44, ceil(deleteButton.intrinsicContentSize.width)), height: 44))
+        deleteButton.byFrame(CGRect(x: 0, y: 0, width: 44, height: 44))
         return cell
             .byText(text)
             .byTitleFont(JobsFont.systemFont(ofSize: 16))

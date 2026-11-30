@@ -48,9 +48,12 @@ final class JobsSwiftLinkageMenuViewDemoVC: BaseVC {
         UILabel
             .jobsMake { _ in }
             .tr_setText("当前菜单：日常.1".tr)
-            .byTextColor(JobsCor.secondaryLabel)
-            .byFont(JobsFont.systemFont(ofSize: 13))
-            .byNumberOfLines(1)
+            .byAccessibilityIdentifier("jobs.linkage.mode.status")
+            .byTextColor(JobsCor.label)
+            .byFont(JobsFont.preferredFont(forTextStyle: .subheadline))
+            .byAdjustsFontForContentSizeCategory()
+            .byNumberOfLines(0)
+            .byLineBreakMode(.byWordWrapping)
     }()
 
     override func viewDidLoad() {
@@ -71,12 +74,11 @@ final class JobsSwiftLinkageMenuViewDemoVC: BaseVC {
             } else {
                 make.top.equalTo(view.safeAreaLayoutGuide.snp.top).offset(12)
             }
-            make.height.equalTo(34)
+            make.height.greaterThanOrEqualTo(34)
         }
         callbackLabel.snp.makeConstraints { make in
             make.left.right.equalToSuperview().inset(16)
             make.top.equalTo(modeControl.snp.bottom).offset(8)
-            make.height.equalTo(20)
         }
     }
 
@@ -87,15 +89,8 @@ final class JobsSwiftLinkageMenuViewDemoVC: BaseVC {
         config.menuItemHeightMap = [4: 96]
         config.indicatorWidth = 4
         config.indicatorHeight = 56
-        config.menuBackgroundColor = UIColor(gray: 0.96 * 255)
-        config.contentBackgroundColor = JobsCor.white
-        config.selectedTintColor = UIColor(r: 255,
-                                           g: 0.55 * 255,
-                                           b: 0)
-        config.selectedBackgroundColor = UIColor(r: 255,
-                                                 g: 0.55 * 255,
-                                                 b: 0,
-                                                 a: 0.18)
+        config.minimumMenuWidth = 88
+        config.fitsMenuTitleHeight = true
         switch LayoutMode(rawValue: modeControl.selectedSegmentIndex) ?? .fixedMenu {
         /// 处理 .fixedMenu 分支
         case .fixedMenu:
@@ -115,56 +110,42 @@ final class JobsSwiftLinkageMenuViewDemoVC: BaseVC {
             self?.callbackLabel.byText(text)
             text.toast
         }
-        let view = JobsSwiftLinkageMenuView(menuItems: makeMenuItems(),
-                                            contentViews: makeContentViews(),
-                                            config: config)
-        self.linkageView = view
-        view.byAddTo(self.view)
-        view.snp.makeConstraints { [unowned self] make in
-            make.left.right.bottom.equalToSuperview()
+        let linkage = JobsSwiftLinkageMenuView(menuItems: makeMenuItems(),
+                                               contentViews: makeContentViews(),
+                                               config: config)
+        linkage.byAddTo(view) { [unowned self] make in
+            make.leading.trailing.bottom.equalTo(view.safeAreaLayoutGuide)
             make.top.equalTo(callbackLabel.snp.bottom).offset(8)
+        }
+        linkageView = linkage
+        JobsThemeCenter.shared.bind(linkage,
+                                    slot: "linkageMenuPalette") { object, theme in
+            guard let linkage = object as? JobsSwiftLinkageMenuView else {
+                return
+            }
+            linkage.config.menuBackgroundColor = theme.resolvedColor(.backgroundSecondary)
+            linkage.config.contentBackgroundColor = theme.resolvedColor(.backgroundGrouped)
+            linkage.config.normalTintColor = theme.resolvedColor(.textPrimary)
+            linkage.config.selectedTintColor = HomeLinkageAppearance.accent(theme)
+            linkage.config.selectedBackgroundColor = HomeLinkageAppearance.selection(theme)
+            linkage.config.lineColor = theme.resolvedColor(.backgroundGroupedTertiary)
+            linkage.refreshAppearance()
         }
     }
 
     private func makeMenuItems() -> [JobsSwiftLinkageMenuItem] {
         menuTitles.map {
             JobsSwiftLinkageMenuItem(title: $0,
-                                     image: iconImage(color: JobsCor.gray),
-                                     selectedImage: iconImage(color: UIColor(r: 255,
-                                                                             g: 0.55 * 255,
-                                                                             b: 0)))
+                                     image: "star".sysImg,
+                                     selectedImage: "star.fill".sysImg)
         }
     }
 
     private func makeContentViews() -> [UIView?] {
         menuTitles.dropLast().map {
-            ActivityListView(sectionTitle: "活动",
-                             menuTitle: $0) as UIView?
+            ActivityListView(sectionTitle: "活动".tr,
+                             menuTitle: $0)
         }
-    }
-
-    private func iconImage(color: UIColor) -> UIImage {
-        let size = CGSize(width: 26,
-                          height: 26)
-        return JobsGraphics.image(size: size) { _ in
-            let path = UIBezierPath.make()
-            let center = CGPoint(x: size.width / 2,
-                                 y: size.height / 2)
-            for i in 0 ..< 10 {
-                let radius: CGFloat = i.isMultiple(of: 2) ? 12 : 5
-                let angle = CGFloat(i) * .pi / 5 - .pi / 2
-                let point = CGPoint(x: center.x + cos(angle) * radius,
-                                    y: center.y + sin(angle) * radius)
-                if i == 0 {
-                    path.byMove(to: point)
-                } else {
-                    path.byAddLine(to: point)
-                }
-            }
-            path.byClose()
-            color.setFill()
-            path.byFill()
-        } ?? .make { _ in }
     }
 
     @objc private func modeChanged(_ sender: UISegmentedControl) {
@@ -174,23 +155,27 @@ final class JobsSwiftLinkageMenuViewDemoVC: BaseVC {
 
 private final class ActivityListView: UIView {
 
-    private let sectionTitle: String
-    private let menuTitle: String
-    private var cards: [UIView] = []
-    private var iconLabels: [UILabel] = []
-    private var titleLabels: [UILabel] = []
-    private var subtitleLabels: [UILabel] = []
-
     init(sectionTitle: String,
          menuTitle: String) {
-        self.sectionTitle = sectionTitle
-        self.menuTitle = menuTitle
         super.init(frame: .zero)
-        self.byBackgroundColor(JobsCor.secondarySystemBackground)
-        for index in 0 ..< 5 {
-            let card = makeCard(index: index)
-            cards.append(card)
-            card.byAddTo(self)
+        byBackgroundColor(JobsCor.systemGroupedBackground)
+        let scrollView = UIScrollView
+            .jobsMake { _ in }
+            .byContentInsetAdjustmentBehavior(.never)
+            .byAccessibilityIdentifier("jobs.linkage.mode.content")
+            .byAddTo(self) { make in
+                make.edges.equalToSuperview()
+            }
+        let cards = UIStackView
+            .jobsMake { _ in }
+            .byAxis(.vertical)
+            .bySpacing(10)
+            .byAddTo(scrollView) { make in
+                make.edges.equalTo(scrollView.contentLayoutGuide).inset(12)
+                make.width.equalTo(scrollView.frameLayoutGuide).offset(-24)
+            }
+        for index in 1 ... 5 {
+            cards.byAddArrangedSubview(makeCard(title: "\(sectionTitle) - \(menuTitle) \(sectionTitle) \(index)"))
         }
     }
 
@@ -198,74 +183,57 @@ private final class ActivityListView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
 
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        let x: CGFloat = 16
-        let width = max(0,
-                        bounds.width - x * 2)
-        var y: CGFloat = 16
-        for card in cards {
-            card.byFrame(CGRect(x: x,
-                                y: y,
-                                width: width,
-                                height: 96))
-            y += 112
-        }
-    }
-
-    private func makeCard(index: Int) -> UIView {
-        let card = UIView.jobsMake { _ in }
-        card
-            .byBackgroundColor(UIColor(r: 0.86 * 255,
-                                       g: 0.72 * 255,
-                                       b: 0.91 * 255))
-            .byCornerRadius(12)
-            .byShadowColor(JobsCor.black)
-            .byShadowOpacity(0.15)
-            .byShadowOffset(CGSize(width: 0, height: 3))
-            .byShadowRadius(6)
-        let iconLabel = UILabel.jobsMake { _ in }
-        iconLabels.append(iconLabel)
-        iconLabel
-            .byText("✉")
-            .byTextAlignment(.center)
-            .byTextColor(JobsCor.white)
-            .byFont(JobsFont.boldSystemFont(ofSize: 34))
-            .byBackgroundColor(UIColor(r: 255,
-                                       g: 0.32 * 255,
-                                       b: 0.13 * 255))
-            .byCornerRadius(8)
-            .byMasksToBounds(true)
-        let titleLabel = UILabel.jobsMake { _ in }
-        titleLabels.append(titleLabel)
-        titleLabel
-            .byText("\(sectionTitle) - \(menuTitle) 活动 \(index + 1)")
+    private func makeCard(title: String) -> UIView {
+        let card = UIView
+            .jobsMake { _ in }
+            .byCornerRadius(16)
+        let badge = UIView
+            .jobsMake { _ in }
+            .byCornerRadius(9)
+            .byAddTo(card) { make in
+                make.leading.equalToSuperview().offset(12)
+                make.centerY.equalToSuperview()
+                make.size.equalTo(36)
+                make.top.greaterThanOrEqualToSuperview().offset(12).priority(.high)
+                make.bottom.lessThanOrEqualToSuperview().inset(12).priority(.high)
+            }
+        let icon = UIImageView
+            .jobsMake { _ in }
+            .byImage("envelope.fill".sysImg)
+            .byContentMode(.scaleAspectFit)
+            .byAddTo(badge) { make in
+                make.center.equalToSuperview()
+                make.size.equalTo(19)
+            }
+        let titleLabel = UILabel
+            .jobsMake { _ in }
+            .byText(title)
             .byTextColor(JobsCor.label)
-            .byFont(JobsFont.boldSystemFont(ofSize: 18))
-            .byNumberOfLines(2)
-        let subtitleLabel = UILabel.jobsMake { _ in }
-        subtitleLabels.append(subtitleLabel)
-        subtitleLabel
-            .byText("神秘彩金等你来拿".tr)
-            .byTextColor(JobsCor.secondaryLabel)
-            .byFont(JobsFont.systemFont(ofSize: 15))
-        iconLabel.byAddTo(card)
-        titleLabel.byAddTo(card)
-        subtitleLabel.byAddTo(card)
-        iconLabel.snp.makeConstraints { make in
-            make.left.equalToSuperview().offset(16)
-            make.centerY.equalToSuperview()
-            make.size.equalTo(CGSize(width: 58, height: 58))
-        }
-        titleLabel.snp.makeConstraints { make in
-            make.left.equalTo(iconLabel.snp.right).offset(16)
-            make.right.equalToSuperview().inset(14)
-            make.top.equalToSuperview().offset(20)
-        }
-        subtitleLabel.snp.makeConstraints { make in
-            make.left.right.equalTo(titleLabel)
-            make.top.equalTo(titleLabel.snp.bottom).offset(6)
-        }
+            .byFont(JobsFont.preferredFont(forTextStyle: .headline))
+            .byAdjustsFontForContentSizeCategory()
+            .byNumberOfLines(0)
+            .byLineBreakMode(.byWordWrapping)
+        let subtitle = UILabel
+            .jobsMake { _ in }
+            .tr_setText("神秘彩金等你来拿".tr)
+            .byFont(JobsFont.preferredFont(forTextStyle: .subheadline))
+            .byAdjustsFontForContentSizeCategory()
+            .byNumberOfLines(0)
+            .byLineBreakMode(.byWordWrapping)
+        UIStackView
+            .jobsMake { _ in }
+            .byAxis(.vertical)
+            .bySpacing(5)
+            .addArrangedSubviews(titleLabel, subtitle)
+            .byAddTo(card) { make in
+                make.leading.equalTo(badge.snp.trailing).offset(10)
+                make.trailing.equalToSuperview().inset(12)
+                make.top.bottom.equalToSuperview().inset(12)
+            }
+        HomeLinkageAppearance.style(card: card,
+                                    badge: badge,
+                                    supportingText: subtitle)
+        HomeLinkageAppearance.style(icon: icon)
         return card
     }
 }

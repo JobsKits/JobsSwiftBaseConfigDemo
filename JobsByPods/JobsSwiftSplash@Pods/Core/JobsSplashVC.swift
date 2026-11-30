@@ -281,9 +281,9 @@ public final class JobsSplashVC: BaseVC {
         /// 处理 .localImage 分支
         case let .localImage(name,
                              bundle):
-            imageView.byImage(UIImage(named: name,
-                                      in: bundle,
-                                      compatibleWith: nil))
+            imageView.byImage(configuration.preferredLocalImage
+                              ?? UIImage(named: name, in: bundle, compatibleWith: nil)
+                              ?? configuration.fallbackImage)
         /// 处理 .localGIF 分支
         case let .localGIF(name,
                            bundle):

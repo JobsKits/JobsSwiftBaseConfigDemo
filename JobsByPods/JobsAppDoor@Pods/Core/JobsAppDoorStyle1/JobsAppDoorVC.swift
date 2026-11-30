@@ -144,6 +144,9 @@ private extension JobsAppDoorVC {
     }
 
     func bindForm() {
+        formView.usernameSuggestions = { [weak self] query in
+            self?.usernameSuggestions?(query) ?? []
+        }
         formView.configureGraphicCaptcha = configureGraphicCaptcha
         formView.onModeRequest = { [weak self] mode in
             self?.switchMode(to: mode)
@@ -208,6 +211,7 @@ private extension JobsAppDoorVC {
         keyboardVisible = false
         view.layoutIfNeeded()
         currentMode = mode
+        notifyModeChanged(mode)
         formView.apply(mode: mode)
         panelTopConstraint?.update(offset: panelTop(for: mode))
         panelHeightConstraint?.update(offset: panelHeight(for: mode))
@@ -263,6 +267,8 @@ private extension JobsAppDoorVC {
                                                              weight: .semibold),
                                    backgroundColor: loginMode ? JobsAppDoorPalette.cardBackground : JobsAppDoorPalette.fieldStroke,
                                    cornerRadius: 0)
+            .byImage(UIImage(systemName: loginMode ? "person.crop.circle.fill" : "arrow.left.circle.fill",
+                             withConfiguration: UIImage.SymbolConfiguration(pointSize: 23)), for: .normal)
             .byImagePlacement(.top,
                               padding: 8)
             .byTitleAlignment(.center)

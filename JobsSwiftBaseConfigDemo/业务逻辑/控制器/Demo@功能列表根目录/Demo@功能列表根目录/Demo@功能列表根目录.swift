@@ -289,9 +289,11 @@ final class RootListVC: BaseVC {
         ("Core Data本地数据库示例", JobsCoreDataDemoVC.self),
         ("FMDB示例", FMDBDemoVC.self),
         ("Realm示例", JobsRealmDemoVC.self),
-        ("WCDB 示例", WCDBDemoVC.self)
+        ("WCDB 示例", WCDBDemoVC.self),
+        ("ObjectBox", ObjectBoxDemoVC.self)
     ]
     private var demoSearchKeyword = ""
+    private var demoSearchSectionNumbers: [Int] = []
     private var isDemoSearchPresented = false
     private var demoSearchHomeOffset = CGPoint.zero
     private var demoSearchHomeExpandedGroups = Set<Int>()
@@ -309,7 +311,6 @@ final class RootListVC: BaseVC {
             ("📖 Texture", ComponentKitLikeKitchenSinkVC.self),
             ("📅 日历", LunarDemoVC.self),
             ("📊 Excel", XLSXDemoVC.self),
-            ("🗃️ ObjectBox", ObjectBoxDemoVC.self),
             ("🪵 PDF", PDFDemoVC.self),
             ("😝 PromiseKit", PromiseKitDemoVC.self),
             ("🧒 Lottie动画", LottieDemoVC.self),
@@ -378,7 +379,7 @@ final class RootListVC: BaseVC {
                     ("动态时钟图标｜顺/逆时针", JobsImageRotationDemoVC.self),
                     ("🏷️ 动效数字按钮", AnimatedButtonNumberDemoVC.self),
                     ("🐎 跑马灯 / 🛞 轮播图", JobsMarqueeDemoVC.self),
-                    ("下拉头像历史", JobsAvatarHistoryDemoVC.self),
+                    ("下拉头像为轮播图", JobsAvatarHistoryDemoVC.self),
                     ("💥 倒计时按钮", JobsCountdownDemoVC.self),
                     ("时钟", ClockDemoVC.self),
                     ("🎲 抽奖轮盘@仿系统减速曲线", LuckyWheelDemoVC.self),
@@ -439,6 +440,7 @@ final class RootListVC: BaseVC {
                     ("✍️ UITextView", UITextViewDemoVC.self),
                     ("✍️ 手写板｜本地保存与离开确认", JobsHandwritingDemoVC.self),
                     ("🗄️ UITableView", EmptyTableViewDemoVC.self),
+                    ("联系人字母索引", JobsContactIndexDemoVC.self),
                     ("🗄️ UITableView设置圆角和边距", UITableViewCellCornerDemoVC.self),
                     ("🗄️ UICollectionView", EmptyCollectionViewDemoVC.self),
                     ("💬 JobsSwiftComment", JobsSwiftCommentDemoVC.self),
@@ -450,7 +452,6 @@ final class RootListVC: BaseVC {
             (title: "实用工具集".tr, items: debugPanelDemoItems + [
                     ("📢 本地通知", LocalNotificationDemoVC.self),
                     ("🧹 JobsSwiftRefresher", JobsSwiftRefresherDemoVC.self),
-                    ("🧹 JobsSwiftRefresher（非正式协议闭包化）", JobsSwiftRefresherBy非正式协议闭包化DemoVC.self),
                     ("⌨️ 键盘", KeyboardDemoVC.self),
                     ("📷 相机/相册/录像与照片滤镜", PhotoAlbumDemoVC.self),
                     ("🔐 图片加盐后转字符串存取", JobsSaltedImageStoreDemoVC.self),
@@ -472,7 +473,7 @@ final class RootListVC: BaseVC {
                     ("SnapKit 约束动画".tr, SnapKitAnimationDemoVC.self),
                 ]),
             (title: "一些常见功能模块页面".tr, items: [
-                    ("📮 经典的消息页面", MessageListDemoVC.self),
+                    ("消息", MessageListDemoVC.self),
                     ("📝 图文发帖编辑与草稿存取", JobsPostDraftDemoVC.self),
                     ("🔥 编辑个人资料", LGOEditProfileDemoVC.self),
                     ("🏠 首页联动", HomeLinkageDemoListVC.self),
@@ -1478,7 +1479,6 @@ extension RootListVC {
         !demoSearchKeyword.isEmpty
     }
 
-
     private func reloadDemoDataFromSource() {
         allDemo2D = makeDemo2D().map { group in
             (
@@ -1673,6 +1673,7 @@ extension RootListVC {
         }
         demoSearchKeyword = normalizedDemoSearchText(keyword)
         guard !demoSearchKeyword.isEmpty else {
+            demoSearchSectionNumbers.removeAll()
             demo2D = allDemo2D.compactMap { group in
                 let items = group.items.filter {
                     !isPinnedDemoItem($0)
@@ -1687,7 +1688,14 @@ extension RootListVC {
             #endif
             return
         }
+        var nextHomeSectionNumber = pinnedDemoItems.isEmpty ? 1 : 2
+        var searchSectionNumbers: [Int] = []
         demo2D = allDemo2D.compactMap { group in
+            var homeSectionNumber = 0
+            if group.items.contains(where: { !isPinnedDemoItem($0) }) {
+                homeSectionNumber = nextHomeSectionNumber
+                nextHomeSectionNumber += 1
+            }
             let isDatabaseGroup = group.title == "数据库".tr
             let matchedItems = group.items.filter { item in
                 if isDatabaseGroup {
@@ -1701,11 +1709,14 @@ extension RootListVC {
                 return demoSearchKeyword.inStr(item.title)
                     || demoSearchKeyword.inStr(String(describing: item.vcType))
             }
-            if demoSearchKeyword.inStr(group.title) {
-                return group.items.isEmpty ? nil : (title: group.title, items: group.items)
+            let items = demoSearchKeyword.inStr(group.title) ? group.items : matchedItems
+            guard !items.isEmpty else {
+                return nil
             }
-            return matchedItems.isEmpty ? nil : (title: group.title, items: matchedItems)
+            searchSectionNumbers.append(homeSectionNumber)
+            return (title: group.title, items: items)
         }
+        demoSearchSectionNumbers = searchSectionNumbers
         expandedGroups = Set(demo2D.indices)
     }
 
@@ -1738,7 +1749,10 @@ extension RootListVC {
     }
 
     private func sectionNumber(at indexPath: IndexPath) -> Int {
-        indexPath.section + indexPath.row + 1
+        guard demoSearchActive else {
+            return indexPath.section + indexPath.row + 1
+        }
+        return demoSearchSectionNumbers[indexPath.row]
     }
 
     private func canDragDemoGroup(at indexPath: IndexPath) -> Bool {

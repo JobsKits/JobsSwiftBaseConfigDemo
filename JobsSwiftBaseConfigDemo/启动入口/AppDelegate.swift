@@ -49,7 +49,6 @@ import OrderedCollections   // ✅ SPM 只接 OrderedCollections product 的情�
 
 #if canImport(Flutter)
 import Flutter
-import FlutterPluginRegistrant
 @main
 class AppDelegate: FlutterAppDelegate {
 
@@ -70,8 +69,6 @@ class AppDelegate: FlutterAppDelegate {
         debugDidCreateFlutterEngine = true
         #endif
         let e = FlutterEngine(name: "jobs_flutter_engine")
-        e.run()
-        GeneratedPluginRegistrant.register(with: e)
         FlutterBridge.shared.setup(engine: e)
         return e
     }()

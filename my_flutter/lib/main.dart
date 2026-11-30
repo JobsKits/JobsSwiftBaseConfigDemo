@@ -20,7 +20,15 @@ void main() async {
       case 'open':
         final args = _asMap(call.arguments);
         final route = (args['route'] as String?) ?? '/page';
-        navKey.currentState?.pushNamed(route, arguments: args);
+        if (navKey.currentState == null) {
+          await WidgetsBinding.instance.endOfFrame.timeout(
+            const Duration(seconds: 5),
+            onTimeout: () {},
+          );
+        }
+        final navigator = navKey.currentState;
+        if (navigator == null) return false;
+        navigator.pushReplacementNamed(route, arguments: args);
         return true;
 
       case 'close':
@@ -76,7 +84,7 @@ Map<String, dynamic> _asMap(dynamic v) {
 }
 
 /// 解析 initialRoute 里带的 payload（可选用）
-/// 形如：/page?payload=<urlEncodedJson>
+/// 形如 `/page?payload=URL 编码后的 JSON`。
 Map<String, dynamic> _argsFromInitialRoute(String routeName) {
   try {
     final uri = Uri.tryParse(routeName);
@@ -129,12 +137,16 @@ class _FlutterPageState extends State<FlutterPage> {
     };
 
     try {
-      await platform.invokeMethod('result', resultPayload);
+      final didReturn = await platform.invokeMethod<bool>(
+        'result',
+        resultPayload,
+      );
+      if (didReturn == true) return;
     } catch (_) {
       // iOS 没实现也不会影响 Flutter 关闭页面
     }
 
-    if (mounted) Navigator.of(context).pop();
+    if (mounted) await Navigator.of(context).maybePop();
   }
 
   @override

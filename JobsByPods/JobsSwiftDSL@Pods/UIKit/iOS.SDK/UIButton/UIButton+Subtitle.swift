@@ -294,13 +294,28 @@ extension UIButton {
 
     @discardableResult
     public func bySubTitleColor(_ color: UIColor?,
-                                for state: UIControl.State = .normal) -> Self {
-        if #available(iOS 15.0, *) {
-            var p = _subPack_noAttr(for: state)
-            p.color = color
-            _setSubPack_noAttr(p,
-                               for: state)
-            _applySubtitleToConfigurationNow(targetState: state)
+                                for state: UIControl.State = .normal,
+                                opaque: Bool = false) -> Self {
+        guard #available(iOS 15.0, *) else {
+            return self
+        }
+        let applyColor: (UIButton, UIColor?) -> Void = { button, resolvedColor in
+            var pack = button._subPack_noAttr(for: state)
+            pack.color = opaque ? resolvedColor?.withAlphaComponent(1) : resolvedColor
+            button._setSubPack_noAttr(pack, for: state)
+            button._applySubtitleToConfigurationNow(targetState: state)
+        }
+        let slot = "UIButton.subtitleColor.\(state.rawValue)"
+        if let key = color?.jobsThemeColorKey {
+            JobsThemeCenter.shared.bind(self, slot: slot) { object, theme in
+                guard let button = object as? UIButton else {
+                    return
+                }
+                applyColor(button, theme.resolvedColor(key))
+            }
+        } else {
+            JobsThemeCenter.shared.unbind(self, slot: slot)
+            applyColor(self, color)
         }
         return self
     }

@@ -13,6 +13,7 @@ import UIKit
 #endif
 
 import Jobsl10n
+import JobsPhotoSourceSheet
 import JobsToast
 import JobsByUIKit
 import JobsSwiftDSL
@@ -237,24 +238,38 @@ final class LGOEditProfileDemoVC: BaseVC {
     }
 
     private func pickAvatar() {
-        MediaPickerService.pickFromPhotoLibrary(from: self,
-                                                maxSelection: 1,
-                                                thumbnailMaxPixelSize: 512,
-                                                onFailure: { [weak self] error in
-            guard let self, error != .cancelled, error != .presenterBusy else {
+        JobsPhotoSourceSheet.present(from: self, albumTitle: "相册".tr, cameraTitle: "照相".tr, cancelTitle: "取消".tr,
+                                     onAlbum: { [weak self] in
+            guard let self else {
                 return
             }
-            JobsToast.show(text: "图片加载失败".tr, in: view.window)
-        }) { [weak self] images in
-            guard let self, let image = images.first else {
+            MediaPickerService.pickFromPhotoLibrary(from: self, maxSelection: 1, thumbnailMaxPixelSize: 512,
+                                                    onFailure: { [weak self] error in
+                guard let self, error != .cancelled, error != .presenterBusy else {
+                    return
+                }
+                JobsToast.show(text: "图片加载失败".tr, in: view.window)
+            }) { [weak self] images in
+                if let image = images.first {
+                    self?.savePickedAvatar(image)
+                }
+            }
+        }, onCamera: { [weak self] in
+            guard let self else {
                 return
             }
-            do {
-                profileAvatar = try Self.saveAvatar(image)
-                tableView.byReloadRows(at: [avatarIndexPath], with: .none)
-            } catch {
-                JobsToast.show(text: "保存失败".tr, in: view.window)
+            MediaPickerService.pickFromCamera(from: self) { [weak self] image in
+                self?.savePickedAvatar(image)
             }
+        })
+    }
+
+    private func savePickedAvatar(_ image: UIImage) {
+        do {
+            profileAvatar = try Self.saveAvatar(image)
+            tableView.byReloadRows(at: [avatarIndexPath], with: .none)
+        } catch {
+            JobsToast.show(text: "保存失败".tr, in: view.window)
         }
     }
 

@@ -114,6 +114,9 @@ private extension JobsAppDoorStyle2VC {
         let form = JobsAppDoorFormView(mode: mode,
                                        configuration: configuration,
                                        showsModeSwitcher: true)
+        form.usernameSuggestions = { [weak self] query in
+            self?.usernameSuggestions?(query) ?? []
+        }
         form.configureGraphicCaptcha = configureGraphicCaptcha
         form.onModeRequest = { [weak self] mode in
             self?.switchMode(to: mode)
@@ -151,6 +154,7 @@ private extension JobsAppDoorStyle2VC {
         let previousForm = form(for: previousMode)
         let nextForm = form(for: mode)
         currentMode = mode
+        notifyModeChanged(mode)
         nextForm.byHidden(false)
         topConstraints[mode]?.update(offset: cardTop(for: mode))
         view.layoutIfNeeded()

@@ -166,6 +166,8 @@ flowchart LR
 
 设置 `submitOperation` 接入宿主请求；它接收模式、表单值和 `Result<Void, Error>` 完成回调，并返回可选取消动作。默认 `submissionTimeout = 15` 秒，非法值回退到 15 秒，最大 300 秒。提交期间禁止重复提交；成功、失败、超时只处理一次。切换模式或页面消失会取消当前请求，旧请求返回不会覆盖新状态。`submissionState` / `onSubmissionStateChanged` 提供 idle、submitting、succeeded、failed；成功后的导航和会话保存由宿主决定。旧 `submitHandler` 继续可用，采用该旧入口时宿主自行管理异步状态。
 
+可选的 `usernameSuggestions` 由宿主提供本地帐号建议，顺序由宿主控制。登录表单在用户名字段聚焦时显示至多三条并高亮匹配部分，选择另一帐号会清除先前输入的密码。模式切换成功时产生轻触，并通过 `onModeChanged` 通知宿主播放声效。组件在内存中使用表单值，密码持久化由宿主安全存储。
+
 在展示前设置 `configureGraphicCaptcha`，给验证码 View 注入服务端 challenge provider、verifier 并启用 `usesServerValidation`。表单会把 `graphicCaptchaChallengeID` 与用户输入交给 `submitOperation`；表单只检查挑战存在、未过期和输入非空，真正校验必须发生在宿主服务端。未启用服务端模式的本地字符比较用于离线演示。短信回调只表示用户点击，业务仍应根据发送结果决定有效期。
 
 

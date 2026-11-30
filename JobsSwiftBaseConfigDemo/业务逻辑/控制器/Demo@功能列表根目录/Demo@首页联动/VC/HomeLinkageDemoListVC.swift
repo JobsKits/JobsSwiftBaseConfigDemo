@@ -32,17 +32,17 @@ final class HomeLinkageDemoListVC: BaseVC {
                 return "🏠 首页联动"
             /// 处理 .linkageMenu 分支
             case .linkageMenu:
-                return "🧭 首页联动切换子页面@Pod"
+                return "🧭 首页联动切换子页面 @Pod"
             }
         }
-        var subtitle: String {
+        var subtitle: String? {
             switch self {
             /// 处理 .cashback 分支
             case .cashback:
                 return "JXSegmentedView 页签联动示例"
             /// 处理 .linkageMenu 分支
             case .linkageMenu:
-                return "JobsSwiftLinkageMenuView 子页面切换示例"
+                return nil
             }
         }
         var vcType: UIViewController.Type {
@@ -58,13 +58,17 @@ final class HomeLinkageDemoListVC: BaseVC {
     }
 
     private lazy var tableView: UITableView = {
-        UITableView(frame: .zero,
+        let table = UITableView(frame: .zero,
                     style: .insetGrouped)
             .byAccessibilityIdentifier("jobs.list.HomeLinkageDemoListVC")
+        table.jobs_emptyAutoDisabled = true
+        return table
             .byDataSource(self)
             .byDelegate(self)
             .bySeparatorStyle(.singleLine)
-            .byRowHeight(78)
+            .byRowHeight(UITableView.automaticDimension)
+            .byEstimatedRowHeight(72)
+            .byBackgroundColor(JobsCor.systemGroupedBackground)
             .byRegisterCell(UITableViewCell.self)
             .byAddTo(view) { [unowned self] make in
                 if view.jobs_hasVisibleTopBar() {
@@ -81,6 +85,13 @@ final class HomeLinkageDemoListVC: BaseVC {
         view.byBackgroundColor(JobsCor.systemBackground)
         jobsSetupGKNav(title: "首页联动".tr)
         tableView.byVisible(YES)
+        JobsThemeCenter.shared.bind(tableView,
+                                    slot: "linkageRoutes") { object, _ in
+            guard let table = object as? UITableView, table.window != nil else {
+                return
+            }
+            table.byReloadData()
+        }
     }
 }
 // MARK: - UITableViewDataSource, UITableViewDelegate
@@ -104,11 +115,16 @@ extension HomeLinkageDemoListVC: UITableViewDataSource,
                 $0
                     .byText(row.title)
                     .bySecondaryText(row.subtitle)
-                    .byTextFont(JobsFont.systemFont(ofSize: 17,
-                                                    weight: .semibold))
-                    .bySecondaryFont(JobsFont.systemFont(ofSize: 13,
-                                                         weight: .regular))
+                    .byTextFont(JobsFont.preferredFont(forTextStyle: .headline))
+                    .byTextLines(0)
+                    .byTextLineBreakMode(.byWordWrapping)
+                    .byTextAdjustsFontSizeToFitWidth(false)
+                    .byTextColor(JobsCor.label)
+                    .bySecondaryColor(HomeLinkageAppearance.supportingText(JobsThemeCenter.shared))
+                    .bySecondaryFont(JobsFont.preferredFont(forTextStyle: .subheadline))
+                    .bySecondaryLineBreakMode(.byWordWrapping)
                     .bySecondaryLines(0)
+                    .byPrimarySecondaryVerticalPadding(4)
             }
     }
 
@@ -118,5 +134,50 @@ extension HomeLinkageDemoListVC: UITableViewDataSource,
                               animated: true)
         Row.allCases[indexPath.row].vcType.init()
             .byPush(self)
+    }
+}
+
+// Semantic pairs shared by the two linkage examples.
+enum HomeLinkageAppearance {
+
+    static func accent(_ theme: JobsThemeCenter) -> UIColor {
+        UIColor(hex: theme.isDarkMode ? 0xFFC58E : 0x853C00)
+    }
+
+    static func selection(_ theme: JobsThemeCenter) -> UIColor {
+        UIColor(hex: theme.isDarkMode ? 0x482D1B : 0xFFF1DF)
+    }
+
+    static func card(_ theme: JobsThemeCenter) -> UIColor {
+        UIColor(hex: theme.isDarkMode ? 0x302639 : 0xF4ECFA)
+    }
+
+    static func supportingText(_ theme: JobsThemeCenter) -> UIColor {
+        UIColor(hex: theme.isDarkMode ? 0xD0C4D8 : 0x594B65)
+    }
+
+    static func style(card: UIView,
+                      badge: UIView,
+                      supportingText: UILabel) {
+        let theme = JobsThemeCenter.shared
+        theme.bind(card,
+                   slot: "linkageCard") { object, current in
+            (object as? UIView)?.byBackgroundColor(self.card(current))
+        }
+        theme.bind(badge,
+                   slot: "linkageBadge") { object, current in
+            (object as? UIView)?.byBackgroundColor(selection(current))
+        }
+        theme.bind(supportingText,
+                   slot: "linkageSupportingText") { object, current in
+            (object as? UILabel)?.byTextColor(self.supportingText(current))
+        }
+    }
+
+    static func style(icon: UIImageView) {
+        JobsThemeCenter.shared.bind(icon,
+                                    slot: "linkageIcon") { object, current in
+            (object as? UIImageView)?.byTintColor(accent(current))
+        }
     }
 }

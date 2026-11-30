@@ -42,11 +42,13 @@ public final class JobsSwiftLinkageMenuViewConfig {
     public var menuWidth: CGFloat = 0
     public var contentWidth: CGFloat = 0
     public var menuRatio: CGFloat = 0
+    public var minimumMenuWidth: CGFloat = 0
     public var lineWidth: CGFloat = 1
     public var indicatorWidth: CGFloat = 4
     public var indicatorHeight: CGFloat = 42
     public var animationDuration: TimeInterval = 0.22
     public var defaultMenuItemHeight: CGFloat = 72
+    public var fitsMenuTitleHeight = false
     public var menuItemHeights: [CGFloat] = []
     public var menuItemHeightMap: [Int: CGFloat] = [:]
     public var clearsContentWhenMissing = true
@@ -86,6 +88,7 @@ private final class JobsSwiftLinkageMenuButton: UIControl {
     private let imageView = UIImageView.jobsMake { _ in }
     private let titleLabel = UILabel.jobsMake { _ in }
     private var item = JobsSwiftLinkageMenuItem(title: "")
+    private var fitsTitleHeight = false
     private var normalTintColor: UIColor = JobsCor.secondaryLabel
     private var selectedTintColor: UIColor = JobsCor.systemOrange
     private var selectedBackgroundColor: UIColor = JobsCor.clear
@@ -99,12 +102,14 @@ private final class JobsSwiftLinkageMenuButton: UIControl {
     override init(frame: CGRect) {
         super.init(frame: frame)
         clipsToBounds = true
+        isAccessibilityElement = true
         imageView.byContentMode(.scaleAspectFit)
         titleLabel
             .byTextAlignment(.center)
-            .byFont(JobsFont.systemFont(ofSize: 12,
-                                        weight: .medium))
-            .byNumberOfLines(2)
+            .byFont(JobsFont.preferredFont(forTextStyle: .footnote))
+            .byAdjustsFontForContentSizeCategory()
+            .byNumberOfLines(0)
+            .byLineBreakMode(.byWordWrapping)
         imageView.byAddTo(self)
         titleLabel.byAddTo(self)
     }
@@ -116,12 +121,21 @@ private final class JobsSwiftLinkageMenuButton: UIControl {
     func render(item: JobsSwiftLinkageMenuItem,
                 normalTintColor: UIColor,
                 selectedTintColor: UIColor,
-                selectedBackgroundColor: UIColor) {
+                selectedBackgroundColor: UIColor,
+                fitsTitleHeight: Bool) {
         self.item = item
         self.normalTintColor = normalTintColor
         self.selectedTintColor = selectedTintColor
         self.selectedBackgroundColor = selectedBackgroundColor
-        titleLabel.byText(item.title)
+        self.fitsTitleHeight = fitsTitleHeight
+        titleLabel
+            .byFont(fitsTitleHeight ? JobsFont.preferredFont(forTextStyle: .footnote)
+                : JobsFont.systemFont(ofSize: 12, weight: .medium))
+            .byAdjustsFontForContentSizeCategory(fitsTitleHeight)
+            .byNumberOfLines(fitsTitleHeight ? 0 : 2)
+            .byLineBreakMode(fitsTitleHeight ? .byWordWrapping : .byTruncatingTail)
+            .byText(item.title)
+        byAccessibilityLabel(item.title)
         applyState()
     }
 
@@ -129,23 +143,27 @@ private final class JobsSwiftLinkageMenuButton: UIControl {
         super.layoutSubviews()
         byCornerRadius(min(10,
                            bounds.height / 8))
-        let imageSide = min(28,
-                            max(20,
-                                bounds.height * 0.34))
+        let imageSide: CGFloat = fitsTitleHeight ? 24 : min(28, max(20, bounds.height * 0.34))
         imageView.byFrame(CGRect(x: (bounds.width - imageSide) / 2,
-                                 y: max(8,
-                                        bounds.height * 0.18 - imageSide / 2),
+                                 y: fitsTitleHeight ? 10 : max(8, bounds.height * 0.18 - imageSide / 2),
                                  width: imageSide,
                                  height: imageSide))
         titleLabel.byFrame(CGRect(x: 8,
                                   y: imageView.frame.maxY + 5,
                                   width: max(0,
                                              bounds.width - 16),
-                                  height: max(18,
-                                              bounds.height - imageView.frame.maxY - 8)))
+                                  height: max(fitsTitleHeight ? 0 : 18,
+                                              bounds.height - imageView.frame.maxY - 13)))
+    }
+
+    func minimumHeight(forWidth width: CGFloat) -> CGFloat {
+        let fitting = titleLabel.sizeThatFits(CGSize(width: max(1, width - 16),
+                                                     height: CGFloat.greatestFiniteMagnitude))
+        return ceil(fitting.height) + 47
     }
 
     private func applyState() {
+        accessibilityTraits = isSelected ? [.button, .selected] : [.button]
         let tint = isSelected ? selectedTintColor : normalTintColor
         self.byBackgroundColor(isSelected ? selectedBackgroundColor : JobsCor.clear)
         titleLabel.byTextColor(tint)
@@ -228,7 +246,8 @@ public final class JobsSwiftLinkageMenuView: UIView {
             button.render(item: item,
                           normalTintColor: config.normalTintColor,
                           selectedTintColor: config.selectedTintColor,
-                          selectedBackgroundColor: config.selectedBackgroundColor)
+                          selectedBackgroundColor: config.selectedBackgroundColor,
+                          fitsTitleHeight: config.fitsMenuTitleHeight)
             button.byAddTarget(self,
                                action: #selector(menuButtonTapped(_:)),
                                for: .touchUpInside)
@@ -239,7 +258,9 @@ public final class JobsSwiftLinkageMenuView: UIView {
                             max(0,
                                 menuItems.count - 1))
         setNeedsLayout()
-        layoutIfNeeded()
+        if window != nil {
+            layoutIfNeeded()
+        }
         selectMenu(at: selectedIndex,
                    animated: false)
     }
@@ -291,6 +312,11 @@ public final class JobsSwiftLinkageMenuView: UIView {
         applyConfig()
     }
 
+    /// Updates colors without changing the selected item or calling its callbacks.
+    public func refreshAppearance() {
+        applyConfig()
+    }
+
     private func applyConfig() {
         menuScrollView.byBackgroundColor(config.menuBackgroundColor)
         contentContainerView.byBackgroundColor(config.contentBackgroundColor)
@@ -303,32 +329,32 @@ public final class JobsSwiftLinkageMenuView: UIView {
             button.render(item: menuItems[index],
                           normalTintColor: config.normalTintColor,
                           selectedTintColor: config.selectedTintColor,
-                          selectedBackgroundColor: config.selectedBackgroundColor)
+                          selectedBackgroundColor: config.selectedBackgroundColor,
+                          fitsTitleHeight: config.fitsMenuTitleHeight)
         }
     }
 
     private func resolvedMenuWidth() -> CGFloat {
-        let boundsWidth = bounds.width
-        let lineWidth = max(0,
-                            config.lineWidth)
+        let availableWidth = max(0, bounds.width - max(0, config.lineWidth))
+        let preferredWidth: CGFloat
         if config.menuWidth > 0 {
-            return min(config.menuWidth,
-                       max(0,
-                           boundsWidth - lineWidth))
+            preferredWidth = config.menuWidth
+        } else if config.contentWidth > 0, availableWidth > config.contentWidth {
+            preferredWidth = availableWidth - config.contentWidth
+        } else if config.menuRatio > 0, config.menuRatio < 1 {
+            preferredWidth = floor(bounds.width * config.menuRatio)
+        } else {
+            preferredWidth = 96
         }
-        if config.contentWidth > 0, boundsWidth > config.contentWidth + lineWidth {
-            return boundsWidth - config.contentWidth - lineWidth
-        }
-        if config.menuRatio > 0, config.menuRatio < 1 {
-            return floor(boundsWidth * config.menuRatio)
-        }
-        return 96
+        return min(availableWidth, max(config.minimumMenuWidth, preferredWidth))
     }
 
     private func layoutButtons(menuWidth: CGFloat) {
         var y: CGFloat = 0
         for (index, button) in buttons.enumerated() {
-            let height = config.itemHeight(at: index)
+            let configuredHeight = config.itemHeight(at: index)
+            let height = config.fitsMenuTitleHeight ? max(configuredHeight, button.minimumHeight(forWidth: menuWidth))
+                : configuredHeight
             button.byFrame(CGRect(x: 0,
                                   y: y,
                                   width: menuWidth,

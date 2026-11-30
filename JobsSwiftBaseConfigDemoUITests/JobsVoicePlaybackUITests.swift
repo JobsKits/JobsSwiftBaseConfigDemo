@@ -16,6 +16,10 @@ final class JobsVoicePlaybackUITests: XCTestCase {
         app.launch()
         let voice = app.buttons["voice.demo.message"]
         XCTAssertTrue(voice.waitForExistence(timeout: 20))
+        let title = app.staticTexts["语音消息与倍速播放"].firstMatch
+        XCTAssertTrue(title.exists)
+        XCTAssertGreaterThan(voice.frame.minY, title.frame.maxY)
+        XCTAssertTrue(voice.isHittable)
         voice.tap()
         let toggle = app.buttons["voice.playback.toggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 5), app.debugDescription)

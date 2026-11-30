@@ -5,31 +5,49 @@
 //  Created by Jobs on 2026年11月26日，星期四.
 //
 
+import AudioToolbox
+import AVFoundation
+import GKNavigationBarSwift
 import JobsAvatarHistory
 import JobsByUIKit
 import JobsSwiftBaseDefines
 import JobsSwiftDSL
+import JobsSwiftTools
+import JobsToast
 import Jobsl10n
 import SnapKit
 import UIKit
 
 final class JobsAvatarHistoryDemoVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
-    private let samples = ["leaf.fill", "moon.stars.fill", "paperplane.fill"]
     private var current: String? = "sun.max.fill"
     private var history = ["leaf.fill", "moon.stars.fill", "paperplane.fill"]
+    private var pickedImages: [String: UIImage] = [:]
+    private var pickedVideos: [String: URL] = [:]
+    private let mediaDirectory = FileManager.default.temporaryDirectory
+        .appendingPathComponent("JobsAvatarHistory-\(UUID().uuidString)", isDirectory: true)
     private let header = JobsAvatarHistoryHeader { JobsAvatarDemoMediaView() }
+    private lazy var expansionSound: SystemSoundID? = {
+        guard let url = Bundle.main.url(forResource: "JobsAvatarHistoryWhoosh", withExtension: "wav") else {
+            return nil
+        }
+        var sound: SystemSoundID = 0
+        return AudioServicesCreateSystemSoundID(url as CFURL, &sound) == kAudioServicesNoError ? sound : nil
+    }()
 
-    private lazy var table = UITableView.jobsMake { _ in }
+    private lazy var table = UITableView.jobsMake { table in
+        table.jobs_emptyAutoDisabled = true
+    }
         .byAccessibilityIdentifier("jobs.avatarHistory.demoTable")
         .byDelegate(self)
         .byDataSource(self)
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "下拉头像历史".tr
+        jobsSetupGKNav(title: "下拉头像为轮播图".tr)
         view.byBackgroundColor(.systemGroupedBackground)
         table.byAddTo(view) { [unowned self] make in
-            make.edges.equalTo(view.safeAreaLayoutGuide)
+            make.top.equalTo(gk_navigationBar.snp.bottom)
+            make.leading.trailing.bottom.equalTo(view.safeAreaLayoutGuide)
         }
         header.editActionTitle = "编辑头像".tr
         header.deleteActionTitle = "删除".tr
@@ -52,8 +70,8 @@ final class JobsAvatarHistoryDemoVC: UIViewController, UITableViewDataSource, UI
             let poster = self.previewImage(id)
             let tinted = poster?.withTintColor(.systemGreen, renderingMode: .alwaysOriginal)
             let frames = id == "paperplane.fill" ? [poster, tinted].compactMap { $0 } : []
-            let movie = id == "moon.stars.fill"
-                ? Bundle.main.url(forResource: "JobsAvatarHistorySample", withExtension: "mp4") : nil
+            let movie = id.flatMap { self.pickedVideos[$0] } ?? (id == "moon.stars.fill"
+                ? Bundle.main.url(forResource: "JobsAvatarHistorySample", withExtension: "mp4") : nil)
             page.byContentMode(.scaleAspectFill)
                 .byBackgroundColor(.secondarySystemBackground)
                 .byCornerRadius(0)
@@ -66,14 +84,51 @@ final class JobsAvatarHistoryDemoVC: UIViewController, UITableViewDataSource, UI
         header.onUserCollapse = { [weak self] id in
             self?.makeCurrent(id)
         }
-        header.onEdit = { [weak self] in
-            self?.showAvatarChoices()
+        header.onSuccessfulExpansion = { [weak self] in
+            if let sound = self?.expansionSound {
+                AudioServicesPlaySystemSound(sound)
+            }
         }
+        header.usePhotoSourceSheet(from: self, albumTitle: "相册".tr, cameraTitle: "照相".tr, cancelTitle: "取消".tr,
+                                   onAlbum: { [weak self] in
+            guard let self else {
+                return
+            }
+            MediaPickerService.pickPhotoOrVideo(from: self, copyingVideosTo: self.mediaDirectory, onFailure: { error in
+                if error != .cancelled {
+                    "无法载入所选媒体".tr.toast
+                }
+            }) { [weak self] media in
+                guard let self else {
+                    if case let .video(url) = media {
+                        try? FileManager.default.removeItem(at: url)
+                    }
+                    return
+                }
+                switch media {
+                case .image(let image):
+                    self.usePickedImage(image)
+                case .video(let url):
+                    self.usePickedVideo(url)
+                }
+            }
+        }, onCamera: { [weak self] in
+            guard let self else {
+                return
+            }
+            MediaPickerService.pickFromCamera(from: self) { [weak self] image in
+                self?.usePickedImage(image)
+            }
+        })
         header.onRequestDelete = { [weak self] id in
             self?.deleteAvatar(id)
         }
         header.attach(to: table)
         updateHeader()
+    }
+
+    deinit {
+        try? FileManager.default.removeItem(at: mediaDirectory)
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -96,29 +151,20 @@ final class JobsAvatarHistoryDemoVC: UIViewController, UITableViewDataSource, UI
     }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        2
+        0
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let label = indexPath.row == 0 ? "编辑头像".tr : "收起头像历史".tr
-        return UITableViewCell.make(style: .default, reuseIdentifier: nil)
-            .byText(label)
-            .byAccessoryType(.disclosureIndicator)
-            .byAccessibilityIdentifier(indexPath.row == 0 ? "jobs.avatarHistory.demoEdit" : "jobs.avatarHistory.demoCollapse")
-    }
-
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        if indexPath.row == 0 {
-            showAvatarChoices()
-        } else {
-            header.resetExpansion()
-        }
+        UITableViewCell()
     }
 
     private func previewImage(_ id: String?) -> UIImage? {
+        if let id, let image = pickedImages[id] {
+            return image
+        }
         let symbols = UIImage.SymbolConfiguration(pointSize: 62, weight: .medium)
-        let name = id ?? "person.crop.circle.fill"
+        let name = id.flatMap { pickedVideos[$0] } == nil
+            ? (id ?? "person.crop.circle.fill") : "play.rectangle.fill"
         let colors: [String: UIColor] = [
             "leaf.fill": .systemGreen, "moon.stars.fill": .systemPurple, "paperplane.fill": .systemTeal,
             "sun.max.fill": .systemOrange,
@@ -128,7 +174,12 @@ final class JobsAvatarHistoryDemoVC: UIViewController, UITableViewDataSource, UI
     }
 
     private func updateHeader() {
-        header.setContent(currentID: current, historyIDs: history.filter { $0 != current })
+        var videos = Set(pickedVideos.keys)
+        if Bundle.main.url(forResource: "JobsAvatarHistorySample", withExtension: "mp4") != nil {
+            videos.insert("moon.stars.fill")
+        }
+        header.includesCurrentInGallery = current.flatMap { pickedVideos[$0] } != nil
+        header.setContent(currentID: current, historyIDs: history.filter { $0 != current }, videoIDs: videos)
     }
 
     private func makeCurrent(_ id: String) {
@@ -145,24 +196,41 @@ final class JobsAvatarHistoryDemoVC: UIViewController, UITableViewDataSource, UI
 
     private func deleteAvatar(_ id: String) {
         history.removeAll { $0 == id }
+        pickedImages.removeValue(forKey: id)
+        let video = pickedVideos.removeValue(forKey: id)
         if current == id {
             current = nil
         }
         updateHeader()
+        if let video {
+            try? FileManager.default.removeItem(at: video)
+        }
     }
 
-    private func showAvatarChoices() {
-        let menu = UIAlertController.makeAlert("编辑头像".tr)
-        let optionTitles = ["绿叶".tr, "月亮".tr, "纸飞机".tr]
-        for (id, label) in zip(samples, optionTitles) {
-            menu.byAddAction(title: label) { [weak self] _ in
-                guard let self else {
+    private func usePickedVideo(_ url: URL) {
+        let id = UUID().uuidString
+        pickedVideos[id] = url
+        makeCurrent(id)
+        header.setVisible(viewIfLoaded?.window != nil)
+        header.showHistory(itemID: id)
+        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = CGSize(width: 512, height: 512)
+        generator.generateCGImagesAsynchronously(forTimes: [NSValue(time: .zero)]) { [weak self, generator] _, image, _, _, _ in
+            _ = generator
+            DispatchQueue.main.async {
+                guard let self, let image, self.pickedVideos[id] == url else {
                     return
                 }
-                self.makeCurrent(id)
+                self.pickedImages[id] = UIImage(cgImage: image)
+                self.updateHeader()
             }
         }
-        menu.byAddAction(title: "取消".tr, style: .cancel)
-        present(menu, animated: true)
+    }
+
+    private func usePickedImage(_ image: UIImage) {
+        let identifier = UUID().uuidString
+        pickedImages[identifier] = image
+        makeCurrent(identifier)
     }
 }

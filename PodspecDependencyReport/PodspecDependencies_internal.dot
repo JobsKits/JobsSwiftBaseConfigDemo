@@ -7,6 +7,7 @@ digraph PodspecDependencies {
   "JobsAppDoor";
   "JobsAppIconRibbon";
   "JobsAudioRecorder";
+  "JobsAvatarHistory";
   "JobsBluetooth";
   "JobsBy3rdTools";
   "JobsByPDFKit";
@@ -14,6 +15,7 @@ digraph PodspecDependencies {
   "JobsByQuartzCore";
   "JobsByUIKit";
   "JobsByWebKit";
+  "JobsContactIndex";
   "JobsCountdownButton";
   "JobsCryptoKit";
   "JobsDebugPanel";
@@ -30,6 +32,7 @@ digraph PodspecDependencies {
   "JobsMarqueeView";
   "JobsNavBar";
   "JobsNetworking";
+  "JobsPhotoSourceSheet";
   "JobsProgressBar";
   "JobsRustOCR";
   "JobsScale";
@@ -67,6 +70,7 @@ digraph PodspecDependencies {
   "JobsTextTools";
   "JobsToast";
   "JobsViewPush";
+  "JobsVoicePlayback";
   "JobsWalletCard";
   "Jobsl10n";
   "Texture";
@@ -86,6 +90,10 @@ digraph PodspecDependencies {
   "JobsAudioRecorder" -> "JobsSwiftBaseDefines";
   "JobsAudioRecorder" -> "JobsSwiftDSL";
   "JobsAudioRecorder" -> "JobsSwiftTimer";
+  "JobsAvatarHistory" -> "JobsByUIKit";
+  "JobsAvatarHistory" -> "JobsPhotoSourceSheet";
+  "JobsAvatarHistory" -> "JobsSwiftDSL";
+  "JobsAvatarHistory" -> "JobsSwiftTimer";
   "JobsBy3rdTools" -> "JobsByUIKit";
   "JobsBy3rdTools" -> "JobsInheritance";
   "JobsBy3rdTools" -> "JobsScale";
@@ -269,6 +277,8 @@ digraph PodspecDependencies {
   "JobsToast" -> "JobsSwiftDSL";
   "JobsViewPush" -> "JobsSwiftBaseDefines";
   "JobsViewPush" -> "JobsSwiftDSL";
+  "JobsVoicePlayback" -> "JobsByUIKit";
+  "JobsVoicePlayback" -> "JobsSwiftDSL";
   "JobsWalletCard" -> "JobsByUIKit";
   "JobsWalletCard" -> "JobsSwiftBaseDefines";
   "JobsWalletCard" -> "JobsSwiftDSL";

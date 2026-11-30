@@ -13,11 +13,14 @@ import UIKit
 #endif
 
 import JobsByUIKit
+import JobsListCellSwipeActions
 import JobsSwiftDSL
 import JobsSwiftBaseDefines
 import SnapKit
 
 final class MessageCell: UITableViewCell {
+
+    let swipeView = JobsListCellSwipeView()
 
     private lazy var titleLabel: UILabel = {
         UILabel
@@ -53,7 +56,7 @@ final class MessageCell: UITableViewCell {
         UIStackView(arrangedSubviews: [titleRow, previewLabel])
             .byAxis(.vertical)
             .bySpacing(6)
-            .byAddTo(contentView) { [unowned self] make in
+            .byAddTo(swipeView.foreground) { make in
                 make.top.equalToSuperview().offset(10)
                 make.bottom.equalToSuperview().inset(10)
                 make.left.equalToSuperview().offset(16)
@@ -70,8 +73,15 @@ final class MessageCell: UITableViewCell {
                    reuseIdentifier: reuseIdentifier)
         selectionStyle = .none
         byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
-        contentView.byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
+        jobsInstallSwipeView(swipeView)
+        swipeView.foreground.byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
         textStack.byVisible(YES)
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        swipeView.close(animated: false)
+        accessibilityCustomActions = nil
     }
 
     override func layoutSubviews() {

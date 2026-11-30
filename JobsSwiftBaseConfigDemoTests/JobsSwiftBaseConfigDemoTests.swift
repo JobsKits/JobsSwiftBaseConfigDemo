@@ -7,6 +7,9 @@
 
 import UIKit
 import XCTest
+import JobsByUIKit
+import JobsSwiftBaseDefines
+import JobsSwiftDSL
 import JobsSwiftTimer
 import JobsSwiftTimerMgr
 
@@ -81,6 +84,27 @@ final class JobsSwiftBaseConfigDemoTests: XCTestCase {
                                       timeout: 10),
                        .completed,
                        "测试宿主未进入 active，请检查启动时的系统权限弹窗与模拟器前台状态。")
+    }
+
+    @MainActor
+    func testDefaultEmptySubtitleFollowsAppThemeAndSupportsOverrides() throws {
+        let theme = JobsThemeCenter.shared
+        let previousMode = theme.currentMode
+        defer { theme.setMode(previousMode) }
+
+        theme.setMode(.light)
+        let button = JobsEmptyAuto.Config.defaultProvider()
+        let light = try XCTUnwrap(button._subPack_noAttr(for: .normal).color)
+        XCTAssertEqual(light, theme.resolvedColor(.textSecondary).withAlphaComponent(1))
+
+        theme.setMode(.dark)
+        let dark = try XCTUnwrap(button._subPack_noAttr(for: .normal).color)
+        XCTAssertEqual(dark, theme.resolvedColor(.textSecondary).withAlphaComponent(1))
+        XCTAssertNotEqual(light, dark)
+
+        button.bySubTitleColor(.red)
+        theme.setMode(.light)
+        XCTAssertEqual(button._subPack_noAttr(for: .normal).color, UIColor.red)
     }
 
     func testGestureUnlockDemoLoadsWithoutException() throws {

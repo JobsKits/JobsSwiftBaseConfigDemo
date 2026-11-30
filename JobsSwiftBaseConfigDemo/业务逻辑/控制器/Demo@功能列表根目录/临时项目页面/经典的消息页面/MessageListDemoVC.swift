@@ -13,6 +13,9 @@ import UIKit
 #endif
 
 import Jobsl10n
+import JobsAdvancedMessageList
+import JobsListCellSwipeActions
+import JobsListCellContextMenu
 
 import JobsByUIKit
 import JobsSwiftDSL
@@ -24,7 +27,139 @@ import JobsSwiftBaseDefines
 import SnapKit
 import GKNavigationBarSwift
 
-final class MessageListDemoVC: BaseVC {
+final class MessageListDemoVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
+    private enum Entry: Int, CaseIterable {
+        case ordinary, advanced
+
+        var title: String {
+            switch self {
+            case .ordinary:
+                return "一般站内信消息".tr
+            case .advanced:
+                return "进阶系统消息页面".tr
+            }
+        }
+
+        var icon: String {
+            switch self {
+            case .ordinary:
+                return "envelope"
+            case .advanced:
+                return "envelope.badge"
+            }
+        }
+
+        var accessibilityIdentifier: String {
+            switch self {
+            case .ordinary:
+                return "jobs.message.openOrdinary"
+            case .advanced:
+                return "jobs.message.openAdvanced"
+            }
+        }
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        jobsSetupGKNav(title: "消息".tr)
+        UITableView(frame: .zero, style: .insetGrouped)
+            .byDataSource(self)
+            .byDelegate(self)
+            .byNoContentInsetAdjustment()
+            .byNoSectionHeaderTopPadding()
+            .byBackgroundColor(JobsCor.systemGroupedBackground)
+            .byAddTo(view) { [unowned self] make in
+                make.top.equalTo(gk_navigationBar.snp.bottom)
+                make.leading.trailing.bottom.equalTo(view.safeAreaLayoutGuide)
+            }
+    }
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        Entry.allCases.count
+    }
+
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        8
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let entry = Entry.allCases[indexPath.row]
+        let cell = tableView.dequeueReusableCell(withIdentifier: "messageEntry")
+            ?? UITableViewCell(style: .default, reuseIdentifier: "messageEntry")
+        var content = cell.defaultContentConfiguration()
+        content.text = entry.title
+        content.image = UIImage(systemName: entry.icon)
+        cell.contentConfiguration = content
+        cell.accessoryType = .disclosureIndicator
+        cell.accessibilityIdentifier = entry.accessibilityIdentifier
+        return cell
+    }
+
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        switch Entry.allCases[indexPath.row] {
+        case .ordinary:
+            OrdinaryMessageListDemoVC()
+                .byAllowsSwipeActions(true)
+                .byAllowsContextMenu(true)
+                .byPush(self)
+        case .advanced:
+            presentAdvancedMessages()
+        }
+    }
+
+    private func presentAdvancedMessages() {
+        let messages = OrdinaryMessageListDemoVC.makeDemoItems(20).enumerated().map { index, message in
+            JobsAdvancedMessageItem(id: String(index + 1))
+                .byTitle(message.title)
+                .bySubtitle(message.preview)
+                .byTime(message.time)
+                .byTap { source in
+                    MessageDetailDemoVC(item: message).byPush(source)
+                }
+        }
+        let controller = JobsAdvancedMessageListViewController()
+            .byListTitle(Entry.advanced.title)
+            .byStrings(.jobsLocalized())
+            .byConfigureScrollContainer { $0.jobs_emptyAutoDisabled = true }
+            .byItems(messages)
+            .byAllowsSwipeActions(true)
+            .byAllowsContextMenu(true)
+            .byShowsCloseButton(true)
+        let navigation = UINavigationController(rootViewController: controller)
+        navigation.setNavigationBarHidden(true, animated: false)
+        navigation.modalPresentationStyle = .pageSheet
+        navigation.sheetPresentationController?.detents = [.large()]
+        navigation.sheetPresentationController?.prefersGrabberVisible = true
+        present(navigation, animated: true)
+    }
+}
+
+extension JobsAdvancedMessageStrings {
+    static func jobsLocalized(empty: String = "暂无数据".tr) -> Self {
+        Self(edit: "编辑".tr, done: "完成".tr, delete: "删除".tr, cancel: "取消".tr,
+             pin: "置顶".tr, unpin: "取消置顶".tr, close: "关闭".tr, empty: empty,
+             confirmDelete: "确认删除选中的记录？".tr, table: "列表".tr, grid: "网格".tr,
+             select: "选择".tr, deselect: "取消选择".tr)
+    }
+}
+
+private final class OrdinaryMessageListDemoVC: BaseVC {
+
+    private var allowsSwipeActions = false
+    private var allowsContextMenu = false
+    private weak var openSwipeView: JobsListCellSwipeView?
+    private var pinnedIDs: Set<UUID> = []
+
+    func byAllowsSwipeActions(_ enabled: Bool) -> Self {
+        allowsSwipeActions = enabled
+        return self
+    }
+
+    func byAllowsContextMenu(_ enabled: Bool) -> Self {
+        allowsContextMenu = enabled
+        return self
+    }
 
     // MARK: - Data
     private var items: [MessageItem] = []
@@ -169,7 +304,8 @@ final class MessageListDemoVC: BaseVC {
                             return
                         }
                         self.rows = 20
-                        self.items = self.makeDemoItems(self.rows)
+                        self.items = Self.makeDemoItems(self.rows)
+                        self.pinnedIDs.removeAll()
                         self.selectedIDs.removeAll()
                         self.tableView.reloadData()
                     }
@@ -189,7 +325,8 @@ final class MessageListDemoVC: BaseVC {
                 }
                 onMainAsync(self) { vc in
                     self.rows = 20
-                    self.items = self.makeDemoItems(self.rows)
+                    self.items = Self.makeDemoItems(self.rows)
+                    self.pinnedIDs.removeAll()
                     self.selectedIDs.removeAll()
                     self.tableView.byReloadData()
                     self.tableView.switchRefreshHeader(to: .normal)
@@ -204,8 +341,8 @@ final class MessageListDemoVC: BaseVC {
                 }
                 onMainAsync(self) { vc in
                     if self.rows < 60 {
+                        self.items.append(contentsOf: Self.makeDemoItems(20, startingAfter: self.rows))
                         self.rows += 20
-                        self.items = self.makeDemoItems(self.rows)
                         self.tableView.byReloadData()
                         self.tableView.switchRefreshFooter(to: .normal)
                     } else {
@@ -215,19 +352,17 @@ final class MessageListDemoVC: BaseVC {
             }
             .byAddTo(view) { [unowned self] make in
                 make.left.right.bottom.equalToSuperview()
-                if view.jobs_hasVisibleTopBar() {
-                    make.top.equalTo(self.gk_navigationBar.snp.bottom).offset(10)
-                } else {
-                    make.top.equalToSuperview()
-                }
+                make.top.equalTo(self.gk_navigationBar.snp.bottom).offset(6)
             }
     }()
     // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        jobsSetupGKNav(title: "消息".tr,
+        jobsSetupGKNav(title: "一般站内信消息".tr,
                        rightButtons: [rightEditButton]  // ✅ 右上角一直存在
         )
+        tableView.accessibilityIdentifier = "jobs.message.ordinary"
+        tableView.tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: 1, height: 1))
         tableView.byVisible(YES)
         bottomBar.byVisible(YES)
         view.bringSubviewToFront(bottomBar)
@@ -252,7 +387,7 @@ final class MessageListDemoVC: BaseVC {
 
     private func loadInitialData() {
         rows = 20
-        items = makeDemoItems(rows)
+        items = Self.makeDemoItems(rows)
         selectedIDs.removeAll()
         tableView.byReloadData()
     }
@@ -291,7 +426,7 @@ final class MessageListDemoVC: BaseVC {
     }
 }
 // MARK: - UITableViewDataSource
-extension MessageListDemoVC: UITableViewDataSource {
+extension OrdinaryMessageListDemoVC: UITableViewDataSource {
 
     func tableView(_ tableView: UITableView,
                    numberOfRowsInSection section: Int) -> Int {
@@ -306,6 +441,21 @@ extension MessageListDemoVC: UITableViewDataSource {
         cell.byAccessibilityIdentifier("jobs.message.row.\(indexPath.row)")
         cell.render(item: item,
                     editing: isEditingMode)
+        let canSwipe = allowsSwipeActions && !isEditingMode
+        let remove = { [weak self] in
+            self?.confirmDeletion(of: item.id)
+        }
+        let actions: [JobsListCellSwipeAction] = canSwipe ? [.delete(title: "删除".tr) { remove() }] : []
+        cell.swipeView.byActions(actions, identifierPrefix: "jobs.message.swipeAction") { [weak self, weak cell] in
+            self?.closeSwipe(except: cell?.swipeView)
+            self?.openSwipeView = cell?.swipeView
+        }
+        cell.accessibilityCustomActions = canSwipe ? [
+            UIAccessibilityCustomAction(name: "删除".tr) { _ in
+                remove()
+                return true
+            }
+        ] : nil
         return cell
     }
 
@@ -323,7 +473,15 @@ extension MessageListDemoVC: UITableViewDataSource {
     }
 }
 // MARK: - UITableViewDelegate
-extension MessageListDemoVC: UITableViewDelegate {
+extension OrdinaryMessageListDemoVC: UITableViewDelegate {
+
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        .leastNormalMagnitude
+    }
+
+    func tableView(_ tableView: UITableView, estimatedHeightForHeaderInSection section: Int) -> CGFloat {
+        .leastNormalMagnitude
+    }
 
     func tableView(_ tableView: UITableView,
                    heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -332,6 +490,11 @@ extension MessageListDemoVC: UITableViewDelegate {
 
     func tableView(_ tableView: UITableView,
                    didSelectRowAt indexPath: IndexPath) {
+        if openSwipeView?.isOpen == true {
+            closeSwipe()
+            tableView.deselectRow(at: indexPath, animated: false)
+            return
+        }
         if isEditingMode {
             selectedIDs.insert(items[indexPath.row].id)
             updateBottomBarUI()
@@ -340,6 +503,28 @@ extension MessageListDemoVC: UITableViewDelegate {
             tableView.deselectRow(at: indexPath,
                                   animated: true)
             MessageDetailDemoVC(item: items[indexPath.row]).byPush(self)
+        }
+    }
+
+    func tableView(_ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath,
+                   point: CGPoint) -> UIContextMenuConfiguration? {
+        guard items.indices.contains(indexPath.row) else {
+            return nil
+        }
+        let id = items[indexPath.row].id
+        return tableView.jobsContextMenu(enabled: allowsContextMenu && !isEditingMode && openSwipeView?.isOpen != true) {
+            [weak self] in
+            guard let self else {
+                return nil
+            }
+            let isPinned = self.pinnedIDs.contains(id)
+            return JobsListCellContextMenu.deleteAndPin(deleteTitle: "删除".tr,
+                                                       pinTitle: isPinned ? "取消置顶".tr : "置顶".tr,
+                                                       isPinned: isPinned) { [weak self] in
+                self?.confirmDeletion(of: id)
+            } togglePin: { [weak self] in
+                self?.togglePin(id)
+            }
         }
     }
 
@@ -369,10 +554,46 @@ extension MessageListDemoVC: UITableViewDelegate {
     }
 }
 
-extension MessageListDemoVC {
+extension OrdinaryMessageListDemoVC {
+
+    private func closeSwipe(except current: JobsListCellSwipeView? = nil) {
+        if let openSwipeView, openSwipeView !== current {
+            openSwipeView.close(animated: false)
+            self.openSwipeView = nil
+        }
+    }
+
+    private func togglePin(_ id: UUID) {
+        guard let index = items.firstIndex(where: { $0.id == id }) else {
+            return
+        }
+        let item = items.remove(at: index)
+        if pinnedIDs.remove(id) != nil {
+            let firstUnpinned = items.firstIndex { !pinnedIDs.contains($0.id) } ?? items.endIndex
+            items.insert(item, at: firstUnpinned)
+        } else {
+            pinnedIDs.insert(id)
+            items.insert(item, at: 0)
+        }
+        tableView.byReloadData()
+    }
+
+    private func confirmDeletion(of id: UUID) {
+        closeSwipe()
+        JobsAdvancedMessageDeletePanel.present(from: self, strings: .jobsLocalized()) { [weak self] in
+            guard let self, let index = self.items.firstIndex(where: { $0.id == id }) else {
+                return
+            }
+            self.items.remove(at: index)
+            self.selectedIDs.remove(id)
+            self.pinnedIDs.remove(id)
+            self.tableView.byReloadData()
+        }
+    }
 
     // MARK: - Editing
     private func applyEditingMode(_ editing: Bool) {
+        closeSwipe()
         tableView.byAllowsMultipleSelectionDuringEditing(true)
         tableView.setEditing(editing,
                              animated: true)
@@ -469,9 +690,8 @@ extension MessageListDemoVC {
             }
             items.remove(at: ip.row)
         }
-        idsToRemove.forEach {
-            selectedIDs.remove($0)
-        }
+        selectedIDs.subtract(idsToRemove)
+        pinnedIDs.subtract(idsToRemove)
         tableView.performBatchUpdates {
             tableView.deleteRows(at: sorted,
                                  with: .automatic)
@@ -485,9 +705,10 @@ extension MessageListDemoVC {
         }
     }
     // MARK: - Demo Data
-    private func makeDemoItems(_ count: Int) -> [MessageItem] {
-        (1 ... count).map { i in
-            MessageItem(id: UUID(),
+    fileprivate static func makeDemoItems(_ count: Int, startingAfter loaded: Int = 0) -> [MessageItem] {
+        (0..<count).map { offset in
+            let i = loaded + offset + 1
+            return MessageItem(id: UUID(),
                         title: "消息 \(i)",
                         preview: "这是第 \(i) 条消息预览内容（演示用）",
                         time: String(format: "%02d:%02d",

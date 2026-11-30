@@ -6,6 +6,7 @@
 //
 
 import JobsByUIKit
+import JobsPhotoSourceSheet
 import JobsSwiftDSL
 import JobsSwiftTimer
 import SnapKit
@@ -22,7 +23,11 @@ public final class JobsAvatarHistoryHeader: UIView {
     public var onEdit: (() -> Void)?
     public var onRequestDelete: ((String) -> Void)?
     public var onUserCollapse: ((String) -> Void)?
+    public var onSuccessfulExpansion: (() -> Void)?
     public var includesCurrentInGallery = true
+    public var allowsAutomaticPaging = true {
+        didSet { updateTimer() }
+    }
     public var editActionTitle = ""
     public var deleteActionTitle = ""
 
@@ -37,11 +42,14 @@ public final class JobsAvatarHistoryHeader: UIView {
     private var collapsedHeightConstraint: Constraint?
     private var collapsedCenterConstraint: Constraint?
     private var pageIDs: [String] = []
+    private var videoIDs: Set<String> = []
+    private lazy var expansionFeedback = UIImpactFeedbackGenerator(style: .light)
     private var pageIndex = 0
     private var pulledDistance: CGFloat = 0
     private var updatingHeight = false
     private var visible = false
     private var interactingWithGallery = false
+    private var pagingAnimation = false
     private var showingContextMenu = false
     private var timer: JobsTimer?
     private var previousGallerySize: CGSize = .zero
@@ -124,22 +132,42 @@ public final class JobsAvatarHistoryHeader: UIView {
         setHeaderHeight(isExpanded ? Self.expandedHeight : Self.collapsedHeight)
     }
 
+    public func usePhotoSourceSheet(from presenter: UIViewController,
+                                    albumTitle: String,
+                                    cameraTitle: String,
+                                    cancelTitle: String,
+                                    onAlbum: @escaping () -> Void,
+                                    onCamera: @escaping () -> Void) {
+        onEdit = { [weak presenter] in
+            guard let presenter else {
+                return
+            }
+            JobsPhotoSourceSheet.present(from: presenter,
+                                         albumTitle: albumTitle, cameraTitle: cameraTitle, cancelTitle: cancelTitle,
+                                         onAlbum: onAlbum, onCamera: onCamera)
+        }
+    }
+
     public func setVisible(_ visible: Bool) {
         self.visible = visible
+        setVisibleHistoryPages(visible)
         updateTimer()
     }
 
-    public func setContent(currentID: String?, historyIDs: [String]) {
+    public func setContent(currentID: String?, historyIDs: [String], videoIDs: Set<String> = []) {
         let selectedID = pageIDs.indices.contains(pageIndex) ? pageIDs[pageIndex] : nil
         var seen = Set<String>()
         let ordered = includesCurrentInGallery ? (currentID.map { [$0] } ?? []) + historyIDs : historyIDs
         let updated = ordered.filter { !$0.isEmpty && seen.insert($0).inserted }
+        let updatedVideos = videoIDs.intersection(historyIDs + (currentID.map { [$0] } ?? []))
         configureAvatar?(collapsedAvatar, currentID)
-        guard updated != pageIDs else {
+        guard updated != pageIDs || updatedVideos != self.videoIDs else {
             return
         }
         stopTimer()
+        setVisibleHistoryPages(false)
         pageIDs = updated
+        self.videoIDs = updatedVideos
         pageIndex = selectedID.flatMap { updated.firstIndex(of: $0) } ?? min(pageIndex, max(updated.count - 1, 0))
         dots.numberOfPages = updated.count
         dots.isHidden = !isExpanded || updated.count < 2
@@ -161,8 +189,14 @@ public final class JobsAvatarHistoryHeader: UIView {
             return
         }
         pulledDistance = min(max(-distanceFromTop, 0), Self.expansionDistance)
-        let progress = UIAccessibility.isReduceMotionEnabled ? 0 : pulledDistance / Self.expansionDistance * 0.38
-        setEditFrame(avatarFrame(expansion: progress), scrollDistance: -pulledDistance / 2)
+        if distanceFromTop < -Self.expansionDistance, scrollView.isDragging {
+            updatingHeight = true
+            scrollView.contentOffset.y = -scrollView.adjustedContentInset.top - Self.expansionDistance
+            updatingHeight = false
+        }
+        let progress = UIAccessibility.isReduceMotionEnabled ? 0 : pulledDistance / Self.expansionDistance
+        setHeaderHeight(Self.collapsedHeight + (Self.expandedHeight - Self.collapsedHeight) * progress)
+        setEditFrame(avatarFrame(expansion: progress), scrollDistance: 0)
     }
 
     public func endPull(in scrollView: UIScrollView) {
@@ -177,6 +211,21 @@ public final class JobsAvatarHistoryHeader: UIView {
             completeReturn(in: scrollView, commit: !cancelled && returnProgress >= 0.50)
         } else if !cancelled && pulledDistance >= Self.expansionDistance {
             expand()
+        } else {
+            pulledDistance = 0
+            setHeaderHeight(Self.collapsedHeight)
+            setEditFrame(avatarFrame(expansion: 0), scrollDistance: 0)
+        }
+    }
+
+    public func showHistory(itemID: String) {
+        guard let page = pageIDs.firstIndex(of: itemID), tableView != nil else {
+            return
+        }
+        if isExpanded {
+            showPage(page, animated: false)
+        } else {
+            expand(page: page, providesFeedback: false)
         }
     }
 
@@ -195,6 +244,7 @@ public final class JobsAvatarHistoryHeader: UIView {
         editButton.alpha = 1
         isExpanded = false
         interactingWithGallery = false
+        pagingAnimation = false
         showingContextMenu = false
         setVisibleHistoryPages(false)
         gallery.isHidden = true
@@ -218,14 +268,14 @@ public final class JobsAvatarHistoryHeader: UIView {
         collapsedCenterConstraint?.update(offset: frame.midY - bounds.midY + scrollDistance)
     }
 
-    private func expand() {
+    private func expand(page: Int = 0, providesFeedback: Bool = true) {
         isExpanded = true
         gallery.isHidden = false
         gallery.alpha = 0
         dots.isHidden = pageIDs.count < 2
         dots.alpha = 0
         setHeaderHeight(Self.expandedHeight)
-        showPage(0, animated: false)
+        showPage(page, animated: false)
         let operation = UUID()
         transitionID = operation
         UIView.jobsAnimateWithOptions(UIAccessibility.isReduceMotionEnabled ? 0 : 0.24,
@@ -244,6 +294,10 @@ public final class JobsAvatarHistoryHeader: UIView {
             self.editButton.isHidden = true
             self.setVisibleHistoryPages(true)
             self.updateTimer()
+            if providesFeedback, self.visible, UIApplication.shared.applicationState == .active {
+                self.expansionFeedback.impactOccurred()
+                self.onSuccessfulExpansion?()
+            }
         })
     }
 
@@ -255,11 +309,11 @@ public final class JobsAvatarHistoryHeader: UIView {
         if returnProgress == 0 && returnSnapshot == nil {
             returnID = visiblePageIndex().map { pageIDs[$0] }
             stopTimer()
+            setVisibleHistoryPages(false)
             if !UIAccessibility.isReduceMotionEnabled, let snapshot = gallery.snapshotView(afterScreenUpdates: false) {
                 returnSnapshot = snapshot.byUserInteractionEnabled(false).byAddTo(self)
                 returnSnapshot?.isAccessibilityElement = false
                 gallery.alpha = 0
-                setVisibleHistoryPages(false)
             }
         }
         returnProgress = progress
@@ -317,9 +371,12 @@ public final class JobsAvatarHistoryHeader: UIView {
     }
 
     private func setVisibleHistoryPages(_ visible: Bool) {
+        let active = visible && self.visible && isExpanded && !interactingWithGallery && !pagingAnimation
+            && returnProgress == 0 && returnSnapshot == nil && transitionID == nil
+            ? visiblePageIndex() : nil
         for case let cell as JobsAvatarHistoryCell in gallery.visibleCells {
-            if let avatar = cell.avatarView {
-                onHistoryVisibilityChanged?(avatar, visible)
+            if let avatar = cell.avatarView, let path = gallery.indexPath(for: cell) {
+                onHistoryVisibilityChanged?(avatar, path.item == active)
             }
         }
     }
@@ -383,6 +440,7 @@ public final class JobsAvatarHistoryHeader: UIView {
     }
 
     @objc private func playbackEligibilityChanged() {
+        setVisibleHistoryPages(true)
         updateTimer()
     }
 
@@ -390,6 +448,7 @@ public final class JobsAvatarHistoryHeader: UIView {
         if returnSnapshot != nil || transitionID != nil {
             resetExpansion()
         }
+        setVisibleHistoryPages(false)
         stopTimer()
     }
 
@@ -400,7 +459,7 @@ public final class JobsAvatarHistoryHeader: UIView {
 
     private func updateTimer() {
         guard UIApplication.shared.applicationState == .active, isExpanded, window != nil,
-              visible, pageIDs.count > 1, !interactingWithGallery,
+              visible, allowsAutomaticPaging, videoIDs.isEmpty, pageIDs.count > 1, !interactingWithGallery,
               !showingContextMenu, returnProgress == 0, returnSnapshot == nil, transitionID == nil,
               !UIAccessibility.isReduceMotionEnabled, !UIAccessibility.isVoiceOverRunning else {
             stopTimer()
@@ -422,10 +481,16 @@ public final class JobsAvatarHistoryHeader: UIView {
     }
 
     private func showPage(_ index: Int, animated: Bool) {
+        setVisibleHistoryPages(false)
         pageIndex = index
         dots.currentPage = index
         let offset = CGPoint(x: CGFloat(index) * gallery.bounds.width, y: 0)
-        gallery.setContentOffset(offset, animated: animated)
+        pagingAnimation = animated && offset != gallery.contentOffset
+        gallery.setContentOffset(offset, animated: pagingAnimation)
+        if !pagingAnimation {
+            gallery.layoutIfNeeded()
+            setVisibleHistoryPages(true)
+        }
     }
 
     private func endGalleryDrag() {
@@ -434,6 +499,7 @@ public final class JobsAvatarHistoryHeader: UIView {
             pageIndex = index
             dots.currentPage = pageIndex
         }
+        setVisibleHistoryPages(true)
         updateTimer()
     }
 
@@ -464,9 +530,7 @@ extension JobsAvatarHistoryHeader: UICollectionViewDataSource, UICollectionViewD
     }
 
     public func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
-        if let avatar = (cell as? JobsAvatarHistoryCell)?.avatarView {
-            onHistoryVisibilityChanged?(avatar, isExpanded && returnSnapshot == nil && transitionID == nil)
-        }
+        setVisibleHistoryPages(true)
     }
 
     public func collectionView(_ collectionView: UICollectionView, didEndDisplaying cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
@@ -477,6 +541,8 @@ extension JobsAvatarHistoryHeader: UICollectionViewDataSource, UICollectionViewD
 
     public func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
         interactingWithGallery = true
+        pagingAnimation = false
+        setVisibleHistoryPages(false)
         stopTimer()
     }
 
@@ -488,6 +554,11 @@ extension JobsAvatarHistoryHeader: UICollectionViewDataSource, UICollectionViewD
 
     public func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
         endGalleryDrag()
+    }
+
+    public func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
+        pagingAnimation = false
+        setVisibleHistoryPages(true)
     }
 
     public func collectionView(_ collectionView: UICollectionView,

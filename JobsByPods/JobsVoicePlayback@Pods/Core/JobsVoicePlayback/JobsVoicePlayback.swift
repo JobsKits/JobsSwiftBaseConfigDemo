@@ -52,8 +52,10 @@ public final class JobsVoicePlayback: NSObject {
 
     public static func startRecording(_ owner: UUID,
                                       to url: URL,
+                                      allowsHaptics: Bool = false,
                                       makeRecorder: @escaping @Sendable (URL) throws -> AVAudioRecorder) async throws {
-        try await AudioSessionCoordinator.shared.startRecording(owner, to: url, makeRecorder: makeRecorder)
+        try await AudioSessionCoordinator.shared.startRecording(owner, to: url, allowsHaptics: allowsHaptics,
+                                                               makeRecorder: makeRecorder)
     }
 
     public static func finishRecording(_ owner: UUID,
@@ -260,6 +262,7 @@ public final class JobsVoicePlayback: NSObject {
         private let queue = DispatchQueue(label: "JobsVoicePlayback.AudioSession", qos: .default)
         private var currentOwner: UUID?
         private var recorder: AVAudioRecorder?
+        private var restoresRecordingFeedback = false
         private var playback: Playback?
         private var configurationObserver: NSObjectProtocol?
         private var changingSession = false
@@ -291,7 +294,7 @@ public final class JobsVoicePlayback: NSObject {
         }
 
         @MainActor
-        func startRecording(_ owner: UUID, to url: URL,
+        func startRecording(_ owner: UUID, to url: URL, allowsHaptics: Bool,
                             makeRecorder: @escaping @Sendable (URL) throws -> AVAudioRecorder) async throws {
             try await execute {
                 guard self.currentOwner == owner else {
@@ -301,11 +304,21 @@ public final class JobsVoicePlayback: NSObject {
                     throw Self.sessionError(.isBusy)
                 }
                 let sample = try makeRecorder(url)
+                let session = AVAudioSession.sharedInstance()
+                if allowsHaptics, !session.allowHapticsAndSystemSoundsDuringRecording,
+                   (try? session.setAllowHapticsAndSystemSoundsDuringRecording(true)) != nil {
+                    self.restoresRecordingFeedback = true
+                }
                 guard sample.record() else {
                     sample.stop()
+                    self.restoreRecordingFeedbackIfNeeded()
                     throw CocoaError(.fileWriteUnknown)
                 }
                 self.recorder = sample
+            }
+            if Task.isCancelled {
+                deactivate(owner)
+                throw CancellationError()
             }
         }
 
@@ -473,6 +486,7 @@ public final class JobsVoicePlayback: NSObject {
 
         private func activateSession(_ owner: UUID, purpose: Purpose,
                                      continuation: CheckedContinuation<Void, Error>) throws {
+            restoreRecordingFeedbackIfNeeded()
             let session = AVAudioSession.sharedInstance()
             switch purpose {
             /// Spoken playback goes to the current listening route.
@@ -516,6 +530,7 @@ public final class JobsVoicePlayback: NSObject {
             let duration = recorder?.currentTime ?? 0
             recorder?.stop()
             recorder = nil
+            restoreRecordingFeedbackIfNeeded()
             let session = AVAudioSession.sharedInstance()
             if #available(iOS 27, *) {
                 changingSession = true
@@ -530,6 +545,16 @@ public final class JobsVoicePlayback: NSObject {
                 try? session.setActive(false, options: .notifyOthersOnDeactivation)
                 currentOwner = nil
                 completion?(duration)
+            }
+        }
+
+        private func restoreRecordingFeedbackIfNeeded() {
+            guard restoresRecordingFeedback else {
+                return
+            }
+            let session = AVAudioSession.sharedInstance()
+            if (try? session.setAllowHapticsAndSystemSoundsDuringRecording(false)) != nil {
+                restoresRecordingFeedback = false
             }
         }
     }

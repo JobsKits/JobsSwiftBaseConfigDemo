@@ -23,15 +23,15 @@
 "0" = "0";
 "0.5s 起步" = "0.5s Start";
 "05-13 18:20" = "05-13 18:20";
-"1) 基础链式：Title / Color / Font / Image / BG" = "1) Basic chain: Title / Color / Font / Image / BG";
-"10) 点击切换 selected" = "10) Tap to toggle selected";
+"1) 基础链式：Title / Color / Font / Image / BG" = "① Basic chain: Title / Color / Font / Image / BG";
+"10) 点击切换 selected" = "⑩ Tap to toggle selected";
 "10,000.00" = "10,000.00";
-"11) configurationUpdateHandler：高亮时降透明" = "11) configurationUpdateHandler: reduce opacity while highlighted";
+"11) configurationUpdateHandler：高亮时降透明" = "⑪ configurationUpdateHandler: reduce opacity while highlighted";
 "111" = "111";
-"12) 旋转动画（点击切换）" = "12) Rotate Animation (click to switch)";
-"13) 长按 0.8s 触发（含手势对象回调）" = "13) Trigger after a 0.8-second long press (includes the gesture object callback)";
-"14) onTap：iOS14+走UIAction，低版本走 addAction 兜底" = "14) onTap: use UIAction on iOS 14+, with addAction fallback on earlier versions";
-"15) per-state Symbol 配置（Normal/Highlighted）" = "15) per-state Symbol configuration (Normal/Highlighted)";
+"12) 旋转动画（点击切换）" = "⑫ Rotate Animation (click to switch)";
+"13) 长按 0.8s 触发（含手势对象回调）" = "⑬ Trigger after a 0.8-second long press (includes the gesture object callback)";
+"14) onTap：iOS14+走UIAction，低版本走 addAction 兜底" = "⑭ onTap: use UIAction on iOS 14+, with addAction fallback on earlier versions";
+"15) per-state Symbol 配置（Normal/Highlighted）" = "⑮ per-state Symbol configuration (Normal/Highlighted)";
 "1、内容不允许出现纯数字，英文字母；" = "1. Pure numbers and English letters are not allowed in the content;";
 "1️⃣ 基础 60s（控制台打印）" = "1 base 60s (console printing)";
 "1️⃣ 输入监听（byOnInput）" = "1 ️⃣Input listening (byOnInput)";
@@ -39,17 +39,17 @@
 "2、图片/视频(图片最多9张/仅上传一段视频，大小不超100M)。" = "2. Pictures/Videos (up to 9 pictures/upload only one video, size not exceeding 100M).";
 "2️⃣ 每秒换色闪烁" = "2️⃣ Flash a different color every second";
 "2️⃣ 金额输入（formatter + validator + maxLength）" = "2 ️⃣ Amount input (formatter + validator + maxLength)";
-"3) 背景色兜底（Normal / Disabled）" = "3) Background color fallback (Normal / Disabled)";
+"3) 背景色兜底（Normal / Disabled）" = "③ Background color fallback (Normal / Disabled)";
 "30" = "30";
 "333" = "333";
 "3rd集成@区分设备条件编译" = "Third-party integrations with device-specific conditional compilation";
 "3️⃣ 上数到 10（0.5s 间隔）" = "3️⃣ Count up to 10 (0.5-second interval)";
 "3️⃣ 手机号输入（3-4-4 分组 + 11 位校验）" = "3 ️⃣ Cell phone input (3-4-4 group + 11 bit validation)";
-"4) ContentInsets / EdgeInsets（左右 24）" = "4) ContentInsets / EdgeInsets (24 points on the left and right)";
+"4) ContentInsets / EdgeInsets（左右 24）" = "④ ContentInsets / EdgeInsets (24 points on the left and right)";
 "4️⃣ 富文本 + 链接样式 + DataDetector" = "4 ️⃣ Rich Text + Link Style + DataDetector";
 "4️⃣ 进入即渲染（renderOnInit）" = "4 ️⃣ Enter RenderOnInit";
 "5️⃣ 富文本标题（JobsRichText）" = "5 Rich Text Title (JobsRichText)";
-"6) 主标题" = "6) Main title";
+"6) 主标题" = "⑥ Main title";
 "6.59" = "6.59";
 "6230 5822 0031 5762 430" = "6230 5822 0031 5762 430";
 "6月1日" = "June 1";
@@ -57,12 +57,12 @@
 "6月1日13:00點整，英超焦點賽月1日13:00點整，英超焦點賽" = "At 13:00 on June 1st, Premier League focus match. At 13:00 on June 1st, Premier League focus match";
 "6️⃣ 双向绑定示例：A ⇄ B ⇄ Value" = "6️⃣ Two-way binding: A ⇄ B ⇄ Value";
 "6️⃣ 附件 + 文本富文本" = "6 ️⃣ Annex + Text Rich Text";
-"7) 菜单作为主动作（点我弹出）" = "7) Menu as the primary action (tap to open)";
+"7) 菜单作为主动作（点我弹出）" = "⑦ Menu as the primary action (tap to open)";
 "7×24小时" = "24/7";
 "7️⃣ 删除键监听" = "7 ️⃣ Delete key listening";
 "7️⃣ 运行中允许点击（弹 Toast 提示）" = "7️⃣ Allow taps while running (show a toast)";
-"8) Pointer Interaction（iPad/悬停设备）" = "8) Pointer interaction (iPad / hover-capable devices)";
-"9) Role = .destructive（删除）" = "9) Role = .destructive (Delete)";
+"8) Pointer Interaction（iPad/悬停设备）" = "⑧ Pointer interaction (iPad / hover-capable devices)";
+"9) Role = .destructive（删除）" = "⑨ Role = .destructive (Delete)";
 "A 持续任务\n0 次" = "Task A: continuous\n0 runs";
 "A/B 是同一宿主内的独立账号。写入 A → 切 B 读取 → 写入 B → 切 A，观察文件草稿与 Web localStorage 各自保留。" = "A and B are isolated accounts in one host. Write as A, read as B, write as B, then switch to A to compare file drafts and web localStorage.";
 "ACCOUNT NAME" = "ACCOUNT NAME";
@@ -1657,6 +1657,7 @@
 "相册获取资源+存/取未完成字符串" = "Album acquisition resources + storage/retrieval of unfinished strings";
 "相册选取图片和视频" = "Select pictures and videos from photo album";
 "相机" = "Camera";
+"照相" = "Camera";
 "相机 / 相册 / 录制 / 滤镜" = "Camera / Photos / Recording / Filters";
 "省略号模式" = "Ellipsis";
 "真人" = "Live casino";
@@ -2393,9 +2394,39 @@
 "插入失败" = "Insert failed";
 "查询失败" = "Query failed";
 "清空失败" = "Clear failed";
-"下拉头像历史" = "Pull to open avatar history";
+"下拉头像为轮播图" = "Pull Avatar to Open Carousel";
 "收起头像历史" = "Collapse avatar history";
 "编辑头像" = "Edit avatar";
 "绿叶" = "Leaf";
 "月亮" = "Moon";
 "纸飞机" = "Paper airplane";
+
+"下载中" = "Downloading";
+"开启视频声音" = "Turn video sound on";
+"关闭视频声音" = "Turn video sound off";
+"确认清空搜索历史？" = "Clear search history?";
+"崩溃记录" = "Crash Report";
+"疑似异常退出" = "Possible Unexpected Exit";
+"暂无崩溃日志" = "No crash reports";
+"确认清空崩溃日志？" = "Clear crash reports?";
+
+/* Advanced system messages */
+"一般站内信消息" = "Standard inbox";
+"进阶系统消息页面" = "Advanced system messages";
+"取消置顶" = "Unpin";
+"列表" = "List";
+"网格" = "Grid";
+"取消选择" = "Deselect";
+"确认删除选中的记录？" = "Delete the selected records?";
+"语法糖 Demo" = "Syntax sugar demo";
+"无法载入所选媒体" = "Could not load the selected media";
+/* Refresh and full-cell button demos */
+"横向与竖向刷新" = "Horizontal and vertical refresh";
+"动画插件" = "Animation plug-in";
+"横向刷新" = "Horizontal refresh";
+"竖向刷新" = "Vertical refresh";
+"按钮完全覆盖" = "Full-cell button";
+"选择同一套动画，应用到横向左右侧拉和竖向下拉、上拉。横向两端分别回退和添加卡片；竖向下拉刷新列表，上拉加载更多。" = "One animation applies at all four edges. Pull either end of the horizontal list to remove or add cards. Pull down to refresh the vertical list, or pull up to load more.";
+
+"测试数据" = "Test Data";
+"真实日志" = "Recorded Crashes";

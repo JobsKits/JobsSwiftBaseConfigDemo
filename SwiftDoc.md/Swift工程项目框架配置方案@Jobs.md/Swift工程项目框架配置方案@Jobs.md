@@ -201,7 +201,7 @@
 
 #### <span id="jobs-toc-heading-8" data-jobs-toc="v2">3.1.1、ObjectBox Swift 集成基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- ObjectBox Apple SDK 按其 Swift 语言边界接入；当前只在 Swift 工程提供 CRUD Demo，OC 新/旧工程无需创建无官方语言基础的占位实现。
+- 本工程通过 Swift SDK 使用 ObjectBox 实体和存储，CRUD Demo 从首页「数据库 → 第三方数据库 → ObjectBox」直达。
 - `Podfile.deps` 负责声明 `ObjectBox`，`Podfile.lock` 负责记录实际版本；首次或依赖结构变化后按官方 `Pods/ObjectBox/setup.rb` 结果维护 `[OBX] Update Sourcery Generated Files` 构建阶段。
 - App Target 必须保持 `ENABLE_USER_SCRIPT_SANDBOXING = NO`，否则构建阶段无法更新生成文件。
 - `Human.swift` 的 `// objectbox: entity` 是代码生成标记；`model-JobsSwiftBaseConfigDemo.json` 和 `Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift` 是稳定实体 ID 的工程基线，实体变更时三者一起复核并提交。
@@ -3963,6 +3963,7 @@ JobsByPods/FeatureName@Pods/
 - `JobsNetworking` 使用 `Core / AF5 / Async / PromiseKit` 表达兼容与并发模型边界。
 - `JobsSwiftRefresher` 使用 `Core / Lottie / SDWebImage` 让动画素材能力按需安装。
 - `JobsBluetooth` 将 `PrivacyInfo.xcprivacy` 通过资源 Bundle 交付。
+- `JobsAdvancedMessageList` 通过宿主配置使用 `UITableViewCell` 或 `UICollectionViewCell`，并独立启用左滑和长按。普通表格也可直接引入两项手势 Pod。[组件与操作接口](../../JobsByPods/JobsAdvancedMessageList@Pods/README.md)
 
 ### <span id="jobs-toc-heading-89" data-jobs-toc="v2">8.3、依赖方向 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -4206,6 +4207,6 @@ ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --host-only --configuratio
 
 升级与编译的历史证据见项目相关报告目录《JobsByPods升级与编译验收报告.md》。当前自建模块的空壳排查与清理范围见[双端空壳排查报告](../../项目相关报告.md/OC新工程与Swift空壳排查报告.md)；历史验收数量不代表当前模块数量。
 
-[JobsAvatarHistory](../../JobsByPods/JobsAvatarHistory@Pods/README.md) 将头像的下拉放大、轮播和长按动作封装为 UIKit 列表头。宿主提供稳定标识、图片 View 和操作回调。计时、布局及手势归组件管理，账户及数据源由宿主持有。
+[JobsAvatarHistory](../../JobsByPods/JobsAvatarHistory@Pods/README.md) 将头像的下拉放大、轮播和长按动作封装为 UIKit 列表头。宿主提供带稳定标识的媒体 View 和操作回调；计时、布局及手势由组件管理。视频页可复用 `JobsAvatarHistoryVideoView`，宿主提供本地文件或可取消的下载函数，并回报真实字节进度。当前视频页下载完成即播放，默认静音，有音轨时才提供声音开关。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -6,127 +6,246 @@
 //  Copyright © 2026 Jobs. All rights reserved.
 //
 
-#if os(OSX)
-import AppKit
-#elseif os(iOS) || os(tvOS)
 import UIKit
-#endif
-
-import JobsInheritance
+import CryptoKit
+import JobsAdvancedMessageList
+import GKNavigationBarSwift
 import JobsByUIKit
+import JobsInheritance
 import JobsSwiftDSL
-import JobsBy3rdTools
-import JobsSwiftBaseDefines
-import JobsTextTools
-import JobsToast
 import JobsSwiftTools
+import JobsToast
 import Jobsl10n
 import SnapKit
-import GKNavigationBarSwift
 
-final class CrashLogDemoVC: BaseVC {
+struct CrashLogReport {
+    enum Kind: Equatable {
+        case exception, termination, suspectedExit
+    }
 
-    private let horizontalInset: CGFloat = 12
-    private lazy var tv: UITextView = { [unowned self] in
-        UITextView
-            .jobsMake { _ in }
-            .byFont(JobsFont.systemFont(ofSize: 14))
-            .byTextColor(JobsCor.label)
-            .byEditable(false)
-            .bySelectable(true)
-            .byTextContainerInset(UIEdgeInsets(top: 8,
-                                               left: 8,
-                                               bottom: 8,
-                                               right: 8))
-            .byAddTo(self.view) { [unowned self] make in
-                make.left.equalToSuperview().offset(self.horizontalInset)
-                make.right.equalToSuperview().inset(self.horizontalInset)
-                make.bottom.equalToSuperview().inset(12)
-                if view.jobs_hasVisibleTopBar() {
-                    make.top.equalTo(self.gk_navigationBar.snp.bottom).offset(10)
-                } else {
-                    make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
-                }
+    let kind: Kind
+    let name: String?
+    let time: String?
+    let body: String
+
+    static let samples = [
+        Self(kind: .exception, name: "NSRangeException", time: "09:00:00",
+             body: "NSRangeException\nreason: Index 3 is outside the range 0..<3.\nstack: sampleArrayAccess()"),
+        Self(kind: .exception, name: "NSInvalidArgumentException", time: "09:01:00",
+             body: "NSInvalidArgumentException\nreason: The sample payload has an unsupported value.\nstack: sampleDecodePayload()"),
+        Self(kind: .termination, name: "SIGABRT", time: "09:02:00",
+             body: "SIGABRT\nreason: The sample raised a fatal assertion.\nstack: sampleTerminate()"),
+    ]
+
+    static func reports(in log: String) -> [Self] {
+        let sessions = log.components(separatedBy: "==================== MEMORY SESSION ====================")
+        var reports: [Self] = []
+        var previousCrashCount = 0
+        var previousLines: [Substring] = []
+        for (index, session) in sessions.enumerated() {
+            let lines = session.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
+            let header = lines.prefix { !isDivider($0) }
+            if index > 0, header.contains("previousRunCrashed: YES"), previousCrashCount == 0 {
+                let body = (Array(header) + previousLines.suffix(48)).joined(separator: "\n")
+                reports.append(Self(kind: .suspectedExit, name: nil,
+                                    time: field("time: ", in: header), body: body))
             }
-    }()
-    // ================================== Life Cycle ==================================
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        view.byBackgroundColor(JobsCor.systemBackground)
-        jobsSetupGKNav(title: "Crash Log Viewer",
-                       rightButtons: [
-                // 复制：复制当前展示的文本（含 header）
-                UIButton.sys()
-                    .byImage("doc.on.doc.fill".sysImg,
-                             for: .normal)
-                    .onTap { [unowned self] _ in
-                UIPasteboard.general.string = self.tv.text
-                "复制日志成功✅".tr.toast
-            },
-                // 清理：删除并重建空文件
-                UIButton.sys()
-                    .byImage("trash.fill".sysImg,
-                             for: .normal)
-                    .onTap { [unowned self] _ in
-                let (ok, msg) = CrashLogCenter.shared.clear()
-                tv.byText(msg)
-                (ok ? "日志清理成功✅" : "日志清理失败❌").tr.toast
-            },
-                // 刷新
-                UIButton.sys()
-                    .byImage("arrow.clockwise".sysImg,
-                             for: .normal)
-                    .onTap { [unowned self] _ in
-                reloadLog()
-            }
-            ])
-        tv.byVisible(YES)
-        reloadLog()
+            let crashes = records(in: lines)
+            reports.append(contentsOf: crashes)
+            previousCrashCount = crashes.count
+            previousLines = lines
+        }
+        return Array(reports.reversed())
+    }
+
+    private static func records(in lines: [Substring]) -> [Self] {
+        let starts = lines.indices.filter {
+            let line = lines[$0]
+            return line.hasPrefix("==================== ❌ Uncaught NSException ")
+                || line.hasPrefix("==================== ❌ terminate() ")
+        }
+        return starts.enumerated().map { position, start in
+            let next = starts.dropFirst(position + 1).first ?? lines.endIndex
+            let body = lines[(start + 1)..<next].prefix { !isDivider($0) }
+            let kind: Kind = lines[start].contains("Uncaught NSException") ? .exception : .termination
+            return Self(kind: kind, name: field("name: ", in: body), time: field("time: ", in: body),
+                        body: ([lines[start]] + body).joined(separator: "\n"))
+        }
+    }
+
+    private static func field<C: Collection>(_ prefix: String, in lines: C) -> String? where C.Element == Substring {
+        lines.first { $0.hasPrefix(prefix) }.map { String($0.dropFirst(prefix.count)) }
+    }
+
+    private static func isDivider(_ line: Substring) -> Bool {
+        line.count >= 20 && line.allSatisfy { $0 == "=" }
+    }
+
+    var title: String {
+        switch kind {
+        case .exception:
+            return name ?? "崩溃记录".tr
+        case .termination:
+            return "崩溃记录".tr
+        case .suspectedExit:
+            return "疑似异常退出".tr
+        }
     }
 }
 
-extension CrashLogDemoVC {
+final class CrashLogDemoVC: BaseVC {
+    private let deletedRecordsKey = "jobs.crashLog.deletedRecords"
+    private let sampleIDPrefix = "sample."
 
-    // ================================== Actions ==================================
-    private func reloadLog(keyword: String = "") {
-        // 尽量读 tail，避免特别大时卡 UI
-        let content = CrashLogCenter.shared.readTail(kilobytes: 512)
-        if keyword.isEmpty {
-            tv.byText(headerText(keyword: "") + content)
-        } else {
-            let filtered = content
-                .components(separatedBy: "\n")
-                .filter {
-                    keyword.inStr($0)
-                }
-                .joined(separator: "\n")
-            tv.byText(headerText(keyword: keyword) + filtered)
+    private var deletedRecordIDs: Set<String> {
+        get {
+            Set(UserDefaults.standard.stringArray(forKey: deletedRecordsKey) ?? [])
         }
-        tv.scrollRangeToVisible(NSRange(location: 0, length: 0))
+        set {
+            UserDefaults.standard.set(newValue.sorted(), forKey: deletedRecordsKey)
+        }
     }
-    // ================================== Header Builder ==================================
-    /// 组装 header：把你关心的 “log: /var/mobile/.../Documents/jobs_crash.log” 放最顶上
-    private func headerText(keyword: String) -> String {
-        let info = CrashLogCenter.shared.fileInfo()
-        var header = ""
-        header += "log: \(info.path)\n"
-        header += "exists: \(info.exists ? "YES" : "NO")\n"
-        header += "size: \(info.sizeBytes) bytes\n"
-        if let m = info.mtime {
-            header += "mtime: \(m)\n"
+
+    private lazy var messageList = JobsAdvancedMessageListViewController()
+        .byStrings(.jobsLocalized())
+        .byTableStyle(.plain)
+        .byConfigureScrollContainer { $0.jobs_emptyAutoDisabled = true }
+        .byHidesToolbarWhenEmpty(true)
+        .byAllowsContextMenu(false)
+        .byAllowsSwipeActions(true)
+        .byOnDelete { [weak self] records in
+            guard let self else {
+                return []
+            }
+            let ids = Set(records.map(\.id))
+            self.deletedRecordIDs.formUnion(ids)
+            return ids
         }
-        header += "didCrashLastRun: \(CrashLogCenter.shared.didCrashLastRun() ? "YES" : "NO")\n"
-        if let memory = CrashLogCenter.shared.latestMemorySnapshot() {
-            header += String(format: "memory: %.1f MB (peak %.1f MB, growth %+.1f MB)\n",
-                             Double(memory.footprintBytes) / 1024 / 1024,
-                             Double(memory.peakFootprintBytes) / 1024 / 1024,
-                             Double(memory.growthBytes) / 1024 / 1024)
-            header += "screen: \(memory.screen)\n"
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let clear = UIButton.sys()
+            .byImage("trash.fill".sysImg)
+            .byAccessibilityLabel("清空".tr)
+            .onTap { [weak self] _ in self?.confirmClear() }
+        let refresh = UIButton.sys()
+            .byImage("arrow.clockwise".sysImg)
+            .byAccessibilityLabel("刷新".tr)
+            .onTap { [weak self] _ in self?.reloadReports() }
+        jobsSetupGKNav(title: "崩溃日志".tr, rightButtons: [clear, refresh])
+        addChild(messageList)
+        messageList.view.byAddTo(view) { [unowned self] make in
+            make.top.equalTo(gk_navigationBar.snp.bottom)
+            make.leading.trailing.bottom.equalTo(view.safeAreaLayoutGuide)
         }
-        if !keyword.isEmpty {
-            header += "filter: \(keyword)\n"
+        messageList.didMove(toParent: self)
+        reloadReports()
+    }
+
+    private func reloadReports() {
+        let deleted = deletedRecordIDs
+        let sampleItems = CrashLogReport.samples.enumerated().compactMap { index, report -> JobsAdvancedMessageItem? in
+            let id = "\(sampleIDPrefix)\(index + 1)"
+            guard !deleted.contains(id) else {
+                return nil
+            }
+            return item(for: report, id: id, isSample: true)
         }
-        header += "\n"
-        return header
+        let center = CrashLogCenter.shared
+        let archived = center.archivedCrashes().flatMap(CrashLogReport.reports(in:))
+        let archivedBodies = Set(archived.map(\.body))
+        let recent = CrashLogReport.reports(in: center.readTail(kilobytes: 1_024))
+        let reports = (archived + recent.filter { !archivedBodies.contains($0.body) })
+            .sorted { ($0.time ?? "") > ($1.time ?? "") }
+        var occurrences: [String: Int] = [:]
+        let actualItems = reports.compactMap { report -> JobsAdvancedMessageItem? in
+            let fingerprint = SHA256.hash(data: Data(report.body.utf8)).map { String(format: "%02x", $0) }.joined()
+            let occurrence = occurrences[fingerprint, default: 0]
+            occurrences[fingerprint] = occurrence + 1
+            let id = "\(fingerprint)-\(occurrence)"
+            guard !deleted.contains(id) else {
+                return nil
+            }
+            return item(for: report, id: id)
+        }
+        messageList.bySections([
+            JobsAdvancedMessageSection(id: "sample", title: "测试数据".tr, items: sampleItems),
+            JobsAdvancedMessageSection(id: "actual", title: "真实日志".tr, items: actualItems),
+        ])
+    }
+
+    private func item(for report: CrashLogReport, id: String, isSample: Bool = false) -> JobsAdvancedMessageItem {
+        JobsAdvancedMessageItem(id: id)
+            .byTitle(isSample ? report.name ?? report.title : report.title)
+            .bySubtitle(report.time)
+            .byTap { [weak self] _ in
+                guard let self else {
+                    return
+                }
+                let heading = isSample ? "测试数据".tr : "崩溃记录".tr
+                CrashLogDetailVC(report: report, heading: heading).byPush(self)
+            }
+    }
+
+    private func confirmClear() {
+        let alert = UIAlertController(title: "确认清空崩溃日志？".tr, message: nil, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "清空".tr, style: .destructive) { [weak self] _ in
+            guard let self else {
+                return
+            }
+            let (success, _) = CrashLogCenter.shared.clear()
+            if success {
+                self.deletedRecordIDs = Set(CrashLogReport.samples.indices.map {
+                    "\(self.sampleIDPrefix)\($0 + 1)"
+                })
+            }
+            (success ? "日志清理成功✅" : "日志清理失败❌").tr.toast
+            self.reloadReports()
+        })
+        alert.addAction(UIAlertAction(title: "取消".tr, style: .cancel))
+        present(alert, animated: true)
+    }
+}
+
+private final class CrashLogDetailVC: BaseVC {
+    private let report: CrashLogReport
+    private let heading: String
+
+    init(report: CrashLogReport, heading: String) {
+        self.report = report
+        self.heading = heading
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is unavailable")
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let copy = UIButton.sys()
+            .byImage("doc.on.doc.fill".sysImg)
+            .byAccessibilityLabel("复制".tr)
+            .onTap { [weak self] _ in
+                guard let self else {
+                    return
+                }
+                UIPasteboard.general.string = self.report.body
+                "复制日志成功✅".tr.toast
+            }
+        jobsSetupGKNav(title: heading, rightButtons: [copy])
+        UITextView.jobsMake {
+            $0.text = self.report.body
+            $0.textColor = .label
+            $0.font = .preferredFont(forTextStyle: .footnote)
+            $0.adjustsFontForContentSizeCategory = true
+            $0.isEditable = false
+            $0.accessibilityIdentifier = "jobs.crashLog.detail"
+        }
+        .byAddTo(view) { [unowned self] make in
+            make.top.equalTo(gk_navigationBar.snp.bottom).offset(8)
+            make.leading.trailing.equalTo(view.safeAreaLayoutGuide).inset(12)
+            make.bottom.equalTo(view.safeAreaLayoutGuide)
+        }
     }
 }

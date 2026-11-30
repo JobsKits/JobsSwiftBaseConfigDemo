@@ -709,15 +709,8 @@
     {
       "id": "JobsSwiftRefresherDemoVC",
       "title": "🧹 JobsSwiftRefresher",
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift",
+      "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift",
       "className": "JobsSwiftRefresherDemoVC",
-      "kind": "page"
-    },
-    {
-      "id": "JobsSwiftRefresherBy非正式协议闭包化DemoVC",
-      "title": "🧹 JobsSwiftRefresher（非正式协议闭包化）",
-      "source": "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresherBy非正式协议闭包化.swift",
-      "className": "JobsSwiftRefresherBy非正式协议闭包化DemoVC",
       "kind": "page"
     },
     {
@@ -9227,7 +9220,7 @@
     "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift": "df680cd82ac85f478f6ee759aa9adc5fb133de087184250b4ebe509d26c3bafe",
     "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftNumberStepper/JobsSwiftNumberStepperDemoVC.swift": "07641c7218aa105528fc1cf789c94a5e844f013a3fa3d9d0e221d419afb8bd89",
     "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftPatch/JobsSwiftPatchDemoVC.swift": "15eaa7701e2ff3dac700fb5f470338ca36de6f895e239133b8071c60bdea6225",
-    "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift": "3e8e52b0b34abcc548695a9df6ef13abdca6f52a1eef38e96b947cad651f3e83",
+    "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift": "3e8e52b0b34abcc548695a9df6ef13abdca6f52a1eef38e96b947cad651f3e83",
     "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresherBy非正式协议闭包化.swift": "14236b0904aad09c2942d893c44a867066ae9020df010707414d66b2e9f4952d",
     "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift": "642769e3f62e85b44f0a7b4083357858fb926c07e2d10dac9e85aae02ae9590e",
     "JobsSwiftBaseConfigDemo/主业务流程/VC/SubVC/Demo@JobsTimerMgr/Demo@JobsTimerMgr.swift": "596cb7594dd08ed42bc92a0fe48cf39ceba183ba6bac4349f24125d9644f4bf6",

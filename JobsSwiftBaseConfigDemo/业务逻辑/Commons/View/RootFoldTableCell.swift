@@ -343,14 +343,6 @@ extension RootFoldTableCell {
         "(\(count))"
     }
 
-    private static func innerSecondaryText(for item: DemoItem) -> String {
-        if item.vcType == JobsSwiftCountryCodeCtrlDemoVC.self,
-           let country = JobsSwiftCountryCodeCtrl.selectedCountry {
-            return country.displayName
-        }
-        return String(describing: item.vcType)
-    }
-
     private func updateInnerTableHeight() {
         let headingHeight = innerSections.reduce(CGFloat.zero) { height, section in
             height + (section.title == nil ? 0 : innerSectionHeaderHeight)
@@ -626,12 +618,11 @@ extension RootFoldTableCell {
         return "\(Self.animatedTitleTextPrefix(for: Self.innerTitleFont))\(item.title)"
     }
 
-    private func displaySecondaryText(for item: DemoItem) -> String {
-        let text = Self.innerSecondaryText(for: item)
-        guard hasAnimatedTitleIcon(item) else {
-            return text
+    private func displaySecondaryText(for item: DemoItem) -> String? {
+        guard item.vcType == JobsSwiftCountryCodeCtrlDemoVC.self else {
+            return nil
         }
-        return "\(Self.animatedTitleTextPrefix(for: Self.innerSubTitleFont))\(text)"
+        return JobsSwiftCountryCodeCtrl.selectedCountry?.displayName
     }
 
     func updateChargingProgress(phase: Int) {
@@ -919,7 +910,7 @@ extension RootFoldTableCell {
             "JobsDockingScrollDemoVC": "arrow.up.and.down.square",
             "JobsButtonCoverCellDemoListVC": "rectangle.grid.1x2",
             "JobsNavigationDemoVC": "arrow.triangle.turn.up.right.diamond", "LocalNotificationDemoVC": "bell",
-            "JobsSwiftRefresherDemoVC": "arrow.clockwise", "JobsSwiftRefresherBy非正式协议闭包化DemoVC": "arrow.triangle.2.circlepath",
+            "JobsSwiftRefresherDemoVC": "arrow.clockwise",
             "JobsDouyinRefreshDemoVC": "music.note",
             "KeyboardDemoVC": "keyboard", "PhotoAlbumDemoVC": "camera",
             "JobsSwiftCountryCodeCtrlDemoVC": "flag", "JobsSwiftCalendarDemoVC": "calendar.badge.plus",
@@ -1127,10 +1118,20 @@ extension RootFoldTableCell: UITableViewDataSource,
         let title = displayTitle(for: item)
         let subtitle = displaySecondaryText(for: item)
         cell.byAccessibilityIdentifier("jobs.coverage.root.demo." + String(describing: item.vcType))
-        /// 复用旧 Cell 时先退出动态 UIListContentConfiguration，恢复可直接配置的 UILabel。
         cell
             .byContentConfiguration(nil)
-            .byText(title)
+            .byContentConfiguration { configuration in
+                configuration.text = title
+                configuration.secondaryText = subtitle
+                configuration.image = Self.demoIconImage(for: item, traitCollection: traitCollection)
+                if let highlightedTitle = SearchResultHighlight.attributedText(title, matching: searchKeyword) {
+                    configuration.attributedText = highlightedTitle
+                }
+                if let subtitle,
+                   let highlightedSubtitle = SearchResultHighlight.attributedText(subtitle, matching: searchKeyword) {
+                    configuration.secondaryAttributedText = highlightedSubtitle
+                }
+            }
             .byTitleFont(Self.innerTitleFont)
             .byTitleCor(RootListPreferences.foldPrimaryTextColor)
             .byDetailText(subtitle)
@@ -1142,8 +1143,6 @@ extension RootFoldTableCell: UITableViewDataSource,
             .byDetailTextLabel {
                 applyTextDisplayStrategy(to: $0)
             }
-            .byImage(Self.demoIconImage(for: item,
-                                        traitCollection: traitCollection))
             .bySelectionStyle(.default)
             .bySelectedBackgroundView(
             UIView
@@ -1161,18 +1160,6 @@ extension RootFoldTableCell: UITableViewDataSource,
                     .byContentMode(.scaleAspectFit)
             }
             .byAccessoryView(nil)
-        if !searchKeyword.isEmpty {
-            cell.byContentConfiguration { configuration in
-                if let highlightedTitle = SearchResultHighlight.attributedText(title, matching: searchKeyword) {
-                    configuration.attributedText = highlightedTitle
-                }
-                if let highlightedSubtitle = SearchResultHighlight.attributedText(subtitle, matching: searchKeyword) {
-                    configuration.secondaryAttributedText = highlightedSubtitle
-                } else {
-                    configuration.secondaryText = subtitle
-                }
-            }
-        }
         installAnimatedTitleIcon(for: item,
                                  in: cell)
         if pinAccessoryIndex == itemIndex {

@@ -54,6 +54,29 @@ public final class CrashLogCenter {
                                            in: .userDomainMask).first!
         return dir.appendingPathComponent(fileName)
     }
+
+    private var crashArchiveURL: URL {
+        crashLogURL.deletingLastPathComponent().appendingPathComponent("jobs_crash_reports", isDirectory: true)
+    }
+
+    fileprivate func archiveCrash(_ content: String) {
+        let directory = crashArchiveURL
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let name = "\(Date().timeIntervalSince1970)-\(UUID().uuidString).log"
+            try Data(content.utf8).write(to: directory.appendingPathComponent(name), options: .atomic)
+        } catch {
+            // The session log has already recorded the exception.
+        }
+    }
+
+    public func archivedCrashes() -> [String] {
+        let records = (try? FileManager.default.contentsOfDirectory(
+            at: crashArchiveURL, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)) ?? []
+        return records.filter { $0.pathExtension == "log" }
+            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+            .compactMap { try? String(contentsOf: $0, encoding: .utf8) }
+    }
     /// 给 UI 打印用：完整路径提示
     func logPathHint() -> String {
         crashLogURL.path
@@ -481,13 +504,11 @@ public final class CrashLogCenter {
             if #available(iOS 13.4, *) {
                 try fh.seek(toOffset: UInt64(tail))
                 let data = try fh.readToEnd() ?? Data()
-                return String(data: data,
-                              encoding: .utf8) ?? ""
+                return String(decoding: data, as: UTF8.self)
             } else {
                 fh.seek(toFileOffset: UInt64(tail))
                 let data = fh.readDataToEndOfFile()
-                return String(data: data,
-                              encoding: .utf8) ?? ""
+                return String(decoding: data, as: UTF8.self)
             }
         } catch {
             return "❌ readTail() 失败：\(error)"
@@ -497,11 +518,13 @@ public final class CrashLogCenter {
     @discardableResult
     public func clear() -> (Bool, String) {
         let url = crashLogURL
-        guard FileManager.default.fileExists(atPath: url.path) else {
-            return (true, "✅ 空文件（不存在）：\(url.path)")
-        }
         do {
-            try FileManager.default.removeItem(at: url)
+            if FileManager.default.fileExists(atPath: crashArchiveURL.path) {
+                try FileManager.default.removeItem(at: crashArchiveURL)
+            }
+            if FileManager.default.fileExists(atPath: url.path) {
+                try FileManager.default.removeItem(at: url)
+            }
             return (true, "✅ 已删除：\(url.path)")
         } catch {
             return (false, "❌ 清理失败：\(error)\n\(url.path)")
@@ -547,6 +570,7 @@ final class CrashCatcher {
             ===============================================================
             """
             CrashLogCenter.shared.writeCrashSync(msg)
+            CrashLogCenter.shared.archiveCrash(msg)
         }
         // signal 默认交给系统；Swift/Foundation 不提供异步信号安全保证。
         // 诊断使用信号发生前已落盘的会话快照和系统 crash report。
@@ -571,6 +595,7 @@ final class CrashCatcher {
         ===============================================================
         """
         CrashLogCenter.shared.writeCrashSync(msg)
+        CrashLogCenter.shared.archiveCrash(msg)
     }
 }
 // MARK: - Terminate handler (macOS only)

@@ -63,8 +63,8 @@ final class RebatePageVC: BaseVC,
                 } else {
                     make.top.equalTo(view.safeAreaLayoutGuide.snp.top).offset(8)
                 }
-                make.leading.bottom.equalToSuperview()
-                make.width.equalTo(112)
+                make.leading.bottom.equalTo(view.safeAreaLayoutGuide)
+                make.width.equalTo(108)
             }
     }()
 
@@ -76,6 +76,8 @@ final class RebatePageVC: BaseVC,
             .byDataSource(self)
             .byDelegate(self)
             .byRegisterCell(CashbackCardCell.self)
+            .byRowHeight(UITableView.automaticDimension)
+            .byEstimatedRowHeight(94)
             .byNoContentInsetAdjustment()
             .bySeparatorStyle(.none)
             .byNoSectionHeaderTopPadding()
@@ -119,8 +121,8 @@ final class RebatePageVC: BaseVC,
                 } else {
                     make.top.equalTo(view.safeAreaLayoutGuide.snp.top).offset(8)
                 }
-                make.leading.equalTo(menuView.snp.trailing).offset(16)
-                make.trailing.bottom.equalToSuperview()
+                make.leading.equalTo(menuView.snp.trailing)
+                make.trailing.bottom.equalTo(view.safeAreaLayoutGuide)
             }
     }()
 
@@ -157,13 +159,8 @@ extension RebatePageVC: UITableViewDataSource,
         let cell: CashbackCardCell = tableView.byDequeueReusableCell(withType: CashbackCardCell.self,
                                                                      for: indexPath)
         cell.configure(title: items[indexPath.row],
-                       subtitle: "神秘彩金等你来拿")
+                       subtitle: "神秘彩金等你来拿".tr)
         return cell
-    }
-
-    func tableView(_ tableView: UITableView,
-                   heightForRowAt indexPath: IndexPath) -> CGFloat {
-        UITableView.automaticDimension
     }
 
     func tableView(_ tableView: UITableView,

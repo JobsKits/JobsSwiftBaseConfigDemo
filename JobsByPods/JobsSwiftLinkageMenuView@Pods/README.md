@@ -36,6 +36,8 @@ Swift 本地 Pod，用于把左侧纵向滚动菜单和右侧 UIView 内容区�
 - 菜单没有对应内容时，触发 `noContentClickBlock`，不会强行复用最后一个内容。
 - 支持固定菜单宽度、固定内容宽度、菜单比例宽度三种布局。
 - 支持统一菜单高度，也支持数组或字典按下标覆盖单项高度。
+- `minimumMenuWidth` 可为窄屏保留菜单文字宽度。开启 `fitsMenuTitleHeight` 后，行高随多行标题和动态字号增高。
+- 更新主题配色后调用 `refreshAppearance()`，菜单、指示条和内容区会刷新配色，并保留当前选项。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

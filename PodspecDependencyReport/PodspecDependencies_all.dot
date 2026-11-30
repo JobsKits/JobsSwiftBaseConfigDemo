@@ -16,6 +16,7 @@ digraph PodspecDependencies {
   "JobsAppDoor";
   "JobsAppIconRibbon";
   "JobsAudioRecorder";
+  "JobsAvatarHistory";
   "JobsBluetooth";
   "JobsBy3rdTools";
   "JobsByPDFKit";
@@ -23,6 +24,7 @@ digraph PodspecDependencies {
   "JobsByQuartzCore";
   "JobsByUIKit";
   "JobsByWebKit";
+  "JobsContactIndex";
   "JobsCountdownButton";
   "JobsCryptoKit";
   "JobsDebugPanel";
@@ -39,6 +41,7 @@ digraph PodspecDependencies {
   "JobsMarqueeView";
   "JobsNavBar";
   "JobsNetworking";
+  "JobsPhotoSourceSheet";
   "JobsProgressBar";
   "JobsRustOCR";
   "JobsScale";
@@ -76,6 +79,7 @@ digraph PodspecDependencies {
   "JobsTextTools";
   "JobsToast";
   "JobsViewPush";
+  "JobsVoicePlayback";
   "JobsWalletCard";
   "Jobsl10n";
   "Kingfisher";
@@ -115,6 +119,12 @@ digraph PodspecDependencies {
   "JobsAudioRecorder" -> "JobsSwiftBaseDefines";
   "JobsAudioRecorder" -> "JobsSwiftDSL";
   "JobsAudioRecorder" -> "JobsSwiftTimer";
+  "JobsAvatarHistory" -> "BMPlayer";
+  "JobsAvatarHistory" -> "JobsByUIKit";
+  "JobsAvatarHistory" -> "JobsPhotoSourceSheet";
+  "JobsAvatarHistory" -> "JobsSwiftDSL";
+  "JobsAvatarHistory" -> "JobsSwiftTimer";
+  "JobsAvatarHistory" -> "SnapKit";
   "JobsBy3rdTools" -> "BMPlayer";
   "JobsBy3rdTools" -> "GKNavigationBarSwift";
   "JobsBy3rdTools" -> "JXSegmentedView";
@@ -368,6 +378,9 @@ digraph PodspecDependencies {
   "JobsToast" -> "SnapKit";
   "JobsViewPush" -> "JobsSwiftBaseDefines";
   "JobsViewPush" -> "JobsSwiftDSL";
+  "JobsVoicePlayback" -> "JobsByUIKit";
+  "JobsVoicePlayback" -> "JobsSwiftDSL";
+  "JobsVoicePlayback" -> "SnapKit";
   "JobsWalletCard" -> "JobsByUIKit";
   "JobsWalletCard" -> "JobsSwiftBaseDefines";
   "JobsWalletCard" -> "JobsSwiftDSL";

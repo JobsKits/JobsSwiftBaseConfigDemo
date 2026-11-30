@@ -46,7 +46,14 @@ open class JobsAppDoorBaseVC: BaseVC {
     private var submissionTimeoutWork: DispatchWorkItem?
     public var homeHandler: (() -> Void)?
     public var customerServiceHandler: (() -> Void)?
+    public var usernameSuggestions: ((String) -> [String])?
+    public var onModeChanged: ((JobsAppDoorMode) -> Void)?
     public var verificationCodeHandler: ((JobsAppDoorFormValues) -> Void)?
+
+    final func notifyModeChanged(_ mode: JobsAppDoorMode) {
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        onModeChanged?(mode)
+    }
 
     private var keyboardObservers: [NSObjectProtocol] = []
     private var volumePanelShowing = false

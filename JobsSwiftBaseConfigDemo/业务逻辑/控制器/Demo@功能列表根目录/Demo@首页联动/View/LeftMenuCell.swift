@@ -19,10 +19,11 @@ import SnapKit
 
 final class LeftMenuCell: UITableViewCell {
 
+    private var menuSelected = false
+
     private lazy var indicator: UIView = {
         UIView
             .jobsMake { _ in }
-            .byBackgroundColor(JobsCor.systemOrange)
             .byAddTo(contentView) { make in
                 make.leading.equalToSuperview()
                 make.centerY.equalToSuperview()
@@ -32,11 +33,12 @@ final class LeftMenuCell: UITableViewCell {
     }()
 
     private lazy var iconView: UIImageView = {
-        UIImageView(image: "star".sysImg)
-            .byTintColor(JobsCor.systemGray)
+        UIImageView
+            .jobsMake { _ in }
+            .byImage("star".sysImg)
             .byContentMode(.scaleAspectFit)
             .byAddTo(contentView) { make in
-                make.leading.equalToSuperview().offset(16)
+                make.leading.equalToSuperview().offset(12)
                 make.centerY.equalToSuperview()
                 make.size.equalTo(CGSize(width: 18, height: 18))
             }
@@ -46,13 +48,15 @@ final class LeftMenuCell: UITableViewCell {
         UILabel
             .jobsMake { _ in }
             .byText("--")
-            .byFont(JobsFont.systemFont(ofSize: 15,
-                                        weight: .regular))
-            .byTextColor(JobsCor.secondaryLabel)
+            .byFont(JobsFont.preferredFont(forTextStyle: .subheadline))
+            .byAdjustsFontForContentSizeCategory()
+            .byNumberOfLines(0)
+            .byLineBreakMode(.byWordWrapping)
             .byAddTo(contentView) { [unowned self] make in
-                make.leading.equalTo(iconView.snp.trailing).offset(10)
-                make.trailing.lessThanOrEqualToSuperview().inset(8)
-                make.centerY.equalTo(iconView.snp.centerY)
+                make.leading.equalTo(iconView.snp.trailing).offset(6)
+                make.trailing.equalToSuperview().inset(8)
+                make.top.bottom.equalToSuperview().inset(10).priority(999)
+                make.height.greaterThanOrEqualTo(36).priority(.high)
             }
     }()
 
@@ -66,23 +70,24 @@ final class LeftMenuCell: UITableViewCell {
         indicator.byHidden(YES)
         iconView.byVisible(YES)
         titleLabel.byVisible(YES)
+        JobsThemeCenter.shared.bind(self,
+                                    slot: "leftMenuColors") { object, theme in
+            (object as? LeftMenuCell)?.applyColors(theme)
+        }
     }
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
 
-    func configure(icon: String,
-                   title: String,
-                   selected: Bool) {
-        iconView.byImage(UIImage(systemName: icon))
-        titleLabel.byText(title)
-        indicator.byHidden(!selected)
-        titleLabel.byTextColor(selected ? JobsCor.label : JobsCor.secondaryLabel)
-        iconView.byTintColor(selected ? JobsCor.systemOrange : JobsCor.systemGray)
-        contentView.byBackgroundColor(
-            selected ? JobsCor.systemOrange.withAlphaComponent(0.15) : JobsCor.clear
-        )
+    private func applyColors(_ theme: JobsThemeCenter) {
+        let accent = HomeLinkageAppearance.accent(theme)
+        let foreground = theme.resolvedColor(.textPrimary)
+        indicator.byBackgroundColor(accent)
+        titleLabel.byTextColor(menuSelected ? accent : foreground)
+        iconView.byTintColor(menuSelected ? accent : foreground)
+        contentView.byBackgroundColor(menuSelected ? HomeLinkageAppearance.selection(theme) : JobsCor.clear)
     }
+
 }
 // MARK: - DSL
 extension LeftMenuCell {
@@ -92,19 +97,17 @@ extension LeftMenuCell {
     func byMenu(icon: String,
                 title: String,
                 selected: Bool) -> Self {
-        iconView.byImage(UIImage(systemName: icon))
+        iconView.byImage(icon.sysImg)
         titleLabel.byText(title)
-        return byMenuSelected(selected)
+        byMenuSelected(selected)
+        return self
     }
     /// 仅更新选中态（便于复用）
     @discardableResult
     func byMenuSelected(_ selected: Bool) -> Self {
+        menuSelected = selected
         indicator.byHidden(!selected)
-        titleLabel.byTextColor(selected ? JobsCor.label : JobsCor.secondaryLabel)
-        iconView.byTintColor(selected ? JobsCor.systemOrange : JobsCor.systemGray)
-        contentView.byBackgroundColor(
-            selected ? JobsCor.systemOrange.withAlphaComponent(0.15) : JobsCor.clear
-        )
+        applyColors(JobsThemeCenter.shared)
         return self
     }
     /// 仅更新标题或图标（可选）
@@ -116,7 +119,7 @@ extension LeftMenuCell {
 
     @discardableResult
     func byMenuIcon(_ name: String) -> Self {
-        iconView.byImage(UIImage(systemName: name))
+        iconView.byImage(name.sysImg)
         return self
     }
 }

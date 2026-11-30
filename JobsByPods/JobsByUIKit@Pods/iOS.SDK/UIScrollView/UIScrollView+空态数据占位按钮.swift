@@ -36,8 +36,7 @@ public enum JobsEmptyAuto {
                 .bySubTitleFont(JobsFont.systemFont(ofSize: 13))
                 .byTitleColor(JobsCor.label,
                               for: .normal)
-                .bySubTitleColor(JobsCor.secondaryLabel,
-                                 for: .normal)
+                .bySubTitleColor(JobsCor.secondaryLabel, for: .normal, opaque: true)
                 .byImage("tray".sysImg,
                          for: .normal)
                 .byImagePlacement(.top)
@@ -179,6 +178,9 @@ extension UIScrollView {
                                      &_jobsEmptyDisabledKey,
                                      newValue,
                                      .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            if newValue {
+                _jobs_currentEmptyDisplayView?.isHidden = true
+            }
         }
     }
     // MARK: - 显隐控制（保留原手动/自动 API）

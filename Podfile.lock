@@ -130,6 +130,12 @@ PODS:
     - IQKeyboardCore
   - IQTextView (1.0.5):
     - IQKeyboardToolbar/Placeholderable
+  - JobsAdvancedMessageList (0.0.1):
+    - JobsListCellContextMenu
+    - JobsListCellSwipeActions
+  - JobsAdvancedMessageList/Stability (0.0.1):
+    - JobsListCellContextMenu
+    - JobsListCellSwipeActions
   - JobsAppDoor (1.0.0):
     - JobsAppDoor/Core (= 1.0.0)
     - JobsAppDoor/Resource (= 1.0.0)
@@ -182,7 +188,16 @@ PODS:
     - JobsSwiftDSL
     - JobsSwiftTimer
   - JobsAvatarHistory (0.0.1):
+    - BMPlayer
     - JobsByUIKit
+    - JobsPhotoSourceSheet
+    - JobsSwiftDSL
+    - JobsSwiftTimer
+    - SnapKit
+  - JobsAvatarHistory/Stability (0.0.1):
+    - BMPlayer
+    - JobsByUIKit
+    - JobsPhotoSourceSheet
     - JobsSwiftDSL
     - JobsSwiftTimer
     - SnapKit
@@ -298,6 +313,8 @@ PODS:
   - JobsByWebKit/Stability (0.0.1):
     - JobsByUIKit
     - JobsSwiftDSL
+  - JobsContactIndex (1.0.0)
+  - JobsContactIndex/Stability (1.0.0)
   - JobsCountdownButton (0.0.1):
     - JobsByUIKit
     - JobsSwiftBaseDefines
@@ -415,6 +432,10 @@ PODS:
     - SnapKit
   - Jobsl10n (0.1.14)
   - Jobsl10n/Stability (0.1.14)
+  - JobsListCellContextMenu (0.0.1)
+  - JobsListCellContextMenu/Stability (0.0.1)
+  - JobsListCellSwipeActions (0.0.1)
+  - JobsListCellSwipeActions/Stability (0.0.1)
   - JobsLocalNotification (0.0.1):
     - JobsByUIKit
     - JobsSwiftTools
@@ -469,6 +490,8 @@ PODS:
     - Alamofire
     - JobsSwiftDSL
   - JobsNetworking/Stability (1.0.1)
+  - JobsPhotoSourceSheet (0.0.1)
+  - JobsPhotoSourceSheet/Stability (0.0.1)
   - JobsProgressBar (0.1.14):
     - JobsByUIKit
     - JobsSwiftBaseDefines
@@ -843,6 +866,10 @@ PODS:
     - JobsByUIKit
     - JobsSwiftDSL
     - SnapKit
+  - JobsVoicePlayback/Stability (0.0.1):
+    - JobsByUIKit
+    - JobsSwiftDSL
+    - SnapKit
   - JobsWalletCard (1.0.0):
     - JobsByUIKit
     - JobsSwiftBaseDefines
@@ -1023,12 +1050,15 @@ DEPENDENCIES:
   - HaishinKit
   - HTMLReader
   - IQKeyboardManagerSwift
+  - "JobsAdvancedMessageList (from `JobsByPods/JobsAdvancedMessageList@Pods`)"
+  - "JobsAdvancedMessageList/Stability (from `JobsByPods/JobsAdvancedMessageList@Pods`)"
   - "JobsAppDoor (from `JobsByPods/JobsAppDoor@Pods`)"
   - "JobsAppDoor/Stability (from `JobsByPods/JobsAppDoor@Pods`)"
   - "JobsAppIconRibbon (from `JobsByPods/JobsAppIconRibbon@Pods`)"
   - "JobsAudioRecorder (from `JobsByPods/JobsAudioRecorder@Pods`)"
   - "JobsAudioRecorder/Stability (from `JobsByPods/JobsAudioRecorder@Pods`)"
   - "JobsAvatarHistory (from `JobsByPods/JobsAvatarHistory@Pods`)"
+  - "JobsAvatarHistory/Stability (from `JobsByPods/JobsAvatarHistory@Pods`)"
   - "JobsBluetooth (from `JobsByPods/JobsBluetooth@Pods`)"
   - "JobsBluetooth/Stability (from `JobsByPods/JobsBluetooth@Pods`)"
   - "JobsBy3rdTools (from `JobsByPods/JobsBy3rdTools@Pods`)"
@@ -1043,6 +1073,8 @@ DEPENDENCIES:
   - "JobsByUIKit/Stability (from `JobsByPods/JobsByUIKit@Pods`)"
   - "JobsByWebKit (from `JobsByPods/JobsByWebKit@Pods`)"
   - "JobsByWebKit/Stability (from `JobsByPods/JobsByWebKit@Pods`)"
+  - "JobsContactIndex (from `JobsByPods/JobsContactIndex@Pods`)"
+  - "JobsContactIndex/Stability (from `JobsByPods/JobsContactIndex@Pods`)"
   - "JobsCountdownButton (from `JobsByPods/JobsCountdownButton@Pods`)"
   - "JobsCountdownButton/Stability (from `JobsByPods/JobsCountdownButton@Pods`)"
   - "JobsCryptoKit (from `JobsByPods/JobsCryptoKit@Pods`)"
@@ -1067,6 +1099,10 @@ DEPENDENCIES:
   - "JobsInheritance/Stability (from `JobsByPods/JobsInheritance@Pods`)"
   - "Jobsl10n (from `JobsByPods/Jobsl10n@Pods`)"
   - "Jobsl10n/Stability (from `JobsByPods/Jobsl10n@Pods`)"
+  - "JobsListCellContextMenu (from `JobsByPods/JobsListCellContextMenu@Pods`)"
+  - "JobsListCellContextMenu/Stability (from `JobsByPods/JobsListCellContextMenu@Pods`)"
+  - "JobsListCellSwipeActions (from `JobsByPods/JobsListCellSwipeActions@Pods`)"
+  - "JobsListCellSwipeActions/Stability (from `JobsByPods/JobsListCellSwipeActions@Pods`)"
   - "JobsLocalNotification (from `JobsByPods/JobsLocalNotification@Pods`)"
   - "JobsLocalNotification/Stability (from `JobsByPods/JobsLocalNotification@Pods`)"
   - "JobsLuckyEnvelopeRain (from `JobsByPods/JobsLuckyEnvelopeRain@Pods`)"
@@ -1079,6 +1115,8 @@ DEPENDENCIES:
   - "JobsNetworking/AF5 (from `JobsByPods/JobsNetworking@Pods`)"
   - "JobsNetworking/Async (from `JobsByPods/JobsNetworking@Pods`)"
   - "JobsNetworking/Stability (from `JobsByPods/JobsNetworking@Pods`)"
+  - "JobsPhotoSourceSheet (from `JobsByPods/JobsPhotoSourceSheet@Pods`)"
+  - "JobsPhotoSourceSheet/Stability (from `JobsByPods/JobsPhotoSourceSheet@Pods`)"
   - "JobsProgressBar (from `JobsByPods/JobsProgressBar@Pods`)"
   - "JobsProgressBar/Stability (from `JobsByPods/JobsProgressBar@Pods`)"
   - "JobsRustOCR (from `JobsByPods/JobsRustOCR@Pods`)"
@@ -1155,6 +1193,7 @@ DEPENDENCIES:
   - "JobsViewPush (from `JobsByPods/JobsViewPush@Pods`)"
   - "JobsViewPush/Stability (from `JobsByPods/JobsViewPush@Pods`)"
   - "JobsVoicePlayback (from `JobsByPods/JobsVoicePlayback@Pods`)"
+  - "JobsVoicePlayback/Stability (from `JobsByPods/JobsVoicePlayback@Pods`)"
   - "JobsWalletCard (from `JobsByPods/JobsWalletCard@Pods`)"
   - "JobsWalletCard/Stability (from `JobsByPods/JobsWalletCard@Pods`)"
   - JXBanner
@@ -1279,6 +1318,8 @@ EXTERNAL SOURCES:
     :path: my_flutter/.ios/Flutter
   FlutterPluginRegistrant:
     :path: my_flutter/.ios/Flutter/FlutterPluginRegistrant
+  JobsAdvancedMessageList:
+    :path: "JobsByPods/JobsAdvancedMessageList@Pods"
   JobsAppDoor:
     :path: "JobsByPods/JobsAppDoor@Pods"
   JobsAppIconRibbon:
@@ -1301,6 +1342,8 @@ EXTERNAL SOURCES:
     :path: "JobsByPods/JobsByUIKit@Pods"
   JobsByWebKit:
     :path: "JobsByPods/JobsByWebKit@Pods"
+  JobsContactIndex:
+    :path: "JobsByPods/JobsContactIndex@Pods"
   JobsCountdownButton:
     :path: "JobsByPods/JobsCountdownButton@Pods"
   JobsCryptoKit:
@@ -1325,6 +1368,10 @@ EXTERNAL SOURCES:
     :path: "JobsByPods/JobsInheritance@Pods"
   Jobsl10n:
     :path: "JobsByPods/Jobsl10n@Pods"
+  JobsListCellContextMenu:
+    :path: "JobsByPods/JobsListCellContextMenu@Pods"
+  JobsListCellSwipeActions:
+    :path: "JobsByPods/JobsListCellSwipeActions@Pods"
   JobsLocalNotification:
     :path: "JobsByPods/JobsLocalNotification@Pods"
   JobsLuckyEnvelopeRain:
@@ -1335,6 +1382,8 @@ EXTERNAL SOURCES:
     :path: "JobsByPods/JobsNavBar@Pods"
   JobsNetworking:
     :path: "JobsByPods/JobsNetworking@Pods"
+  JobsPhotoSourceSheet:
+    :path: "JobsByPods/JobsPhotoSourceSheet@Pods"
   JobsProgressBar:
     :path: "JobsByPods/JobsProgressBar@Pods"
   JobsRustOCR:
@@ -1456,10 +1505,11 @@ SPEC CHECKSUMS:
   IQKeyboardToolbarManager: 242e858cc74e06e00aa989bea1355b24d4397854
   IQTextInputViewNotification: 3b9fb27a16e7ee8958cc9092cfb07a1a9e1fd559
   IQTextView: ae13b4922f22e6f027f62c557d9f4f236b19d5c7
+  JobsAdvancedMessageList: b4124b709288ed969d8340b52fbb342454c06661
   JobsAppDoor: b416e1cff8cb0b12c6e8907591069a6e91dbe224
   JobsAppIconRibbon: 6257fba2d598029f029e0eeade93702b3f7bc419
   JobsAudioRecorder: 851d8448ac5b9baa4970094ec63608a92d8b2654
-  JobsAvatarHistory: 2cfa5fbf6aeb640565625e49ec729a1dc0d50136
+  JobsAvatarHistory: b20a59b9cebe5015aef6071cacd9b3e9fdfef09f
   JobsBluetooth: d4c792a768b0dcc02768ab3646b96ffd90b88ecc
   JobsBy3rdTools: 9344428459d53ebfa41ab648a38bdb411985bc5c
   JobsByPDFKit: 347c4133ce6dabc43171bcc9c1904220583d7096
@@ -1467,6 +1517,7 @@ SPEC CHECKSUMS:
   JobsByQuartzCore: 41493f659577e1ddff651abbd43bd8e64e240e1c
   JobsByUIKit: 437e436309baa3e43b7729ef16f5179bd1e38745
   JobsByWebKit: 78551d0e427142cf3d575e808236bd6985742956
+  JobsContactIndex: d5b67219bc4de4891ee94830916ec770e211c753
   JobsCountdownButton: 4ed384b44bb192305fa311b0c08869381b2472d5
   JobsCryptoKit: b5d716ed256019b7a8dd0cbc9f30ecc8176022a4
   JobsDebugPanel: db07f217c1eb553c86b902975eca89e93f94f6a2
@@ -1479,11 +1530,14 @@ SPEC CHECKSUMS:
   JobsImageTools: 644082e165132e36efe6e0001c300eb08be6f371
   JobsInheritance: 8af4fa90b2883de5cbb11544f4458caaafaee461
   Jobsl10n: d0cb22fba9c020945b44dd7cf98c670f76370938
+  JobsListCellContextMenu: 1d3d95b532ec7efc54b6a8e462c507991e55665d
+  JobsListCellSwipeActions: a7c06e18805ac65898fb89ffeaa63073b6a4b40b
   JobsLocalNotification: 6ef068c2643e871c596f1c498f5f8a27f611e24b
   JobsLuckyEnvelopeRain: 54d24afb25e4693c7a8edd8c4ddcbbd5cc05f14a
   JobsMarqueeView: eed525de43fbf1918ddf1cb14f07729b90a1e63a
   JobsNavBar: 861b1018460a8fd3138cb28c39ab5ff1888a85fd
   JobsNetworking: 55b64fa4aabce03f99d08332233d46caee324751
+  JobsPhotoSourceSheet: 46efd74afbeecef8cb0e9f00870fe87fc02ef7e3
   JobsProgressBar: 0616b25aaf01fbeab89c12af27cd1d7d1d9f4f40
   JobsRustOCR: 255b2491d6c4c7ae651cbc0a65655103271f3342
   JobsScale: 567a4bbb9bd49508083335fe459eb45456f88402
@@ -1521,7 +1575,7 @@ SPEC CHECKSUMS:
   JobsTextTools: aef23b11dfa4b227f56b1fe9265f52d84f419219
   JobsToast: f37b8872999c3b2bc56b87b983389e6ffdebeae5
   JobsViewPush: 67bd876b5d8edce0851c470bc23addc8a8311c4b
-  JobsVoicePlayback: 0a4e1efdc7c074db6300678258f1e41b1e03892b
+  JobsVoicePlayback: ae52351e235feefb4b273c7a6f97e33fd0997eb2
   JobsWalletCard: a4e2e1b51ee4ef12f0d23b7a87dbec1f930e63d5
   JXBanner: 348dbef856e786494cbf30fb45d6b84826f2d3c5
   JXPageControl: e9487b39e2e58fc17790833214f3b8e935bef98b

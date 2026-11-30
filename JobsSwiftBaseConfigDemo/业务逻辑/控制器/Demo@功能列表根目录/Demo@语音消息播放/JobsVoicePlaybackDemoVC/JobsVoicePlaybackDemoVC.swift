@@ -6,6 +6,7 @@
 //
 
 import AVFoundation
+import GKNavigationBarSwift
 import JobsByUIKit
 import JobsSwiftBaseDefines
 import JobsSwiftDSL
@@ -42,7 +43,7 @@ final class JobsVoicePlaybackDemoVC: UIViewController, UITableViewDataSource, UI
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "语音消息与倍速播放".tr
+        jobsSetupGKNav(title: "语音消息与倍速播放".tr)
         view.byBackgroundColor(.systemBackground)
         let guide = view.safeAreaLayoutGuide
         microphone.byAddTo(view) { make in
@@ -52,13 +53,14 @@ final class JobsVoicePlaybackDemoVC: UIViewController, UITableViewDataSource, UI
         let content = UIStackView.jobsMake { stack in
             stack.byAxis(.vertical).bySpacing(10).byAddArrangedSubviews([bar, table])
         }
-        content.byAddTo(view) { make in
+        content.byAddTo(view) { [unowned self] make in
             make.leading.trailing.equalTo(guide).inset(16)
-            make.top.equalTo(guide).offset(8)
+            make.top.equalTo(self.gk_navigationBar.snp.bottom).offset(8)
             make.bottom.equalTo(self.microphone.snp.top).offset(-8)
         }
         table.dataSource = self
         table.delegate = self
+        table.contentInsetAdjustmentBehavior = .never
         table.separatorStyle = .none
         table.rowHeight = 70
         table.register(UITableViewCell.self, forCellReuseIdentifier: "clip")

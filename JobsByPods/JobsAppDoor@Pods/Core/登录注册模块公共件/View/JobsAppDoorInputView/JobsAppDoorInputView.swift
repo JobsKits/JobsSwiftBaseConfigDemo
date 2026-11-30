@@ -21,6 +21,7 @@ public final class JobsAppDoorInputView: UIView {
     public var text: String {
         textField.text ?? ""
     }
+    public var onFocusChanged: (() -> Void)?
     public var onTextChanged: (() -> Void)?
     public var onCountryCodeRequest: (() -> Void)?
     public var onVerificationCodeRequest: (() -> Void)?
@@ -126,8 +127,10 @@ private extension JobsAppDoorInputView {
             .byReturnKeyType(.done)
             .byKeyboardType(keyboardType())
             .bySecureTextEntry(isSecureField())
-            .byOnInput { [weak self] _, _, _, _, _, _ in
-                self?.onTextChanged?()
+            .onShouldClear { field in
+                field.text = ""
+                field.sendActions(for: .editingChanged)
+                return false
             }
             .onReturn { textField in
                 textField.resignFirstResponder()
@@ -137,6 +140,15 @@ private extension JobsAppDoorInputView {
                 make.left.equalTo(self.iconView.snp.right).offset(8)
                 make.right.equalToSuperview().inset(self.accessoryWidth())
             }
+        textField.addAction(UIAction { [weak self] _ in
+            self?.onFocusChanged?()
+        }, for: [.editingDidBegin, .editingDidEnd])
+        textField.addAction(UIAction { [weak self] _ in
+            guard let self, textField.markedTextRange == nil else {
+                return
+            }
+            onTextChanged?()
+        }, for: .editingChanged)
         configureAccessory()
     }
 
@@ -152,15 +164,21 @@ private extension JobsAppDoorInputView {
                     guard let self else {
                         return
                     }
-                    textField.byToggleSecureTextEntry()
+                    let selection = textField.selectedTextRange
+                    let text = textField.text
+                    textField.isSecureTextEntry.toggle()
+                    textField.text = text
+                    textField.selectedTextRange = selection
                     sender.byImage(passwordImage(isSecure: textField.isSecureTextEntry),
                                    for: .normal)
+                    sender.accessibilityLabel = passwordVisibilityTitle()
                 }
                 .byAddTo(self) { make in
-                    make.right.equalToSuperview().inset(8)
+                    make.right.equalToSuperview().inset(3)
                     make.centerY.equalToSuperview()
-                    make.size.equalTo(CGSize(width: 36, height: 36))
+                    make.size.equalTo(CGSize(width: 44, height: 44))
                 }
+            button.accessibilityLabel = passwordVisibilityTitle()
             button.byVisible(true)
         /// 处理手机国码选择分支
         case .phone:
@@ -308,8 +326,12 @@ private extension JobsAppDoorInputView {
     }
 
     func passwordImage(isSecure: Bool) -> UIImage? {
-        JobsAppDoorResource.image(named: isSecure ? "闭眼" : "睁眼")
-            ?? UIImage(systemName: isSecure ? "eye.slash" : "eye")
+        UIImage(systemName: isSecure ? "eye.slash" : "eye",
+                withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .medium))
+    }
+
+    func passwordVisibilityTitle() -> String {
+        JobsAppDoorResource.text(textField.isSecureTextEntry ? "显示密码" : "隐藏密码")
     }
 
     func keyboardType() -> UIKeyboardType {

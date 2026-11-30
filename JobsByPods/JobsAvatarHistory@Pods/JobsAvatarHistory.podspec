@@ -10,9 +10,18 @@ Pod::Spec.new do |spec|
   spec.swift_version = '5.0'
   spec.source        = { :path => '.' }
   spec.source_files  = 'Core/**/*.swift'
-  spec.frameworks    = ['UIKit']
+  spec.frameworks    = ['UIKit', 'AVFoundation']
+  spec.dependency 'BMPlayer'
   spec.dependency 'SnapKit'
   spec.dependency 'JobsSwiftDSL'
   spec.dependency 'JobsByUIKit'
   spec.dependency 'JobsSwiftTimer'
+  spec.dependency 'JobsPhotoSourceSheet'
+
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*Tests.swift'
+    test_spec.exclude_files = []
+    test_spec.frameworks = 'XCTest'
+    test_spec.ios.deployment_target = '15.6'
+  end
 end

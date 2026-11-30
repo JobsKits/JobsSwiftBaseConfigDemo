@@ -22,52 +22,21 @@ import JobsSwiftBaseDefines
 import JobsTextTools
 import JobsScale
 import JobsSwiftTools
+import JobsToast
 import SnapKit
 
 final class FlutterDemoVC: BaseVC {
 
     private lazy var exampleButton: UIButton = {
         UIButton.sys()
-        /// 背景色
-        .byBackgroundColor(JobsCor.systemBlue,
-                           for: .normal)
-        /// 普通字符串@设置主标题
-        .tr_setTitle("显示".tr, for: .normal)
-            .tr_setTitle("隐藏".tr, for: .selected)
-            .byTitleColor(JobsCor.white,
-                          for: .normal)
-            .byTitleColor(JobsCor.white,
-                          for: .selected)
-            .byTitleFont(JobsFont.systemFont(ofSize: 16,
-                                             weight: .medium))
-        /// 普通@点按事件触发（这里按要求：弹出 Flutter + 双向传值）
-        .onTap { [weak self] sender in
-                guard let self else {
-                    return
-                }
-                FlutterBridge.shared.presentFlutter(from: self,
-                                                    route: "/page",
-                                                    arguments: ["requestId": UUID().uuidString, "prefill": "hello from iOS"],
-                                                    configure: { flutterVC in
-                // 这里随便用自己的 DSL，比如 modalStyle/半屏等
-                // flutterVC.byModalPresentationStyle(.fullScreen)
-                }) { payload in
-                    print("Flutter 回传：\(payload)")
-                }
-        //                FlutterBridge.shared.pushFlutter(
-        //                    from: self,
-        //                    route: "/page",
-        //                    arguments: ["requestId": UUID().uuidString, "prefill": "hello from iOS"],
-        //                    configure: { flutterVC in
-        //                        // 项目里的“上下左右安全 Push”，就写这里：
-        //                        flutterVC.byDirection(.fromLeft)
-        //                    }
-        //                ) { payload in
-        //                    print("Flutter 回传：\(payload)")
-        //                }
+            .byBackgroundColor(JobsCor.systemBlue, for: .normal)
+            .tr_setTitle("显示".tr, for: .normal)
+            .byTitleColor(JobsCor.white, for: .normal)
+            .byTitleFont(JobsFont.systemFont(ofSize: 16, weight: .medium))
+            .onTap { [weak self] _ in
+                self?.showFlutter()
             }
-        /// 加到 view + 约束：居中
-        .byAddTo(view) { [unowned self] make in
+            .byAddTo(view) { [unowned self] make in
                 make.centerX.equalToSuperview()
                 make.centerY.equalTo(self.view.safeAreaLayoutGuide.snp.centerY)
                 make.height.equalTo(56)
@@ -78,7 +47,29 @@ final class FlutterDemoVC: BaseVC {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
-        jobsSetupGKNav(title: "Swift ➤ Flutter@Demo")
+        jobsSetupGKNav(title: "Swift ➤ Flutter")
+        exampleButton.accessibilityIdentifier = "jobs.flutter.show"
         exampleButton.byVisible(YES)
+    }
+
+    private func showFlutter() {
+        exampleButton.isEnabled = false
+        FlutterBridge.shared.presentFlutter(from: self,
+                                            arguments: ["prefill": "hello from iOS"],
+                                            configure: { flutterVC in
+            flutterVC.byModalPresentationStyle(.fullScreen)
+        }) { [weak self] payload in
+            guard let self else {
+                return
+            }
+            exampleButton.isEnabled = true
+            if payload["status"] as? String == "error" {
+                NSLog("Flutter Demo opening failed: %@", payload["reason"] as? String ?? "unknown")
+                JobsToast.show(text: "强制展现页面失败,请检查控制台".tr, in: view.window)
+            } else if let data = payload["data"] as? FlutterBridge.Payload,
+                      let text = data["text"] as? String, !text.isEmpty {
+                JobsToast.show(text: text, in: view.window)
+            }
+        }
     }
 }

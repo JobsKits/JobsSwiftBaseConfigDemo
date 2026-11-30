@@ -59,7 +59,9 @@ public final class FlutterBridge {
             channelEngine = nil
         }
         self.engine = engine
-        _ = runEngineIfNeeded(engine)
+        guard runEngineIfNeeded(engine) else {
+            return
+        }
         registerPluginsIfNeeded(engine)
         installChannelIfNeeded(engine)
     }
@@ -88,10 +90,17 @@ public final class FlutterBridge {
             return requestId
         }
         DispatchQueue.main.async {
+            guard self.callbacks[requestId] != nil else {
+                return
+            }
             flutterVC.byPresent(host,
                                 animated: animated,
                                 policy: policy,
                                 jobsByVoidBlock: nil)
+            if flutterVC.presentingViewController == nil {
+                self.finishSession(requestId,
+                                   payload: ["requestId": requestId, "status": "error", "reason": "presentationUnavailable"])
+            }
         }
         return requestId
     }
@@ -132,10 +141,11 @@ public final class FlutterBridge {
                                route: String,
                                arguments: Payload,
                                configure: Configure?) -> FlutterViewController? {
-        let engine = ensureEngineReady()
+        let engine = ensureEngine()
         guard runEngineIfNeeded(engine) else {
             return nil
         }
+        registerPluginsIfNeeded(engine)
         installChannelIfNeeded(engine)
         guard let channel else {
             return nil
@@ -156,29 +166,27 @@ public final class FlutterBridge {
         args["route"] = route
         args["requestId"] = requestId
         pendingOpenArgs[requestId] = args
-        // ✅ 等真正显示后再发 open（时序稳）
-        _ = vc.byCompletion { [weak self] in
-            guard let self else {
-                return
-            }
-            guard let openArgs = self.pendingOpenArgs.removeValue(forKey: requestId) else {
+        vc.onFirstAppearance = { [weak self] in
+            guard let self, let openArgs = self.pendingOpenArgs.removeValue(forKey: requestId) else {
                 return
             }
             channel.invokeMethod("open",
-                                 arguments: openArgs)
+                                 arguments: openArgs) { [weak self] reply in
+                guard (reply as? Bool) != true else {
+                    return
+                }
+                self?.finishSession(requestId,
+                                    payload: ["requestId": requestId, "status": "error", "reason": "routeUnavailable"])
+            }
         }
         return vc
     }
 
-    private func ensureEngineReady() -> FlutterEngine {
+    private func ensureEngine() -> FlutterEngine {
         if let e = engine {
-            _ = runEngineIfNeeded(e)
-            registerPluginsIfNeeded(e)
             return e
         }
         let e = FlutterEngine(name: "jobs_flutter_engine.auto")
-        _ = runEngineIfNeeded(e)
-        registerPluginsIfNeeded(e)
         engine = e
         return e
     }
@@ -223,6 +231,10 @@ public final class FlutterBridge {
             case "result":
                 let payload = (call.arguments as? Payload) ?? [:]
                 let requestId = (payload["requestId"] as? String) ?? ""
+                guard self.callbacks[requestId] != nil else {
+                    result(false)
+                    return
+                }
                 self.finishSession(requestId,
                                    payload: payload)
                 result(true)
@@ -294,7 +306,15 @@ public final class FlutterBridge {
 }
 private final class JobsManagedFlutterViewController: FlutterViewController {
 
+    var onFirstAppearance: (() -> Void)?
     var onNativeClose: (() -> Void)?
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let callback = onFirstAppearance
+        onFirstAppearance = nil
+        callback?()
+    }
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)

@@ -39,9 +39,9 @@ final class PlaceholderListVC: BaseVC,
             .jobsMake { _ in }
             .byText("这里是「%@」示例页面".tr(titleText.tr))
             .byAccessibilityIdentifier("jobs.linkage.page.\(routeID)")
-            .byFont(JobsFont.systemFont(ofSize: 16,
-                                        weight: .medium))
-            .byTextColor(JobsCor.secondaryLabel)
+            .byFont(JobsFont.preferredFont(forTextStyle: .body))
+            .byAdjustsFontForContentSizeCategory()
+            .byTextColor(JobsCor.label)
             .byNumberOfLines(0)
             .byAddTo(view) { make in
                 make.center.equalToSuperview()

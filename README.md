@@ -4,7 +4,9 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPods/JobsR
 
 App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮控件与设置）见[App骨架功能盘点](./项目相关报告.md/App骨架功能盘点.md)；项目报告统一归入 `项目相关报告.md/`，根 `README.md` 保留为仓库入口。
 
-功能实验室「JobsSwiftTimer系列衍生产品 → 下拉头像历史」演示在列表顶端下拉放大头像，松手展开横向轮播，长按删除一项。组件及验收见 [JobsAvatarHistory](./JobsByPods/JobsAvatarHistory@Pods/README.md) 与[资产盘点](./项目相关报告.md/App骨架功能盘点.md#pull-avatar-history-20261126)。
+功能实验室「JobsSwiftTimer系列衍生产品 → 下拉头像为轮播图」支持点头像打开相册／照相来源面板，下拉展开、横向浏览、长按删除和上拖收起。视频页使用 BMPlayer，中央显示缓冲状态，右上角喇叭切换声音。 [头像轮播 Pod](./JobsByPods/JobsAvatarHistory@Pods/README.md) · [照片来源 Pod](./JobsByPods/JobsPhotoSourceSheet@Pods/README.md) · [资产盘点](./项目相关报告.md/App骨架功能盘点.md#pull-avatar-history-20261126)
+
+功能实验室可搜索「联系人字母索引」，也可从「实用UI@Sys」进入。长按右侧字母或沿字母条滑动可定位到对应组，松手隐藏放大提示。当前分组的字形随系统字号放大 15%。[本地 Pod](./JobsByPods/JobsContactIndex@Pods/README.md) · [资产盘点](./项目相关报告.md/App骨架功能盘点.md#contact-index-20261128)
 
 Mac 和 iPhone 连入同一 Wi‑Fi 后，在本工程根目录启动 WebSocket 联调工具：
 
@@ -487,7 +489,7 @@ Demo首页右上圆圈省略号打开带柔和投影的紧凑圆角菜单，提�
 
 - 自建 Pod 使用 [.github/tests/JobsPodsUpgrade/validate_builds.rb](<./.github/tests/JobsPodsUpgrade/validate_builds.rb>) 验证小工程，再验证 workspace 主工程。默认逐 Pod 排查；CI 用 `--batch-pods` 将全部自建根 target 放入同一依赖图构建，减少重复构图。保存 JSON / 编译日志；失败时阻止宿主验收。最低宿主系统已对齐 iOS 15.6。验证入口与行为迁移见本文“自建 Pod 稳定性与编译门禁”。
 
-- 64 个源码 Pod 通过 `test_spec 'Stability'` 与 `:testspecs => ['Stability']` 接入独立 XCTest target；安装只生成测试 target，手动或 CI 显式执行[Pod Stability 测试](./ScriptsByPods/jobs_swift_pods_tests.rb/README.md)。生产 target 保留 Tests 排除规则；原有主工程测试与构建工具验证保留。
+- 69 个源码 Pod 通过 `test_spec 'Stability'` 与 `:testspecs => ['Stability']` 接入独立 XCTest target；安装只生成测试 target，手动或 CI 显式执行[Pod Stability 测试](./ScriptsByPods/jobs_swift_pods_tests.rb/README.md)。生产 target 保留 Tests 排除规则；原有主工程测试与构建工具验证保留。
 - [JobsSwiftSearcher](<./JobsByPods/JobsSwiftSearcher@Pods/README.md>) 同时承接首页独占搜索与独立 Demo。输入、可选提交／取消、推荐、历史与账号隔离、JobsEmptyAuto 空态及结果容器由同一个 Pod 管理；首页只处理 Demo 过滤和跳转，沿用旧历史键，取消恢复原导航、滚动、展开、浮控与抽屉手势。空关键词仅看历史，有词只看匹配结果，清空回历史。独立 Demo 提供八个技术词的真实搜索／释义，以及账号 A／B 和仅内存模式；全部消费全局语言与主题。公开入口为 `byQuery(_:recordHistory:)`、`byResultCount(_:)`、`byResultContentView(_:)`、`focus()` 和 `dismissKeyboard()`；输入变化只触发一次，结果数更新不反向触发输入事件。
 - [JobsDebugPanel](./JobsByPods/JobsDebugPanel@Pods/README.md) 是仅 Debug 集成的本地调试 Pod：启动默认隐藏，摇动手机后显示可拖动圆形按钮；push 功能列表与 URL 环境二级列表、自定义功能 Model DSL。长按隐藏全部悬浮入口，不弹出 deinit 提示，再次摇动可恢复；重复摇动复用浮层，重启仍等待摇动。圆按钮再次点击会退出菜单及本次工具页面，返回打开前的宿主页面；面板各层、Demo 与已打开页面跟随 JobsThemeCenter 的有效主题，App 与系统外观错配时保持一致；拖动限制在安全区域且不会误触点击或长按。`AppDelegate+JobsDebugPanel.swift` 配置三环境并接入 `JobsNetworking` 的后续相对路径请求；Demo 使用 3 秒超时与本地失败兜底，可无服务器直接预览。首页独占搜索期间通过 `byFloatingEntrySuppressed(true)` 临时阻止调试入口及摇动恢复，取消搜索后按原显隐规则恢复，不改变长按状态或拖动位置。Release 不展示调试入口，弱网测试使用系统 [**Network Link Conditioner**](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/On_Demand_Resources_Guide/TestingPerformance.html)。
 - 本工程已有 [**Flutter**](https://docs.flutter.dev/testing/build-modes) 内嵌模块，其 Release / Profile 不支持 iOS 模拟器。验证 Swift 宿主的 Release 宏、符号与资源隔离时，`xcodebuild -configuration Release` 可额外传 `FLUTTER_BUILD_MODE=debug`：仅内嵌 Flutter 使用 Debug，原生宿主仍为 Release；该产物不是完整 Flutter Release 包。完整真机 Release 还需现有 Unity 真机依赖及有效代码签名，工程最后的 IPA 保存阶段会拒绝无签名真机包。
@@ -1945,10 +1947,10 @@ tableView.es.addInfiniteScrolling {
 
 #### 4.9、[**ObjectBox Swift**](https://github.com/objectbox/objectbox-swift) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- ObjectBox 的 Apple SDK 是 Swift 实现，本工程只维护 Swift Demo，不在 OC 新/旧工程伪造 Objective-C Demo。
+- 本工程通过 ObjectBox 的 Apple 平台 Swift SDK 接入本地对象数据库。
 - CocoaPods 依赖声明位于 `Podfile.deps`，实际锁定版本以 `Podfile.lock` 为准。
 - 工程已包含 `[OBX] Update Sourcery Generated Files` 构建阶段，并对 App Target 关闭 `ENABLE_USER_SCRIPT_SANDBOXING`，保证 ObjectBox 代码生成器可以更新实体信息。
-- CRUD Demo 位于 `JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/`，入口为功能列表中的“🗃️ ObjectBox”，覆盖新增、查询、修改和删除。
+- 从功能实验室首页「数据库 → 第三方数据库 → ObjectBox」进入，示例支持新增、查询、修改和删除。数据保存在 App 沙盒 `Application Support/objectbox-demo/`，重启后重新读取。[Demo 源码](<./JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/>)
 - `model-JobsSwiftBaseConfigDemo.json` 与 `Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift` 属于实体 ID 和代码生成基线，<font color=red>**必须随实体变更一起提交，不能作为普通缓存删除。**</font>
 
 #### 4.10、注入调试 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -13224,7 +13226,7 @@ static let demoHTML = """
 
 ### <span id="jobs-toc-heading-360" data-jobs-toc="v2">稳定性接口与迁移 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-64 个源码 Pod 在各自 podspec 中声明 `test_spec 'Stability'`，[Podfile.deps](./Podfile.deps) 用 `:testspecs => ['Stability']` 接入独立 XCTest target；生产 source glob 继续排除 `Tests`。测试使用 iOS 15.6 / Debug，不改变生产 Pod 的最低版本。安装仅生成测试 target，[独立执行入口](./ScriptsByPods/jobs_swift_pods_tests.rb/README.md)由手动或 CI 调用；没有运行时模块的 `JobsAppIconRibbon` 保留构建工具验证，原有主工程宿主测试继续执行。
+69 个源码 Pod 在各自 podspec 中声明 `test_spec 'Stability'`，[Podfile.deps](./Podfile.deps) 用 `:testspecs => ['Stability']` 接入独立 XCTest target；生产 source glob 继续排除 `Tests`。测试使用 iOS 15.6 / Debug，不改变生产 Pod 的最低版本。安装仅生成测试 target，[独立执行入口](./ScriptsByPods/jobs_swift_pods_tests.rb/README.md)由手动或 CI 调用；没有运行时模块的 `JobsAppIconRibbon` 保留构建工具验证，原有主工程宿主测试继续执行。
 
 | 能力 | 当前合同与调用调整 |
 | --- | --- |
@@ -13298,7 +13300,7 @@ ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --host-only --configuratio
 
 `JobsNetworkingDemoBaseVC`、`JobsNetworkingMethodDemoVC`、`MosaicBaseDemoVC` 作为复用基类排除；导航 / Tab / 侧滑容器及启动目录中的 `JobsDeviceBlockedVC` 在统计目录外，亦排除。半屏、浮层、提示控件不另增页面；目录内真实 `BaseVC` 子类即使以模态或半屏方式展示，仍按一个类型计入，不能重复计数。子页面数字只表达“未列在主入口集合”，并非已完成运行时可达性审计。
 
-路由统计记录当时根功能列表 `("标题", Xxx.self)` 的去重控制器目标。133 是历史静态并集，包含仅真机的 `UnityDemoVC` 与仅 Debug 的 `JobsDebugPanelDemoVC`。首页展开「数据库」后，原生组直达 Core Data，第三方组直达 FMDB、Realm 和 WCDB。
+路由统计记录当时根功能列表 `("标题", Xxx.self)` 的去重控制器目标。133 是历史静态并集，包含仅真机的 `UnityDemoVC` 与仅 Debug 的 `JobsDebugPanelDemoVC`。首页展开「数据库」后，原生组直达 Core Data，第三方组直达 FMDB、Realm、WCDB 和 ObjectBox。
 
 只读复核页面与根路由：
 
@@ -13390,7 +13392,7 @@ flowchart TD
 | 类目 | 是否涉及 | 实现方式与证据 / 边界 |
 | --- | --- | --- |
 | 网络与安全 | 已有封装与 Demo | `JobsByPods/JobsNetworking@Pods` 和 `JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/`；YTKNetwork、Alamofire、Moya 演示分开存在。JobsCryptoKit 与 KeychainAccess 提供加密 / Keychain 能力，不等于所有接口已加密、统一 OAuth / JWT / Session 或全部证书绑定；各业务配置需单独核验 |
-| 持久化 / 数据库 / 缓存 | 已有示例 | 数据库目录包含 FMDB、Realm、Core Data 和 WCDB。FMDB 动态框架绑定系统 SQLite，WCDB 继续静态使用自身的 SQLCipher。FMDB 用户数据沿用 `fmdb_demo.sqlite`，Realm 用户数据保存在 `realm_demo.realm`。ObjectBox、Cache 和图片缓存见直接依赖表。生产数据库迁移与持久化容量未验收 |
+| 持久化 / 数据库 / 缓存 | 已有示例 | 数据库目录包含 Core Data、FMDB、Realm、WCDB 和 ObjectBox。FMDB 动态框架绑定系统 SQLite，WCDB 继续静态使用自身的 SQLCipher。FMDB 用户数据沿用 `fmdb_demo.sqlite`，Realm 用户数据保存在 `realm_demo.realm`，ObjectBox 示例保存在 `Application Support/objectbox-demo/`。生产数据库迁移与持久化容量未验收 |
 | 蓝牙 / 录音 / 相机相册 / 推送 | 已有原生演示 | `Demo@JobsBluetooth`、JobsAudioRecorder、本地录制到相册、PhotoAlbumDemoVC、LocalNotificationDemoVC；推送注册在 AppDelegate，远端推送生产链未由源码统计验收 |
 | 扫码 / 生物识别 / 定位 / NFC / 分享支付 | 部分涉及，按组件确认 | QRCodeDemoVC、JobsOpen 与系统能力封装可定位；扫码生成 / 识别、权限、真机硬件和支付渠道不能互相替代。NFC、生物识别、支付生产接入状态待核实 |
 | 国际化 / 主题 / 崩溃 / 日志 | 已有组件 | Jobsl10n、RootListPreferences、CrashLogDemoVC、CocoaLumberjack / JobsSwiftDebugTools；本地日志与 CrashLog 不等于已接入远端崩溃平台或生产链路追踪 |
@@ -13477,6 +13479,8 @@ PY_STATS
 
 ### 8.8、<span id="statistics-dependencies">直接依赖清单与风险</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+站内信的默认左滑和长按动作由两个独立本地 Pod 提供。普通表格可单独调用，进阶列表作为宿主时可分别配置表格和集合 Cell。[进阶列表](JobsByPods/JobsAdvancedMessageList@Pods/README.md) · [左滑](JobsByPods/JobsListCellSwipeActions@Pods/README.md) · [长按](JobsByPods/JobsListCellContextMenu@Pods/README.md)
+
 统计时间：**2026-11-02**。根 `Podfile.deps` 单行字面声明的 `pod` 语句共 **119 条**，将同一 Pod 的 subspec 合并为根名后为 **117 个直接 Pod**：65 个自有 path、2 个本地供应商镜像、49 个公共 Specs Pod、1 个公共 Git Pod。安装后当前 `Podfile.lock` 的 `DEPENDENCIES` 共 121 条、119 个根名称；其口径还包含 Flutter helper 和动态声明，不能与仅统计单行字面声明的数量混同。所有声明所在函数均被主 target 调用；Debug 专用依赖仍算直接声明，注明配置边界。版本取 `Podfile.lock`，许可证优先取本地 podspec 声明，其余取已安装 Pods acknowledgement 的正文识别，不能视为完整许可证审计。版本与来源的进一步交叉核对入口为 `DEPENDENCIES`、`EXTERNAL SOURCES`、`CHECKOUT OPTIONS`。
 
 此总数不包含 Flutter helper 自动展开的平台插件 / 引擎依赖；它们虽然出现在 CocoaPods 锁文件的 DEPENDENCIES 中，来源是 `my_flutter/pubspec.yaml` 与生成 helper，不属于手写 Podfile 的 117 个根声明。主 App 另有 1 个直接本地 SPM 包 `JobsSPMDemoPackage`（`JobsBySwiftPackageManager/JobsSPMDemoPackage`，版本为本仓源码、许可证未发现独立声明待核实、产品 JobsSPMDemoKit 已在 project.pbxproj 引用）；独立 MacroDemo 另直接引用父包和公共 `https://github.com/swiftlang/swift-syntax.git` 精确 `603.0.2`，Package.resolved 已入库，许可证待核实，该独立工具依赖不加进主 App Pod 总数。
@@ -13495,7 +13499,7 @@ PY_STATS
 | WCDB | 2.1.16 | 公库 CocoaPods | [来源](https://github.com/Tencent/wcdb) | Apache-2.0 | 直接 | 独立数据库示例，静态使用 SQLCipher | import `WCDB`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WCDB/DemoDB.swift`） |
 | FMDB/standard | 2.7.12 | 公库 CocoaPods | [来源](https://github.com/ccgus/fmdb) | MIT | 直接 | 用户增删改查，动态链接系统 SQLite | import `FMDB`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@FMDB/ManDB.swift`） |
 | Realm | 20.0.6 | 公库 CocoaPods | [来源](https://github.com/realm/realm-swift) | Apache-2.0 | 直接 | 用户增删改查，使用独立 Realm 文件 | import `Realm`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Realm/JobsRealmUserStore.swift`） |
-| ObjectBox | 5.2.0 | 公库 CocoaPods | [来源](https://github.com/objectbox/objectbox-swift) | Apache-2.0 | 直接 | 高性能的本地嵌入式NoSQL数据库,比 SQLite 更快、更简单、面向对象的本地数据库。 | import `ObjectBox`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/Human.swift`） |
+| ObjectBox | 5.3.0 | 公库 CocoaPods | [来源](https://github.com/objectbox/objectbox-swift) | Apache-2.0 | 直接 | 本地对象数据库，提供实体持久化及查询 | import `ObjectBox`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/Human.swift`） |
 | Then | 3.0.0 | 公库 CocoaPods | [来源](https://github.com/devxoul/Then) | MIT | 直接 | Then 模块（引用位置见右栏） | import `Then`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@跑马灯轮播图.swift`） |
 | SVGKit | 3.0.0 | 公库 CocoaPods | [来源](https://github.com/SVGKit/SVGKit) | MIT | 直接 | iOS原生没有解码SVG格式图片的能力，SVG可以不需要N倍图 | import `SVGKit`（`JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+SVG.swift`） |
 | CocoaLumberjack/Swift | 3.9.0 | 公库 CocoaPods | [来源](https://github.com/CocoaLumberjack/CocoaLumberjack) | BSD（条款版本待核实） | 直接 | 日志框架 | 已声明；未命中显式 import，传递使用待核实 |

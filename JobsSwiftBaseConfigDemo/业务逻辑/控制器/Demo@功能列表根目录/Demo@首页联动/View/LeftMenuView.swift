@@ -33,11 +33,15 @@ final class LeftMenuView: UIView {
     }
 
     private lazy var tableView: UITableView = {
-        UITableView(frame: .zero,
+        let table = UITableView(frame: .zero,
                     style: .plain)
+        table.jobs_emptyAutoDisabled = true
+        return table
             .byDataSource(self)
             .byDelegate(self)
             .byRegisterCell(LeftMenuCell.self)
+            .byRowHeight(UITableView.automaticDimension)
+            .byEstimatedRowHeight(64)
             .byBackgroundColor(JobsCor.secondarySystemBackground)
             .bySeparatorStyle(.none)
             .byNoContentInsetAdjustment()
@@ -98,10 +102,7 @@ extension LeftMenuView: UITableViewDataSource,
         selectionChanged?(indexPath.row)
     }
 
-    func tableView(_ tableView: UITableView,
-                   heightForRowAt indexPath: IndexPath) -> CGFloat {
-        64
-    }
+
 }
 
 extension LeftMenuView {

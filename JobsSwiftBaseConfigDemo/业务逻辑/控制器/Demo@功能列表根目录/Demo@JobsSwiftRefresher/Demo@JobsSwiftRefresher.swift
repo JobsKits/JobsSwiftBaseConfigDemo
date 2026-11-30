@@ -13,6 +13,7 @@ import UIKit
 #endif
 
 import JobsInheritance
+import Jobsl10n
 import JobsByUIKit
 import JobsSwiftDSL
 import JobsBy3rdTools
@@ -21,6 +22,7 @@ import JobsSwiftRefresher
 import JobsFuseAnimation
 import SnapKit
 import GKNavigationBarSwift
+import AVFoundation
 import ImageIO
 import UniformTypeIdentifiers
 /// 上：横向侧拉（Left/Right）
@@ -28,7 +30,7 @@ import UniformTypeIdentifiers
 
 final class JobsSwiftRefresherDemoVC: BaseVC {
 
-    private let topHeight: CGFloat = 150
+    private let cardHeight: CGFloat = 110
     private let animatorTitles = [
         "今日头条",
         "抖音双球",
@@ -47,18 +49,14 @@ final class JobsSwiftRefresherDemoVC: BaseVC {
         "下拉进度驱动 Lottie，刷新态循环播放",
         "UIActivityIndicatorView 系统动画"
     ]
-    private let instructions = [
-        "JobsSwiftRefresher 负责 Header、Footer、Left、Right 的刷新状态机；JobsFuseAnimation 只提供可热插拔的表现插件。",
-        "点选 Header 动画后会原位替换，并自动模拟一次刷新，无需手动下拉。",
-        "页面首次进入也会自动模拟一次 Header 刷新。",
-        "上方横向列表演示左/右侧刷新；下方列表演示 Header/Footer。"
-    ]
-    private var hItems = 18              // 顶部横向卡片数量
-    private var rows = 20                // 底部纵向行数
+    private let instructions = "选择同一套动画，应用到横向左右侧拉和竖向下拉、上拉。横向两端分别回退和添加卡片；竖向下拉刷新列表，上拉加载更多。"
+    private var hItems = 18
+    private var rows = 20
     private var selectedAnimatorIndex = 0
-    private var refreshCount = 0
     private var didAutoStart = false
-    private lazy var animators = jobs_makeAnimators()
+    private var showsAnimators = false
+    private lazy var frames = jobs_makeRefreshFrames()
+    private lazy var gif = jobs_makeGIFData(frames: frames)
 
     private lazy var hLayout: UICollectionViewFlowLayout = {
         UICollectionViewFlowLayout
@@ -70,7 +68,7 @@ final class JobsSwiftRefresherDemoVC: BaseVC {
                                          left: 12,
                                          bottom: 12,
                                          right: 12))
-            .byItemSize(CGSize(width: 120, height: 156))
+            .byItemSize(CGSize(width: 112, height: cardHeight))
     }()
 
     private lazy var collectionView: UICollectionView = {
@@ -82,23 +80,12 @@ final class JobsSwiftRefresherDemoVC: BaseVC {
             .byBackgroundView(nil)
             .byShowsHorizontalScrollIndicator(false)
             .byAlwaysBounceHorizontal(true)// 即使不满一屏也允许左右拉
-        .byAddTo(view) { [unowned self] make in
-                make.left.right.equalToSuperview()
-                make.height.equalTo(topHeight)
-                if view.jobs_hasVisibleTopBar() {
-                    make.top.equalTo(self.gk_navigationBar.snp.bottom).offset(10)
-                } else {
-                    make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
-                }
-            }
-        //            .showRefreshHeaderInfo(NO)   // 竖向Header + 横向Left
-        //            .showRefreshFooterInfo(YES)  // 竖向Footer + 横向Right
-        .setLeftLottie(.custom(.init(animationName: "9squares_AlBoardman")))
-            .setRightLottie(.inherit)     // 继承全局（没有全局就回退菊花）
-        .enableRefreshHaptics(true)
+            .byAccessibilityIdentifier("jobs.refresher.horizontal")
+            .byContentInsetAdjustmentBehavior(.never)
+            .enableRefreshHaptics(true)
             .setRefreshSound("Sound.wav")
         // 左侧拉：比如“上一页/回退”
-        .bySideRefresh(with: JobsDefaultLeftRefresher(),
+        .bySideRefresh(with: jobs_makeAnimator(at: 0),
                        container: self,
                        at: .left,
                        trigger: 70) { [weak self] in
@@ -116,7 +103,7 @@ final class JobsSwiftRefresherDemoVC: BaseVC {
                 }
             }
         // 右侧拉：比如“下一页/加载更多卡片”
-        .bySideRefresh(with: JobsDefaultRightRefresher(),
+        .bySideRefresh(with: jobs_makeAnimator(at: 0),
                        container: self,
                        at: .right,
                        trigger: 70) { [weak self] in
@@ -136,24 +123,18 @@ final class JobsSwiftRefresherDemoVC: BaseVC {
     private lazy var tableView: UITableView = {
         UITableView(frame: .zero,
                     style: .insetGrouped)
-            .byRowHeight(68)
-            .byEstimatedRowHeight(68)
+            .byRowHeight(48)
+            .byEstimatedRowHeight(48)
             .byDataSource(self)
             .byDelegate(self)
             .byBackgroundColor(JobsCor.systemGroupedBackground)
-            .byAddTo(view) { [unowned self] make in
-                make.top.equalTo(collectionView.snp.bottom)
-                make.left.right.equalToSuperview()
-                make.bottom.equalTo(instructionsTextView.snp.top).offset(-10)
-            }
-            .showRefreshHeaderInfo(YES)   // 竖向Header + 横向Left
-        .showRefreshFooterInfo(NO)  // 竖向Footer + 横向Right
-        .setHeaderLottie(.custom(.init(animationName: "LottieLogo1")))
-            .setFooterLottie(.disabled) // 强制 footer 回退菊花（即使全局配置了）
-        .enableRefreshHaptics(true)
+            .byAccessibilityIdentifier("jobs.refresher.vertical")
+            .byNoContentInsetAdjustment()
+            .byNoSectionHeaderTopPadding()
+            .enableRefreshHaptics(true)
             .setRefreshSound("Sound.wav")
         // 下拉刷新 Header
-        .byRefreshHeader(animator: animators[0],
+        .byRefreshHeader(animator: jobs_makeAnimator(at: 0),
                          container: self,
                          height: 72,
                          trigger: 66) { [weak self] in
@@ -163,15 +144,13 @@ final class JobsSwiftRefresherDemoVC: BaseVC {
                 onMainAsync(self) { vc in
                     try? await Task.sleep(nanoseconds: 1_000_000_000)
                     self.rows = 20
-                    self.refreshCount += 1
                     self.tableView.byReloadData()
                     self.tableView.switchRefreshHeader(to: .normal)
                     self.tableView.switchRefreshFooter(to: .normal) // 复位“无更多”
-                    self.jobs_updateInstructionsText()
                 }
             }
         // 上拉加载 Footer
-        .byRefreshFooter(component: JobsDefaultFooter(),
+        .byRefreshFooter(animator: jobs_makeAnimator(at: 0),
                          container: self,
                          trigger: 66) { [weak self] in
                 guard let self else {
@@ -190,40 +169,83 @@ final class JobsSwiftRefresherDemoVC: BaseVC {
             }
     }()
 
-    private lazy var instructionsTextView: UITextView = {
-        UITextView
-            .jobsMake { _ in }
-            .byFont(JobsFont.systemFont(ofSize: 13))
-            .byTextColor(JobsCor.label)
-            .byEditable(false)
-            .bySelectable(false)
-            .byScrollEnabled(true)
-            .byTextContainerInset(UIEdgeInsets(top: 12,
-                                               left: 12,
-                                               bottom: 12,
-                                               right: 12))
-            .byLineFragmentPadding(0)
-            .byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
-            .byCornerRadius(12)
-            .byClipsToBounds(true)
-            .byAddTo(view) { [unowned self] make in
-                make.left.right.equalToSuperview().inset(16)
-                make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom).inset(10)
-                make.height.equalTo(176)
+    private lazy var instructionsTextView = UITextView.jobsMake { _ in }
+        .byAccessibilityIdentifier("jobs.refresher.instructions")
+        .byFont(JobsFont.preferredFont(forTextStyle: .footnote))
+        .byTextColor(JobsCor.label)
+        .byEditable(false)
+        .bySelectable(false)
+        .byTextContainerInset(UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12))
+        .byLineFragmentPadding(0)
+        .byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
+        .byCornerRadius(12)
+
+    private lazy var animationSectionButton = UIButton.sys()
+        .byAccessibilityIdentifier("jobs.refresher.animationSection")
+        .byTitleColor(JobsCor.label)
+        .byTitleFont(JobsFont.preferredFont(forTextStyle: .headline))
+        .byImagePlacement(.trailing, padding: 8)
+        .byContentHorizontalAlignment(.leading)
+        .onTap { [weak self] _ in
+            guard let self else {
+                return
             }
-    }()
-}
-// MARK: - Life Cycle
-extension JobsSwiftRefresherDemoVC {
+            showsAnimators.toggle()
+            updateAnimationSection()
+            UIView.jobsAnimateWithOptions(UIAccessibility.isReduceMotionEnabled ? 0 : 0.22,
+                                          options: [.beginFromCurrentState, .curveEaseInOut],
+                                          animations: {
+                self.animatorPicker.isHidden = !self.showsAnimators
+                self.view.layoutIfNeeded()
+            })
+        }
+
+    private lazy var animatorPicker = UITableView(frame: .zero, style: .plain)
+        .byAccessibilityIdentifier("jobs.refresher.animatorPicker")
+        .byDataSource(self)
+        .byDelegate(self)
+        .byRowHeight(48)
+        .byNoContentInsetAdjustment()
+        .byCornerRadius(12)
+        .byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        jobsSetupGKNav(title: "JobsSwiftRefresher".tr)
+        jobsSetupGKNav(title: "JobsSwiftRefresher")
+        gk_navTitleView = UIStackView(arrangedSubviews: [
+            UILabel.jobsMake { _ in }
+                .byText("JobsSwiftRefresher")
+                .byFont(JobsFont.systemFont(ofSize: 17, weight: .semibold))
+                .byThemeTextColor(.textPrimary),
+            UILabel.jobsMake { _ in }
+                .tr_setText("横向与竖向刷新".tr)
+                .byFont(JobsFont.systemFont(ofSize: 12))
+                .byThemeTextColor(.textSecondary),
+        ])
+        .byAxis(.vertical)
+        .byAlignment(.center)
+        .bySpacing(1)
         view.byBackgroundColor(JobsCor.systemBackground)
-        collectionView.byVisible(YES)
-        instructionsTextView.byVisible(YES)
-        tableView.byVisible(YES)
-        jobs_updateInstructionsText()
+        instructionsTextView.byText(instructions.tr)
+        animatorPicker.isHidden = true
+        let stack = UIStackView(arrangedSubviews: [
+            instructionsTextView, animationSectionButton, animatorPicker,
+            demoLabel("横向刷新".tr), collectionView, demoLabel("竖向刷新".tr), tableView,
+        ]).byAxis(.vertical).bySpacing(6)
+        stack.byAddTo(view) { [unowned self] make in
+            make.top.equalTo(gk_navigationBar.snp.bottom).offset(8)
+            make.leading.trailing.equalTo(view.safeAreaLayoutGuide).inset(12)
+            make.bottom.equalTo(view.safeAreaLayoutGuide).inset(6)
+        }
+        instructionsTextView.snp.makeConstraints { make in
+            make.height.equalTo(80).priority(.high)
+            make.height.greaterThanOrEqualTo(44)
+        }
+        animationSectionButton.snp.makeConstraints { $0.height.equalTo(44) }
+        animatorPicker.snp.makeConstraints { $0.height.equalTo(144).priority(.high) }
+        collectionView.snp.makeConstraints { $0.height.equalTo(cardHeight + 12).priority(.high) }
+        tableView.snp.makeConstraints { $0.height.greaterThanOrEqualTo(60).priority(.required) }
+        updateAnimationSection()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -239,66 +261,56 @@ extension JobsSwiftRefresherDemoVC {
         super.viewDidDisappear(animated)
         tableView.switchRefreshHeader(to: .normal)
     }
+
+    private func demoLabel(_ title: String) -> UILabel {
+        UILabel.jobsMake { _ in }
+            .tr_setText(title)
+            .byFont(JobsFont.preferredFont(forTextStyle: .subheadline))
+            .byThemeTextColor(.textPrimary)
+    }
+
+    private func updateAnimationSection() {
+        let title = "动画插件".tr + " · " + animatorTitles[selectedAnimatorIndex].tr
+        let chevron = showsAnimators ? "chevron.down" : "chevron.right"
+        animationSectionButton.byTitle(title).byImage(chevron.sysImg)
+        animationSectionButton.accessibilityValue = (showsAnimators ? "已展开".tr : "已折叠".tr)
+    }
 }
-// MARK: - UITableViewDataSource
-extension JobsSwiftRefresherDemoVC: UITableViewDataSource {
 
-    func numberOfSections(in tableView: UITableView) -> Int {
-        2
+extension JobsSwiftRefresherDemoVC: UITableViewDataSource, UITableViewDelegate {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        tableView === animatorPicker ? animatorTitles.count : rows
     }
 
-    func tableView(_ tableView: UITableView,
-                   numberOfRowsInSection section: Int) -> Int {
-        section == 0 ? animatorTitles.count : rows
-    }
-
-    func tableView(_ tableView: UITableView,
-                   titleForHeaderInSection section: Int) -> String? {
-        section == 0 ? "Header 动画插件（点选后自动刷新）".tr : "纵向刷新内容".tr
-    }
-
-    func tableView(_ tableView: UITableView,
-                   cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if indexPath.section == 0 {
-            let reuseIdentifier = "AnimatorCell"
-            let cell = tableView.dequeueReusableCell(withIdentifier: reuseIdentifier) ??
-                UITableViewCell.make(style: .subtitle,
-                                     reuseIdentifier: reuseIdentifier)
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if tableView === animatorPicker {
+            let identifier = "AnimatorCell"
+            let cell = tableView.dequeueReusableCell(withIdentifier: identifier)
+                ?? UITableViewCell.make(style: .subtitle, reuseIdentifier: identifier)
             return cell
+                .byAccessibilityIdentifier("jobs.refresher.animator.\(indexPath.row)")
                 .byText(animatorTitles[indexPath.row].tr)
                 .bySecondaryText(animatorDetails[indexPath.row].tr)
                 .byTitleCor(JobsCor.label)
                 .byDetailTitleCor(JobsCor.secondaryLabel)
-                .bySelectionStyle(.default)
                 .byAccessoryType(indexPath.row == selectedAnimatorIndex ? .checkmark : .none)
                 .byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
         }
-        let reuseIdentifier = "ContentCell"
-        let cell = tableView.dequeueReusableCell(withIdentifier: reuseIdentifier) ??
-            UITableViewCell.make(style: .default,
-                                 reuseIdentifier: reuseIdentifier)
+        let identifier = "ContentCell"
+        let cell = tableView.dequeueReusableCell(withIdentifier: identifier)
+            ?? UITableViewCell.make(style: .default, reuseIdentifier: identifier)
         return cell
             .byText("Row \(indexPath.row)")
             .byTitleCor(JobsCor.label)
             .bySelectionStyle(.none)
             .byBackgroundColor(JobsCor.secondarySystemGroupedBackground)
     }
-}
-// MARK: - UITableViewDelegate
-extension JobsSwiftRefresherDemoVC: UITableViewDelegate {
 
-    func tableView(_ tableView: UITableView,
-                   didSelectRowAt indexPath: IndexPath) {
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.byDeselectRow(indexPath)
-        guard indexPath.section == 0 else {
-            return
+        if tableView === animatorPicker {
+            jobs_selectAnimator(at: indexPath.row)
         }
-        jobs_selectAnimator(at: indexPath.row)
-    }
-
-    func tableView(_ tableView: UITableView,
-                   heightForRowAt indexPath: IndexPath) -> CGFloat {
-        indexPath.section == 0 ? 68 : 52
     }
 }
 // MARK: - UICollectionViewDataSource
@@ -324,50 +336,43 @@ extension JobsSwiftRefresherDemoVC: UICollectionViewDelegateFlowLayout { }
 private extension JobsSwiftRefresherDemoVC {
 
     func jobs_selectAnimator(at index: Int) {
-        guard animators.indices.contains(index) else {
+        guard animatorTitles.indices.contains(index) else {
             return
         }
         selectedAnimatorIndex = index
-        tableView
-            .byReplaceRefreshAnimator(animators[index],
-                                      at: .header)
-            .byReloadData()
-            .switchRefreshHeader(to: .refreshing)
+        let vertical: [JobsPosition] = [.header, .footer]
+        for edge in vertical {
+            tableView.byReplaceRefreshAnimator(jobs_makeAnimator(at: index), at: edge)
+        }
+        let horizontal: [JobsPosition] = [.left, .right]
+        for edge in horizontal {
+            collectionView.byReplaceRefreshAnimator(jobs_makeAnimator(at: index), at: edge)
+        }
+        animatorPicker.byReloadData()
+        updateAnimationSection()
+        tableView.switchRefreshHeader(to: .refreshing)
     }
 
-    func jobs_updateInstructionsText() {
-        instructionsTextView.byText(
-            (["说明｜已完成 \(refreshCount) 次 Header 刷新"] + instructions)
-                .joined(separator: "\n\n")
-                .tr
-        )
-    }
-
-    func jobs_makeAnimators() -> [JobsRefreshAnimatorProtocol] {
-        let frames = jobs_makeRefreshFrames()
-        let firstFrame = frames.first ?? UIImage(named: "菊花加载") ?? UIImage.make { _ in }
-        return [
-            JobsTodayNewsRefreshView(
-                config: JobsTodayNewsRefreshConfig(lineWidth: 2,
-                                                   triangleWidth: 18,
-                                                   triangleHeight: 19,
-                                                   centerGap: 1,
-                                                   cycleDuration: 0.65)
-            ),
-            JobsDouyinRefreshView(
-                config: JobsDouyinRefreshConfig(dotDiameter: 16,
-                                                horizontalTravel: 30,
-                                                jumpHeight: 10,
-                                                cycleDuration: 0.84)
-            ),
-            JobsImageRefreshView(image: firstFrame),
-            JobsImageRefreshView(images: frames,
-                                 frameInterval: 0.12),
-            JobsGIFRefreshView(gifData: jobs_makeGIFData(frames: frames)),
-            JobsLottieRefreshView(animationNamed: "9squares_AlBoardman",
-                                  indicatorSize: CGSize(width: 34, height: 34)),
-            JobsSystemRefreshView()
-        ]
+    func jobs_makeAnimator(at index: Int) -> JobsRefreshAnimatorProtocol {
+        switch index {
+        case 0:
+            return JobsTodayNewsRefreshView(config: JobsTodayNewsRefreshConfig(lineWidth: 2, triangleWidth: 18,
+                triangleHeight: 19, centerGap: 1, cycleDuration: 0.65))
+        case 1:
+            return JobsDouyinRefreshView(config: JobsDouyinRefreshConfig(dotDiameter: 16, horizontalTravel: 30,
+                jumpHeight: 10, cycleDuration: 0.84))
+        case 2:
+            return JobsImageRefreshView(image: frames.first ?? UIImage(named: "菊花加载") ?? UIImage.make { _ in })
+        case 3:
+            return JobsImageRefreshView(images: frames, frameInterval: 0.12)
+        case 4:
+            return JobsGIFRefreshView(gifData: gif)
+        case 5:
+            return JobsLottieRefreshView(animationNamed: "9squares_AlBoardman",
+                                         indicatorSize: CGSize(width: 34, height: 34))
+        default:
+            return JobsSystemRefreshView()
+        }
     }
 
     func jobs_makeRefreshFrames() -> [UIImage] {
@@ -413,15 +418,17 @@ private extension JobsSwiftRefresherDemoVC {
         let frameProperties: [CFString: Any] = [
             kCGImagePropertyGIFDelayTime: 0.12
         ]
-        frames.forEach { frame in
-            guard let cgImage = frame.cgImage else {
-                return
+        let canvas = UIGraphicsImageRenderer(size: CGSize(width: 48, height: 48))
+        for frame in frames {
+            let raster = canvas.image { _ in
+                let destination = CGRect(x: 0, y: 0, width: 48, height: 48)
+                let symbol = AVMakeRect(aspectRatio: frame.size, insideRect: destination.insetBy(dx: 8, dy: 8))
+                frame.draw(in: symbol)
             }
-            CGImageDestinationAddImage(destination,
-                                       cgImage,
-                                       [
-                    kCGImagePropertyGIFDictionary: frameProperties
-                ] as CFDictionary)
+            guard let image = raster.cgImage else {
+                continue
+            }
+            CGImageDestinationAddImage(destination, image, [kCGImagePropertyGIFDictionary: frameProperties] as CFDictionary)
         }
         guard CGImageDestinationFinalize(destination) else {
             return Data()

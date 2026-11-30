@@ -70,6 +70,8 @@ JobsSplashPresenter.show(over: homeViewController, configuration: configuration)
 
 `JobsSplashPresenter` 把开屏作为首页的子控制器覆盖展示，同时隔离宿主根视图已有手势。点击跳过或倒计时结束后，开屏会被移除，宿主手势按展示前状态恢复，原首页自然显露。
 
+使用 `.localImage` 时，宿主可通过 `.byPreferredLocalImage` 提供已校验的缓存图；未提供时仍读取同一配置的包内图片。
+
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、内容配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift

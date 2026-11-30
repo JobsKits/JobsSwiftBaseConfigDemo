@@ -37,6 +37,12 @@ public enum MediaPickerError: Error {
     case decodedMemoryBudgetExceeded
 }
 
+public enum PickedLibraryMedia {
+    case image(UIImage)
+    /// 文件位于调用方提供的目录。由调用方在不再使用时移除。
+    case video(URL)
+}
+
 @MainActor
 public final class MediaPickerService: NSObject {
 
@@ -137,6 +143,26 @@ public final class MediaPickerService: NSObject {
                                     onAuthorized: presentPicker)
         }
     }
+    @available(iOS 14.0, *)
+    public static func pickPhotoOrVideo(from presenter: UIViewController,
+                                        copyingVideosTo directory: URL,
+                                        onFailure: ((MediaPickerError) -> Void)? = nil,
+                                        onMedia: @escaping (PickedLibraryMedia) -> Void) {
+        guard canPresent(from: presenter) else {
+            onFailure?(.presenterBusy)
+            return
+        }
+        var configuration = PHPickerConfiguration(photoLibrary: PHPhotoLibrary.shared())
+        configuration.selectionLimit = 1
+        configuration.filter = .any(of: [.images, .videos])
+        configuration.preferredAssetRepresentationMode = .current
+        let proxy = PhotoOrVideoPickerProxy(directory: directory, onFailure: onFailure, onMedia: onMedia)
+        let picker = PHPickerViewController(configuration: configuration)
+        attachProxy(proxy, to: presenter)
+        picker.delegate = proxy
+        presenter.present(picker, animated: true)
+    }
+
     // ---------- 一键：录制视频 ----------
     public static func recordVideo(from presenter: UIViewController,
                                    maxDuration: TimeInterval = 30,
@@ -276,6 +302,103 @@ private final class CameraProxy: NSObject,
         }
         picker.dismiss(animated: true)
         onFailure?(.cancelled)
+    }
+}
+@available(iOS 14.0, *)
+@MainActor
+private final class PhotoOrVideoPickerProxy: NSObject, PHPickerViewControllerDelegate, MediaSessionProxy {
+    weak var host: UIViewController?
+    var isFinished = false
+    private var selectionReceived = false
+    private var progress: Progress?
+    private var timeout: DispatchWorkItem?
+    private let directory: URL
+    private let onFailure: ((MediaPickerError) -> Void)?
+    private let onMedia: (PickedLibraryMedia) -> Void
+
+    init(directory: URL, onFailure: ((MediaPickerError) -> Void)?, onMedia: @escaping (PickedLibraryMedia) -> Void) {
+        self.directory = directory
+        self.onFailure = onFailure
+        self.onMedia = onMedia
+    }
+
+    deinit {
+        progress?.cancel()
+        timeout?.cancel()
+    }
+
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        guard !selectionReceived else {
+            return
+        }
+        selectionReceived = true
+        let provider = results.first?.itemProvider
+        picker.dismiss(animated: true) { [weak self] in
+            guard let self else {
+                return
+            }
+            guard let provider else {
+                self.finish(.failure(.cancelled))
+                return
+            }
+            self.load(provider)
+        }
+    }
+
+    private func load(_ provider: NSItemProvider) {
+        let timeout = DispatchWorkItem { [weak self] in
+            self?.finish(.failure(.timedOut))
+        }
+        self.timeout = timeout
+        DispatchQueue.main.asyncAfter(deadline: .now() + 60, execute: timeout)
+        if let type = provider.registeredTypeIdentifiers.first(where: { UTType($0)?.conforms(to: .movie) == true }) {
+            let directory = self.directory
+            progress = provider.loadFileRepresentation(forTypeIdentifier: type) { [weak self] source, _ in
+                let local = source.flatMap { source -> URL? in
+                    let fallbackExtension = UTType(type)?.preferredFilenameExtension ?? "mov"
+                    let ext = source.pathExtension.isEmpty ? fallbackExtension : source.pathExtension
+                    let destination = directory.appendingPathComponent(UUID().uuidString).appendingPathExtension(ext)
+                    do {
+                        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+                        try FileManager.default.copyItem(at: source, to: destination)
+                        return destination
+                    } catch {
+                        return nil
+                    }
+                }
+                DispatchQueue.main.async {
+                    guard let self, !self.isFinished else {
+                        if let local {
+                            try? FileManager.default.removeItem(at: local)
+                        }
+                        return
+                    }
+                    self.finish(local.map { .success(.video($0)) } ?? .failure(.decodingFailed))
+                }
+            }
+        } else {
+            progress = provider.loadObject(ofClass: UIImage.self) { [weak self] image, _ in
+                DispatchQueue.main.async {
+                    self?.finish((image as? UIImage).map { .success(.image($0)) } ?? .failure(.decodingFailed))
+                }
+            }
+        }
+    }
+
+    private func finish(_ result: Result<PickedLibraryMedia, MediaPickerError>) {
+        guard finishProxy(self) else {
+            return
+        }
+        timeout?.cancel()
+        timeout = nil
+        progress?.cancel()
+        progress = nil
+        switch result {
+        case .success(let media):
+            onMedia(media)
+        case .failure(let error):
+            onFailure?(error)
+        }
     }
 }
 // iOS 14+ 相册多选

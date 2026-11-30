@@ -30,6 +30,7 @@ public final class JobsAppDoorFormView: UIView {
 
     public let configuration: JobsAppDoorConfig
     public private(set) var mode: JobsAppDoorMode
+    public var usernameSuggestions: ((String) -> [String])?
     public var onModeRequest: ((JobsAppDoorMode) -> Void)?
     public var configureGraphicCaptcha: ((JobsSwiftGraphicCaptchaView) -> Void)? {
         didSet {
@@ -113,6 +114,24 @@ public final class JobsAppDoorFormView: UIView {
             .byAlignment(.fill)
             .byDistribution(.fill)
             .bySpacing(20)
+            .byAddTo(contentView)
+    }()
+
+    private lazy var suggestions: UIStackView = {
+        UIStackView
+            .jobsMake { _ in }
+            .byAxis(.vertical)
+            .byAlignment(.fill)
+            .byHidden(true)
+    }()
+
+    private lazy var creditLabel: UILabel = {
+        UILabel
+            .jobsMake { _ in }
+            .byText(JobsAppDoorResource.text("Jobs荣誉出品"))
+            .byTextColor(JobsAppDoorPalette.fieldStroke)
+            .byFont(JobsFont.systemFont(ofSize: 11, weight: .medium))
+            .byTextAlignment(.center)
             .byAddTo(contentView)
     }()
 
@@ -287,6 +306,7 @@ public final class JobsAppDoorFormView: UIView {
         if case .failed(let error) = state {
             validationLabel.byText(error.localizedDescription)
         }
+        refreshUsernameSuggestions()
         refreshSubmitState()
     }
 
@@ -322,6 +342,7 @@ public final class JobsAppDoorFormView: UIView {
             .byText("")
             .byAccessibilityIdentifier("jobs.auth.\(mode).validation")
         rebuildFields()
+        refreshUsernameSuggestions()
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
             coverageValidationProbe.byAccessibilityIdentifier("jobs.auth.\(mode).validationState")
@@ -411,15 +432,25 @@ private extension JobsAppDoorFormView {
             let bottomInset: CGFloat = mode == .login && showsModeSwitcher ? 28 : 18
             make.bottom.equalToSuperview().inset(bottomInset)
         }
+        creditLabel.snp.remakeConstraints { make in
+            make.left.right.equalTo(fieldsStack)
+            make.bottom.equalTo(homeButton.snp.top).offset(-8)
+            make.height.equalTo(14)
+        }
         submitButton.snp.remakeConstraints { make in
             make.left.right.equalTo(fieldsStack)
             make.height.equalTo(50)
-            make.bottom.equalTo(homeButton.snp.top).offset(-12)
+            make.bottom.equalTo(creditLabel.snp.top).offset(-6)
         }
         validationLabel.snp.remakeConstraints { make in
             make.left.right.equalTo(fieldsStack)
             make.bottom.equalTo(submitButton.snp.top).offset(-2)
-            make.height.equalTo(14)
+            make.height.equalTo(17)
+            if mode == .login {
+                make.top.greaterThanOrEqualTo(loginOptionsStack.snp.bottom)
+            } else {
+                make.top.greaterThanOrEqualTo(fieldsStack.snp.bottom).offset(6)
+            }
         }
     }
 
@@ -449,10 +480,59 @@ private extension JobsAppDoorFormView {
             #endif
             inputViews[field] = inputView
             fieldsStack.addArrangedSubview(inputView)
-            inputView.snp.makeConstraints { make in
+            inputView.snp.remakeConstraints { make in
                 make.height.equalTo(50)
             }
+            if field == .username {
+                fieldsStack.addArrangedSubview(suggestions)
+            }
         }
+    }
+
+    func refreshUsernameSuggestions() {
+        for view in suggestions.arrangedSubviews {
+            suggestions.removeArrangedSubview(view)
+            view.removeFromSuperview()
+        }
+        guard mode == .login, !isSubmitting,
+              let input = inputViews[.username],
+              input.textField.isFirstResponder, input.textField.markedTextRange == nil,
+              let usernameSuggestions else {
+            suggestions.isHidden = true
+            return
+        }
+        let query = input.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        var seen = Set<String>()
+        let candidates = usernameSuggestions(query).filter { !$0.isEmpty && seen.insert($0).inserted }
+        for username in candidates.prefix(3) {
+            let title = NSMutableAttributedString(string: username, attributes: [
+                .foregroundColor: UIColor.white,
+                .font: UIFont.preferredFont(forTextStyle: .subheadline)
+            ])
+            if !query.isEmpty, let range = username.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) {
+                title.addAttribute(.foregroundColor, value: JobsAppDoorPalette.gold, range: NSRange(range, in: username))
+            }
+            let button = UIButton.sys()
+                .byContentHorizontalAlignment(.leading)
+                .onTap { [weak self, weak input] _ in
+                    guard let self, let input else {
+                        return
+                    }
+                    if input.text != username {
+                        inputViews[.password]?.textField.text = nil
+                    }
+                    input.textField.text = username
+                    input.textField.resignFirstResponder()
+                    validationLabel.text = nil
+                    refreshSubmitState()
+                }
+            button.setAttributedTitle(title, for: .normal)
+            suggestions.addArrangedSubview(button)
+            button.snp.makeConstraints { make in
+                make.height.greaterThanOrEqualTo(44)
+            }
+        }
+        suggestions.isHidden = suggestions.arrangedSubviews.isEmpty
     }
 
     func makeInputView(field: JobsAppDoorField) -> JobsAppDoorInputView {
@@ -468,8 +548,25 @@ private extension JobsAppDoorFormView {
             }
         }
         inputView.onTextChanged = { [weak self] in
-            self?.validationLabel.byText("")
-            self?.refreshSubmitState()
+            guard let self else {
+                return
+            }
+            let fields = values
+            if mode == .register, !fields.password.isEmpty, !fields.confirmPassword.isEmpty,
+               fields.password != fields.confirmPassword {
+                validationLabel.text = JobsAppDoorResource.text("两次输入的密码不一致")
+            } else {
+                validationLabel.text = validationMessage(includeEmptyMessage: false)
+            }
+            refreshSubmitState()
+        }
+        if field == .username {
+            inputView.onFocusChanged = { [weak self] in
+                self?.refreshUsernameSuggestions()
+            }
+            inputView.textField.addAction(UIAction { [weak self] _ in
+                self?.refreshUsernameSuggestions()
+            }, for: .editingChanged)
         }
         inputView.onCountryCodeRequest = { [weak self, weak inputView] in
             guard let self, let inputView else {
@@ -522,6 +619,8 @@ private extension JobsAppDoorFormView {
                                                              weight: .semibold),
                                    backgroundColor: railBackgroundColor(),
                                    cornerRadius: 0)
+            .byImage(UIImage(systemName: mode == .login ? "person.crop.circle.fill" : "arrow.left.circle.fill",
+                             withConfiguration: UIImage.SymbolConfiguration(pointSize: 23)), for: .normal)
             .byImagePlacement(.top,
                               padding: 8)
             .byTitleAlignment(.center)
