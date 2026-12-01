@@ -8,7 +8,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-核查日期：2026-11-15，验证状态更新于2026-11-16。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**不统计 Demo 子页面内的业务功能**；菜单目的页只核对是否真正路由进入。实际验证范围见第三节，实体交互尚待验收。
+核查日期：2026-11-15，抽屉设置路由更新于 2026-11-30。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**不统计 Demo 子页面内的业务功能**；菜单目的页只核对是否真正路由进入。实际验证范围见第三节，实体交互尚待验收。
 
 ## 一、<span id="matrix">资产矩阵</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -22,7 +22,7 @@
 | SKEL-06 | 右上唯一菜单 | 32×32 ellipsis.circle／fill；圆角8的独立阴影卡片，宽度最小112按翻译测量、48行高、上下8内边距，无行分隔线；三项原动作保留 | 默认收起；真实button转换到内容view坐标锚定，safeArea内右对齐钳制；布局／语言／主题更新重定位，外点及离开首页收起 | `内存` | 最终隔离arm64构建及11.374秒实体菜单短链通过；3项菜单在触发按钮下方且不越屏，圆角／表面层次／阴影已实看；其它语言／主题菜单待验 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`functionMenuSurface / layoutFunctionMenuIfVisible`） |
 | SKEL-07 | 搜索独占与取消恢复 | 菜单进入；隐藏导航／3浮控／Bug，禁侧缘手势；取消恢复滚动位置／展开组／显示状态；键盘收起不退出 | 首页无常驻搜索；空查询是历史落地页 | `com.BSports.JobsSwiftDemoSearchHistoryUserDefaultsKey` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`setSearchEnabled`） |
 | SKEL-08 | 搜索匹配、关键词高亮与空态 | 匹配标题／组名／VC 类型，非空结果组展开。组名、行标题及实际显示的副标题按匹配区间逐处高亮，白天黄底白字，黑夜灰底白字。结果随查询和有效主题重绘，搜索空态与首页隔离 | 默认空查询，无高亮；清空、取消和复用后按当前查询渲染，组计数沿用原颜色 | `历史 key 见 07；查询和高亮仅在内存` | 源码已实现；当前验证见[搜索关键词高亮](#search-highlight) | [搜索过滤](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)、[组与行渲染](<../JobsSwiftBaseConfigDemo/业务逻辑/Commons/View/RootFoldTableCell.swift>) |
-| SKEL-09 | 侧栏入口与路由 | 左上及左缘打开JobsMeCenterVC；用户信息／崩溃日志／最近使用／设置／关于 | 用户信息／崩溃日志／最近使用进入页面，设置／关于仍为Toast | `侧栏选择无新存储` | 最近使用已接入；两项原占位保留 | [JobsMeCenterVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/个人中心占位/JobsMeCenterVC.swift>)（`didSelectRowAt`） |
+| SKEL-09 | 侧栏入口与路由 | 左上及左缘打开JobsMeCenterVC；用户信息／崩溃日志／最近使用／设置／关于 | 用户信息／崩溃日志／最近使用进入页面，设置关闭抽屉后沿主导航栈推入 `RootListSettingsVC`，关于显示 Toast | `侧栏选择无新存储` | 源码已接入。Xcode 27.2 Debug 构建与 iOS 27.2 模拟器实触通过，点按抽屉设置后验证设置首行 | [JobsMeCenterVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/个人中心占位/JobsMeCenterVC.swift>)（`didSelectRowAt`） |
 | SKEL-10 | 侧栏跟随／固定 | 配置following会连带主导航内容右移，fixed保持内容；设置切模式 | 默认following，根入口presentedRatio 0.5；首页无全宽比例选择器 | `RootList.sideDrawerContentMode` | 两模式接入；全宽选择缺失 | [RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>) 第 194 行（`presentedRatio: 0.5`） |
 | SKEL-11 | 组展开／收缩 | 每组点按展开收起，菜单批量切；默认只展开第一组；搜索展开匹配组 | 展开集合内存，非跨启动记忆 | `expandedGroups（内存）` | 已实现 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`setAllDemoGroupsExpanded`） |
 | SKEL-12 | 组拖放与记忆 | 组拖放后改顺序，同步展开集合；其他组固定最后；终点持久化恢复 | 有记忆，无“不记忆／重启还原”显式设置 | `com.BSports.JobsSwiftDemoListSectionOrderUserDefaultsKey` | 持久排序实现；记忆开关缺失 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`saveDemoSectionOrder`） |
@@ -44,7 +44,7 @@
 
 ## 二、<span id="gaps">已知缺口与比对口径</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 侧栏原“收藏”Toast占位已替换为真实“最近使用”；“设置／关于”仍为Toast。右上菜单设置确实进入RootListSettingsVC，两种入口不能混为一谈。
+- 侧栏“最近使用”进入实际记录列表，关于保留 Toast。侧栏设置和首页右上设置共用 `RootListSettingsVC`，从侧栏进入时先关闭抽屉。
 - 组排序记忆已实现，但未找到“不记忆”开关。根Drawer默认半宽，可配置比例不等于首页已提供全宽选择。
 - 首页时间浮控必须全屏拖动，沿用最近边吸附；不得改成限制在头部的拖动范围。
 - 2026-11-17三态主题源码与6项隔离回归通过。2026-11-24 设置页进入后右上角留空，主题行直接循环；实屏计划覆盖无弹层、三次点按回到原模式、重启恢复、系统外观热切换和返回后的首页菜单。所有十语与后台Timer行为仍需各自验证。

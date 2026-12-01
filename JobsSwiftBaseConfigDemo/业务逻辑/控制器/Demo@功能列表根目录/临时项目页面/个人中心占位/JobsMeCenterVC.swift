@@ -234,9 +234,12 @@ extension JobsMeCenterVC: UITableViewDataSource,
                     registry?.recentDemoItems() ?? []
                 }
                 .byPush(self)
+        /// 通过抽屉的主导航栈打开与首页菜单相同的设置页。
         case .settings:
-            "设置".tr.toast
-        /// SettingsVC().byPush(self)
+            RootListSettingsVC()
+                .byPush(self)
+            return
+        /// 显示关于入口的提示。
         case .about:
             "关于".tr.toast
         // AboutVC().byPush(self)
