@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftBaseTools
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseTools    // 基础工具封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class HUDHelper {
 

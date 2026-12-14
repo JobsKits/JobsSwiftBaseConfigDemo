@@ -75,6 +75,7 @@
 "Action 2" = "Action 2";
 "Agree" = "同意";
 "Alamofire 全量用法 Demo" = "Alamofire 全量用法 Demo";
+"Alamofire 全量用法" = "Alamofire 全量用法";
 "All" = "全部";
 "Already have account?" = "Already have account?";
 "Amount" = "金额";
@@ -110,6 +111,7 @@
 "Confirm to exit ?" = "Confirm to exit ?";
 "Core 修正" = "Core 修正";
 "CoreMotion 体感 Demo" = "CoreMotion 体感 Demo";
+"CoreMotion 体感" = "CoreMotion 体感";
 "CoreText UILabel 文字滚动" = "CoreText UILabel 文字滚动";
 "CoreText 完整排版 + CALayer 绘制 + JobsSwiftTimer 驱动。只有文字溢出时才进入滚动管线。" = "CoreText 完整排版 + CALayer 绘制 + JobsSwiftTimer 驱动。只有文字溢出时才进入滚动管线。";
 "CoreTextLearningVC" = "CoreTextLearningVC";
@@ -181,6 +183,7 @@
 "JobsAppDoor-1" = "JobsAppDoor-1";
 "JobsAppDoor-2" = "JobsAppDoor-2";
 "JobsBluetooth 全能力 Demo" = "JobsBluetooth 全能力 Demo";
+"JobsBluetooth 全能力" = "JobsBluetooth 全能力";
 "JobsButton Demo：4种模式 + 点击/长按（叠加不覆盖）\n\n• 点击：会依次触发多段回调（叠加）\n• 长按：同样支持叠加\n• 图片：前景图/背景图都用 Kingfisher 链式加载" = "JobsButton Demo：4种模式 + 点击/长按（叠加不覆盖）\n\n• 点击：会依次触发多段回调（叠加）\n• 长按：同样支持叠加\n• 图片：前景图/背景图都用 Kingfisher 链式加载";
 "JobsComment" = "JobsComment";
 "JobsDropDownListVC" = "JobsDropDownListVC";
@@ -212,10 +215,13 @@
 "JobsSwiftCountryCodeCtrl" = "JobsSwiftCountryCodeCtrl";
 "JobsSwiftTimer 倒计时 Demo" = "JobsSwiftTimer 倒计时 Demo";
 "JobsSwiftTimer 按钮倒计时 Demo" = "JobsSwiftTimer 按钮倒计时 Demo";
+"JobsSwiftTimer 按钮倒计时" = "JobsSwiftTimer 按钮倒计时";
 "JobsSwiftTimer@红包雨 Demo" = "JobsSwiftTimer@红包雨 Demo";
+"JobsSwiftTimer@红包雨" = "JobsSwiftTimer@红包雨";
 "JobsSwiftTimerMgr 的价值不是“再造一个 Timer”，而是给 GCD、DisplayLink、NSTimer 加上统一的 identifier 管理、去重替换、暂停恢复、后台策略和集中清理。下面按步骤操作，状态与日志会同步变化。" = "JobsSwiftTimerMgr 的价值不是“再造一个 Timer”，而是给 GCD、DisplayLink、NSTimer 加上统一的 identifier 管理、去重替换、暂停恢复、后台策略和集中清理。下面按步骤操作，状态与日志会同步变化。";
 "JobsSwiftTimer系列衍生产品" = "JobsSwiftTimer系列衍生产品";
 "JobsSwiftWorker Demo" = "JobsSwiftWorker Demo";
+"JobsSwiftWorker" = "JobsSwiftWorker";
 "JobsTabBarCtr" = "JobsTabBarCtr";
 "JobsTabBarCtrl@横滑 Demo（>5 个按钮）" = "JobsTabBarCtrl@横滑 Demo（>5 个按钮）";
 "JobsTimer" = "JobsTimer";
@@ -250,6 +256,7 @@
 "Masonry的应用与实践" = "Masonry的应用与实践";
 "Method" = "方法";
 "Moya 全量用法 Demo" = "Moya 全量用法 Demo";
+"Moya 全量用法" = "Moya 全量用法";
 "NEW" = "新";
 "NO MESSAGES FOUND" = "NO MESSAGES FOUND";
 "NSTimer" = "NSTimer";
@@ -262,6 +269,7 @@
 "OC动态添加类、方法列表、属性列表" = "OC动态添加类、方法列表、属性列表";
 "OK" = "OK";
 "ObjectBox CRUD Demo" = "ObjectBox CRUD Demo";
+"ObjectBox CRUD" = "ObjectBox CRUD";
 "Objective-C中实现协议扩展" = "Objective-C中实现协议扩展";
 "Order No." = "Order No.";
 "Order Time" = "Order Time";
@@ -279,6 +287,7 @@
 "Pods集成@网络请求适用示例" = "Pods集成@网络请求适用示例";
 "Progress" = "进度";
 "PromiseKit Demo" = "PromiseKit Demo";
+"PromiseKit" = "PromiseKit";
 "Promo" = "优惠活动";
 "Push from Bottom" = "Push from Bottom";
 "Push from Left" = "Push from Left";
@@ -314,6 +323,7 @@
 "Support" = "支持";
 "Sure" = "确认";
 "Swift Package Manager 综合 Demo" = "Swift Package Manager 综合 Demo";
+"Swift Package Manager 综合" = "Swift Package Manager 综合";
 "Swift Package Manager 集成示例" = "Swift Package Manager 集成示例";
 "Swift 热更新 Demo" = "Swift 热更新 Demo";
 "Swift 热更新演示" = "Swift 热更新演示";
@@ -342,6 +352,7 @@
 "UI 控件与动效" = "UI 控件与动效";
 "UIButton 内部 JobsTimer 正在倒计时：%@ 秒" = "UIButton 内部 JobsTimer 正在倒计时：%@ 秒";
 "UIButton 数字动效 Demo" = "UIButton 数字动效 Demo";
+"UIButton 数字动效" = "UIButton 数字动效";
 "UIButton 语法糖 Demo" = "UIButton 语法糖 Demo";
 "UIButton.titleLabel" = "UIButton.titleLabel";
 "UIButton前景图(主副标题) ➤ 字符串网络图（指定 Kingfisher、失败兜底）@Kingfisher" = "UIButton前景图(主副标题) ➤ 字符串网络图（指定 Kingfisher、失败兜底）@Kingfisher";
@@ -1676,6 +1687,7 @@
 "示例 · 返水页签" = "示例 · 返水页签";
 "神秘彩金等你来拿" = "神秘彩金等你来拿";
 "禁止截屏 Demo" = "禁止截屏 Demo";
+"禁止截屏" = "禁止截屏";
 "离线交互 +1" = "离线交互 +1";
 "离线包缺失，请重新构建主 App。" = "离线包缺失，请重新构建主 App。";
 "秒" = "秒";
@@ -2410,3 +2422,7 @@
 
 "测试数据" = "测试数据";
 "真实日志" = "真实日志";
+"拍摄" = "拍摄";
+"照片" = "照片";
+"照片或视频" = "照片或视频";
+"从手机相册选择" = "从手机相册选择";

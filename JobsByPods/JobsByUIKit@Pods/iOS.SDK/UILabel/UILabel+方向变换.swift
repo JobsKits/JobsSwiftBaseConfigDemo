@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
 import ObjectiveC
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 private var jobsRotatedTextScaleKey: UInt8 = 0
 

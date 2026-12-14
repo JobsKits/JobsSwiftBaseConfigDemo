@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import SnapKit
+import SnapKit      // 自动布局约束
+import JobsByUIKit  // UIKit 控件与配置封装
 
 /// 系统菊花刷新插件。
 public final class JobsSystemRefreshView: UIView,

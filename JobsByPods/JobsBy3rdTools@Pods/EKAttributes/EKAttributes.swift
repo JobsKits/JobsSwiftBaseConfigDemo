@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 #if canImport(SwiftEntryKit)
-import SwiftEntryKit
+import SwiftEntryKit         // 浮层与提示入口
 // MARK: - EKAttributes 小型链式包装（已按 SwiftEntryKit 的真实类型修正）
 public extension EKAttributes {
 

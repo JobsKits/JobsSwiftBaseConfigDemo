@@ -10,16 +10,14 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
-import JobsSwiftBlock
-
 #if canImport(Kingfisher)
-import Kingfisher
+import Kingfisher            // 网络图片下载与缓存
 #endif
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage            // 图片加载与动图解码
 #endif
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: 字符串转换成资源
 extension String {

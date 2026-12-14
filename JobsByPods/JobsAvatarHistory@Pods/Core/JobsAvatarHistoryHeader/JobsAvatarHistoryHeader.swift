@@ -5,12 +5,13 @@
 //  Created by Jobs on 2026年11月26日，星期四.
 //
 
-import JobsByUIKit
-import JobsPhotoSourceSheet
-import JobsSwiftDSL
-import JobsSwiftTimer
-import SnapKit
 import UIKit
+import SnapKit               // 自动布局约束
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsPhotoSourceSheet  // 媒体来源选择面板
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 @MainActor
 public final class JobsAvatarHistoryHeader: UIView {
@@ -136,6 +137,7 @@ public final class JobsAvatarHistoryHeader: UIView {
                                     albumTitle: String,
                                     cameraTitle: String,
                                     cancelTitle: String,
+                                    cameraSubtitle: String? = nil,
                                     onAlbum: @escaping () -> Void,
                                     onCamera: @escaping () -> Void) {
         onEdit = { [weak presenter] in
@@ -143,8 +145,12 @@ public final class JobsAvatarHistoryHeader: UIView {
                 return
             }
             JobsPhotoSourceSheet.present(from: presenter,
-                                         albumTitle: albumTitle, cameraTitle: cameraTitle, cancelTitle: cancelTitle,
-                                         onAlbum: onAlbum, onCamera: onCamera)
+                                         albumTitle: albumTitle,
+                                         cameraTitle: cameraTitle,
+                                         cancelTitle: cancelTitle,
+                                         cameraSubtitle: cameraSubtitle,
+                                         onAlbum: onAlbum,
+                                         onCamera: onCamera)
         }
     }
 
@@ -178,14 +184,22 @@ public final class JobsAvatarHistoryHeader: UIView {
     }
 
     public func updateScroll(_ scrollView: UIScrollView) {
-        guard scrollView === tableView, !updatingHeight, transitionID == nil else {
+        guard scrollView === tableView, !updatingHeight else {
             return
         }
         let distanceFromTop = scrollView.contentOffset.y + scrollView.adjustedContentInset.top
         if isExpanded {
-            if scrollView.isDragging {
-                previewReturn(distanceFromTop)
+            if distanceFromTop < 0 {
+                updatingHeight = true
+                scrollView.contentOffset.y = -scrollView.adjustedContentInset.top
+                updatingHeight = false
             }
+            if transitionID == nil, scrollView.isDragging {
+                previewReturn(max(distanceFromTop, 0))
+            }
+            return
+        }
+        guard transitionID == nil else {
             return
         }
         pulledDistance = min(max(-distanceFromTop, 0), Self.expansionDistance)
@@ -270,14 +284,17 @@ public final class JobsAvatarHistoryHeader: UIView {
 
     private func expand(page: Int = 0, providesFeedback: Bool = true) {
         isExpanded = true
+        let operation = UUID()
+        transitionID = operation
+        if let tableView {
+            updateScroll(tableView)
+        }
         gallery.isHidden = false
         gallery.alpha = 0
         dots.isHidden = pageIDs.count < 2
         dots.alpha = 0
         setHeaderHeight(Self.expandedHeight)
         showPage(page, animated: false)
-        let operation = UUID()
-        transitionID = operation
         UIView.jobsAnimateWithOptions(UIAccessibility.isReduceMotionEnabled ? 0 : 0.24,
                                       options: [.curveEaseInOut, .beginFromCurrentState],
                                       animations: {
@@ -405,21 +422,21 @@ public final class JobsAvatarHistoryHeader: UIView {
         let configuration = UICollectionViewCompositionalLayoutConfiguration()
         configuration.scrollDirection = .horizontal
         let layout = UICollectionViewCompositionalLayout(section: section, configuration: configuration)
-        let view = UICollectionView(frame: .zero, collectionViewLayout: layout).byAddTo(self) { make in
-            make.edges.equalToSuperview()
-        }
-        view.accessibilityIdentifier = "jobs.avatarHistory.gallery"
-        view.backgroundColor = .clear
-        view.showsHorizontalScrollIndicator = false
-        view.showsVerticalScrollIndicator = false
-        view.isPagingEnabled = true
-        view.isDirectionalLockEnabled = true
-        view.alwaysBounceVertical = false
-        view.contentInsetAdjustmentBehavior = .never
-        view.delegate = self
-        view.dataSource = self
-        view.register(JobsAvatarHistoryCell.self, forCellWithReuseIdentifier: Self.pageIdentifier)
-        return view
+        return UICollectionView(frame: .zero, collectionViewLayout: layout)
+            .byAddTo(self) { make in
+                make.edges.equalToSuperview()
+            }
+            .byAccessibilityIdentifier("jobs.avatarHistory.gallery")
+            .byBackgroundColor(.clear)
+            .byShowsHorizontalScrollIndicator(false)
+            .byShowsVerticalScrollIndicator(false)
+            .byPagingEnabled(true)
+            .byDirectionalLockEnabled(true)
+            .byAlwaysBounceVertical(false)
+            .byContentInsetAdjustmentBehavior(.never)
+            .byDelegate(self)
+            .byDataSource(self)
+            .byRegisterCell(JobsAvatarHistoryCell.self, reuseID: Self.pageIdentifier)
     }
 
     private func setHeaderHeight(_ height: CGFloat) {

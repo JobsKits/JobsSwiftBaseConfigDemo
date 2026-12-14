@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import JobsSwiftTimer
+import JobsSwiftTimer  // 计时器封装
 
 /// JobsTask - Jobs 系列任务管理核心类
 /// 提供基于计划（Plan）的可取消、可暂停/恢复的定时任务执行能力

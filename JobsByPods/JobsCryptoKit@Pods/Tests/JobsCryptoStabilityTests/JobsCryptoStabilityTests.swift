@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import Foundation
 import XCTest
-
-import JobsCryptoKit
+import Foundation
+import JobsCryptoKit  // 加密工具
 
 final class JobsCryptoStabilityTests: XCTestCase {
 

@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
-import JobsSwiftBlock
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public class JobsNavBar: UIView {
 

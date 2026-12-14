@@ -26,6 +26,10 @@ final class JobsAvatarHistoryUITests: XCTestCase {
         let cancel = app.buttons["jobs.photoSourceSheet.cancel"]
         XCTAssertTrue(album.waitForExistence(timeout: 5))
         XCTAssertTrue(camera.isHittable)
+        XCTAssertEqual(camera.label, "拍摄")
+        XCTAssertEqual(album.label, "从手机相册选择")
+        XCTAssertGreaterThanOrEqual(camera.frame.width, app.frame.width - 1)
+        XCTAssertLessThan(camera.frame.maxY, album.frame.minY)
         XCTAssertGreaterThan(cancel.frame.minY, camera.frame.maxY)
         cancel.tap()
         XCTAssertTrue(cancel.waitForNonExistence(timeout: 4))

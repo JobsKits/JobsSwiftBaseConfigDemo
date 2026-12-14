@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftBlock
-import JobsSwiftBaseDefines
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public class JobsEmptyView: UIView {
 

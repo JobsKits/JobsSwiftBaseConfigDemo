@@ -10,7 +10,6 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
 
 // MARK: - 核心观察者（同时服务 UITextField / UITextView）

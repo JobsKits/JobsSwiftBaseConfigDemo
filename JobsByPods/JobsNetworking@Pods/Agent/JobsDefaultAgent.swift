@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Alamofire
+import Alamofire  // 网络请求与上传下载
 
 public final class JobsDefaultAgent: JobsAgent,
                                      @unchecked Sendable {

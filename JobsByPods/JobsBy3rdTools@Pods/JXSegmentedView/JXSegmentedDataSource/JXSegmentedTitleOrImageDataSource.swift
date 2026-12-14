@@ -12,7 +12,7 @@ import UIKit
 #endif
 
 #if canImport(JXSegmentedView)
-import JXSegmentedView
+import JXSegmentedView  // 分页分段控件
 // MARK: - TitleOrImageDataSource
 extension JXSegmentedTitleOrImageDataSource {
 

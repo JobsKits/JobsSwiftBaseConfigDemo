@@ -6,12 +6,12 @@
 //
 
 import UIKit
-import JobsByUIKit
-import JobsCountdownButton
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
-import JobsSwiftGraphicCaptcha
-import SnapKit
+import SnapKit                  // 自动布局约束
+import JobsByUIKit              // UIKit 控件与配置封装
+import JobsSwiftDSL             // 链式配置扩展
+import JobsCountdownButton      // 倒计时按键
+import JobsSwiftBaseDefines     // 基础常量与系统工具
+import JobsSwiftGraphicCaptcha  // 图形验证码组件
 
 public final class JobsAppDoorInputView: UIView {
 

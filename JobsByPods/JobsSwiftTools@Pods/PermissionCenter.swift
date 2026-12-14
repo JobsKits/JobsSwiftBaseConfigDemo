@@ -10,15 +10,14 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import Photos
+import AVFAudio
 import AVFoundation
 import CoreLocation
-import JobsSwiftBlock
-import JobsSwiftBaseDefines
-import JobsToast
-import AVFAudio
 import CoreBluetooth
+import JobsToast             // 短时提示
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // ================================== 权限中心：声明 ==================================
 public enum SystemPermission {

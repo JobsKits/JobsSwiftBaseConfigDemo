@@ -6,11 +6,11 @@
 //
 
 import UIKit
-import JobsByUIKit
-import JobsSwiftBaseDefines
-import JobsSwiftDeviceGuard
-import SnapKit
-import Jobsl10n
+import SnapKit               // 自动布局约束
+import Jobsl10n              // 界面本地化
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
+import JobsSwiftDeviceGuard  // 设备与运行环境核验
 
 /// 独立系统控制器，不进入 BaseVC、业务导航、开屏或 Flutter 管线。
 final class JobsDeviceBlockedVC: UIViewController {

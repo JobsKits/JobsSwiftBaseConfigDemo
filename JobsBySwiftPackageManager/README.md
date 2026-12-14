@@ -27,15 +27,15 @@
 | `JobsSPMDemoPackage/` | 可直接被 Xcode 引用、且没有远程依赖的本地 Library Package。 |
 | `JobsSPMDemoPackage/MacroDemo/` | 独立承载 `swift-syntax`、Macro、Client 与宏测试。 |
 | `SwiftPackageDependence使用指南🧭.md/` | 集成、验证、移除和故障排查文档。 |
-| `【MacOS】🧠编译通过方可集成进SPM.command` | 依次执行解析、构建、测试和 Client 演示。 |
-| `【MacOS】⏬双击下载swift-syntax.command` | 只为独立 Macro Demo 预解析官方 `swift-syntax`。 |
+| [SPM 编译门禁](<../Scripts/【MacOS】🧠编译通过方可集成进SPM.command/README.md>) | 依次执行解析、构建、测试和 Client 演示。 |
+| [解析 swift-syntax](<../Scripts/【MacOS】⏬双击下载swift-syntax.command/README.md>) | 只为独立 Macro Demo 预解析官方 `swift-syntax`。 |
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、验证入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 独立运行：双击脚本，或在项目根目录执行：
 
   ```shell
-  zsh './JobsBySwiftPackageManager/【MacOS】🧠编译通过方可集成进SPM.command'
+  zsh './Scripts/【MacOS】🧠编译通过方可集成进SPM.command/【MacOS】🧠编译通过方可集成进SPM.command'
   ```
 
 - 默认 `interactive`：脚本每次先展示内置说明并回车确认，`Ctrl+C` 取消；EOF 或无 TTY 在初始化日志和调用 SwiftPM 前停止。`JOBS_SKIP_README`、`JOBS_POD_INSTALL_HOOK` 不代替确认。
@@ -44,10 +44,11 @@
 - `JOBS_POD_INSTALL_INTERACTION=check-only` 或 `skip` 只展示说明并跳过全部 SwiftPM 操作，不清空日志、不解析依赖、不构建或测试；其它模式值报错退出。
 - 已确认执行时，依次处理普通 Package 与独立 Macro Demo，执行 `swift package resolve`、`swift build`、`swift test`，默认 `RUN_CLIENT=1` 时运行提供 `JobsSPMDemoClient` 的包；`RUN_CLIENT=0` 跳过 Client。默认 `DO_RESET=0` 不清缓存，显式设置 `DO_RESET=1` 才在各包验证前执行 `swift package reset`。
 - 日志在 `/tmp/【MacOS】🧠编译通过方可集成进SPM.log`，确认后覆盖；启用 `PIPE_FAIL`，SwiftPM 失败不会被 `tee` 的成功状态掩盖，验证任一包失败即返回非零。
-- [隔离回归](../ScriptsByPods/配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb)覆盖 Flutter、Unity 和本脚本的真实 TTY 回车 / EOF、无 TTY、旧钩子标记及模式优先级，并用假 `swift` 验证正常流程和解析 / 构建 / 测试 / Client / reset 五类失败传播，共 49 项。没有运行真实 SwiftPM 编译：
+- 由 Podfile 进入门禁时，自述页按 `←` 返回此前的 SPM 执行选择。
+- [隔离回归](../Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb)覆盖 Flutter、Unity 和本脚本的真实 TTY 回车 / EOF、无 TTY、旧钩子标记及模式优先级，并用假 `swift` 验证正常流程和解析 / 构建 / 测试 / Client / reset 五类失败传播，共 49 项。没有运行真实 SwiftPM 编译：
 
   ```shell
-  ruby './ScriptsByPods/配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb' --run
+  ruby './Scripts/ScriptsByPods/配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb' --run
   ```
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

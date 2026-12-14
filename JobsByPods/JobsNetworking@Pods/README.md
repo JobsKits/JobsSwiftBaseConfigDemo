@@ -141,7 +141,7 @@ agent.download(request) { result in
 在工程根执行：
 
 ```sh
-ruby .github/tests/JobsPodsUpgrade/Network/run_regressions.rb --output-dir /tmp/JobsPodsUpgradeNetwork
+ruby Scripts/Tests/JobsPodsUpgrade/Network/run_regressions.rb --output-dir /tmp/JobsPodsUpgradeNetwork
 ```
 
 入口允许 `--repo-root`、`--output-dir`、`--timeout-seconds`（单命令默认 600 秒），SWIFTC 环境变量可指定编译器，日志与 results.json 保存于指定临时输出目录；不运行 pod install/xcodebuild，不改变用户缓存/录音，不访问外部网络。依赖 macOS Swift 工具链及工程已安装的 Alamofire 源码。
@@ -155,17 +155,17 @@ NativeDSLFactoryFixture 仅在原生 CLI 测试替代 JSONDecoder.make/byDateDec
 
 每个显式 subspec 同步继承生产排除集合，避免只消费子模块时带入测试/示例源码。
 
-生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `.github/tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
+生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `Scripts/Tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
 
 隐私清单在 Core subspec 中通过独立资源 bundle 交付，显式消费 Core、AF5、AF4、Async 或 PromiseKit 入口也会带入清单。当前所需理由 API：`FileTimestamp`（C617.1）。理由对应本库实际用途；宿主仍需核对业务数据收集、App Group / 用户授权文件等实际使用场景，资源声明与最终 App 内 bundle 都应验收。
 
 从宿主根目录执行当前 Pod 单元验证：
 
 ```shell
-ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --pods JobsNetworking --skip-host
+ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --pods JobsNetworking --skip-host
 ```
 
-全量命令为 `ruby .github/tests/JobsPodsUpgrade/validate_builds.rb`：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。
+全量命令为 `ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb`：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。
 
 **终端配色保护：** 独立运行时，在支持完整保存与恢复配色的交互终端中临时使用黑底白字及统一强调色；正常结束、失败或可捕获中断后恢复进入前的配色，不修改终端全局偏好或 Shell 启动配置。不支持完整保护、无交互终端、`NO_COLOR`、既有纯文本模式和 Sourcetree 场景不切换配色，并沿用纯文本输出约定。强制终止（如 `kill -9`）无法由脚本自身保证恢复，请使用运行时显示的独立恢复入口。
 

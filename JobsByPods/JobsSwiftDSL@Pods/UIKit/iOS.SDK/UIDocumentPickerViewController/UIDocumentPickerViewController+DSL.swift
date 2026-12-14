@@ -11,7 +11,9 @@ import AppKit
 import UIKit
 #endif
 #if canImport(UniformTypeIdentifiers)
-import UniformTypeIdentifiers // iOS 14+
+import UniformTypeIdentifiers
+
+// UniformTypeIdentifiers：iOS 14+
 #endif
 
 extension UIDocumentPickerViewController {

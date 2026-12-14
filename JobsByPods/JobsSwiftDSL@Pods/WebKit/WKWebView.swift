@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
-import JobsSwiftBlock
-import JobsSwiftBaseDefines
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 extension WKWebView {
 
@@ -134,7 +133,7 @@ extension WKWebView {
                 guard let self else {
                     return
                 }
-                try? await self.evaluateJavaScript(js)
+                _ = try? await self.evaluateJavaScript(js)
             }
         } else {
             self.evaluateJavaScript(js,

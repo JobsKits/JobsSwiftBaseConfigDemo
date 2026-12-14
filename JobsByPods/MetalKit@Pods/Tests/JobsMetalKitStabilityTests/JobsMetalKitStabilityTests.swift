@@ -7,9 +7,8 @@
 
 import Metal
 import XCTest
-
-import JobsSwiftBlock
-import JobsSwiftMetalKit
+import JobsSwiftBlock     // 闭包类型封装
+import JobsSwiftMetalKit  // 图形渲染工具
 
 final class JobsMetalKitStabilityTests: XCTestCase {
 

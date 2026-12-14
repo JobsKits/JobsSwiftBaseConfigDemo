@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ImageIO
-import JobsByUIKit
-import SnapKit
+import SnapKit      // 自动布局约束
+import JobsByUIKit  // UIKit 控件与配置封装
 
 /// GIF 刷新插件，支持资源名、文件路径和 Data。
 public final class JobsGIFRefreshView: UIView,

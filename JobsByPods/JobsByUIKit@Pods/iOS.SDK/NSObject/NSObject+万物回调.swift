@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 /// 以 JobsSwiftBlock 为基础参考，此文件只封装最具备代表性的基座Block
 
 // MARK: () -> Void

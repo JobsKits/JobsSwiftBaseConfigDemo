@@ -9,11 +9,10 @@
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
-import JobsSwiftDSL
-import JobsByUIKit
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
 #endif
-
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public struct JobsSwiftLinkageMenuItem {
 

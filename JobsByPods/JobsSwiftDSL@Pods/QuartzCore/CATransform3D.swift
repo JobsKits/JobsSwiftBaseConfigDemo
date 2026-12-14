@@ -10,7 +10,6 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import QuartzCore
 import CoreGraphics
 
@@ -276,7 +275,7 @@ extension CATransform3D {
 public extension CATransform3D {
 
     /// 轻量 3D 卡片左右翻转效果预设（带透视 & 沿 Y 轴旋转）
-    public static func jobs_cardFlipY(angle: CGFloat = .pi / 6,
+    static func jobs_cardFlipY(angle: CGFloat = .pi / 6,
                                       perspectiveD: CGFloat = 600) -> CATransform3D {
         CATransform3D
             .jobs()
@@ -284,7 +283,7 @@ public extension CATransform3D {
             .byRotateY(angle)
     }
     /// 进入动画：Z 轴向内推进 + 轻微缩放 + 透视
-    public static func jobs_pushIn(z: CGFloat = -200,
+    static func jobs_pushIn(z: CGFloat = -200,
                                    scale: CGFloat = 0.92,
                                    perspectiveD: CGFloat = 700) -> CATransform3D {
         CATransform3D

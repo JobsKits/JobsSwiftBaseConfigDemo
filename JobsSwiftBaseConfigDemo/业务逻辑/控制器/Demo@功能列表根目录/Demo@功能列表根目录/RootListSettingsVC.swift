@@ -10,19 +10,18 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsInheritance
-import JobsScale
-import JobsSwiftDSL
-import JobsSwiftDebugTools
-import JobsSwiftSplash
-import JobsSwiftBaseDefines
-import JobsToast
-import Jobsl10n
-import SnapKit
-import GKNavigationBarSwift
-import JobsViewPush
+import SnapKit               // 自动布局约束
+import GKNavigationBarSwift  // 自定义导航栏与页面转场
+import Jobsl10n              // 界面本地化
+import JobsScale             // 界面尺寸与字号适配
+import JobsToast             // 短时提示
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsViewPush          // 页面跳转与导航
+import JobsInheritance       // 页面和控件基类
+import JobsSwiftSplash       // 启动页与开屏
+import JobsSwiftDebugTools   // 本机调试工具
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 private final class DemoListNavigationController: UINavigationController,
                                                   UIGestureRecognizerDelegate {
@@ -113,7 +112,17 @@ enum RootListPreferences {
     static let collapseOnDemoReturnKey = "RootList.collapseOnDemoReturn"
     private static let sideDrawerContentModeKey = "RootList.sideDrawerContentMode"
     private static let usesTabBarEntryKey = "RootList.usesTabBarEntry"
-    private static let showsSuspendTimeButtonKey = "com.jobs.demoList.showsSuspendTimeButton"
+    private static let showsSuspendTimeButtonKey: String = {
+        let key = "com.jobs.demoList.showsSuspendTimeButton"
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
+            let testKey = "jobs.coverage." + key
+            UserDefaults.standard.removeObject(forKey: testKey)
+            return testKey
+        }
+        #endif
+        return key
+    }()
     private static let cellTextDisplayStrategyKey = "com.jobs.demoList.cellTextDisplayStrategy"
 
     static var usesTabBarEntry: Bool {
@@ -313,83 +322,6 @@ enum RootListPreferences {
         }
     }
 
-    static var pageBackgroundColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.systemBackground
-        }
-        return darkModeEnabled ? color(0x0F1115) : JobsCor.white
-    }
-
-    static var settingsPageBackgroundColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.systemGroupedBackground
-        }
-        return darkModeEnabled ? color(0x0F1115) : color(0xF4F5F8)
-    }
-
-    static var navigationBackgroundColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.systemBackground
-        }
-        return darkModeEnabled ? color(0x15171C) : JobsCor.white
-    }
-
-    static var primaryTextColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.label
-        }
-        return darkModeEnabled ? color(0xF4F5F8) : color(0x3D4A58)
-    }
-
-    static var secondaryTextColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.secondaryLabel
-        }
-        return darkModeEnabled ? color(0xA8AFBC) : color(0x8A93A1)
-    }
-
-    static var cardBackgroundColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.secondarySystemGroupedBackground
-        }
-        return darkModeEnabled ? color(0x191B20) : JobsCor.white
-    }
-
-    static var foldCardBackgroundColor: UIColor {
-        if darkModeEnabled {
-            return color(0x191B20)
-        }
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.secondarySystemBackground
-        }
-        return color(0xF2F2F7)
-    }
-
-    static var foldPrimaryTextColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.label
-        }
-        return color(0x202733)
-    }
-
-    static var foldSecondaryTextColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.secondaryLabel
-        }
-        return color(0x8A93A1)
-    }
-
-    static var separatorColor: UIColor {
-        if #available(iOS 13.0, tvOS 13.0, *) {
-            return JobsCor.separator
-        }
-        return darkModeEnabled ? color(0x30333A) : color(0xE5E7EB)
-    }
-
-    static var selectedTintColor: UIColor {
-        color(0x1D7FF2)
-    }
-
     @discardableResult
     static func toggleReturnToTopAndRefresh() -> Bool {
         returnToTopAndRefreshEnabled.toggle()
@@ -427,14 +359,6 @@ enum RootListPreferences {
         #if os(iOS)
         applyTabBarTheme(viewController.tabBarController?.tabBar)
         #endif
-    }
-
-    private static func color(_ hex: UInt32,
-                              alpha: CGFloat = 1) -> UIColor {
-        UIColor(r: CGFloat((hex >> 16) & 0xFF),
-                g: CGFloat((hex >> 8) & 0xFF),
-                b: CGFloat(hex & 0xFF),
-                a: alpha)
     }
 
     #if os(iOS)

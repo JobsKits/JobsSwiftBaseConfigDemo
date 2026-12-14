@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import QuartzCore
-import JobsByUIKit
+import JobsByUIKit  // UIKit 控件与配置封装
 
 /// 红、绿双球交叉换位并错峰跳跃的刷新动画视图。
 public final class JobsDouyinRefreshView: UIView,

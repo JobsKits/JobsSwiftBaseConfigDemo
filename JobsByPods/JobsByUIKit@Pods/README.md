@@ -32,10 +32,12 @@
 - 仅使用 DSL、未引入 `JobsByUIKit` 的消费方，要显式 `import JobsSwiftDSL`。
 - `JobsByUIKit` / `JobsSwiftDSL` 实现是权威源；Xcode CodeSnippets 与实现冲突时，以实现为准并反哺更新代码块。
 - `UIView.tintColor` 这类公共属性在父类 DSL 统一封装，子类不重复声明同名 API。
+- `UIScrollView.byEmptyAutoDisabled(_:)` 配置单个列表的自动空态。传入 `true` 时沿用 `jobs_emptyAutoDisabled` 的关闭及隐藏行为，配置后可继续使用表格或集合视图的链式方法。
 - `UIView.byAddTo(_:)` 的基础装配位于 `JobsSwiftDSL`；传入 SnapKit 约束闭包的重载由本 Pod 提供。
 - `UITextField.byPlaceholder(_:)` 的基础文字设置位于 `JobsSwiftDSL`；占位颜色、字体增强由本 Pod 提供，避免跨模块重复声明造成重载歧义。
 - `UIDatePicker` / `UIPickerView` 的基础 DSL 已统一收口到 `JobsSwiftDSL`；本 Pod 仅通过 `JobsByUIKitDSLBridge` 公开转发，避免同名扩展二义性。
 - `UITableViewCell.byListConfig(_:)` 负责把 `UIListContentConfiguration` 收回 Cell 主链；其文本排版可继续使用 `byTextLineBreakMode(_:)` / `bySecondaryLineBreakMode(_:)` 等值类型 DSL。
+- `UICollectionView.byRegisterSupplementaryView(_:kind:reuseID:)` 在集合视图配置链中注册指定种类和复用 ID 的补充视图。取用补充视图时沿用同一组 `kind` 和 `reuseID`。省略 `reuseID` 时使用类名。
 - `UIBezierPath` 创建统一使用 `make()` / `make(rect:)` / `make(ovalIn:)` / `make(roundedRect:cornerRadius:)` / `make(arcCenter:...)`。
 - `UIAction` / `UIMenu` 创建统一使用 `make(...)`；`UIBarButtonItem` 的标题、图片、系统项和自定义视图均使用对应 `make(...)` 工厂。
 - 空 `UIImage` 使用 `UIImage.make { image in ... }`，调用侧不直接写 `UIImage()`；`DateFormatter.make { ... }` 和 `NSUserActivity.make(activityType:configure:)` 分别承接无参格式器与带参 Activity 创建。
@@ -108,7 +110,7 @@ Pod 内 Jobs 自维护代码统一采用“一镜到底”：同一配置语义�
 从宿主工程根目录执行单模块编译：
 
 ```shell
-ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --pods JobsByUIKit --skip-host
+ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --pods JobsByUIKit --skip-host
 ```
 
 完整入口按 Pod → 宿主顺序构建，日志和 DerivedData 位于临时目录，不能把 Parse 成功视为模块编译成功。最低系统与集成形式以 Podspec / 消费工程为准；当前宿主按 iOS 15.6 构建。
@@ -116,17 +118,17 @@ ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --pods JobsByUIKit --skip-
 
 ## <span id="jobs-toc-heading-10" data-jobs-toc="v2">三、生产交付与全量门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `.github/tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
+生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `Scripts/Tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
 
 隐私清单通过独立资源 bundle 交付。当前所需理由 API：`UserDefaults`（CA92.1）。理由对应本库实际用途；宿主仍需核对业务数据收集、App Group / 用户授权文件等实际使用场景，资源声明与最终 App 内 bundle 都应验收。
 
 从宿主根目录执行当前 Pod 单元验证：
 
 ```shell
-ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --pods JobsByUIKit --skip-host
+ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --pods JobsByUIKit --skip-host
 ```
 
-全量命令为 `ruby .github/tests/JobsPodsUpgrade/validate_builds.rb`：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。
+全量命令为 `ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb`：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。
 
 **终端配色保护：** 独立运行时，在支持完整保存与恢复配色的交互终端中临时使用黑底白字及统一强调色；正常结束、失败或可捕获中断后恢复进入前的配色，不修改终端全局偏好或 Shell 启动配置。不支持完整保护、无交互终端、`NO_COLOR`、既有纯文本模式和 Sourcetree 场景不切换配色，并沿用纯文本输出约定。强制终止（如 `kill -9`）无法由脚本自身保证恢复，请使用运行时显示的独立恢复入口。
 

@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
-import JobsSwiftBlock
-import JobsSwiftDSL
+import JobsSwiftDSL    // 链式配置扩展
+import JobsSwiftBlock  // 闭包类型封装
 
 public extension BaseWebView {
 

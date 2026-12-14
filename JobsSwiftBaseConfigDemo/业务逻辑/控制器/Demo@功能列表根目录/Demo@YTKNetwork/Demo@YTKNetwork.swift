@@ -7,14 +7,14 @@
 //
 
 import UIKit
-import Jobsl10n
-import JobsSwiftDSL
-import JobsByUIKit
-import JobsInheritance
-import JobsSwiftBaseDefines
-import YTKNetwork
-import SnapKit
-import GKNavigationBarSwift
+import SnapKit               // 自动布局约束
+import YTKNetwork            // 原有网络请求管理
+import GKNavigationBarSwift  // 自定义导航栏与页面转场
+import Jobsl10n              // 界面本地化
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsInheritance       // 页面和控件基类
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 private enum DemoHTTPMethod: String, CaseIterable {
     case get = "GET"

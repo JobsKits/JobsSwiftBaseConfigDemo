@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import QuartzCore
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftTimer
-import JobsSwiftBaseDefines
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 /// 带时分秒针 + 刻度数字 1～12 的模拟时钟，定时器用 JobsSwiftTimer（新版）
 ///
 /// Swift 6 注意点：JobsSwiftTimer 的 handler 是 @Sendable

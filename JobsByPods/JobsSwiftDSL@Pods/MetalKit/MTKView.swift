@@ -10,7 +10,6 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import MetalKit
 
 public extension MTKView {

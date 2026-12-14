@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftGraphicCaptcha
+import JobsSwiftGraphicCaptcha  // 图形验证码组件
 
 final class JobsGraphicCaptchaStabilityTests: XCTestCase {
 

@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-import JobsSwiftStandardLibrary
-import SnapKit
+import SnapKit                   // 自动布局约束
+import JobsByUIKit               // UIKit 控件与配置封装
+import JobsSwiftDSL              // 链式配置扩展
+import JobsSwiftBaseDefines      // 基础常量与系统工具
+import JobsSwiftStandardLibrary  // 标准库常用扩展
 
 public final class FTDashboardView: UIView {
 

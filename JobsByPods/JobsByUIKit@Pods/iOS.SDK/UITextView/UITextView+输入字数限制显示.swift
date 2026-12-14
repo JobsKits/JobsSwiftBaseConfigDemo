@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - UITextView + HintLimit (charCount/limit)
 extension UITextView {
@@ -252,7 +251,7 @@ extension UITextView {
             .byBackgroundColor(JobsCor.clear)
             .byUserInteractionEnabled(false)
             .byHost(self)
-            .byAddTo(self) { [unowned self] make in
+            .byAddTo(self) { make in
                 make.edges.equalToSuperview()
             }
     }

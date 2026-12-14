@@ -63,6 +63,9 @@ enum JobsSplashLocalization {
     }
 
     private static func jobsResourceBundle() -> Bundle {
+        #if SWIFT_PACKAGE
+        return .module
+        #else
         let sourceBundle = Bundle(for: JobsSplashBundleToken.self)
         guard let url = sourceBundle.url(forResource: "JobsSwiftSplashResources",
                                          withExtension: "bundle"),
@@ -70,6 +73,7 @@ enum JobsSplashLocalization {
             return sourceBundle
         }
         return bundle
+        #endif
     }
 
     private static func languageCandidates(_ rawCode: String) -> [String] {

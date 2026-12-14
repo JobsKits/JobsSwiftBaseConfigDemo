@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftCalendar
+import JobsSwiftCalendar  // 日历组件
 
 final class JobsCalendarStabilityTests: XCTestCase {
 

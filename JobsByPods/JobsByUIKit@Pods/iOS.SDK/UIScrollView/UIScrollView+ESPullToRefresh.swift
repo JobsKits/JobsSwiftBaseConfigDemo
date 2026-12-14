@@ -10,14 +10,13 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 #if canImport(ESPullToRefresh) && canImport(SnapKit)
-import ESPullToRefresh
-import SnapKit
+import SnapKit               // 自动布局约束
+import ESPullToRefresh       // 下拉刷新与加载更多
 // MARK: - Jobs Refresh Extension
 extension UIScrollView {
 

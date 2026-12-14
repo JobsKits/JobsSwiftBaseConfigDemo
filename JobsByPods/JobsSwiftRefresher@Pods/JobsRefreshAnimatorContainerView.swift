@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsFuseAnimation
-import JobsSwiftBaseDefines
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsFuseAnimation     // 融合动画组件
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 /// 把 JobsFuseAnimation 插件适配到 JobsSwiftRefresher 槽位，不承载刷新状态机。
 @MainActor

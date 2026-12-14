@@ -6,13 +6,11 @@
 //
 
 import UIKit
-
-import JobsByUIKit
-import JobsFuseAnimation
-import JobsSwiftBaseDefines
-import JobsSwiftTimer
-
-import JobsSwiftDSL
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsFuseAnimation     // 融合动画组件
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public final class JobsAudioRecordButton: UIButton {
 

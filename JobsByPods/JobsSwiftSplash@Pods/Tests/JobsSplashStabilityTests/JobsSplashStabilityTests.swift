@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftSplash
+import JobsSwiftSplash  // 启动页与开屏
 
 final class JobsSplashStabilityTests: XCTestCase {
 

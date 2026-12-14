@@ -75,6 +75,7 @@
 "Action 2" = "동작 2";
 "Agree" = "동의";
 "Alamofire 全量用法 Demo" = "Alamofire 전체 사용법 Demo";
+"Alamofire 全量用法" = "Alamofire 전체 사용법";
 "All" = "모두";
 "Already have account?" = "이미 계정이 있으신가요?";
 "Amount" = "금액";
@@ -110,6 +111,7 @@
 "Confirm to exit ?" = "종료하시겠습니까?";
 "Core 修正" = "Core 수정";
 "CoreMotion 体感 Demo" = "CoreMotion 동작 체험 Demo";
+"CoreMotion 体感" = "CoreMotion 동작 체험";
 "CoreText UILabel 文字滚动" = "CoreText   UILabel 텍스트 스크롤";
 "CoreText 完整排版 + CALayer 绘制 + JobsSwiftTimer 驱动。只有文字溢出时才进入滚动管线。" = "CoreText로 레이아웃을 구성하고 CALayer로 그리며 JobsSwiftTimer로 구동합니다. 텍스트가 표시 영역을 넘을 때만 스크롤합니다.";
 "CoreTextLearningVC" = "CoreTextLearningVC";
@@ -181,6 +183,7 @@
 "JobsAppDoor-1" = "JobsAppDoor-1";
 "JobsAppDoor-2" = "JobsAppDoor-2";
 "JobsBluetooth 全能力 Demo" = "JobsBluetooth 전체 기능 Demo";
+"JobsBluetooth 全能力" = "JobsBluetooth 전체 기능";
 "JobsButton Demo：4种模式 + 点击/长按（叠加不覆盖）\n\n• 点击：会依次触发多段回调（叠加）\n• 长按：同样支持叠加\n• 图片：前景图/背景图都用 Kingfisher 链式加载" = "JobsButton Demo: 4가지 모드 + 탭/길게 누르기(기존 처리기를 덮어쓰지 않고 추가)\n\n• 탭: 등록한 여러 콜백을 순서대로 호출\n• 길게 누르기: 여러 콜백 추가 지원\n• 이미지: 전경·배경 모두 Kingfisher 체이닝으로 불러오기";
 "JobsComment" = "JobsComment";
 "JobsDropDownListVC" = "JobsDropDownListVC";
@@ -212,10 +215,13 @@
 "JobsSwiftCountryCodeCtrl" = "JobsSwiftCountryCodeCtrl";
 "JobsSwiftTimer 倒计时 Demo" = "JobsSwiftTimer 카운트다운 Demo";
 "JobsSwiftTimer 按钮倒计时 Demo" = "JobsSwiftTimer 버튼 카운트다운 Demo";
+"JobsSwiftTimer 按钮倒计时" = "JobsSwiftTimer 버튼 카운트다운";
 "JobsSwiftTimer@红包雨 Demo" = "JobsSwiftTimer: 홍바오 비 Demo";
+"JobsSwiftTimer@红包雨" = "JobsSwiftTimer: 홍바오 비";
 "JobsSwiftTimerMgr 的价值不是“再造一个 Timer”，而是给 GCD、DisplayLink、NSTimer 加上统一的 identifier 管理、去重替换、暂停恢复、后台策略和集中清理。下面按步骤操作，状态与日志会同步变化。" = "JobsSwiftTimerMgr는 GCD·DisplayLink·NSTimer에 공통 identifier 관리, 중복 제거·교체, 일시 중지·재개, 백그라운드 정책, 일괄 정리를 제공합니다. 아래 단계를 조작하면 상태와 로그가 함께 바뀝니다.";
 "JobsSwiftTimer系列衍生产品" = "JobsSwiftTimer 파생 기능";
 "JobsSwiftWorker Demo" = "JobsSwiftWorker 데모";
+"JobsSwiftWorker" = "JobsSwiftWorker";
 "JobsTabBarCtr" = "JobsTabBarCtr";
 "JobsTabBarCtrl@横滑 Demo（>5 个按钮）" = "JobsTabBarCtrl 가로 스와이프 Demo(버튼 5개 초과)";
 "JobsTimer" = "JobsTimer";
@@ -250,6 +256,7 @@
 "Masonry的应用与实践" = "Masonry 응용과 실습";
 "Method" = "방법";
 "Moya 全量用法 Demo" = "Moya 전체 사용법 Demo";
+"Moya 全量用法" = "Moya 전체 사용법";
 "NEW" = "신규";
 "NO MESSAGES FOUND" = "메시지가 없습니다";
 "NSTimer" = "NSTimer";
@@ -262,6 +269,7 @@
 "OC动态添加类、方法列表、属性列表" = "Objective-C 클래스·메서드 목록·속성 목록을 동적으로 추가";
 "OK" = "확인";
 "ObjectBox CRUD Demo" = "ObjectBox CRUD 데모";
+"ObjectBox CRUD" = "ObjectBox CRUD";
 "Objective-C中实现协议扩展" = "Objective-C에서 프로토콜 확장 구현";
 "Order No." = "주문 번호";
 "Order Time" = "주문 시간";
@@ -279,6 +287,7 @@
 "Pods集成@网络请求适用示例" = "Pods 통합: 네트워크 요청 예시";
 "Progress" = "진행률";
 "PromiseKit Demo" = "PromiseKit 데모";
+"PromiseKit" = "PromiseKit";
 "Promo" = "프로모션";
 "Push from Bottom" = "아래에서 Push";
 "Push from Left" = "왼쪽에서 Push";
@@ -314,6 +323,7 @@
 "Support" = "지원";
 "Sure" = "확인";
 "Swift Package Manager 综合 Demo" = "Swift Package Manager 종합 Demo";
+"Swift Package Manager 综合" = "Swift Package Manager 종합";
 "Swift Package Manager 集成示例" = "Swift Package Manager 통합 예시";
 "Swift 热更新 Demo" = "Swift 핫 업데이트 Demo";
 "Swift 热更新演示" = "Swift 핫 업데이트 시연";
@@ -342,6 +352,7 @@
 "UI 控件与动效" = "UI 컨트롤 및 애니메이션";
 "UIButton 内部 JobsTimer 正在倒计时：%@ 秒" = "UIButton 내부 JobsTimer 카운트다운 중: %@초";
 "UIButton 数字动效 Demo" = "UIButton 숫자 애니메이션 Demo";
+"UIButton 数字动效" = "UIButton 숫자 애니메이션";
 "UIButton 语法糖 Demo" = "UIButton 문법 설탕 Demo";
 "UIButton.titleLabel" = "UIButton.titleLabel";
 "UIButton前景图(主副标题) ➤ 字符串网络图（指定 Kingfisher、失败兜底）@Kingfisher" = "UIButton 전경 이미지(제목·부제) ➤ 원격 URL, Kingfisher 지정, 실패 시 대체 이미지 @Kingfisher";
@@ -1676,6 +1687,7 @@
 "示例 · 返水页签" = "예시 · 리베이트 탭";
 "神秘彩金等你来拿" = "깜짝 보너스가 기다리고 있습니다";
 "禁止截屏 Demo" = "스크린샷 보호 Demo";
+"禁止截屏" = "스크린샷 보호";
 "离线交互 +1" = "오프라인 카운터 +1";
 "离线包缺失，请重新构建主 App。" = "오프라인 패키지가 없습니다. 호스트 앱을 다시 빌드하세요.";
 "秒" = "초";
@@ -2403,3 +2415,7 @@
 
 "测试数据" = "테스트 데이터";
 "真实日志" = "기록된 충돌";
+"拍摄" = "촬영";
+"照片" = "사진";
+"照片或视频" = "사진 또는 동영상";
+"从手机相册选择" = "사진 보관함에서 선택";

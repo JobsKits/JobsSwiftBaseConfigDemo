@@ -18,78 +18,82 @@
   - [1、BRPickerViewSwift](#jobs-toc-heading-11)
   - [2、Flutter](#jobs-toc-heading-12)
   - [3、FlutterPluginRegistrant](#jobs-toc-heading-13)
-  - [4、JobsAppDoor](#jobs-toc-heading-14)
-  - [5、JobsAppIconRibbon](#jobs-toc-heading-15)
-  - [6、JobsAudioRecorder](#jobs-toc-heading-16)
-  - [7、JobsAvatarHistory](#jobs-toc-heading-17)
-  - [8、JobsBluetooth](#jobs-toc-heading-18)
-  - [9、JobsBy3rdTools](#jobs-toc-heading-19)
-  - [10、JobsByPDFKit](#jobs-toc-heading-20)
-  - [11、JobsByPhotosUI](#jobs-toc-heading-21)
-  - [12、JobsByQuartzCore](#jobs-toc-heading-22)
-  - [13、JobsByUIKit](#jobs-toc-heading-23)
-  - [14、JobsByWebKit](#jobs-toc-heading-24)
-  - [15、JobsContactIndex](#jobs-toc-heading-25)
-  - [16、JobsCountdownButton](#jobs-toc-heading-26)
-  - [17、JobsCryptoKit](#jobs-toc-heading-27)
-  - [18、JobsDebugPanel](#jobs-toc-heading-28)
-  - [19、JobsEmptyView](#jobs-toc-heading-29)
-  - [20、JobsFuseAnimation](#jobs-toc-heading-30)
-  - [21、JobsGestureUnlock](#jobs-toc-heading-31)
-  - [22、JobsGetWindow](#jobs-toc-heading-32)
-  - [23、JobsIconfont](#jobs-toc-heading-33)
-  - [24、JobsImageRotation](#jobs-toc-heading-34)
-  - [25、JobsImageTools](#jobs-toc-heading-35)
-  - [26、JobsInheritance](#jobs-toc-heading-36)
-  - [27、JobsLocalNotification](#jobs-toc-heading-37)
-  - [28、JobsLuckyEnvelopeRain](#jobs-toc-heading-38)
-  - [29、JobsMarqueeView](#jobs-toc-heading-39)
-  - [30、JobsNavBar](#jobs-toc-heading-40)
-  - [31、JobsNetworking](#jobs-toc-heading-41)
-  - [32、JobsPhotoSourceSheet](#jobs-toc-heading-42)
-  - [33、JobsProgressBar](#jobs-toc-heading-43)
-  - [34、JobsRustOCR](#jobs-toc-heading-44)
-  - [35、JobsScale](#jobs-toc-heading-45)
-  - [36、JobsScreenCapture](#jobs-toc-heading-46)
-  - [37、JobsSwiftAppTools](#jobs-toc-heading-47)
-  - [38、JobsSwiftBaseDefines](#jobs-toc-heading-48)
-  - [39、JobsSwiftBaseTools](#jobs-toc-heading-49)
-  - [40、JobsSwiftBlock](#jobs-toc-heading-50)
-  - [41、JobsSwiftCalendar](#jobs-toc-heading-51)
-  - [42、JobsSwiftComment](#jobs-toc-heading-52)
-  - [43、JobsSwiftCountryCodeCtrl](#jobs-toc-heading-53)
-  - [44、JobsSwiftDSL](#jobs-toc-heading-54)
-  - [45、JobsSwiftDebugTools](#jobs-toc-heading-55)
-  - [46、JobsSwiftDeviceGuard](#jobs-toc-heading-56)
-  - [47、JobsSwiftExcel](#jobs-toc-heading-57)
-  - [48、JobsSwiftFoundation](#jobs-toc-heading-58)
-  - [49、JobsSwiftGraphicCaptcha](#jobs-toc-heading-59)
-  - [50、JobsSwiftLinkageMenuView](#jobs-toc-heading-60)
-  - [51、JobsSwiftMarkdown](#jobs-toc-heading-61)
-  - [52、JobsSwiftMetalKit](#jobs-toc-heading-62)
-  - [53、JobsSwiftNumberStepper](#jobs-toc-heading-63)
-  - [54、JobsSwiftOpen](#jobs-toc-heading-64)
-  - [55、JobsSwiftPatch](#jobs-toc-heading-65)
-  - [56、JobsSwiftRefresher](#jobs-toc-heading-66)
-  - [57、JobsSwiftSearcher](#jobs-toc-heading-67)
-  - [58、JobsSwiftSplash](#jobs-toc-heading-68)
-  - [59、JobsSwiftStandardLibrary](#jobs-toc-heading-69)
-  - [60、JobsSwiftTaskCenter](#jobs-toc-heading-70)
-  - [61、JobsSwiftTimer](#jobs-toc-heading-71)
-  - [62、JobsSwiftTimerMgr](#jobs-toc-heading-72)
-  - [63、JobsSwiftTools](#jobs-toc-heading-73)
-  - [64、JobsSwiftUILabelScrolling](#jobs-toc-heading-74)
-  - [65、JobsSwiftWebSocket](#jobs-toc-heading-75)
-  - [66、JobsSwiftWorker](#jobs-toc-heading-76)
-  - [67、JobsTextTools](#jobs-toc-heading-77)
-  - [68、JobsToast](#jobs-toc-heading-78)
-  - [69、JobsViewPush](#jobs-toc-heading-79)
-  - [70、JobsVoicePlayback](#jobs-toc-heading-80)
-  - [71、JobsWalletCard](#jobs-toc-heading-81)
-  - [72、Jobsl10n](#jobs-toc-heading-82)
-  - [73、Texture](#jobs-toc-heading-83)
-  - [74、TextureSwiftSupport](#jobs-toc-heading-84)
-- [九、生成的文件](#jobs-toc-heading-85)
+  - [4、JobsAdvancedMessageList](#jobs-toc-heading-14)
+  - [5、JobsAppDoor](#jobs-toc-heading-15)
+  - [6、JobsAppIconRibbon](#jobs-toc-heading-16)
+  - [7、JobsAsyncUIKit](#jobs-toc-heading-17)
+  - [8、JobsAudioRecorder](#jobs-toc-heading-18)
+  - [9、JobsAvatarHistory](#jobs-toc-heading-19)
+  - [10、JobsBluetooth](#jobs-toc-heading-20)
+  - [11、JobsBy3rdTools](#jobs-toc-heading-21)
+  - [12、JobsByPDFKit](#jobs-toc-heading-22)
+  - [13、JobsByPhotosUI](#jobs-toc-heading-23)
+  - [14、JobsByQuartzCore](#jobs-toc-heading-24)
+  - [15、JobsByUIKit](#jobs-toc-heading-25)
+  - [16、JobsByWebKit](#jobs-toc-heading-26)
+  - [17、JobsContactIndex](#jobs-toc-heading-27)
+  - [18、JobsCountdownButton](#jobs-toc-heading-28)
+  - [19、JobsCryptoKit](#jobs-toc-heading-29)
+  - [20、JobsDebugPanel](#jobs-toc-heading-30)
+  - [21、JobsEmptyView](#jobs-toc-heading-31)
+  - [22、JobsFuseAnimation](#jobs-toc-heading-32)
+  - [23、JobsGestureUnlock](#jobs-toc-heading-33)
+  - [24、JobsGetWindow](#jobs-toc-heading-34)
+  - [25、JobsIconfont](#jobs-toc-heading-35)
+  - [26、JobsImageRotation](#jobs-toc-heading-36)
+  - [27、JobsImageTools](#jobs-toc-heading-37)
+  - [28、JobsInheritance](#jobs-toc-heading-38)
+  - [29、JobsListCellContextMenu](#jobs-toc-heading-39)
+  - [30、JobsListCellSwipeActions](#jobs-toc-heading-40)
+  - [31、JobsLocalNotification](#jobs-toc-heading-41)
+  - [32、JobsLuckyEnvelopeRain](#jobs-toc-heading-42)
+  - [33、JobsMarqueeView](#jobs-toc-heading-43)
+  - [34、JobsNavBar](#jobs-toc-heading-44)
+  - [35、JobsNetworking](#jobs-toc-heading-45)
+  - [36、JobsPhotoSourceSheet](#jobs-toc-heading-46)
+  - [37、JobsProgressBar](#jobs-toc-heading-47)
+  - [38、JobsRustOCR](#jobs-toc-heading-48)
+  - [39、JobsScale](#jobs-toc-heading-49)
+  - [40、JobsScreenCapture](#jobs-toc-heading-50)
+  - [41、JobsSwiftAppTools](#jobs-toc-heading-51)
+  - [42、JobsSwiftBaseDefines](#jobs-toc-heading-52)
+  - [43、JobsSwiftBaseTools](#jobs-toc-heading-53)
+  - [44、JobsSwiftBlock](#jobs-toc-heading-54)
+  - [45、JobsSwiftCalendar](#jobs-toc-heading-55)
+  - [46、JobsSwiftComment](#jobs-toc-heading-56)
+  - [47、JobsSwiftCountryCodeCtrl](#jobs-toc-heading-57)
+  - [48、JobsSwiftDSL](#jobs-toc-heading-58)
+  - [49、JobsSwiftDebugTools](#jobs-toc-heading-59)
+  - [50、JobsSwiftDeviceGuard](#jobs-toc-heading-60)
+  - [51、JobsSwiftExcel](#jobs-toc-heading-61)
+  - [52、JobsSwiftFoundation](#jobs-toc-heading-62)
+  - [53、JobsSwiftGraphicCaptcha](#jobs-toc-heading-63)
+  - [54、JobsSwiftLinkageMenuView](#jobs-toc-heading-64)
+  - [55、JobsSwiftMarkdown](#jobs-toc-heading-65)
+  - [56、JobsSwiftMetalKit](#jobs-toc-heading-66)
+  - [57、JobsSwiftNumberStepper](#jobs-toc-heading-67)
+  - [58、JobsSwiftOpen](#jobs-toc-heading-68)
+  - [59、JobsSwiftPatch](#jobs-toc-heading-69)
+  - [60、JobsSwiftRefresher](#jobs-toc-heading-70)
+  - [61、JobsSwiftSearcher](#jobs-toc-heading-71)
+  - [62、JobsSwiftSplash](#jobs-toc-heading-72)
+  - [63、JobsSwiftStandardLibrary](#jobs-toc-heading-73)
+  - [64、JobsSwiftTaskCenter](#jobs-toc-heading-74)
+  - [65、JobsSwiftTimer](#jobs-toc-heading-75)
+  - [66、JobsSwiftTimerMgr](#jobs-toc-heading-76)
+  - [67、JobsSwiftTools](#jobs-toc-heading-77)
+  - [68、JobsSwiftUILabelScrolling](#jobs-toc-heading-78)
+  - [69、JobsSwiftWebSocket](#jobs-toc-heading-79)
+  - [70、JobsSwiftWorker](#jobs-toc-heading-80)
+  - [71、JobsTextTools](#jobs-toc-heading-81)
+  - [72、JobsToast](#jobs-toc-heading-82)
+  - [73、JobsViewPush](#jobs-toc-heading-83)
+  - [74、JobsVoicePlayback](#jobs-toc-heading-84)
+  - [75、JobsWalletCard](#jobs-toc-heading-85)
+  - [76、Jobsl10n](#jobs-toc-heading-86)
+  - [77、Texture](#jobs-toc-heading-87)
+  - [78、TextureSwiftSupport](#jobs-toc-heading-88)
+- [九、生成的文件](#jobs-toc-heading-89)
 
 </details>
 <!-- jobs-toc:end -->
@@ -98,16 +102,16 @@
 
 - 此文件由脚本自动运行分析得出
 - 分析目录：`/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo`
-- 生成时间：`2026-11-29 10:23:09`
-- Podspec 数量：`74`
-- 0 下游依赖 Pod 数量：`13`
-- 全部依赖边数量：`289`
-- 仓库内 Pod 依赖边数量：`208`
+- 生成时间：`2026-12-03 23:53:11`
+- Podspec 数量：`78`
+- 0 下游依赖 Pod 数量：`16`
+- 全部依赖边数量：`291`
+- 仓库内 Pod 依赖边数量：`210`
 - Pod 间循环依赖数量：`0`
 - 已过滤同 Pod 内部 subspec 依赖数量：`16`
 - 外部依赖来源注释文件数量：`79`
 - 已识别外部依赖来源链接数量：`64`
-- DSL 执行式解析 Podspec 数量：`10`
+- DSL 执行式解析 Podspec 数量：`14`
 - 静态兜底解析 Podspec 数量：`64`
 
 > 更易读的动态关系图见：`PodspecDependencies_interactive.html`，其中默认保留 2D 关系图，并新增可拖动旋转的 3D 空间图。
@@ -190,8 +194,10 @@
 | [**BRPickerViewSwift**](#BRPickerViewSwift) | `JobsByPods/BRPickerViewSwift@Pods/BRPickerViewSwift.podspec` | 3 | [JobsByUIKit](#JobsByUIKit), [JobsSwiftDSL](#JobsSwiftDSL), [SnapKit](https://github.com/SnapKit/SnapKit) | 0 |  |
 | [**Flutter**](#Flutter) | `my_flutter/.ios/Flutter/Flutter.podspec` | 0 |  | 2 | [**FlutterPluginRegistrant**](#FlutterPluginRegistrant), [**JobsSwiftTools**](#JobsSwiftTools) |
 | [**FlutterPluginRegistrant**](#FlutterPluginRegistrant) | `my_flutter/.ios/Flutter/FlutterPluginRegistrant/FlutterPluginRegistrant.podspec` | 1 | [Flutter](#Flutter) | 1 | [**JobsSwiftTools**](#JobsSwiftTools) |
+| [**JobsAdvancedMessageList**](#JobsAdvancedMessageList) | `JobsByPods/JobsAdvancedMessageList@Pods/JobsAdvancedMessageList.podspec` | 2 | [JobsListCellContextMenu](#JobsListCellContextMenu), [JobsListCellSwipeActions](#JobsListCellSwipeActions) | 0 |  |
 | [**JobsAppDoor**](#JobsAppDoor) | `JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec` | 8 | [JobsByUIKit](#JobsByUIKit), [JobsCountdownButton](#JobsCountdownButton), [JobsInheritance](#JobsInheritance), [JobsSwiftBaseDefines](#JobsSwiftBaseDefines), [JobsSwiftCountryCodeCtrl](#JobsSwiftCountryCodeCtrl), [JobsSwiftDSL](#JobsSwiftDSL), [JobsSwiftGraphicCaptcha](#JobsSwiftGraphicCaptcha), [SnapKit](https://github.com/SnapKit/SnapKit) | 0 |  |
 | [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` | 0 |  | 0 |  |
+| [**JobsAsyncUIKit**](#JobsAsyncUIKit) | `JobsByPods/JobsAsyncUIKit@Pods/JobsAsyncUIKit.podspec` | 0 |  | 0 |  |
 | [**JobsAudioRecorder**](#JobsAudioRecorder) | `JobsByPods/JobsAudioRecorder@Pods/JobsAudioRecorder.podspec` | 5 | [JobsByUIKit](#JobsByUIKit), [JobsFuseAnimation](#JobsFuseAnimation), [JobsSwiftBaseDefines](#JobsSwiftBaseDefines), [JobsSwiftDSL](#JobsSwiftDSL), [JobsSwiftTimer](#JobsSwiftTimer) | 0 |  |
 | [**JobsAvatarHistory**](#JobsAvatarHistory) | `JobsByPods/JobsAvatarHistory@Pods/JobsAvatarHistory.podspec` | 6 | [BMPlayer](https://github.com/BrikerMan/BMPlayer), [JobsByUIKit](#JobsByUIKit), [JobsPhotoSourceSheet](#JobsPhotoSourceSheet), [JobsSwiftDSL](#JobsSwiftDSL), [JobsSwiftTimer](#JobsSwiftTimer), [SnapKit](https://github.com/SnapKit/SnapKit) | 0 |  |
 | [**JobsBluetooth**](#JobsBluetooth) | `JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec` | 0 |  | 0 |  |
@@ -213,6 +219,8 @@
 | [**JobsImageRotation**](#JobsImageRotation) | `JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec` | 2 | [JobsSwiftDSL](#JobsSwiftDSL), [JobsSwiftTimer](#JobsSwiftTimer) | 0 |  |
 | [**JobsImageTools**](#JobsImageTools) | `JobsByPods/JobsImageTools@Pods/JobsImageTools.podspec` | 5 | [JobsSwiftBaseDefines](#JobsSwiftBaseDefines), [JobsSwiftBlock](#JobsSwiftBlock), [JobsSwiftDSL](#JobsSwiftDSL), [Kingfisher](https://github.com/onevcat/Kingfisher), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 2 | [**JobsByUIKit**](#JobsByUIKit), [**JobsIconfont**](#JobsIconfont) |
 | [**JobsInheritance**](#JobsInheritance) | `JobsByPods/JobsInheritance@Pods/JobsInheritance.podspec` | 12 | [GKNavigationBarSwift](https://github.com/QuintGao/GKNavigationBarSwift), [JobsByUIKit](#JobsByUIKit), [JobsByWebKit](#JobsByWebKit), [JobsNavBar](#JobsNavBar), [JobsSwiftBaseDefines](#JobsSwiftBaseDefines), [JobsSwiftBlock](#JobsSwiftBlock), [JobsSwiftDSL](#JobsSwiftDSL), [JobsSwiftDebugTools](#JobsSwiftDebugTools), [JobsSwiftFoundation](#JobsSwiftFoundation), [JobsSwiftStandardLibrary](#JobsSwiftStandardLibrary), [JobsToast](#JobsToast), [SnapKit](https://github.com/SnapKit/SnapKit) | 6 | [**JobsAppDoor**](#JobsAppDoor), [**JobsBy3rdTools**](#JobsBy3rdTools), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsSwiftAppTools**](#JobsSwiftAppTools), [**JobsSwiftOpen**](#JobsSwiftOpen), [**JobsSwiftSplash**](#JobsSwiftSplash) |
+| [**JobsListCellContextMenu**](#JobsListCellContextMenu) | `JobsByPods/JobsListCellContextMenu@Pods/JobsListCellContextMenu.podspec` | 0 |  | 1 | [**JobsAdvancedMessageList**](#JobsAdvancedMessageList) |
+| [**JobsListCellSwipeActions**](#JobsListCellSwipeActions) | `JobsByPods/JobsListCellSwipeActions@Pods/JobsListCellSwipeActions.podspec` | 0 |  | 1 | [**JobsAdvancedMessageList**](#JobsAdvancedMessageList) |
 | [**JobsLocalNotification**](#JobsLocalNotification) | `JobsByPods/JobsLocalNotification@Pods/JobsLocalNotification.podspec` | 2 | [JobsByUIKit](#JobsByUIKit), [JobsSwiftTools](#JobsSwiftTools) | 0 |  |
 | [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain) | `JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec` | 5 | [JobsByUIKit](#JobsByUIKit), [JobsSwiftBaseDefines](#JobsSwiftBaseDefines), [JobsSwiftDSL](#JobsSwiftDSL), [JobsSwiftTimer](#JobsSwiftTimer), [SnapKit](https://github.com/SnapKit/SnapKit) | 0 |  |
 | [**JobsMarqueeView**](#JobsMarqueeView) | `JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec` | 6 | [JobsByUIKit](#JobsByUIKit), [JobsSwiftBaseDefines](#JobsSwiftBaseDefines), [JobsSwiftDSL](#JobsSwiftDSL), [JobsSwiftTimer](#JobsSwiftTimer), [Kingfisher](https://github.com/onevcat/Kingfisher), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 0 |  |
@@ -268,9 +276,12 @@
 |---|---|
 | [**Flutter**](#Flutter) | `my_flutter/.ios/Flutter/Flutter.podspec` |
 | [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` |
+| [**JobsAsyncUIKit**](#JobsAsyncUIKit) | `JobsByPods/JobsAsyncUIKit@Pods/JobsAsyncUIKit.podspec` |
 | [**JobsBluetooth**](#JobsBluetooth) | `JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec` |
 | [**JobsContactIndex**](#JobsContactIndex) | `JobsByPods/JobsContactIndex@Pods/JobsContactIndex.podspec` |
 | [**JobsCryptoKit**](#JobsCryptoKit) | `JobsByPods/JobsCryptoKit@Pods/JobsCryptoKit.podspec` |
+| [**JobsListCellContextMenu**](#JobsListCellContextMenu) | `JobsByPods/JobsListCellContextMenu@Pods/JobsListCellContextMenu.podspec` |
+| [**JobsListCellSwipeActions**](#JobsListCellSwipeActions) | `JobsByPods/JobsListCellSwipeActions@Pods/JobsListCellSwipeActions.podspec` |
 | [**JobsPhotoSourceSheet**](#JobsPhotoSourceSheet) | `JobsByPods/JobsPhotoSourceSheet@Pods/JobsPhotoSourceSheet.podspec` |
 | [**JobsRustOCR**](#JobsRustOCR) | `JobsByPods/JobsRustOCR@Pods/JobsRustOCR.podspec` |
 | [**JobsSwiftDeviceGuard**](#JobsSwiftDeviceGuard) | `JobsByPods/JobsSwiftDeviceGuard@Pods/JobsSwiftDeviceGuard.podspec` |
@@ -316,6 +327,8 @@ flowchart LR
   Nd4b3dbc3878b["BRPickerViewSwift"] --> N32038075ad22["JobsByUIKit"]
   Nd4b3dbc3878b["BRPickerViewSwift"] --> Nbd4d8031c54b["JobsSwiftDSL"]
   N14747c15d95a["FlutterPluginRegistrant"] --> Nc047b10eee76["Flutter"]
+  N5239466b0966["JobsAdvancedMessageList"] --> N0550753bf0b9["JobsListCellContextMenu"]
+  N5239466b0966["JobsAdvancedMessageList"] --> Nac7ac45c77ae["JobsListCellSwipeActions"]
   N4f58ddb65c39["JobsAppDoor"] --> N32038075ad22["JobsByUIKit"]
   N4f58ddb65c39["JobsAppDoor"] --> N8a2865d24b8e["JobsCountdownButton"]
   N4f58ddb65c39["JobsAppDoor"] --> N7a9c7bee01af["JobsInheritance"]
@@ -531,6 +544,8 @@ flowchart LR
   Nd4b3dbc3878b["BRPickerViewSwift"] --> Nbd4d8031c54b["JobsSwiftDSL"]
   Nd4b3dbc3878b["BRPickerViewSwift"] --> N1f6f7544eaea["SnapKit"]
   N14747c15d95a["FlutterPluginRegistrant"] --> Nc047b10eee76["Flutter"]
+  N5239466b0966["JobsAdvancedMessageList"] --> N0550753bf0b9["JobsListCellContextMenu"]
+  N5239466b0966["JobsAdvancedMessageList"] --> Nac7ac45c77ae["JobsListCellSwipeActions"]
   N4f58ddb65c39["JobsAppDoor"] --> N32038075ad22["JobsByUIKit"]
   N4f58ddb65c39["JobsAppDoor"] --> N8a2865d24b8e["JobsCountdownButton"]
   N4f58ddb65c39["JobsAppDoor"] --> N7a9c7bee01af["JobsInheritance"]
@@ -888,7 +903,17 @@ Podspec：`my_flutter/.ios/Flutter/FlutterPluginRegistrant/FlutterPluginRegistra
   - [**Flutter**](#Flutter)
 
 
-### <span id="jobs-toc-heading-14" data-jobs-toc="v2">4、<font id="JobsAppDoor">JobsAppDoor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-14" data-jobs-toc="v2">4、<font id="JobsAdvancedMessageList">JobsAdvancedMessageList</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+Podspec：`JobsByPods/JobsAdvancedMessageList@Pods/JobsAdvancedMessageList.podspec`
+
+- **下游依赖**
+
+  - [**JobsListCellContextMenu**](#JobsListCellContextMenu)
+  - [**JobsListCellSwipeActions**](#JobsListCellSwipeActions)
+
+
+### <span id="jobs-toc-heading-15" data-jobs-toc="v2">5、<font id="JobsAppDoor">JobsAppDoor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec`
 
@@ -904,12 +929,17 @@ Podspec：`JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-15" data-jobs-toc="v2">5、<font id="JobsAppIconRibbon">JobsAppIconRibbon</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-16" data-jobs-toc="v2">6、<font id="JobsAppIconRibbon">JobsAppIconRibbon</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec`
 
 
-### <span id="jobs-toc-heading-16" data-jobs-toc="v2">6、<font id="JobsAudioRecorder">JobsAudioRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-17" data-jobs-toc="v2">7、<font id="JobsAsyncUIKit">JobsAsyncUIKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+Podspec：`JobsByPods/JobsAsyncUIKit@Pods/JobsAsyncUIKit.podspec`
+
+
+### <span id="jobs-toc-heading-18" data-jobs-toc="v2">8、<font id="JobsAudioRecorder">JobsAudioRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsAudioRecorder@Pods/JobsAudioRecorder.podspec`
 
@@ -922,7 +952,7 @@ Podspec：`JobsByPods/JobsAudioRecorder@Pods/JobsAudioRecorder.podspec`
   - [**JobsSwiftTimer**](#JobsSwiftTimer)
 
 
-### <span id="jobs-toc-heading-17" data-jobs-toc="v2">7、<font id="JobsAvatarHistory">JobsAvatarHistory</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-19" data-jobs-toc="v2">9、<font id="JobsAvatarHistory">JobsAvatarHistory</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsAvatarHistory@Pods/JobsAvatarHistory.podspec`
 
@@ -936,12 +966,12 @@ Podspec：`JobsByPods/JobsAvatarHistory@Pods/JobsAvatarHistory.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-18" data-jobs-toc="v2">8、<font id="JobsBluetooth">JobsBluetooth</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-20" data-jobs-toc="v2">10、<font id="JobsBluetooth">JobsBluetooth</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec`
 
 
-### <span id="jobs-toc-heading-19" data-jobs-toc="v2">9、<font id="JobsBy3rdTools">JobsBy3rdTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-21" data-jobs-toc="v2">11、<font id="JobsBy3rdTools">JobsBy3rdTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsBy3rdTools@Pods/JobsBy3rdTools.podspec`
 
@@ -972,7 +1002,7 @@ Podspec：`JobsByPods/JobsBy3rdTools@Pods/JobsBy3rdTools.podspec`
   - [**YTKNetwork**](https://github.com/kanyun-inc/YTKNetwork)
 
 
-### <span id="jobs-toc-heading-20" data-jobs-toc="v2">10、<font id="JobsByPDFKit">JobsByPDFKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-22" data-jobs-toc="v2">12、<font id="JobsByPDFKit">JobsByPDFKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsByPDFKit@Pods/JobsByPDFKit.podspec`
 
@@ -981,7 +1011,7 @@ Podspec：`JobsByPods/JobsByPDFKit@Pods/JobsByPDFKit.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-21" data-jobs-toc="v2">11、<font id="JobsByPhotosUI">JobsByPhotosUI</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-23" data-jobs-toc="v2">13、<font id="JobsByPhotosUI">JobsByPhotosUI</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsByPhotosUI@Pods/JobsByPhotosUI.podspec`
 
@@ -994,7 +1024,7 @@ Podspec：`JobsByPods/JobsByPhotosUI@Pods/JobsByPhotosUI.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-22" data-jobs-toc="v2">12、<font id="JobsByQuartzCore">JobsByQuartzCore</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-24" data-jobs-toc="v2">14、<font id="JobsByQuartzCore">JobsByQuartzCore</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsByQuartzCore@Pods/JobsByQuartzCore.podspec`
 
@@ -1009,7 +1039,7 @@ Podspec：`JobsByPods/JobsByQuartzCore@Pods/JobsByQuartzCore.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-23" data-jobs-toc="v2">13、<font id="JobsByUIKit">JobsByUIKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-25" data-jobs-toc="v2">15、<font id="JobsByUIKit">JobsByUIKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsByUIKit@Pods/JobsByUIKit.podspec`
 
@@ -1077,7 +1107,7 @@ Podspec：`JobsByPods/JobsByUIKit@Pods/JobsByUIKit.podspec`
   - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
 
 
-### <span id="jobs-toc-heading-24" data-jobs-toc="v2">14、<font id="JobsByWebKit">JobsByWebKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-26" data-jobs-toc="v2">16、<font id="JobsByWebKit">JobsByWebKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsByWebKit@Pods/JobsByWebKit.podspec`
 
@@ -1091,12 +1121,12 @@ Podspec：`JobsByPods/JobsByWebKit@Pods/JobsByWebKit.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-25" data-jobs-toc="v2">15、<font id="JobsContactIndex">JobsContactIndex</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-27" data-jobs-toc="v2">17、<font id="JobsContactIndex">JobsContactIndex</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsContactIndex@Pods/JobsContactIndex.podspec`
 
 
-### <span id="jobs-toc-heading-26" data-jobs-toc="v2">16、<font id="JobsCountdownButton">JobsCountdownButton</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-28" data-jobs-toc="v2">18、<font id="JobsCountdownButton">JobsCountdownButton</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsCountdownButton@Pods/JobsCountdownButton.podspec`
 
@@ -1113,12 +1143,12 @@ Podspec：`JobsByPods/JobsCountdownButton@Pods/JobsCountdownButton.podspec`
   - [**JobsSwiftTimer**](#JobsSwiftTimer)
 
 
-### <span id="jobs-toc-heading-27" data-jobs-toc="v2">17、<font id="JobsCryptoKit">JobsCryptoKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-29" data-jobs-toc="v2">19、<font id="JobsCryptoKit">JobsCryptoKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsCryptoKit@Pods/JobsCryptoKit.podspec`
 
 
-### <span id="jobs-toc-heading-28" data-jobs-toc="v2">18、<font id="JobsDebugPanel">JobsDebugPanel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-30" data-jobs-toc="v2">20、<font id="JobsDebugPanel">JobsDebugPanel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec`
 
@@ -1131,7 +1161,7 @@ Podspec：`JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-29" data-jobs-toc="v2">19、<font id="JobsEmptyView">JobsEmptyView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-31" data-jobs-toc="v2">21、<font id="JobsEmptyView">JobsEmptyView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsEmptyView@Pods/JobsEmptyView.podspec`
 
@@ -1144,7 +1174,7 @@ Podspec：`JobsByPods/JobsEmptyView@Pods/JobsEmptyView.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-30" data-jobs-toc="v2">20、<font id="JobsFuseAnimation">JobsFuseAnimation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-32" data-jobs-toc="v2">22、<font id="JobsFuseAnimation">JobsFuseAnimation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec`
 
@@ -1163,7 +1193,7 @@ Podspec：`JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec`
   - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
 
 
-### <span id="jobs-toc-heading-31" data-jobs-toc="v2">21、<font id="JobsGestureUnlock">JobsGestureUnlock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-33" data-jobs-toc="v2">23、<font id="JobsGestureUnlock">JobsGestureUnlock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsGestureUnlock@Pods/JobsGestureUnlock.podspec`
 
@@ -1176,7 +1206,7 @@ Podspec：`JobsByPods/JobsGestureUnlock@Pods/JobsGestureUnlock.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-32" data-jobs-toc="v2">22、<font id="JobsGetWindow">JobsGetWindow</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-34" data-jobs-toc="v2">24、<font id="JobsGetWindow">JobsGetWindow</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec`
 
@@ -1192,7 +1222,7 @@ Podspec：`JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec`
   - [**JobsSwiftBlock**](#JobsSwiftBlock)
 
 
-### <span id="jobs-toc-heading-33" data-jobs-toc="v2">23、<font id="JobsIconfont">JobsIconfont</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-35" data-jobs-toc="v2">25、<font id="JobsIconfont">JobsIconfont</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec`
 
@@ -1202,7 +1232,7 @@ Podspec：`JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-34" data-jobs-toc="v2">24、<font id="JobsImageRotation">JobsImageRotation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-36" data-jobs-toc="v2">26、<font id="JobsImageRotation">JobsImageRotation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec`
 
@@ -1212,7 +1242,7 @@ Podspec：`JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec`
   - [**JobsSwiftTimer**](#JobsSwiftTimer)
 
 
-### <span id="jobs-toc-heading-35" data-jobs-toc="v2">25、<font id="JobsImageTools">JobsImageTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-37" data-jobs-toc="v2">27、<font id="JobsImageTools">JobsImageTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsImageTools@Pods/JobsImageTools.podspec`
 
@@ -1230,7 +1260,7 @@ Podspec：`JobsByPods/JobsImageTools@Pods/JobsImageTools.podspec`
   - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
 
 
-### <span id="jobs-toc-heading-36" data-jobs-toc="v2">26、<font id="JobsInheritance">JobsInheritance</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-38" data-jobs-toc="v2">28、<font id="JobsInheritance">JobsInheritance</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsInheritance@Pods/JobsInheritance.podspec`
 
@@ -1259,7 +1289,25 @@ Podspec：`JobsByPods/JobsInheritance@Pods/JobsInheritance.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-37" data-jobs-toc="v2">27、<font id="JobsLocalNotification">JobsLocalNotification</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-39" data-jobs-toc="v2">29、<font id="JobsListCellContextMenu">JobsListCellContextMenu</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+Podspec：`JobsByPods/JobsListCellContextMenu@Pods/JobsListCellContextMenu.podspec`
+
+- **上游依赖**
+
+  - [**JobsAdvancedMessageList**](#JobsAdvancedMessageList)
+
+
+### <span id="jobs-toc-heading-40" data-jobs-toc="v2">30、<font id="JobsListCellSwipeActions">JobsListCellSwipeActions</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+Podspec：`JobsByPods/JobsListCellSwipeActions@Pods/JobsListCellSwipeActions.podspec`
+
+- **上游依赖**
+
+  - [**JobsAdvancedMessageList**](#JobsAdvancedMessageList)
+
+
+### <span id="jobs-toc-heading-41" data-jobs-toc="v2">31、<font id="JobsLocalNotification">JobsLocalNotification</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsLocalNotification@Pods/JobsLocalNotification.podspec`
 
@@ -1269,7 +1317,7 @@ Podspec：`JobsByPods/JobsLocalNotification@Pods/JobsLocalNotification.podspec`
   - [**JobsSwiftTools**](#JobsSwiftTools)
 
 
-### <span id="jobs-toc-heading-38" data-jobs-toc="v2">28、<font id="JobsLuckyEnvelopeRain">JobsLuckyEnvelopeRain</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-42" data-jobs-toc="v2">32、<font id="JobsLuckyEnvelopeRain">JobsLuckyEnvelopeRain</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec`
 
@@ -1282,7 +1330,7 @@ Podspec：`JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-39" data-jobs-toc="v2">29、<font id="JobsMarqueeView">JobsMarqueeView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-43" data-jobs-toc="v2">33、<font id="JobsMarqueeView">JobsMarqueeView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec`
 
@@ -1296,7 +1344,7 @@ Podspec：`JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec`
   - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
 
 
-### <span id="jobs-toc-heading-40" data-jobs-toc="v2">30、<font id="JobsNavBar">JobsNavBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-44" data-jobs-toc="v2">34、<font id="JobsNavBar">JobsNavBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec`
 
@@ -1314,7 +1362,7 @@ Podspec：`JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec`
   - [**SwiftMessages**](https://github.com/SwiftKickMobile/SwiftMessages)
 
 
-### <span id="jobs-toc-heading-41" data-jobs-toc="v2">31、<font id="JobsNetworking">JobsNetworking</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-45" data-jobs-toc="v2">35、<font id="JobsNetworking">JobsNetworking</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsNetworking@Pods/JobsNetworking.podspec`
 
@@ -1325,7 +1373,7 @@ Podspec：`JobsByPods/JobsNetworking@Pods/JobsNetworking.podspec`
   - [**PromiseKit**](https://github.com/mxcl/PromiseKit)
 
 
-### <span id="jobs-toc-heading-42" data-jobs-toc="v2">32、<font id="JobsPhotoSourceSheet">JobsPhotoSourceSheet</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-46" data-jobs-toc="v2">36、<font id="JobsPhotoSourceSheet">JobsPhotoSourceSheet</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsPhotoSourceSheet@Pods/JobsPhotoSourceSheet.podspec`
 
@@ -1334,7 +1382,7 @@ Podspec：`JobsByPods/JobsPhotoSourceSheet@Pods/JobsPhotoSourceSheet.podspec`
   - [**JobsAvatarHistory**](#JobsAvatarHistory)
 
 
-### <span id="jobs-toc-heading-43" data-jobs-toc="v2">33、<font id="JobsProgressBar">JobsProgressBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-47" data-jobs-toc="v2">37、<font id="JobsProgressBar">JobsProgressBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec`
 
@@ -1347,12 +1395,12 @@ Podspec：`JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-44" data-jobs-toc="v2">34、<font id="JobsRustOCR">JobsRustOCR</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-48" data-jobs-toc="v2">38、<font id="JobsRustOCR">JobsRustOCR</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsRustOCR@Pods/JobsRustOCR.podspec`
 
 
-### <span id="jobs-toc-heading-45" data-jobs-toc="v2">35、<font id="JobsScale">JobsScale</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-49" data-jobs-toc="v2">39、<font id="JobsScale">JobsScale</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsScale@Pods/JobsScale.podspec`
 
@@ -1368,7 +1416,7 @@ Podspec：`JobsByPods/JobsScale@Pods/JobsScale.podspec`
   - [**JobsSwiftBlock**](#JobsSwiftBlock)
 
 
-### <span id="jobs-toc-heading-46" data-jobs-toc="v2">36、<font id="JobsScreenCapture">JobsScreenCapture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-50" data-jobs-toc="v2">40、<font id="JobsScreenCapture">JobsScreenCapture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec`
 
@@ -1379,7 +1427,7 @@ Podspec：`JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-47" data-jobs-toc="v2">37、<font id="JobsSwiftAppTools">JobsSwiftAppTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-51" data-jobs-toc="v2">41、<font id="JobsSwiftAppTools">JobsSwiftAppTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftAppTools@Pods/JobsSwiftAppTools.podspec`
 
@@ -1399,7 +1447,7 @@ Podspec：`JobsByPods/JobsSwiftAppTools@Pods/JobsSwiftAppTools.podspec`
   - [**SwiftEntryKit**](https://github.com/huri000/SwiftEntryKit)
 
 
-### <span id="jobs-toc-heading-48" data-jobs-toc="v2">38、<font id="JobsSwiftBaseDefines">JobsSwiftBaseDefines</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-52" data-jobs-toc="v2">42、<font id="JobsSwiftBaseDefines">JobsSwiftBaseDefines</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftBaseDefines@Pods/JobsSwiftBaseDefines.podspec`
 
@@ -1449,7 +1497,7 @@ Podspec：`JobsByPods/JobsSwiftBaseDefines@Pods/JobsSwiftBaseDefines.podspec`
   - [**JobsTextTools**](#JobsTextTools)
 
 
-### <span id="jobs-toc-heading-49" data-jobs-toc="v2">39、<font id="JobsSwiftBaseTools">JobsSwiftBaseTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-53" data-jobs-toc="v2">43、<font id="JobsSwiftBaseTools">JobsSwiftBaseTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftBaseTools@Pods/JobsSwiftBaseTools.podspec`
 
@@ -1472,7 +1520,7 @@ Podspec：`JobsByPods/JobsSwiftBaseTools@Pods/JobsSwiftBaseTools.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-50" data-jobs-toc="v2">40、<font id="JobsSwiftBlock">JobsSwiftBlock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-54" data-jobs-toc="v2">44、<font id="JobsSwiftBlock">JobsSwiftBlock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftBlock@Pods/JobsSwiftBlock.podspec`
 
@@ -1506,7 +1554,7 @@ Podspec：`JobsByPods/JobsSwiftBlock@Pods/JobsSwiftBlock.podspec`
   - [**YTKNetwork**](https://github.com/kanyun-inc/YTKNetwork)
 
 
-### <span id="jobs-toc-heading-51" data-jobs-toc="v2">41、<font id="JobsSwiftCalendar">JobsSwiftCalendar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-55" data-jobs-toc="v2">45、<font id="JobsSwiftCalendar">JobsSwiftCalendar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftCalendar@Pods/JobsSwiftCalendar.podspec`
 
@@ -1516,7 +1564,7 @@ Podspec：`JobsByPods/JobsSwiftCalendar@Pods/JobsSwiftCalendar.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-52" data-jobs-toc="v2">42、<font id="JobsSwiftComment">JobsSwiftComment</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-56" data-jobs-toc="v2">46、<font id="JobsSwiftComment">JobsSwiftComment</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftComment@Pods/JobsSwiftComment.podspec`
 
@@ -1528,7 +1576,7 @@ Podspec：`JobsByPods/JobsSwiftComment@Pods/JobsSwiftComment.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-53" data-jobs-toc="v2">43、<font id="JobsSwiftCountryCodeCtrl">JobsSwiftCountryCodeCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-57" data-jobs-toc="v2">47、<font id="JobsSwiftCountryCodeCtrl">JobsSwiftCountryCodeCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftCountryCodeCtrl@Pods/JobsSwiftCountryCodeCtrl.podspec`
 
@@ -1546,7 +1594,7 @@ Podspec：`JobsByPods/JobsSwiftCountryCodeCtrl@Pods/JobsSwiftCountryCodeCtrl.pod
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-54" data-jobs-toc="v2">44、<font id="JobsSwiftDSL">JobsSwiftDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-58" data-jobs-toc="v2">48、<font id="JobsSwiftDSL">JobsSwiftDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftDSL@Pods/JobsSwiftDSL.podspec`
 
@@ -1614,7 +1662,7 @@ Podspec：`JobsByPods/JobsSwiftDSL@Pods/JobsSwiftDSL.podspec`
   - [**YTKNetwork**](https://github.com/kanyun-inc/YTKNetwork)
 
 
-### <span id="jobs-toc-heading-55" data-jobs-toc="v2">45、<font id="JobsSwiftDebugTools">JobsSwiftDebugTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-59" data-jobs-toc="v2">49、<font id="JobsSwiftDebugTools">JobsSwiftDebugTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftDebugTools@Pods/JobsSwiftDebugTools.podspec`
 
@@ -1629,12 +1677,12 @@ Podspec：`JobsByPods/JobsSwiftDebugTools@Pods/JobsSwiftDebugTools.podspec`
   - [**JobsToast**](#JobsToast)
 
 
-### <span id="jobs-toc-heading-56" data-jobs-toc="v2">46、<font id="JobsSwiftDeviceGuard">JobsSwiftDeviceGuard</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-60" data-jobs-toc="v2">50、<font id="JobsSwiftDeviceGuard">JobsSwiftDeviceGuard</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftDeviceGuard@Pods/JobsSwiftDeviceGuard.podspec`
 
 
-### <span id="jobs-toc-heading-57" data-jobs-toc="v2">47、<font id="JobsSwiftExcel">JobsSwiftExcel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-61" data-jobs-toc="v2">51、<font id="JobsSwiftExcel">JobsSwiftExcel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftExcel@Pods/JobsSwiftExcel.podspec`
 
@@ -1647,7 +1695,7 @@ Podspec：`JobsByPods/JobsSwiftExcel@Pods/JobsSwiftExcel.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-58" data-jobs-toc="v2">48、<font id="JobsSwiftFoundation">JobsSwiftFoundation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-62" data-jobs-toc="v2">52、<font id="JobsSwiftFoundation">JobsSwiftFoundation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftFoundation@Pods/JobsSwiftFoundation.podspec`
 
@@ -1661,7 +1709,7 @@ Podspec：`JobsByPods/JobsSwiftFoundation@Pods/JobsSwiftFoundation.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-59" data-jobs-toc="v2">49、<font id="JobsSwiftGraphicCaptcha">JobsSwiftGraphicCaptcha</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-63" data-jobs-toc="v2">53、<font id="JobsSwiftGraphicCaptcha">JobsSwiftGraphicCaptcha</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftGraphicCaptcha@Pods/JobsSwiftGraphicCaptcha.podspec`
 
@@ -1675,7 +1723,7 @@ Podspec：`JobsByPods/JobsSwiftGraphicCaptcha@Pods/JobsSwiftGraphicCaptcha.podsp
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-60" data-jobs-toc="v2">50、<font id="JobsSwiftLinkageMenuView">JobsSwiftLinkageMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-64" data-jobs-toc="v2">54、<font id="JobsSwiftLinkageMenuView">JobsSwiftLinkageMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftLinkageMenuView@Pods/JobsSwiftLinkageMenuView.podspec`
 
@@ -1686,7 +1734,7 @@ Podspec：`JobsByPods/JobsSwiftLinkageMenuView@Pods/JobsSwiftLinkageMenuView.pod
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-61" data-jobs-toc="v2">51、<font id="JobsSwiftMarkdown">JobsSwiftMarkdown</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-65" data-jobs-toc="v2">55、<font id="JobsSwiftMarkdown">JobsSwiftMarkdown</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftMarkdown@Pods/JobsSwiftMarkdown.podspec`
 
@@ -1697,7 +1745,7 @@ Podspec：`JobsByPods/JobsSwiftMarkdown@Pods/JobsSwiftMarkdown.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-62" data-jobs-toc="v2">52、<font id="JobsSwiftMetalKit">JobsSwiftMetalKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-66" data-jobs-toc="v2">56、<font id="JobsSwiftMetalKit">JobsSwiftMetalKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/MetalKit@Pods/JobsSwiftMetalKit.podspec`
 
@@ -1711,7 +1759,7 @@ Podspec：`JobsByPods/MetalKit@Pods/JobsSwiftMetalKit.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-63" data-jobs-toc="v2">53、<font id="JobsSwiftNumberStepper">JobsSwiftNumberStepper</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-67" data-jobs-toc="v2">57、<font id="JobsSwiftNumberStepper">JobsSwiftNumberStepper</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftNumberStepper@Pods/JobsSwiftNumberStepper.podspec`
 
@@ -1723,7 +1771,7 @@ Podspec：`JobsByPods/JobsSwiftNumberStepper@Pods/JobsSwiftNumberStepper.podspec
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-64" data-jobs-toc="v2">54、<font id="JobsSwiftOpen">JobsSwiftOpen</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-68" data-jobs-toc="v2">58、<font id="JobsSwiftOpen">JobsSwiftOpen</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftOpen@Pods/JobsSwiftOpen.podspec`
 
@@ -1739,12 +1787,12 @@ Podspec：`JobsByPods/JobsSwiftOpen@Pods/JobsSwiftOpen.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-65" data-jobs-toc="v2">55、<font id="JobsSwiftPatch">JobsSwiftPatch</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-69" data-jobs-toc="v2">59、<font id="JobsSwiftPatch">JobsSwiftPatch</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftPatch@Pods/JobsSwiftPatch.podspec`
 
 
-### <span id="jobs-toc-heading-66" data-jobs-toc="v2">56、<font id="JobsSwiftRefresher">JobsSwiftRefresher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-70" data-jobs-toc="v2">60、<font id="JobsSwiftRefresher">JobsSwiftRefresher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftRefresher@Pods/JobsSwiftRefresher.podspec`
 
@@ -1764,7 +1812,7 @@ Podspec：`JobsByPods/JobsSwiftRefresher@Pods/JobsSwiftRefresher.podspec`
   - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
 
 
-### <span id="jobs-toc-heading-67" data-jobs-toc="v2">57、<font id="JobsSwiftSearcher">JobsSwiftSearcher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-71" data-jobs-toc="v2">61、<font id="JobsSwiftSearcher">JobsSwiftSearcher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftSearcher@Pods/JobsSwiftSearcher.podspec`
 
@@ -1777,7 +1825,7 @@ Podspec：`JobsByPods/JobsSwiftSearcher@Pods/JobsSwiftSearcher.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-68" data-jobs-toc="v2">58、<font id="JobsSwiftSplash">JobsSwiftSplash</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-72" data-jobs-toc="v2">62、<font id="JobsSwiftSplash">JobsSwiftSplash</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftSplash@Pods/JobsSwiftSplash.podspec`
 
@@ -1792,7 +1840,7 @@ Podspec：`JobsByPods/JobsSwiftSplash@Pods/JobsSwiftSplash.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-69" data-jobs-toc="v2">59、<font id="JobsSwiftStandardLibrary">JobsSwiftStandardLibrary</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-73" data-jobs-toc="v2">63、<font id="JobsSwiftStandardLibrary">JobsSwiftStandardLibrary</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftStandardLibrary@Pods/JobsSwiftStandardLibrary.podspec`
 
@@ -1806,7 +1854,7 @@ Podspec：`JobsByPods/JobsSwiftStandardLibrary@Pods/JobsSwiftStandardLibrary.pod
   - [**JobsSwiftBaseDefines**](#JobsSwiftBaseDefines)
 
 
-### <span id="jobs-toc-heading-70" data-jobs-toc="v2">60、<font id="JobsSwiftTaskCenter">JobsSwiftTaskCenter</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-74" data-jobs-toc="v2">64、<font id="JobsSwiftTaskCenter">JobsSwiftTaskCenter</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftTaskCenter@Pods/JobsSwiftTaskCenter.podspec`
 
@@ -1819,7 +1867,7 @@ Podspec：`JobsByPods/JobsSwiftTaskCenter@Pods/JobsSwiftTaskCenter.podspec`
   - [**JobsSwiftTimer**](#JobsSwiftTimer)
 
 
-### <span id="jobs-toc-heading-71" data-jobs-toc="v2">61、<font id="JobsSwiftTimer">JobsSwiftTimer</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-75" data-jobs-toc="v2">65、<font id="JobsSwiftTimer">JobsSwiftTimer</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimer.podspec`
 
@@ -1840,7 +1888,7 @@ Podspec：`JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimer.podspec`
   - [**JobsSwiftWorker**](#JobsSwiftWorker)
 
 
-### <span id="jobs-toc-heading-72" data-jobs-toc="v2">62、<font id="JobsSwiftTimerMgr">JobsSwiftTimerMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-76" data-jobs-toc="v2">66、<font id="JobsSwiftTimerMgr">JobsSwiftTimerMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftTimerMgr@Pods/JobsSwiftTimerMgr.podspec`
 
@@ -1849,7 +1897,7 @@ Podspec：`JobsByPods/JobsSwiftTimerMgr@Pods/JobsSwiftTimerMgr.podspec`
   - [**JobsSwiftTimer**](#JobsSwiftTimer)
 
 
-### <span id="jobs-toc-heading-73" data-jobs-toc="v2">63、<font id="JobsSwiftTools">JobsSwiftTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-77" data-jobs-toc="v2">67、<font id="JobsSwiftTools">JobsSwiftTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftTools@Pods/JobsSwiftTools.podspec`
 
@@ -1871,7 +1919,7 @@ Podspec：`JobsByPods/JobsSwiftTools@Pods/JobsSwiftTools.podspec`
   - [**JobsToast**](#JobsToast)
 
 
-### <span id="jobs-toc-heading-74" data-jobs-toc="v2">64、<font id="JobsSwiftUILabelScrolling">JobsSwiftUILabelScrolling</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-78" data-jobs-toc="v2">68、<font id="JobsSwiftUILabelScrolling">JobsSwiftUILabelScrolling</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftUILabelScrolling@Pods/JobsSwiftUILabelScrolling.podspec`
 
@@ -1885,12 +1933,12 @@ Podspec：`JobsByPods/JobsSwiftUILabelScrolling@Pods/JobsSwiftUILabelScrolling.p
   - [**JobsSwiftTimer**](#JobsSwiftTimer)
 
 
-### <span id="jobs-toc-heading-75" data-jobs-toc="v2">65、<font id="JobsSwiftWebSocket">JobsSwiftWebSocket</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-79" data-jobs-toc="v2">69、<font id="JobsSwiftWebSocket">JobsSwiftWebSocket</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftWebSocket@Pods/JobsSwiftWebSocket.podspec`
 
 
-### <span id="jobs-toc-heading-76" data-jobs-toc="v2">66、<font id="JobsSwiftWorker">JobsSwiftWorker</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-80" data-jobs-toc="v2">70、<font id="JobsSwiftWorker">JobsSwiftWorker</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSwiftWorker@Pods/JobsSwiftWorker.podspec`
 
@@ -1905,7 +1953,7 @@ Podspec：`JobsByPods/JobsSwiftWorker@Pods/JobsSwiftWorker.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-77" data-jobs-toc="v2">67、<font id="JobsTextTools">JobsTextTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-81" data-jobs-toc="v2">71、<font id="JobsTextTools">JobsTextTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsTextTools@Pods/JobsTextTools.podspec`
 
@@ -1918,7 +1966,7 @@ Podspec：`JobsByPods/JobsTextTools@Pods/JobsTextTools.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-78" data-jobs-toc="v2">68、<font id="JobsToast">JobsToast</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-82" data-jobs-toc="v2">72、<font id="JobsToast">JobsToast</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsToast@Pods/JobsToast.podspec`
 
@@ -1937,7 +1985,7 @@ Podspec：`JobsByPods/JobsToast@Pods/JobsToast.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-79" data-jobs-toc="v2">69、<font id="JobsViewPush">JobsViewPush</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-83" data-jobs-toc="v2">73、<font id="JobsViewPush">JobsViewPush</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec`
 
@@ -1951,7 +1999,7 @@ Podspec：`JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec`
   - [**JobsSwiftDSL**](#JobsSwiftDSL)
 
 
-### <span id="jobs-toc-heading-80" data-jobs-toc="v2">70、<font id="JobsVoicePlayback">JobsVoicePlayback</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-84" data-jobs-toc="v2">74、<font id="JobsVoicePlayback">JobsVoicePlayback</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsVoicePlayback@Pods/JobsVoicePlayback.podspec`
 
@@ -1962,7 +2010,7 @@ Podspec：`JobsByPods/JobsVoicePlayback@Pods/JobsVoicePlayback.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-81" data-jobs-toc="v2">71、<font id="JobsWalletCard">JobsWalletCard</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-85" data-jobs-toc="v2">75、<font id="JobsWalletCard">JobsWalletCard</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsWalletCard@Pods/JobsWalletCard.podspec`
 
@@ -1974,7 +2022,7 @@ Podspec：`JobsByPods/JobsWalletCard@Pods/JobsWalletCard.podspec`
   - [**SnapKit**](https://github.com/SnapKit/SnapKit)
 
 
-### <span id="jobs-toc-heading-82" data-jobs-toc="v2">72、<font id="Jobsl10n">Jobsl10n</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-86" data-jobs-toc="v2">76、<font id="Jobsl10n">Jobsl10n</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/Jobsl10n@Pods/Jobsl10n.podspec`
 
@@ -1986,7 +2034,7 @@ Podspec：`JobsByPods/Jobsl10n@Pods/Jobsl10n.podspec`
   - [**JobsSwiftWorker**](#JobsSwiftWorker)
 
 
-### <span id="jobs-toc-heading-83" data-jobs-toc="v2">73、<font id="Texture">Texture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-87" data-jobs-toc="v2">77、<font id="Texture">Texture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualBySwiftPods@Pods/Texture/Texture.podspec`
 
@@ -2002,7 +2050,7 @@ Podspec：`JobsByPods/ManualBySwiftPods@Pods/Texture/Texture.podspec`
   - **Yoga**
 
 
-### <span id="jobs-toc-heading-84" data-jobs-toc="v2">74、<font id="TextureSwiftSupport">TextureSwiftSupport</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-88" data-jobs-toc="v2">78、<font id="TextureSwiftSupport">TextureSwiftSupport</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualBySwiftPods@Pods/TextureSwiftSupport/TextureSwiftSupport.podspec`
 
@@ -2012,7 +2060,7 @@ Podspec：`JobsByPods/ManualBySwiftPods@Pods/TextureSwiftSupport/TextureSwiftSup
   - [**Texture**](#Texture)
 
 
-## <span id="jobs-toc-heading-85" data-jobs-toc="v2">九、生成的文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-89" data-jobs-toc="v2">九、生成的文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `PodspecDependencies_interactive.html`：可搜索、可拖拽、可缩放动态图，内置 `2D 关系图` / `3D 空间图` 切换
 - `PodspecDependencies.md`：本报告

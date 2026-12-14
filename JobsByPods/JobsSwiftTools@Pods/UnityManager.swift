@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
-import JobsSwiftTimer
+import JobsSwiftDSL    // 链式配置扩展
+import JobsSwiftTimer  // 计时器封装
 
 #if !targetEnvironment(simulator)
 // ⚠️ UnityFramework 的头文件请放在 Bridging-Header 里：

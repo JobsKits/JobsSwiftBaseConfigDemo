@@ -10,14 +10,13 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBlock
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 #if canImport(SnapKit)
-import SnapKit
+import SnapKit               // 自动布局约束
 public enum JobsEmptyViewAuto {
 
     public enum Config {
@@ -37,7 +36,7 @@ extension UIScrollView {
     /// 链式：设置“本视图”的局部空态视图提供器
     @discardableResult
     public func byEmptyViewProvider(_ provider: @escaping () -> UIView) -> Self {
-        _JobsEmptyAutoBootstrap.ensure
+        _ = _JobsEmptyAutoBootstrap.ensure
         objc_setAssociatedObject(self,
                                  &_jobsEmptyViewProviderKey,
                                  provider,
@@ -79,7 +78,7 @@ extension UIScrollView {
     /// 为当前 ScrollView 指定空态 View 布局
     @discardableResult
     public func byEmptyViewLayout(_ layout: @escaping JobsEmptyViewLayout) -> Self {
-        _JobsEmptyAutoBootstrap.ensure
+        _ = _JobsEmptyAutoBootstrap.ensure
         objc_setAssociatedObject(self,
                                  &_jobsEmptyViewLayoutKey,
                                  layout,

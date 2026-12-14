@@ -15,6 +15,19 @@ import UIKit
 extension UIPageControl {
 
     @discardableResult
+    public func byHidesForSinglePage(_ hides: Bool) -> Self {
+        hidesForSinglePage = hides
+        return self
+    }
+
+    @available(iOS 14.0, *)
+    @discardableResult
+    public func byAllowsContinuousInteraction(_ allows: Bool) -> Self {
+        allowsContinuousInteraction = allows
+        return self
+    }
+
+    @discardableResult
     public func byNumberOfPages(_ count: Int) -> Self {
         self.numberOfPages = count
         return self

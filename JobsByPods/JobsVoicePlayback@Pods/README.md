@@ -10,6 +10,8 @@
 
 `JobsVoicePlayback` 为本地语音文件提供原生播放、暂停、进度、关闭和 1×／2×／3×／5× 倍速。`JobsVoicePlaybackBar` 接收播放状态，宿主提供文字、主题和排版位置。
 
+播放器通过 `byOnChange(_:)` 交付状态。播放条从 `byColors(panel:primary:secondary:accent:)` 接入主题，通过 `byPlayLabel(_:)`、`byPauseLabel(_:)`、`byRateLabel(_:)` 和 `byCloseLabel(_:)` 提供无障碍文案，再链上 `byOnToggle(_:)`、`byOnChangeRate(_:)` 和 `byOnClose(_:)` 绑定按钮。这些方法都返回原实例，传入 `nil` 可移除对应回调。[UIKit Demo](<../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift>)
+
 ## 一、<span id="lifecycle">调用与生命周期</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 宿主取得本地文件后调用 `try await play(_:id:from:)`，绑定 `onChange` 刷新顶部控制条及消息气泡。播放条直接调用 `cycleRate()` 循环切换速度。文件下载与授权由宿主管理。

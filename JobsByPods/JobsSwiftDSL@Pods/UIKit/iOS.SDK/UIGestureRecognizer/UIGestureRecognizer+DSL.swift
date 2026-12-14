@@ -196,8 +196,8 @@ extension UIRotationGestureRecognizer {
 }
 // MARK: 子类专属链式扩展@UITapGestureRecognizer
 #if canImport(RxSwift) && canImport(RxCocoa)
-import RxSwift
-import RxCocoa
+import RxSwift  // 响应式事件流
+import RxCocoa  // 界面响应式绑定
 extension UITapGestureRecognizer {
 
     /// 语义属性：等价于 `.rx.event`

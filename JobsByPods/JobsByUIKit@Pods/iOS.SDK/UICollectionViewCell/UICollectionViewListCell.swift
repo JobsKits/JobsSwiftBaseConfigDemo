@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 @available(iOS 14.0, tvOS 14.0, *)
 extension UICollectionViewListCell {

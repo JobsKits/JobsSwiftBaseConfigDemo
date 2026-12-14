@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import Foundation
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 红包雨配置
 public struct RedPacketRainConfig {

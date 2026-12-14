@@ -7,7 +7,7 @@
 
 import UIKit
 import XCTest
-import JobsWalletCard
+import JobsWalletCard  // 钱包卡片组件
 
 final class JobsWalletCardStabilityTests: XCTestCase {
 

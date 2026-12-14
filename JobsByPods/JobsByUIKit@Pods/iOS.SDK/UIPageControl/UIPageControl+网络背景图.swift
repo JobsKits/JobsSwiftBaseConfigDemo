@@ -10,18 +10,16 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-import SnapKit
-
+import SnapKit               // 自动布局约束
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage            // 图片加载与动图解码
 #endif
 #if canImport(Kingfisher)
-import Kingfisher
+import Kingfisher            // 网络图片下载与缓存
 #endif
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 private var kJobsPCNormalImageKey: UInt8 = 0
 private var kJobsPCCurrentImageKey: UInt8 = 0
@@ -144,7 +142,7 @@ extension UIPageControl {
             .byUserInteractionEnabled(false)
             .byBackgroundColor(JobsCor.clear)
         // overlay 跟随 UIPageControl 自己居中
-        .byAddTo(self) { [unowned self] make in
+        .byAddTo(self) { make in
                 make.center.equalToSuperview()
                 make.height.equalToSuperview()
                 make.width.lessThanOrEqualToSuperview()
@@ -160,7 +158,7 @@ extension UIPageControl {
                                      .byAlignment(.center)
                                      .byDistribution(.equalSpacing)
                                      .byBackgroundColor(JobsCor.clear)
-                                     .byAddTo(overlay) { [unowned self] make in
+                                     .byAddTo(overlay) { make in
                 make.center.equalToSuperview()
                 make.height.lessThanOrEqualToSuperview()
             },
@@ -208,7 +206,7 @@ extension UIPageControl {
                     UIImageView()
                         .byUserInteractionEnabled(false)
                         .byContentMode(.scaleAspectFit)
-                        .byAddTo(stack) { [unowned self] make in
+                        .byAddTo(stack) { make in
                         make.width.height.equalTo(dotDiameter)
                     })
             }
@@ -273,9 +271,7 @@ extension UIPageControl {
                 }
             }
         }
-        return
-        #endif
-        #if canImport(Kingfisher)
+        #elseif canImport(Kingfisher)
         KingfisherManager.shared.retrieveImage(with: url) { result in
             onMainAsync {
                 switch result {
@@ -288,8 +284,7 @@ extension UIPageControl {
                 }
             }
         }
-        return
-        #endif
+        #else
         URLSession.shared.dataTask(with: url) { data, _, _ in
             onMainAsync {
                 completion(data.flatMap {
@@ -298,5 +293,6 @@ extension UIPageControl {
             }
         }
             .resume()
+        #endif
     }
 }

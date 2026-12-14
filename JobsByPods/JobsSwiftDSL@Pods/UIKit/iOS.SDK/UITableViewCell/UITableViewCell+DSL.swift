@@ -10,12 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsTextTools
 import ObjectiveC
-
+import JobsTextTools         // 文本布局与处理
 #if canImport(JobsSwiftBaseDefines)
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 #endif
 
 #if canImport(JobsSwiftBaseDefines)

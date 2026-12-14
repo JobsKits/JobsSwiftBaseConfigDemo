@@ -69,11 +69,11 @@ jobs:
         run: |
           set -euo pipefail
           (
-            ruby 'ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/podfile_readiness.rb/podfile_readiness.rb'
-            ruby 'ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb' --run
-            /bin/zsh 'ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】配置Flutter环境.sh'
-            /bin/zsh 'ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/【MacOS】拉取Flutter侧三方资源.sh'
-            ruby 'ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/podfile_readiness.rb/podfile_readiness.rb' --verify-project
+            ruby 'Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/podfile_readiness.rb/podfile_readiness.rb'
+            ruby 'Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb' --run
+            /bin/zsh 'Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】配置Flutter环境.sh'
+            /bin/zsh 'Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/【MacOS】拉取Flutter侧三方资源.sh'
+            ruby 'Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/podfile_readiness.rb/podfile_readiness.rb' --verify-project
           ) 2>&1 | tee "${RUNNER_TEMP}/flutter-setup.log"
 
       - name: Prepare test Simulator
@@ -81,11 +81,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ruby .github/tests/SimulatorRuntime/selection_regression.rb
+          ruby Scripts/Tests/SimulatorRuntime/selection_regression.rb
           xcrun --sdk iphonesimulator --show-sdk-version | tee "${RUNNER_TEMP}/simulator-sdk-version.txt"
           xcrun simctl list runtimes -j > "${RUNNER_TEMP}/simulator-runtimes.json"
           xcrun simctl list devices available -j > "${RUNNER_TEMP}/simulator-devices.json"
-          ruby .github/tests/SimulatorRuntime/select_simulator.rb \
+          ruby Scripts/Tests/SimulatorRuntime/select_simulator.rb \
             "$(cat "${RUNNER_TEMP}/simulator-sdk-version.txt")" \
             "${RUNNER_TEMP}/simulator-runtimes.json" \
             "${RUNNER_TEMP}/simulator-devices.json" \
@@ -105,7 +105,7 @@ jobs:
           xcrun --sdk iphonesimulator swiftc -swift-version 5 -Onone \
             -target arm64-apple-ios15.6-simulator -sdk "${simulator_sdk_path}" \
             -framework WebKit \
-            .github/tests/SimulatorRuntime/WebKitRuntimeProbe.swift -o "${probe_path}" \
+            Scripts/Tests/SimulatorRuntime/WebKitRuntimeProbe.swift -o "${probe_path}" \
             2>&1 | tee "${RUNNER_TEMP}/webkit-runtime-probe.log"
           xcrun otool -L "${probe_path}" | tee "${RUNNER_TEMP}/webkit-runtime-probe-dependencies.log"
           xcrun simctl spawn "${SIMULATOR_ID}" "${probe_path}" \
@@ -132,7 +132,7 @@ jobs:
             echo "Compile the factory and callback regressions."
             time xcrun swiftc -swift-version 5 -Onone -parse-as-library \
               -I "${regression_dir}" -L "${regression_dir}" -lJobsSwiftBlock \
-              .github/tests/JobsSwiftBlockRegression.swift \
+              Scripts/Tests/JobsSwiftBlockRegression.swift \
               -o "${regression_dir}/JobsSwiftBlockRegression"
             echo "Run the factory and callback regressions."
             time "${regression_dir}/JobsSwiftBlockRegression"
@@ -157,7 +157,7 @@ jobs:
         timeout-minutes: 20
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
-        run: /bin/zsh 'JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command' --non-interactive
+        run: /bin/zsh 'JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command' --non-interactive --ios-only
 
       - name: Install CocoaPods dependencies
         timeout-minutes: 20
@@ -173,10 +173,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ruby .github/tests/JobsPodsUpgrade/validate_builds_test.rb
-          ruby .github/tests/JobsPodsUpgrade/Core/run_regressions.rb \
+          ruby Scripts/Tests/JobsPodsUpgrade/validate_builds_test.rb
+          ruby Scripts/Tests/JobsPodsUpgrade/Core/run_regressions.rb \
             --output "${RUNNER_TEMP}/JobsPodsCoreRegression"
-          ruby .github/tests/JobsPodsUpgrade/Network/run_regressions.rb \
+          ruby Scripts/Tests/JobsPodsUpgrade/Network/run_regressions.rb \
             --output-dir "${RUNNER_TEMP}/JobsPodsNetworkRegression"
 
       - name: Skip Jobs local Xcode build timer hook in CI
@@ -194,7 +194,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ruby .github/tests/JobsPodsUpgrade/validate_builds.rb \
+          ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb \
             --batch-pods --skip-host --output-dir "${RUNNER_TEMP}/JobsPodsUnitBuilds" \
             --derived-data "${RUNNER_TEMP}/DerivedData"
 
@@ -203,7 +203,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ruby ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb \
+          ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb \
             --destination "${SIMULATOR_DESTINATION}" \
             --output-dir "${RUNNER_TEMP}/JobsPodStability" \
             --derived-data "${RUNNER_TEMP}/DerivedData"

@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsSwiftTimer
-import SnapKit
+import SnapKit         // 自动布局约束
+import JobsByUIKit     // UIKit 控件与配置封装
+import JobsSwiftTimer  // 计时器封装
 
 /// 单图静态展示；多图由 JobsTimer 定时轮播形成刷新动画。
 public final class JobsImageRefreshView: UIView,

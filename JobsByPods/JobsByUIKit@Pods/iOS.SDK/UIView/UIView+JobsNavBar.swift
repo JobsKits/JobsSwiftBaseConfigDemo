@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsNavBar
-import JobsSwiftBlock
+import JobsNavBar      // 导航栏组件
+import JobsSwiftBlock  // 闭包类型封装
 
 // MARK: - 关联对象 Key（用 UInt8 的地址唯一标识）
 private enum _JobsNavBarAO {
@@ -22,7 +21,7 @@ private enum _JobsNavBarAO {
 }
 // MARK: - 配置体（挂在 UIView 上，而不是某个具体子类）
 #if canImport(SnapKit)
-import SnapKit
+import SnapKit         // 自动布局约束
 extension UIView {
 
     public struct JobsNavBarConfig {

@@ -6,11 +6,11 @@
 //
 
 import UIKit
-import JobsSwiftBaseDefines
-import JobsByUIKit
-import JobsSwiftDSL
-import Jobsl10n
-import SnapKit
+import SnapKit               // 自动布局约束
+import Jobsl10n              // 界面本地化
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public final class JobsSwiftSearcherView: UIView {
 
@@ -80,9 +80,13 @@ public final class JobsSwiftSearcherView: UIView {
 
     private lazy var cancelButton: UIButton = {
         UIButton.sys()
+            .byConfiguration(.plain()
+                .byCornerStyle(.fixed)
+                .byBackground(UIBackgroundConfiguration.clear()
+                    .byBackgroundColor(JobsCor.tertiarySystemFill)
+                    .byCornerRadius(9)))
             .byTitleFont(JobsFont.systemFont(ofSize: 16))
             .byTitleAdjustsFontSizeToFitWidth(false)
-            .byClearConfigurationBackground()
             .onTap { [weak self] _ in
                 guard let self else {
                     return
@@ -479,9 +483,13 @@ private extension JobsSwiftSearcherView {
 
     func refreshLabels() {
         let prefix = config.accessibilityIdentifierPrefix
+        let placeholderColor = textField.traitCollection.userInterfaceStyle == .dark
+            ? UIColor(red: 177 / 255, green: 189 / 255, blue: 181 / 255, alpha: 1)
+            : UIColor(red: 86 / 255, green: 99 / 255, blue: 93 / 255, alpha: 1)
         textField
-            .byPlaceholder(config.placeholder.tr)
-            .byPlaceholderColor(JobsCor.label.withAlphaComponent(0.65))
+            .byAttributedPlaceholder(NSAttributedString(string: config.placeholder.tr, attributes: [
+                .foregroundColor: placeholderColor
+            ]))
             .byTintColor(actionColor)
             .byAccessibilityIdentifier(prefix + ".field")
         searchButton

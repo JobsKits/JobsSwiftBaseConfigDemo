@@ -11,9 +11,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import YTKNetwork
-import AFNetworking
+import YTKNetwork    // 原有网络请求管理
+import AFNetworking  // 原有网络请求
 /// 上传图片：POST /post，httpbin 会把表单字段回显在 "files"/"form"
 
 final class UploadAvatarRequest: YTKRequest {

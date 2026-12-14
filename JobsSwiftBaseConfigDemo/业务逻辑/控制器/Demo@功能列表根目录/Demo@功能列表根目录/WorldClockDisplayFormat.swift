@@ -7,7 +7,7 @@
 
 import Foundation
 #if canImport(JobsSwiftDSL)
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 #endif
 
 enum WorldClockDisplayFormat {

@@ -7,7 +7,7 @@
 
 import Foundation
 import UserNotifications
-import JobsByUIKit
+import JobsByUIKit  // UIKit 控件与配置封装
 
 public final class JobsLocalNotificationModel: NSObject {
 

@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年7月14日，星期二.
 //
 
-import AVFoundation
 import Foundation
-
-import JobsSwiftDSL
+import AVFoundation
+import JobsSwiftDSL  // 链式配置扩展
 
 public final class JobsAudioRecordingStore {
 

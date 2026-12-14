@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsToast
-import JobsSwiftBaseDefines
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsToast             // 短时提示
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 自定义滚动 TabBar（继承 BaseVC）
 open class JobsTabBarCtrl: BaseVC,

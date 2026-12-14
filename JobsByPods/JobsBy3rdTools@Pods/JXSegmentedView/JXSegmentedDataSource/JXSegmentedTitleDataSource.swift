@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
 
 #if canImport(JXSegmentedView)
-import JXSegmentedView
+import JXSegmentedView  // 分页分段控件
 // MARK: - 动态配置适配器（必须继承 NSObject）
 public final class JobsSegmentedTitleClosureConfiguration: NSObject,
                                                            JXSegmentedTitleDynamicConfiguration {

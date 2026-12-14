@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsViewPush
+import JobsViewPush  // 页面跳转与导航
 
 final class JobsViewPushStabilityTests: XCTestCase {
 

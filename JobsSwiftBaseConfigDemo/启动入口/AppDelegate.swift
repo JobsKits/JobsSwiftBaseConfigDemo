@@ -11,44 +11,41 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import UserNotifications
 #if canImport(WidgetKit)
 import WidgetKit
 #endif
-import JobsSwiftDSL
-import Jobsl10n
-import JobsScale
-import JobsByUIKit
-import JobsSwiftTools
-import JobsBy3rdTools
-import JobsSwiftTimer
-import JobsSwiftAppTools
-import JobsSwiftBaseTools
-import JobsSwiftFoundation
-import JobsSwiftBaseDefines
-import JobsSwiftStandardLibrary
-
+import UserNotifications
+import LiveChat                  // 直播聊天组件
+import CocoaLumberjack           // 日志记录
+import GKNavigationBarSwift      // 自定义导航栏与页面转场
+import IQKeyboardManagerSwift    // 键盘避让管理
+import IQKeyboardToolbarManager  // 键盘工具栏管理
+import Jobsl10n                  // 界面本地化
+import JobsScale                 // 界面尺寸与字号适配
+import JobsByUIKit               // UIKit 控件与配置封装
+import JobsSwiftDSL              // 链式配置扩展
+import JobsSwiftTools            // 通用应用工具
+import JobsBy3rdTools            // 第三方组件的 Jobs 适配
+import JobsSwiftTimer            // 计时器封装
+import JobsSwiftAppTools         // 应用层工具
+import BRPickerViewSwift         // 滚轮选择器与日期面板
+import JobsSwiftBaseTools        // 基础工具封装
+import JobsSwiftFoundation       // 基础系统框架扩展
 #if DEBUG
-import JobsSwiftDebugTools
+import JobsSwiftDebugTools       // 本机调试工具
 #endif
-
-import GKNavigationBarSwift
-import LiveChat
-import IQKeyboardManagerSwift
-import IQKeyboardToolbarManager
-import CocoaLumberjack
-import BRPickerViewSwift
+import JobsSwiftBaseDefines      // 基础常量与系统工具
+import JobsSwiftStandardLibrary  // 标准库常用扩展
 /// https://github.com/apple/swift-collections#
 
 #if canImport(Collections)
-import Collections          // ✅ Pod 或 SPM 直接接 apple/swift-collections
+import Collections               // 扩展集合数据结构。✅ Pod 或 SPM 直接接 apple/swift-collections
 #elseif canImport(OrderedCollections)
-import OrderedCollections   // ✅ SPM 只接 OrderedCollections product 的情况
+import OrderedCollections        // 保持顺序的集合。✅ SPM 只接 OrderedCollections product 的情况
 #endif
 
 #if canImport(Flutter)
-import Flutter
+import Flutter                   // 嵌入式 Flutter 宿主
 @main
 class AppDelegate: FlutterAppDelegate {
 

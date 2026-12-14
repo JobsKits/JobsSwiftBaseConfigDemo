@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
 import QuartzCore
-import JobsSwiftTimer
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 /**
  

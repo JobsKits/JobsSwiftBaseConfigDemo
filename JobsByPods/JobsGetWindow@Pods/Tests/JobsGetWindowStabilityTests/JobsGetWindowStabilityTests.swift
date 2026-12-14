@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsGetWindow
-import JobsSwiftBlock
+import JobsGetWindow   // 前台窗口定位
+import JobsSwiftBlock  // 闭包类型封装
 
 final class JobsGetWindowStabilityTests: XCTestCase {
 

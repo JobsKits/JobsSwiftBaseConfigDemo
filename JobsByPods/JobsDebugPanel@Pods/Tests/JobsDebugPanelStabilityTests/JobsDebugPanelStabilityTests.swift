@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsDebugPanel
+import JobsDebugPanel  // 调试入口与面板
 
 final class JobsDebugPanelStabilityTests: XCTestCase {
 

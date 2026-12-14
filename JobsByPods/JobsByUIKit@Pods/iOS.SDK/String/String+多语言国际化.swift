@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import Jobsl10n
+import Jobsl10n  // 界面本地化
 
 extension String {
 

@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsImageTools
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsImageTools        // 图片处理工具
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public enum JobsImageFallbackMode {
 

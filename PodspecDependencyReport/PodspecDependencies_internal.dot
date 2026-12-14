@@ -4,8 +4,10 @@ digraph PodspecDependencies {
   "BRPickerViewSwift";
   "Flutter";
   "FlutterPluginRegistrant";
+  "JobsAdvancedMessageList";
   "JobsAppDoor";
   "JobsAppIconRibbon";
+  "JobsAsyncUIKit";
   "JobsAudioRecorder";
   "JobsAvatarHistory";
   "JobsBluetooth";
@@ -27,6 +29,8 @@ digraph PodspecDependencies {
   "JobsImageRotation";
   "JobsImageTools";
   "JobsInheritance";
+  "JobsListCellContextMenu";
+  "JobsListCellSwipeActions";
   "JobsLocalNotification";
   "JobsLuckyEnvelopeRain";
   "JobsMarqueeView";
@@ -78,6 +82,8 @@ digraph PodspecDependencies {
   "BRPickerViewSwift" -> "JobsByUIKit";
   "BRPickerViewSwift" -> "JobsSwiftDSL";
   "FlutterPluginRegistrant" -> "Flutter";
+  "JobsAdvancedMessageList" -> "JobsListCellContextMenu";
+  "JobsAdvancedMessageList" -> "JobsListCellSwipeActions";
   "JobsAppDoor" -> "JobsByUIKit";
   "JobsAppDoor" -> "JobsCountdownButton";
   "JobsAppDoor" -> "JobsInheritance";

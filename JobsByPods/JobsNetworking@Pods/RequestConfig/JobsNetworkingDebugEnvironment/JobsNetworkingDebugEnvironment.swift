@@ -7,7 +7,7 @@
 
 #if DEBUG
 import Foundation
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 
 /// 只改变后续相对路径请求；已经发出的请求与绝对 URL 保留原目标。
 public final class JobsNetworkingDebugEnvironment: @unchecked Sendable {

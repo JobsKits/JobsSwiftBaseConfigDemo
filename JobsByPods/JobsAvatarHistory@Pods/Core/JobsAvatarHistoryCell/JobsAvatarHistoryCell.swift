@@ -5,10 +5,10 @@
 //  Created by Jobs on 2026年11月26日，星期四.
 //
 
-import JobsByUIKit
-import JobsSwiftDSL
-import SnapKit
 import UIKit
+import SnapKit       // 自动布局约束
+import JobsByUIKit   // UIKit 控件与配置封装
+import JobsSwiftDSL  // 链式配置扩展
 
 final class JobsAvatarHistoryCell: UICollectionViewCell {
     private(set) var avatarView: UIView?

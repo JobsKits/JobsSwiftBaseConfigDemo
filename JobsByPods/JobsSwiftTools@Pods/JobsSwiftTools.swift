@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import CoreText
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 扩展 Int 与 JXAuthCode 的比较
 public func ==(lhs: Int?,

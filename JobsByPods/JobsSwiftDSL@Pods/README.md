@@ -36,8 +36,9 @@
 
 - 从 `JobsByPods` 内各个本地管理 Pod 抽出的系统 SDK / 第三方 SDK 二次封装。
 - Jobs 自维护的 Swift 主工程和本地 Pods 显式 `import JobsSwiftDSL` 后使用点语法，不在调用方回退到已有 DSL 覆盖的系统 API。
-- `UIView.byAccessibilityLabel(_:) -> Self` 在真实 UIView 层配置无障碍文案，按钮等子类保持原返回类型继续链；`JobsDebugPanel` 的圆按钮使用它说明点按与长按行为。
+- `UIView` 提供 `byIsAccessibilityElement`、`byAccessibilityLabel`、`byAccessibilityValue`、`byAccessibilityTraits`、`byAccessibilityCustomActions` 和 `bySemanticContentAttribute`，保留按钮等子类的类型。视图控制器可用 `byRightBarButtonItem` 配置右侧导航项。
 - `JobsCor` 语义背景色、文字色经 `byBackgroundColor(...)`、`byTextColor(...)`、`byTitleColor(...)` 等 DSL 自动登记到 `JobsThemeCenter`；也可使用 `byThemeBackground(...)`、`byThemeTextColor(...)` 和 `byThemeImage(...)` 显式绑定主题 Key。
+- `UIPageControl.byHidesForSinglePage(_:)` 控制单页时的显示，iOS 14 起可通过 `byAllowsContinuousInteraction(_:)` 切换连续滑动选页。
 - `UITableViewCell.byAccessoryType(...)` / `byEditingAccessoryType(...)` 保留系统原生箭头，未显式指定外观的 Cell 随 App 主题更新局部外观；移除箭头或改用自定义附件时恢复原外观，调用方显式指定的外观优先。不修改 Window 或控制器外观。
 - `UIButton.byClearConfigurationBackground()` 会持续清除普通、选中、高亮等状态下的配置背景，并在旧系统同步移除背景图，适合只保留前景图标 / 文字的导航按钮。
 - 按钮高亮／禁用图片调整和触摸反馈由统一配置更新回调承接，iOS 15+ 使用 `UIButton.Configuration`，旧系统保留原属性；已有业务配置回调继续执行。
@@ -57,7 +58,7 @@
 | `MetalKit/` | `MTKView`、`MTL*Descriptor` 链式封装 |
 | `Foundation/` | `JSONDecoder`、`NSMutableAttributedString` 等 Foundation DSL |
 | `CoreMotion/` | `CMMotionManager` 的传感器频率、启停、队列回调与参考坐标系 DSL |
-| `ThirdParty/` | `SnapKit`、`BMPlayer`、`YTKNetwork`、`GKNavigationBarSwift` 等第三方 DSL |
+| `ThirdParty/` | `SnapKit`、`BMPlayer`、`GKNavigationBarSwift` 等第三方 DSL |
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、引用方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -187,7 +188,7 @@ return cell
 - [MetalKit/MTKView.swift](<./MetalKit/MTKView.swift>)
 - [PDFKit/PDFThumbnailView.swift](<./PDFKit/PDFThumbnailView.swift>)
 
-依赖与编译入口：[JobsSwiftDSL.podspec](<./JobsSwiftDSL.podspec>)。其中显式依赖声明包括 `JobsGetWindow`、`JobsSwiftBlock`、`JobsSwiftBaseDefines`、`JobsTextTools`、`RxSwift`、`RxCocoa`、`SnapKit`、`BMPlayer`、`GKNavigationBarSwift`、`YTKNetwork`、`AFNetworking`。源码范围、资源及可选 subspec 以这里的声明为准；辅助脚本动态补充的依赖不在上述摘录中展开。
+默认 `Core` 依赖 `JobsGetWindow`、`JobsSwiftBlock`、`JobsSwiftBaseDefines`、`JobsTextTools`、`RxSwift`、`RxCocoa`、`SnapKit`、`BMPlayer` 与 `GKNavigationBarSwift`。旧版 YTK 请求扩展由 Swift UIKit 基座的 [YTKNetwork Demo](<../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/>) 随演示代码维护。[依赖与编译入口](<./JobsSwiftDSL.podspec>)
 
 ## <span id="jobs-toc-heading-12" data-jobs-toc="v2">六、运行合同与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -202,16 +203,16 @@ UIKit DSL 服从主线程及具体 API 的生命周期限制；链式调用保�
 
 ## <span id="jobs-toc-heading-13" data-jobs-toc="v2">七、生产交付与全量门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `.github/tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
+生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `Scripts/Tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
 
 本次没有为未使用所需理由 API 的模块机械添加空隐私清单；业务用途变化后再按实际调用核对。
 
 从宿主根目录执行当前 Pod 单元验证：
 
 ```shell
-ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --pods JobsSwiftDSL --skip-host
+ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --pods JobsSwiftDSL --skip-host
 ```
 
-全量命令为 `ruby .github/tests/JobsPodsUpgrade/validate_builds.rb`：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。
+全量命令为 `ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb`：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

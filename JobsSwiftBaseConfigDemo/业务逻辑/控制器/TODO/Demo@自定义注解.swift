@@ -11,16 +11,14 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import Jobsl10n
-
-import JobsSwiftBaseDefines
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsBy3rdTools
-import JobsInheritance
-import SnapKit
-import JobsSPMDemoMacros   // ⬅️ TODO 文件未加入 App Target；宏由 Package 测试与 Client 演示
+import SnapKit               // 自动布局约束
+import Jobsl10n              // 界面本地化
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsBy3rdTools        // 第三方组件的 Jobs 适配
+import JobsInheritance       // 页面和控件基类
+import JobsSPMDemoMacros     // 自维护宏示例入口。⬅️ TODO 文件未加入 App Target；宏由 Package 测试与 Client 演示
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 @EquatableBy("id")
 private struct UserInfo {

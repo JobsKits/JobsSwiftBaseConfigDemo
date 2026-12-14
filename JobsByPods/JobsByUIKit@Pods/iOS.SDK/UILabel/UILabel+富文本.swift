@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsTextTools
+import JobsTextTools  // 文本布局与处理
 
 extension UILabel {
 

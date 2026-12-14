@@ -5,16 +5,16 @@
 //  Created by Jobs on 2026年11月16日，星期一.
 //
 
-import Foundation
 import XCTest
-#if canImport(JobsSwiftBlock)
-import JobsSwiftBlock
-#endif
+import Foundation
 #if canImport(JobsSwiftDSL)
-import JobsSwiftDSL
+import JobsSwiftDSL                       // 链式配置扩展
+#endif
+#if canImport(JobsSwiftBlock)
+import JobsSwiftBlock                     // 闭包类型封装
 #endif
 #if canImport(JobsSwiftBaseConfigDemo)
-@testable import JobsSwiftBaseConfigDemo
+@testable import JobsSwiftBaseConfigDemo  // Swift 示例应用测试入口
 #endif
 
 final class WorldClockDisplayFormatTests: XCTestCase {

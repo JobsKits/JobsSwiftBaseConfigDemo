@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsFuseAnimation
+import JobsFuseAnimation  // 融合动画组件
 
 final class JobsFuseAnimationStabilityTests: XCTestCase {
 

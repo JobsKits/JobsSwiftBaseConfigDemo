@@ -43,6 +43,30 @@ final class RootWorldClockUITests: XCTestCase {
     }
 
     @MainActor
+    func testStationaryLongPressHidesClockAndSettingsRestoreIt() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo")
+        app.launchArguments = ["--jobs-coverage-route", "RootListVC",
+                               "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+        app.launch()
+        dismissSystemAlerts()
+        let clock = app.buttons["jobs.root.time"]
+        XCTAssertTrue(clock.waitForExistence(timeout: 20))
+        clock.press(forDuration: 0.7)
+        XCTAssertTrue(clock.waitForNonExistence(timeout: 3))
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+        XCTAssertFalse(app.tables["jobs.worldClock.list"].exists)
+        app.buttons["jobs.root.functionMenu.open"].tap()
+        app.tables["jobs.root.functionMenu.panel"].cells.element(boundBy: 2).tap()
+        let toggle = app.staticTexts["悬浮时间：关"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.tap()
+        XCTAssertTrue(app.staticTexts["悬浮时间：开"].waitForExistence(timeout: 5))
+        app.navigationBars.firstMatch.buttons.firstMatch.tap()
+        XCTAssertTrue(clock.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testClockDragNavigationAnd12HourPersistence() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo")
@@ -72,7 +96,10 @@ final class RootWorldClockUITests: XCTestCase {
         XCTAssertTrue(table.waitForExistence(timeout: 10))
         let titles = ["世界时钟", "世界時鐘", "World Clock", "世界時計", "Horloge mondiale", "Reloj mundial",
                       "Weltzeituhr", "Мировые часы", "세계 시계", "འཛམ་གླིང་ཆུ་ཚོད།", "Orasan ng Mundo"]
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label IN %@", titles as NSArray)).firstMatch.waitForExistence(timeout: 5))
+        let title = app.staticTexts["jobs.worldClock.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertTrue(titles.contains(title.label))
+        XCTAssertEqual(title.frame.midX, app.frame.midX, accuracy: 2)
         XCTAssertFalse(app.staticTexts["RootWorldClockVC"].exists)
         let toggle = app.switches["jobs.worldClock.format12"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))

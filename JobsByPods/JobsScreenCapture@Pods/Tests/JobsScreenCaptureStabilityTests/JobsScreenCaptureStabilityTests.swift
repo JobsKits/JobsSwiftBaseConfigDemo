@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsScreenCapture
-import JobsSwiftBlock
+import JobsSwiftBlock     // 闭包类型封装
+import JobsScreenCapture  // 屏幕截图功能
 
 final class JobsScreenCaptureStabilityTests: XCTestCase {
 

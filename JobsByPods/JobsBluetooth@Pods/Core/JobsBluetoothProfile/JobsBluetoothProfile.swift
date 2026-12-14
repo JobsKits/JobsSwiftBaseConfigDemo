@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年7月13日，星期一.
 //
 
-import CoreBluetooth
 import Foundation
+import CoreBluetooth
 
 /// 描述一种设备的 UUID、超时、重连和协议编解码策略。
 public final class JobsBluetoothProfile {

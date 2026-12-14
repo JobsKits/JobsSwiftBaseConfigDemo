@@ -10,16 +10,14 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
 import SafariServices
-import JobsByUIKit
-import JobsSwiftDSL
-import SnapKit
-
 #if canImport(UniformTypeIdentifiers)
 import UniformTypeIdentifiers
 #endif
+import SnapKit       // 自动布局约束
+import JobsByUIKit   // UIKit 控件与配置封装
+import JobsSwiftDSL  // 链式配置扩展
 
 extension BaseWebView: WKUIDelegate {
 

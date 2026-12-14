@@ -16,11 +16,10 @@ import AppKit
 import UIKit
 import ObjectiveC
 #endif
-
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftTimer
-import JobsSwiftBaseDefines
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - Progress Label Placement
 public enum JobsProgressLabelPlacement {

@@ -113,21 +113,21 @@ flowchart TD
 
 URLSession 使用弱 owner 代理，释放客户端会取消连接/心跳/待重连，不要求靠 disconnect 才能释放；页面退出仍推荐主动 disconnect。每轮只允许一个待 pong 的 ping，pong 截止时间到达后取消连接。heartbeatInterval 非有限或 <=0 停用心跳，正数最高一天；pongTimeout 非有限回退 10 秒，有限值收口 0.1...3600 秒。退避基数收口 0.1...3600 秒，最大延迟最高 3600 秒；非有限值使用默认；次数收口 0...100。
 
-[弱代理](./Core/JobsSwiftWebSocketClient/JobsWebSocketDelegateProxy.swift) 与客户端共同管理资源。原生 Swift 编译和本机 WebSocket loopback 回归已通过：真实 URLSessionWebSocketTask 连接/回显/pong、活跃连接释放、无 pong 截止失败及重连等待中的 owner 释放。工程根执行 `ruby .github/tests/JobsPodsUpgrade/Network/run_regressions.rb --output-dir /tmp/JobsPodsUpgradeNetwork` 可复现；旧 task 迟到、复杂连续重连、TLS 与真机后台切换仍应按宿主场景验收。发送成功表示传输 API 接受消息，不保证应用层 ACK、消息重放、离线队列或登录鉴权。
+[弱代理](./Core/JobsSwiftWebSocketClient/JobsWebSocketDelegateProxy.swift) 与客户端共同管理资源。原生 Swift 编译和本机 WebSocket loopback 回归已通过：真实 URLSessionWebSocketTask 连接/回显/pong、活跃连接释放、无 pong 截止失败及重连等待中的 owner 释放。工程根执行 `ruby Scripts/Tests/JobsPodsUpgrade/Network/run_regressions.rb --output-dir /tmp/JobsPodsUpgradeNetwork` 可复现；旧 task 迟到、复杂连续重连、TLS 与真机后台切换仍应按宿主场景验收。发送成功表示传输 API 接受消息，不保证应用层 ACK、消息重放、离线队列或登录鉴权。
 
 
 ## <span id="jobs-toc-heading-10" data-jobs-toc="v2">五、生产交付与全量门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `.github/tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
+生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `Scripts/Tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
 
 本次没有为未使用所需理由 API 的模块机械添加空隐私清单；业务用途变化后再按实际调用核对。
 
 从宿主根目录执行当前 Pod 单元验证：
 
 ```shell
-ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --pods JobsSwiftWebSocket --skip-host
+ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --pods JobsSwiftWebSocket --skip-host
 ```
 
-全量命令为 `ruby .github/tests/JobsPodsUpgrade/validate_builds.rb`：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。
+全量命令为 `ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb`：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

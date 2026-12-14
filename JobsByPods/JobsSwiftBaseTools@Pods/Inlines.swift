@@ -10,10 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-
-@_exported import JobsGetWindow
+@_exported import JobsGetWindow  // 前台窗口定位
 
 // MARK: - 手势封装
 // self.view.jobs_addGesture(jobsMakeTapGesture { $0.numberOfTapsRequired = 2 })

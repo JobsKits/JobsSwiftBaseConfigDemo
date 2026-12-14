@@ -130,7 +130,7 @@
 		F1162ABB37666ED1C8761810 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = init_workflow_test.rb/README.md; sourceTree = "<group>"; };
 		F5A674ECE1158EF5E175C212 /* network_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = network_test.rb; path = network_test.rb/network_test.rb; sourceTree = "<group>"; };
 		F8216EACC06A83049C7A8F70 /* validate_builds_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = validate_builds_test.rb; sourceTree = "<group>"; };
-		F90100032026110300000001 /* 【MacOS】🧪iOS自动巡检.command */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "【MacOS】🧪iOS自动巡检.command"; path = "ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command"; sourceTree = SOURCE_ROOT; };
+		F90100032026110300000001 /* 【MacOS】🧪iOS自动巡检.command */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "【MacOS】🧪iOS自动巡检.command"; path = "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command"; sourceTree = SOURCE_ROOT; };
 		F910911ADEF943EBEFB90357 /* JobsPatchRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsPatchRegression.swift; sourceTree = "<group>"; };
 		FC71ACB015FA9B13D84F5C18 /* StaticValidation-2026-10-05.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "StaticValidation-2026-10-05.json"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -139,6 +139,27 @@
 		C59C67882F1BFD620060EEAD /* Exceptions for "JobsSwiftBaseConfigDemo" folder in "JobsSwiftBaseConfigDemo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"业务逻辑/控制器/Demo@功能列表根目录/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@JXSegmentedView/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@Label/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@其他/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@基础功能与导航容器/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@富文本／普通文本处理/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@补充资料与示例/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/README.md",
 				"其他/配置info.plist/Info.plist.bak",
 				"其他/配置info.plist/README.md",
 				"其他/Sys.lib/icon.png",
@@ -161,7 +182,7 @@
 				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.dylib",
 				"其他/Sys.lib/libstdc++/libstdc++.md/README.md",
 				"启动入口/JobsDeviceLaunchGate/README.md",
-				"业务逻辑/控制器/Demo@功能列表根目录/Demo@ARKit/README.md",
+				"业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@ARKit/README.md",
 				"业务逻辑/控制器/TODO/Demo@自定义注解.swift",
 				Info.plist,
 			);
@@ -289,7 +310,7 @@
 				5B7091FCFCAEF34A33AFDD0E /* SimulatorRuntime */,
 			);
 			name = "CI回归测试";
-			path = .github/tests;
+			path = Scripts/Tests;
 			sourceTree = "<group>";
 		};
 		5B141295F0C5966F6AE2F453 /* ScriptsByPods */ = {
@@ -299,7 +320,8 @@
 				861879EA1769593FCD3BF598 /* 【MacOS@Xcode】🫘当前工程Pod Update.command */,
 				CE88521A0389AF9506BB569E /* 【MacOS】🌐CocoaPods源自动选择.command */,
 			);
-			path = ScriptsByPods;
+			name = ScriptsByPods;
+			path = "Scripts/ScriptsByPods";
 			sourceTree = "<group>";
 		};
 		5B7091FCFCAEF34A33AFDD0E /* SimulatorRuntime */ = {
@@ -461,7 +483,7 @@
 				F273CD3FC2D02AC9B215EDA6 /* 【MacOS】🔍查询Xcode工程依赖关系.command */,
 			);
 			name = "脚本回归";
-			path = ScriptsByPods;
+			path = "Scripts/ScriptsByPods";
 			sourceTree = "<group>";
 		};
 		C59C652D2F1BFB190060EEAD = {
@@ -571,7 +593,8 @@
 			children = (
 				F90100032026110300000001 /* 【MacOS】🧪iOS自动巡检.command */,
 			);
-			path = ScriptsByDevTools;
+			name = ScriptsByDevTools;
+			path = "Scripts/ScriptsByDevTools";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXGroup section */
@@ -882,7 +905,7 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
-				"$(SRCROOT)/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command",
+				"$(SRCROOT)/Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command",
 			);
 			name = "Save Build IPA";
 			outputFileListPaths = (
@@ -892,7 +915,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/zsh;
-			shellScript = "if [[ \"${JOBS_SKIP_BUILD_IPA:-NO}\" == \"YES\" ]]; then\n    echo \"Skipping IPA packaging for this build.\"\n    exit 0\nfi\n/bin/zsh \"${SRCROOT}/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\n";
+			shellScript = "if [[ \"${JOBS_SKIP_BUILD_IPA:-NO}\" == \"YES\" ]]; then\n    echo \"Skipping IPA packaging for this build.\"\n    exit 0\nfi\n/bin/zsh \"${SRCROOT}/Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\n";
 			showEnvVarsInLog = 0;
 		};
 		C57D6A082F1DD7D00093F898 /* Build UnityFramework (Device Only) */ = {

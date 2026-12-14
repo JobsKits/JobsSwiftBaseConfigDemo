@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 
 // MARK: 字符串相关格式的（通用）转换
 extension String {

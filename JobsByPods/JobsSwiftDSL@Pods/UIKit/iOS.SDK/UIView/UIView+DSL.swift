@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 直接赋值@单参数
 extension UIView {
@@ -20,6 +19,17 @@ extension UIView {
     public func byHidden(_ hidden: Bool) -> Self {
         self.isHidden = hidden
         return self
+    }
+
+    @discardableResult
+    public func bySemanticContentAttribute(_ attribute: UISemanticContentAttribute) -> Self {
+        semanticContentAttribute = attribute
+        return self
+    }
+
+    @discardableResult
+    public func bySemanticContentAttribute(_ builder: () -> UISemanticContentAttribute) -> Self {
+        return bySemanticContentAttribute(builder())
     }
 
     @discardableResult

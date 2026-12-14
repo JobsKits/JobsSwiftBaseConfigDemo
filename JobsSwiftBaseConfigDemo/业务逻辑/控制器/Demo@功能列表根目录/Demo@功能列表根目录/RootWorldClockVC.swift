@@ -6,15 +6,15 @@
 //
 
 import UIKit
-import JobsInheritance
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-import JobsSwiftTimer
-import JobsSwiftTimerMgr
-import Jobsl10n
-import SnapKit
-import GKNavigationBarSwift
+import SnapKit               // 自动布局约束
+import GKNavigationBarSwift  // 自定义导航栏与页面转场
+import Jobsl10n              // 界面本地化
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsInheritance       // 页面和控件基类
+import JobsSwiftTimerMgr     // 多计时器管理
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class RootWorldClockVC: BaseVC,
                               UITableViewDataSource,
@@ -23,22 +23,21 @@ final class RootWorldClockVC: BaseVC,
     private var now = Date()
     private var presentationSignature = ""
 
+    private lazy var navigationTitleLabel = UILabel.jobsMake { _ in }
+        .byTextAlignment(.center)
+        .byNumberOfLines(2)
+        .byAccessibilityIdentifier("jobs.worldClock.title")
+
     private var currentCardBackground: UIColor {
-        RootListPreferences.darkModeEnabled
-            ? UIColor(r: 14, g: 61, b: 51, a: 1)
-            : UIColor(r: 137, g: 249, b: 218, a: 1)
+        return JobsThemeCenter.shared.color(.emphasizedCard)
     }
 
     private var currentCardForeground: UIColor {
-        RootListPreferences.darkModeEnabled
-            ? UIColor(r: 212, g: 255, b: 241, a: 1)
-            : UIColor(r: 0, g: 77, b: 64, a: 1)
+        return JobsThemeCenter.shared.color(.onEmphasizedCard)
     }
 
     private var currentCardSecondary: UIColor {
-        RootListPreferences.darkModeEnabled
-            ? UIColor(r: 170, g: 219, b: 201, a: 1)
-            : UIColor(r: 21, g: 99, b: 82, a: 1)
+        return JobsThemeCenter.shared.color(.onEmphasizedCardSecondary)
     }
 
     private var formatTitle: String {
@@ -213,6 +212,19 @@ final class RootWorldClockVC: BaseVC,
         refreshAppearance()
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        // 对称预留两侧控件空间，避免长返回文案把标题推离页面中线。
+        let left = gk_navigationItem.leftBarButtonItem?.customView?.bounds.width ?? 0
+        let right = gk_navigationItem.rightBarButtonItem?.customView?.bounds.width ?? 0
+        let safe = view.safeAreaInsets
+        let inset = max(safe.left, safe.right) + max(44, left, right) + 32
+        let width = max(44, view.bounds.width - 2 * inset)
+        if navigationTitleLabel.preferredMaxLayoutWidth != width {
+            navigationTitleLabel.byPreferredMaxLayoutWidth(width)
+        }
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         pageVisible = true
@@ -305,6 +317,10 @@ final class RootWorldClockVC: BaseVC,
         jobsSetupGKNav(title: "世界时钟".tr)
         RootListPreferences.applyThemeChrome(to: self,
                                              backgroundColor: RootListPreferences.pageBackgroundColor)
+        navigationTitleLabel.byText("世界时钟".tr)
+            .byFont(JobsFont.preferredFont(forTextStyle: .headline))
+            .byTextColor(RootListPreferences.primaryTextColor)
+        gk_navTitleView = navigationTitleLabel
         let locale = Locale(identifier: LanguageManager.shared.currentLanguageCode)
         cityFormatter.byLocale(locale)
         dateFormatter

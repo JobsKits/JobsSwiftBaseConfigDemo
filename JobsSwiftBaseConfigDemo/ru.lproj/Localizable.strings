@@ -75,6 +75,7 @@
 "Action 2" = "Действие 2";
 "Agree" = "Согласен";
 "Alamofire 全量用法 Demo" = "Полный пример использования Alamofire";
+"Alamofire 全量用法" = "Полный пример использования Alamofire";
 "All" = "Все";
 "Already have account?" = "Уже есть аккаунт?";
 "Amount" = "Сумма";
@@ -110,6 +111,7 @@
 "Confirm to exit ?" = "Выйти?";
 "Core 修正" = "Исправление Core";
 "CoreMotion 体感 Demo" = "Демо управления движением CoreMotion";
+"CoreMotion 体感" = "управления движением CoreMotion";
 "CoreText UILabel 文字滚动" = "Прокрутка текста UILabel с CoreText";
 "CoreText 完整排版 + CALayer 绘制 + JobsSwiftTimer 驱动。只有文字溢出时才进入滚动管线。" = "CoreText выполняет полную вёрстку, CALayer рисует текст, JobsSwiftTimer управляет анимацией. Прокрутка начинается только при переполнении.";
 "CoreTextLearningVC" = "CoreTextLearningVC";
@@ -181,6 +183,7 @@
 "JobsAppDoor-1" = "JobsAppDoor-1";
 "JobsAppDoor-2" = "JobsAppDoor-2";
 "JobsBluetooth 全能力 Demo" = "Полный пример возможностей JobsBluetooth";
+"JobsBluetooth 全能力" = "Полный пример возможностей JobsBluetooth";
 "JobsButton Demo：4种模式 + 点击/长按（叠加不覆盖）\n\n• 点击：会依次触发多段回调（叠加）\n• 长按：同样支持叠加\n• 图片：前景图/背景图都用 Kingfisher 链式加载" = "Демо JobsButton: 4 режима + нажатие и долгое нажатие (обработчики суммируются)\n\n• Нажатие последовательно вызывает несколько обработчиков.\n• Для долгого нажатия также можно добавить несколько обработчиков.\n• Основные и фоновые изображения загружаются цепочками Kingfisher.";
 "JobsComment" = "JobsComment";
 "JobsDropDownListVC" = "JobsDropDownListVC";
@@ -212,10 +215,13 @@
 "JobsSwiftCountryCodeCtrl" = "JobsSwiftCountryCodeCtrl";
 "JobsSwiftTimer 倒计时 Demo" = "Демо обратного отсчёта JobsSwiftTimer";
 "JobsSwiftTimer 按钮倒计时 Demo" = "Демо обратного отсчёта кнопки JobsSwiftTimer";
+"JobsSwiftTimer 按钮倒计时" = "обратного отсчёта кнопки JobsSwiftTimer";
 "JobsSwiftTimer@红包雨 Demo" = "JobsSwiftTimer @демо дождя из подарочных конвертов";
+"JobsSwiftTimer@红包雨" = "JobsSwiftTimer @демо дождя из подарочных конвертов";
 "JobsSwiftTimerMgr 的价值不是“再造一个 Timer”，而是给 GCD、DisplayLink、NSTimer 加上统一的 identifier 管理、去重替换、暂停恢复、后台策略和集中清理。下面按步骤操作，状态与日志会同步变化。" = "JobsSwiftTimerMgr объединяет управление identifier, устранение дублей и замену, паузу и продолжение, правила фоновой работы и очистку для GCD, DisplayLink и NSTimer. Выполняйте действия ниже: состояние и журнал будут меняться вместе.";
 "JobsSwiftTimer系列衍生产品" = "Семейство компонентов JobsSwiftTimer";
 "JobsSwiftWorker Demo" = "Демо JobsSwiftWorker";
+"JobsSwiftWorker" = "JobsSwiftWorker";
 "JobsTabBarCtr" = "JobsTabBarCtr";
 "JobsTabBarCtrl@横滑 Demo（>5 个按钮）" = "Пример горизонтальной прокрутки JobsTabBarCtrl (более 5 кнопок)";
 "JobsTimer" = "JobsTimer";
@@ -250,6 +256,7 @@
 "Masonry的应用与实践" = "Применение и практика Masonry";
 "Method" = "Метод";
 "Moya 全量用法 Demo" = "Все способы использования Moya";
+"Moya 全量用法" = "Все способы использования Moya";
 "NEW" = "НОВОЕ";
 "NO MESSAGES FOUND" = "СООБЩЕНИЙ НЕТ";
 "NSTimer" = "NSTimer";
@@ -262,6 +269,7 @@
 "OC动态添加类、方法列表、属性列表" = "Динамическое добавление классов Objective-C, просмотр методов и свойств";
 "OK" = "ОК";
 "ObjectBox CRUD Demo" = "Демо ObjectBox CRUD";
+"ObjectBox CRUD" = "ObjectBox CRUD";
 "Objective-C中实现协议扩展" = "Реализация протокольных расширений в  Objective-C";
 "Order No." = "№ заказа";
 "Order Time" = "Время заказа";
@@ -279,6 +287,7 @@
 "Pods集成@网络请求适用示例" = "Интеграция Pods @примеры сетевых запросов";
 "Progress" = "Прогресс";
 "PromiseKit Demo" = "Демо PromiseKit";
+"PromiseKit" = "PromiseKit";
 "Promo" = "Акции";
 "Push from Bottom" = "Переход снизу";
 "Push from Left" = "Push слева";
@@ -314,6 +323,7 @@
 "Support" = "Поддержка";
 "Sure" = "Подтвердить";
 "Swift Package Manager 综合 Demo" = "Комплексное демо Swift Package Manager";
+"Swift Package Manager 综合" = "Комплексное Swift Package Manager";
 "Swift Package Manager 集成示例" = "Примеры интеграции Swift Package Manager";
 "Swift 热更新 Demo" = "Демо горячего обновления Swift";
 "Swift 热更新演示" = "Демонстрация горячего обновления Swift";
@@ -342,6 +352,7 @@
 "UI 控件与动效" = "Элементы интерфейса и анимация";
 "UIButton 内部 JobsTimer 正在倒计时：%@ 秒" = "JobsTimer внутри UIButton ведёт обратный отсчёт: %@ с";
 "UIButton 数字动效 Demo" = "Демо анимации чисел UIButton";
+"UIButton 数字动效" = "анимации чисел UIButton";
 "UIButton 语法糖 Demo" = "Демо синтаксического сахара UIButton";
 "UIButton.titleLabel" = "UIButton.titleLabel";
 "UIButton前景图(主副标题) ➤ 字符串网络图（指定 Kingfisher、失败兜底）@Kingfisher" = "Изображение UIButton (заголовок и подзаголовок) ➤ URL-строка (Kingfisher, резерв при ошибке) @Kingfisher";
@@ -1676,6 +1687,7 @@
 "示例 · 返水页签" = "Пример · Вкладка возврата";
 "神秘彩金等你来拿" = "Вас ждет таинственный бонус.";
 "禁止截屏 Demo" = "Пример защиты от снимков экрана";
+"禁止截屏" = "защиты от снимков экрана";
 "离线交互 +1" = "Офлайн-счётчик +1";
 "离线包缺失，请重新构建主 App。" = "Офлайн-пакет отсутствует. Пересоберите основное приложение.";
 "秒" = "с";
@@ -2403,3 +2415,7 @@
 
 "测试数据" = "Тестовые данные";
 "真实日志" = "Зафиксированные сбои";
+"拍摄" = "Снять";
+"照片" = "Фото";
+"照片或视频" = "Фото или видео";
+"从手机相册选择" = "Выбрать из медиатеки";

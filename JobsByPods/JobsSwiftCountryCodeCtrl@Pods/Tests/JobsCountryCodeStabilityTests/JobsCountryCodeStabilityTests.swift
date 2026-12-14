@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsSwiftBlock
-import JobsSwiftCountryCodeCtrl
+import JobsSwiftBlock            // 闭包类型封装
+import JobsSwiftCountryCodeCtrl  // 国家和电话区号选择
 
 final class JobsCountryCodeStabilityTests: XCTestCase {
 

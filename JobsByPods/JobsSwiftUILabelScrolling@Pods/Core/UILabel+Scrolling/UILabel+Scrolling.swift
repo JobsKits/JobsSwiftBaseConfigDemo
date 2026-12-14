@@ -7,7 +7,7 @@
 
 import UIKit
 import ObjectiveC
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 
 public enum JobsLabelTextDisplayMode: Int,
                                       Sendable {

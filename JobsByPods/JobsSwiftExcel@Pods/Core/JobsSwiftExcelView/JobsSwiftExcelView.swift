@@ -6,11 +6,10 @@
 //
 
 import UIKit
-
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftUILabelScrolling
-import SnapKit
+import SnapKit                    // 自动布局约束
+import JobsByUIKit                // UIKit 控件与配置封装
+import JobsSwiftDSL               // 链式配置扩展
+import JobsSwiftUILabelScrolling  // 标签滚动显示
 
 @MainActor
 public final class JobsSwiftExcelView: UIView {

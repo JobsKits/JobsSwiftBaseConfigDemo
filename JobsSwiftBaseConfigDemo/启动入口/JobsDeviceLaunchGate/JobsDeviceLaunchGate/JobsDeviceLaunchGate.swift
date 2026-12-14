@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import JobsSwiftDeviceGuard
+import JobsSwiftDeviceGuard  // 设备与运行环境核验
 
 /// 宿主进程的启动决策；检测 Pod 继续只负责提供信号。
 @MainActor

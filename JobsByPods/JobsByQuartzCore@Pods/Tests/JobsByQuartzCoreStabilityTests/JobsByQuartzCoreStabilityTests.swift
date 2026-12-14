@@ -5,9 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import QuartzCore
 import XCTest
-import JobsByQuartzCore
+import QuartzCore
+import JobsByQuartzCore  // 图层与动画封装
 
 final class JobsByQuartzCoreStabilityTests: XCTestCase {
 

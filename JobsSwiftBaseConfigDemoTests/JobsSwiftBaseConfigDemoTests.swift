@@ -7,11 +7,11 @@
 
 import UIKit
 import XCTest
-import JobsByUIKit
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
-import JobsSwiftTimer
-import JobsSwiftTimerMgr
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsSwiftTimerMgr     // 多计时器管理
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // 用途：验证手势解锁页面加载，以及 JobsSwiftTimer / TimerMgr 的并发、取消、前后台与生命周期行为。
 // 运行：由 JobsSwiftBaseConfigDemoTests 自动发现，可在 Xcode 按 ⌘U 或由 CI 执行宿主单元测试。

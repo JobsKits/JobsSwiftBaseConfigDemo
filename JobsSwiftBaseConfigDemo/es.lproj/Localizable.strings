@@ -75,6 +75,7 @@
 "Action 2" = "Acción 2";
 "Agree" = "Aceptar";
 "Alamofire 全量用法 Demo" = "Alamofire Demo de uso completo";
+"Alamofire 全量用法" = "Alamofire uso completo";
 "All" = "Todo";
 "Already have account?" = "¿Ya tienes cuenta?";
 "Amount" = "Importe";
@@ -110,6 +111,7 @@
 "Confirm to exit ?" = "¿Quieres salir?";
 "Core 修正" = "Corrección de Core";
 "CoreMotion 体感 Demo" = "Demo de interacción de CoreMotion";
+"CoreMotion 体感" = "interacción de CoreMotion";
 "CoreText UILabel 文字滚动" = "Desplazamiento de texto CoreText UILabel";
 "CoreText 完整排版 + CALayer 绘制 + JobsSwiftTimer 驱动。只有文字溢出时才进入滚动管线。" = "CoreText compone todo el texto, CALayer lo dibuja y JobsSwiftTimer controla la animación. Solo se desplaza si el texto desborda el espacio.";
 "CoreTextLearningVC" = "CoreTextLearningVC";
@@ -181,6 +183,7 @@
 "JobsAppDoor-1" = "JobsAppDoor-1";
 "JobsAppDoor-2" = "JobsAppDoor-2";
 "JobsBluetooth 全能力 Demo" = "Demo completa de JobsBluetooth";
+"JobsBluetooth 全能力" = "Demo completa de JobsBluetooth";
 "JobsButton Demo：4种模式 + 点击/长按（叠加不覆盖）\n\n• 点击：会依次触发多段回调（叠加）\n• 长按：同样支持叠加\n• 图片：前景图/背景图都用 Kingfisher 链式加载" = "Demo de JobsButton: 4 modos + toque y pulsación larga (los handlers se acumulan sin reemplazarse)\n\n• Toque: ejecuta los callbacks registrados en orden\n• Pulsación larga: también admite varios callbacks\n• Imágenes: carga encadenada de imágenes y fondos con Kingfisher";
 "JobsComment" = "JobsComment";
 "JobsDropDownListVC" = "JobsDropDownListVC";
@@ -212,10 +215,13 @@
 "JobsSwiftCountryCodeCtrl" = "JobsSwiftCountryCodeCtrl";
 "JobsSwiftTimer 倒计时 Demo" = "JobsSwiftTimer Demo de cuenta regresiva";
 "JobsSwiftTimer 按钮倒计时 Demo" = "Demo de botón con cuenta atrás de JobsSwiftTimer";
+"JobsSwiftTimer 按钮倒计时" = "botón con cuenta atrás de JobsSwiftTimer";
 "JobsSwiftTimer@红包雨 Demo" = "JobsSwiftTimer: demo de lluvia de sobres rojos";
+"JobsSwiftTimer@红包雨" = "JobsSwiftTimer: de lluvia de sobres rojos";
 "JobsSwiftTimerMgr 的价值不是“再造一个 Timer”，而是给 GCD、DisplayLink、NSTimer 加上统一的 identifier 管理、去重替换、暂停恢复、后台策略和集中清理。下面按步骤操作，状态与日志会同步变化。" = "JobsSwiftTimerMgr añade gestión por identifier, sustitución de duplicados, pausa y continuación, políticas de segundo plano y limpieza centralizada a GCD, DisplayLink y NSTimer. Sigue los pasos para ver cambiar el estado y los registros.";
 "JobsSwiftTimer系列衍生产品" = "Familia de componentes JobsSwiftTimer";
 "JobsSwiftWorker Demo" = "JobsSwiftWorker Demo";
+"JobsSwiftWorker" = "JobsSwiftWorker";
 "JobsTabBarCtr" = "JobsTabBarCtr";
 "JobsTabBarCtrl@横滑 Demo（>5 个按钮）" = "Demo de desplazamiento horizontal de JobsTabBarCtrl (más de 5 botones)";
 "JobsTimer" = "JobsTimer";
@@ -250,6 +256,7 @@
 "Masonry的应用与实践" = "Aplicación y práctica de Masonry";
 "Method" = "Método";
 "Moya 全量用法 Demo" = "Demostración completa de Moya";
+"Moya 全量用法" = "Demostración completa de Moya";
 "NEW" = "NUEVO";
 "NO MESSAGES FOUND" = "NO HAY MENSAJES";
 "NSTimer" = "NSTimer";
@@ -262,6 +269,7 @@
 "OC动态添加类、方法列表、属性列表" = "Añadir dinámicamente clases, listas de métodos y propiedades de Objective-C";
 "OK" = "Aceptar";
 "ObjectBox CRUD Demo" = "ObjectBox CRUD Demo";
+"ObjectBox CRUD" = "ObjectBox CRUD";
 "Objective-C中实现协议扩展" = "Implementar extensiones de protocolos en Objective-C";
 "Order No." = "N.º de pedido";
 "Order Time" = "Tiempo de pedido";
@@ -279,6 +287,7 @@
 "Pods集成@网络请求适用示例" = "Pods: ejemplos de redes";
 "Progress" = "Progreso";
 "PromiseKit Demo" = "PromiseKit Demo";
+"PromiseKit" = "PromiseKit";
 "Promo" = "Promociones";
 "Push from Bottom" = "Push desde abajo";
 "Push from Left" = "Push desde la izquierda";
@@ -314,6 +323,7 @@
 "Support" = "Soporte";
 "Sure" = "Confirmar";
 "Swift Package Manager 综合 Demo" = "Demostración integral de Swift Package Manager";
+"Swift Package Manager 综合" = "Demostración integral de Swift Package Manager";
 "Swift Package Manager 集成示例" = "Ejemplos de Swift Package Manager";
 "Swift 热更新 Demo" = "Demo de actualización en caliente de Swift";
 "Swift 热更新演示" = "Demostración de actualización en caliente de Swift";
@@ -342,6 +352,7 @@
 "UI 控件与动效" = "Controles UI y animaciones";
 "UIButton 内部 JobsTimer 正在倒计时：%@ 秒" = "El JobsTimer interno de UIButton cuenta atrás: %@ segundos";
 "UIButton 数字动效 Demo" = "Demo de animación de números de UIButton";
+"UIButton 数字动效" = "animación de números de UIButton";
 "UIButton 语法糖 Demo" = "Demo de azúcar sintáctico de UIButton";
 "UIButton.titleLabel" = "UIButton.titleLabel";
 "UIButton前景图(主副标题) ➤ 字符串网络图（指定 Kingfisher、失败兜底）@Kingfisher" = "Imagen de UIButton (título y subtítulo) ➤ URL de imagen con Kingfisher y respaldo ante errores @Kingfisher";
@@ -1676,6 +1687,7 @@
 "示例 · 返水页签" = "Ejemplo · Pestaña de reembolso";
 "神秘彩金等你来拿" = "Un bono misterioso te está esperando.";
 "禁止截屏 Demo" = "Demo de protección de capturas de pantalla";
+"禁止截屏" = "protección de capturas de pantalla";
 "离线交互 +1" = "Contador sin conexión +1";
 "离线包缺失，请重新构建主 App。" = "Falta el paquete sin conexión. Vuelva a compilar la app anfitriona.";
 "秒" = "s";
@@ -2403,3 +2415,7 @@
 
 "测试数据" = "Datos de prueba";
 "真实日志" = "Fallos registrados";
+"拍摄" = "Capturar";
+"照片" = "Foto";
+"照片或视频" = "Foto o vídeo";
+"从手机相册选择" = "Elegir de la fototeca";

@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 // MARK: - Push 防重（UINavigationController）
 private struct NavAssoc {

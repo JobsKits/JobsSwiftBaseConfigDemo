@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import CoreImage
-import JobsSwiftBaseDefines
-import JobsSwiftBlock
-import JobsSwiftTimer
 import MessageUI
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftTimer        // 计时器封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: 一行打开：网址(任何支持的 URL scheme) 、一行拨号、发邮件
 @MainActor

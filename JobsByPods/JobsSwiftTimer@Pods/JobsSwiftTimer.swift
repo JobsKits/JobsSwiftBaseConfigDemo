@@ -5,14 +5,15 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
+import os.lock
 #if os(OSX)
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
+import QuartzCore
 
-import QuartzCore // CADisplayLink
-import os.lock
+// QuartzCore：CADisplayLink
 // MARK: - JobsUnfairLock
 final class JobsUnfairLock {
 

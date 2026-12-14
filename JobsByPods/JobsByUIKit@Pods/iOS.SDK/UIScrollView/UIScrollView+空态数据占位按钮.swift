@@ -10,16 +10,15 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBlock
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - UIScrollView层：统一的占位能力@按钮
 
 #if canImport(SnapKit)
-import SnapKit
+import SnapKit               // 自动布局约束
 public enum JobsEmptyAuto {
 
     public enum Config {
@@ -91,7 +90,7 @@ extension UIScrollView {
     /// 链式：设置“本视图”的局部空态按钮提供器
     @discardableResult
     public func byEmptyButtonProvider(_ provider: @escaping () -> UIButton) -> Self {
-        _JobsEmptyAutoBootstrap.ensure
+        _ = _JobsEmptyAutoBootstrap.ensure
         objc_setAssociatedObject(self,
                                  &_jobsEmptyProviderKey,
                                  provider,
@@ -133,7 +132,7 @@ extension UIScrollView {
     /// 按钮专属布局（保留旧 API）
     @discardableResult
     public func byEmptyButtonLayout(_ layout: @escaping JobsEmptyButtonLayout) -> Self {
-        _JobsEmptyAutoBootstrap.ensure
+        _ = _JobsEmptyAutoBootstrap.ensure
         objc_setAssociatedObject(self,
                                  &_jobsEmptyLayoutKey,
                                  layout,
@@ -183,6 +182,12 @@ extension UIScrollView {
             }
         }
     }
+    @discardableResult
+    public func byEmptyAutoDisabled(_ disabled: Bool) -> Self {
+        jobs_emptyAutoDisabled = disabled
+        return self
+    }
+
     // MARK: - 显隐控制（保留原手动/自动 API）
     /// 手动显隐：业务自己判断 empty -> true/false
     @discardableResult
@@ -194,7 +199,7 @@ extension UIScrollView {
     /// 自动判断（支持 UITableView / UICollectionView）
     @discardableResult
     public func byReloadEmptyViewAuto(animated: Bool = true) -> Self {
-        _JobsEmptyAutoBootstrap.ensure
+        _ = _JobsEmptyAutoBootstrap.ensure
         _jobs_ensureEmptyButtonIfNeeded()
         // 仅表格/集合视图需要自动显隐
         let isEmpty: Bool
@@ -291,7 +296,7 @@ extension UIScrollView {
     /// 若无按钮则按“局部View > 局部Button > 全局View > 全局Button”创建并挂载；随后评估显隐
     /// 这里保留旧方法名，兼容你原来 swizzle 回调路径
     public func _jobs_autoEnsureEmptyButtonThenEval() {
-        _JobsEmptyAutoBootstrap.ensure
+        _ = _JobsEmptyAutoBootstrap.ensure
         guard !jobs_emptyAutoDisabled else {
             return
         }

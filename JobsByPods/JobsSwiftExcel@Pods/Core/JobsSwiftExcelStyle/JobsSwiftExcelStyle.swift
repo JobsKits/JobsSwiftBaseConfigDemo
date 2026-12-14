@@ -6,8 +6,7 @@
 //
 
 import UIKit
-
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public struct JobsSwiftExcelStyle {
 

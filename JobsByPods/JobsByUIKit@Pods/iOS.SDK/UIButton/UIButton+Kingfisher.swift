@@ -10,16 +10,15 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBlock
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - Kingfisher
 
 #if canImport(Kingfisher)
-import Kingfisher
+import Kingfisher            // 网络图片下载与缓存
 public struct KFButtonLoadConfig {
 
     public var url: URL?

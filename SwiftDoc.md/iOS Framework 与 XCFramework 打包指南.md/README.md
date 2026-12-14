@@ -126,11 +126,10 @@ flowchart LR
 iOS Framework 与 XCFramework 打包指南.md/
 ├── README.md
 └── Demo/
-    ├── JobsTextToolsConsumerDemo.swift
-    └── 【MacOS】📦生成JobsTextTools.xcframework.command
+    └── JobsTextToolsConsumerDemo.swift
 ```
 
-- `【MacOS】📦生成JobsTextTools.xcframework.command` 负责真机归档、模拟器归档、创建 XCFramework、结构验证、消费者类型检查、ZIP 压缩和 SHA-256 生成。
+- [打包脚本](<../../Scripts/【MacOS】📦生成JobsTextTools.xcframework.command/README.md>)负责真机归档、模拟器归档、创建 XCFramework、结构验证、消费者类型检查、ZIP 压缩和 SHA-256 生成。
 - `JobsTextToolsConsumerDemo.swift` 是最小消费者，证明产物能够被新的 Swift 编译单元通过 `import JobsTextTools` 导入。
 
 ## <span id="jobs-toc-heading-10" data-jobs-toc="v2">四、一条命令打包 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -145,7 +144,7 @@ xcodebuild -workspace JobsSwiftBaseConfigDemo.xcworkspace -list | rg "JobsTextTo
 能看到 `JobsTextTools` Scheme 后再执行 Demo：
 
 ```shell
-zsh "SwiftDoc.md/iOS Framework 与 XCFramework 打包指南.md/Demo/【MacOS】📦生成JobsTextTools.xcframework.command"
+zsh "Scripts/【MacOS】📦生成JobsTextTools.xcframework.command/【MacOS】📦生成JobsTextTools.xcframework.command"
 ```
 
 脚本会先展示自述并等待回车。确认后才开始写入被 `.gitignore` 排除的 `build/XCFrameworkDemo`。
@@ -165,7 +164,7 @@ build/XCFrameworkDemo/JobsTextTools/时间戳/
 如果需要把产物写入其它目录，把目标目录作为第一个参数传入：
 
 ```shell
-zsh "SwiftDoc.md/iOS Framework 与 XCFramework 打包指南.md/Demo/【MacOS】📦生成JobsTextTools.xcframework.command" \
+zsh "Scripts/【MacOS】📦生成JobsTextTools.xcframework.command/【MacOS】📦生成JobsTextTools.xcframework.command" \
   "/目标输出目录"
 ```
 

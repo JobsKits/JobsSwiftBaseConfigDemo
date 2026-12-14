@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年11月27日，星期五.
 //
 
-import AVFoundation
 import UIKit
+import AVFoundation
 
 @MainActor
 public final class JobsVoicePlayback: NSObject {
@@ -20,6 +20,12 @@ public final class JobsVoicePlayback: NSObject {
 
     public var onChange: ((State?) -> Void)?
     public private(set) var state: State?
+
+    @discardableResult
+    public func byOnChange(_ action: ((State?) -> Void)?) -> Self {
+        onChange = action
+        return self
+    }
 
     private static let rates: [Float] = [1, 2, 3, 5]
     private var rateIndex = 0
@@ -325,7 +331,7 @@ public final class JobsVoicePlayback: NSObject {
         @MainActor
         func startPlayback(_ request: PlaybackRequest, url: URL, id: String, fraction: Double, rate: Float,
                            update: @escaping @MainActor @Sendable (State?) -> Void) async throws {
-            try await execute {
+            try await execute { [self] in
                 let owner = request.owner
                 guard self.currentOwner == owner else {
                     throw CancellationError()

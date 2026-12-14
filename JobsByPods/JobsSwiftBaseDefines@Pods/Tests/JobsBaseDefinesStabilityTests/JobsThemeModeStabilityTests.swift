@@ -5,11 +5,10 @@
 //  Created by Jobs on 2026年11月17日，星期二.
 //
 
-import Foundation
 import UIKit
 import XCTest
-
-import JobsSwiftBaseDefines
+import Foundation
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 @MainActor
 final class JobsThemeModeStabilityTests: XCTestCase {

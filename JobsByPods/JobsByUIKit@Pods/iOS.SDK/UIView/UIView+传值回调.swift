@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC.runtime
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-import JobsSwiftBlock
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 private var JobsViewCallbackResultKey: UInt8 = 0
 /// ✅ 覆盖所有 View（UIView 及其子类）

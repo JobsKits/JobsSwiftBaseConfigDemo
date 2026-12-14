@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftDebugTools
+import JobsSwiftDebugTools  // 本机调试工具
 
 final class JobsDebugToolsStabilityTests: XCTestCase {
 

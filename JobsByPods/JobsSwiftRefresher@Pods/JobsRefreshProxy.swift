@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-import JobsFuseAnimation
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsFuseAnimation     // 融合动画组件
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 @MainActor
 final class JobsProxy: NSObject {

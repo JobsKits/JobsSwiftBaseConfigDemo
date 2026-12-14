@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBlock
-import JobsSwiftDSL
+import JobsSwiftDSL    // 链式配置扩展
+import JobsSwiftBlock  // 闭包类型封装
 
 // MARK: - 私有存储
 private var _barItemActionKey: UInt8 = 0

@@ -1,0 +1,153 @@
+{
+  "_optional": {
+    "JobsBy3rdTools": [
+      "BMPlayer"
+    ],
+    "JobsSwiftBlock": [
+      "YTKNetwork"
+    ],
+    "JobsSwiftDSL": [
+      "BMPlayer",
+      "YTKNetwork"
+    ],
+    "JobsSwiftTools": [
+      "Flutter",
+      "FlutterPluginRegistrant"
+    ]
+  },
+  "AFNetworking": {
+    "url": "https://github.com/AFNetworking/AFNetworking.git",
+    "product": "AFNetworking",
+    "version": "4.0.1",
+    "ios": "9.0"
+  },
+  "Alamofire": {
+    "url": "https://github.com/Alamofire/Alamofire.git",
+    "product": "Alamofire",
+    "version": "5.12.2",
+    "ios": "15.0"
+  },
+  "ESPullToRefresh": {
+    "url": "https://github.com/eggswift/pull-to-refresh.git",
+    "product": "ESPullToRefresh",
+    "version": "2.9.3",
+    "ios": "8.0"
+  },
+  "CocoaLumberjack": {
+    "product": "CocoaLumberjack",
+    "pod_subspecs": ["Core"]
+  },
+  "Flutter": {
+    "path": "SPMSupport/Flutter/JobsFlutterSDK",
+    "product": "Flutter",
+    "ios": "15.6"
+  },
+  "FlutterPluginRegistrant": {
+    "path": "SPMSupport/Flutter/JobsFlutterSDK",
+    "product": "FlutterPluginRegistrant",
+    "ios": "15.6"
+  },
+  "GKNavigationBarSwift": {
+    "url": "https://github.com/QuintGao/GKNavigationBarSwift.git",
+    "product": "GKNavigationBarSwift",
+    "version": "1.7.3",
+    "ios": "9.0"
+  },
+  "JXSegmentedView": {
+    "url": "https://github.com/pujiaxin33/JXSegmentedView.git",
+    "product": "JXSegmentedView",
+    "version": "1.4.1",
+    "ios": "9.0"
+  },
+  "Kingfisher": {
+    "url": "https://github.com/onevcat/Kingfisher.git",
+    "product": "Kingfisher",
+    "version": "8.16.0",
+    "ios": "15.0"
+  },
+  "MJRefresh": {
+    "url": "https://github.com/CoderMJLee/MJRefresh.git",
+    "product": "MJRefresh",
+    "version": "3.7.9"
+  },
+  "Moya": {
+    "url": "https://github.com/Moya/Moya.git",
+    "product": "Moya",
+    "version": "15.0.0",
+    "ios": "10.0"
+  },
+  "NSObject+Rx": {
+    "url": "https://github.com/RxSwiftCommunity/NSObject-Rx.git",
+    "product": "NSObject-Rx",
+    "version": "5.2.2",
+    "ios": "9.0"
+  },
+  "PromiseKit": {
+    "url": "https://github.com/mxcl/PromiseKit.git",
+    "product": "PromiseKit",
+    "version": "8.2.0"
+  },
+  "RxCocoa": {
+    "url": "https://github.com/ReactiveX/RxSwift.git",
+    "native": true,
+    "product": "RxCocoa",
+    "version": "6.9.0",
+    "ios": "9.0"
+  },
+  "RxRelay": {
+    "url": "https://github.com/ReactiveX/RxSwift.git",
+    "native": true,
+    "product": "RxRelay",
+    "version": "6.9.0",
+    "ios": "9.0"
+  },
+  "RxSwift": {
+    "url": "https://github.com/ReactiveX/RxSwift.git",
+    "native": true,
+    "product": "RxSwift",
+    "version": "6.9.0",
+    "ios": "9.0"
+  },
+  "SDWebImage": {
+    "url": "https://github.com/SDWebImage/SDWebImage.git",
+    "product": "SDWebImage",
+    "version": "5.21.7",
+    "ios": "9.0"
+  },
+  "SVGKit": {
+    "url": "https://github.com/SVGKit/SVGKit.git",
+    "product": "SVGKit",
+    "version": "3.0.0",
+    "ios": "9.0"
+  },
+  "SkeletonView": {
+    "url": "https://github.com/Juanpe/SkeletonView.git",
+    "product": "SkeletonView",
+    "version": "1.30.4",
+    "ios": "9.0"
+  },
+  "SnapKit": {
+    "url": "https://github.com/SnapKit/SnapKit.git",
+    "product": "SnapKit",
+    "version": "5.0.1",
+    "ios": "10.0"
+  },
+  "SwiftEntryKit": {
+    "url": "https://github.com/huri000/SwiftEntryKit.git",
+    "product": "SwiftEntryKit",
+    "version": "2.0.0",
+    "ios": "9.0"
+  },
+  "SwiftMessages": {
+    "url": "https://github.com/SwiftKickMobile/SwiftMessages.git",
+    "product": "SwiftMessages",
+    "version": "10.0.2",
+    "ios": "13.0"
+  },
+  "lottie-ios": {
+    "url": "https://github.com/airbnb/lottie-ios.git",
+    "product": "Lottie",
+    "version": "4.6.1",
+    "ios": "13.0"
+  }
+}

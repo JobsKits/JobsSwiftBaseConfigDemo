@@ -7,7 +7,7 @@
 
 import Foundation
 import UserNotifications
-import JobsSwiftTools
+import JobsSwiftTools  // 通用应用工具
 
 public final class JobsMakeLocalNotification: NSObject {
 

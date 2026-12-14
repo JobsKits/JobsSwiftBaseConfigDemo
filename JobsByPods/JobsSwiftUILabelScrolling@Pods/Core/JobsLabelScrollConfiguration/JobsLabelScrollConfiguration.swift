@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import JobsSwiftTimer
+import JobsSwiftTimer  // 计时器封装
 
 /// CoreText 长文本滚动配置。
 public struct JobsLabelScrollConfiguration {

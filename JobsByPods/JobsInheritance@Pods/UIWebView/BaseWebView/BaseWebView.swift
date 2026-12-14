@@ -10,15 +10,14 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
-import JobsNavBar
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsByWebKit
-import JobsSwiftBlock
-import JobsSwiftBaseDefines
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsNavBar            // 导航栏组件
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsByWebKit          // 网页视图封装
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 /**
  在 Info.plist 添加👇（更通用的 ATS 配置，避免为某域名单独开洞）

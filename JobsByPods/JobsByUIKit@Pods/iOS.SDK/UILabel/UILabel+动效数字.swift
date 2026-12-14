@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftTimer
-import JobsSwiftDSL
+import JobsSwiftDSL    // 链式配置扩展
+import JobsSwiftTimer  // 计时器封装
 
 // MARK: - Associated Store
 private final class _JobsAnimatedNumberStore {
@@ -176,10 +175,9 @@ extension UILabel {
                                                            runLoopMode: .common,
                                                            pauseInBackground: true,
                                                            autoManageAppState: true)) { [weak self] in
-            guard let self else {
-                return
+            MainActor.assumeIsolated {
+                self?._jobsTickAnimatedNumber()
             }
-            self._jobsTickAnimatedNumber()
         }
         s.timer = timer.start()
         return self

@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import SnapKit
+import SnapKit  // 自动布局约束
 
 #if os(OSX)
 public typealias MASView = NSView

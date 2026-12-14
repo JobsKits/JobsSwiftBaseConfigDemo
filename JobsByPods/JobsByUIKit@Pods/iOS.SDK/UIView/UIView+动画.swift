@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: 动画@旋转（✅ 默认转 sublayers：不影响悬浮拖动/点击）
 private var _jobs_spinPausedAngleKey: UInt8 = 0   // Double：暂停时角度
@@ -186,7 +185,7 @@ extension UIView {
 }
 // MARK: 动画@哪里来哪里去
 #if canImport(SnapKit)
-import SnapKit
+import SnapKit               // 自动布局约束
 public enum JobsSlideCase {
 
     /// 从某个方向“来”（展开到 size）

@@ -8,9 +8,8 @@
 #if os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import AVFoundation
-import JobsSwiftOpen
+import JobsSwiftOpen  // 链接和系统页面跳转
 
 public enum JobsSplashLanguage {
 

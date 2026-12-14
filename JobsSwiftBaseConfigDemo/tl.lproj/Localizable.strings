@@ -75,6 +75,7 @@
 "Action 2" = "Aksyon 2";
 "Agree" = "Sumang-ayon";
 "Alamofire 全量用法 Demo" = "Lubusang Paggamit ng Alamofire ang Demo";
+"Alamofire 全量用法" = "Lubusang Paggamit ng Alamofire";
 "All" = "Lahat";
 "Already have account?" = "Mayroon nang account?";
 "Amount" = "Halaga";
@@ -110,6 +111,7 @@
 "Confirm to exit ?" = "Kumpirmahin na lumabas ?";
 "Core 修正" = "Pangunahing pag-aayos";
 "CoreMotion 体感 Demo" = "Demo ng interaksiyon gamit ang CoreMotion";
+"CoreMotion 体感" = "interaksiyon gamit ang CoreMotion";
 "CoreText UILabel 文字滚动" = "Pag-scroll ng teksto ng UILabel gamit ang CoreText";
 "CoreText 完整排版 + CALayer 绘制 + JobsSwiftTimer 驱动。只有文字溢出时才进入滚动管线。" = "Inaayos ng CoreText ang buong teksto, iginuguhit ito ng CALayer, at pinapagana ng JobsSwiftTimer. Nagsisimula lang ang pag-scroll kapag lumalampas ang teksto.";
 "CoreTextLearningVC" = "CoreTextLearningVC";
@@ -181,6 +183,7 @@
 "JobsAppDoor-1" = "JobsAppDoor-1";
 "JobsAppDoor-2" = "JobsAppDoor-2";
 "JobsBluetooth 全能力 Demo" = "Demo ng lahat ng kakayahan ng JobsBluetooth";
+"JobsBluetooth 全能力" = "lahat ng kakayahan ng JobsBluetooth";
 "JobsButton Demo：4种模式 + 点击/长按（叠加不覆盖）\n\n• 点击：会依次触发多段回调（叠加）\n• 长按：同样支持叠加\n• 图片：前景图/背景图都用 Kingfisher 链式加载" = "Jobsperoton Demo: 4 Modes + Click/Long Press (overlayed)\n\n• Klick: Maraming-temporal na nag-uumpisa (over at itaas)\n• Mahabang pamamahayag: gayunding suporta para sa supersingaw\n• Larawan: Foreground / Larawan sa likuran na nasa Kingfisher chain";
 "JobsComment" = "JobsComment";
 "JobsDropDownListVC" = "JobsDropDownListVC";
@@ -212,10 +215,13 @@
 "JobsSwiftCountryCodeCtrl" = "Kapampangan sa Trabaho";
 "JobsSwiftTimer 倒计时 Demo" = "Countdown Demo sa Trabaho";
 "JobsSwiftTimer 按钮倒计时 Demo" = "\" JobsswiftTimer Button Countdown Demo \"";
+"JobsSwiftTimer 按钮倒计时" = "\" JobsswiftTimer Button Countdown \"";
 "JobsSwiftTimer@红包雨 Demo" = "\" JobsswiftTimer \" JanuaryRedBack Demo";
+"JobsSwiftTimer@红包雨" = "\" JobsswiftTimer \" JanuaryRedBack";
 "JobsSwiftTimerMgr 的价值不是“再造一个 Timer”，而是给 GCD、DisplayLink、NSTimer 加上统一的 identifier 管理、去重替换、暂停恢复、后台策略和集中清理。下面按步骤操作，状态与日志会同步变化。" = "Nagdaragdag ang JobsSwiftTimerMgr ng iisang pamamahala sa identifier, pagpapalit ng mga duplicate, paghinto at pagpapatuloy, mga patakaran sa background, at sentralisadong paglilinis para sa GCD, DisplayLink, at NSTimer. Sundin ang mga hakbang sa ibaba upang makita ang pagbabago ng kalagayan at mga tala.";
 "JobsSwiftTimer系列衍生产品" = "Pamilya ng JobsSwiftTimer";
 "JobsSwiftWorker Demo" = "Demo ng Manggagawa ng Trabaho";
+"JobsSwiftWorker" = "Manggagawa ng Trabaho";
 "JobsTabBarCtr" = "JobsTabBarCtr";
 "JobsTabBarCtrl@横滑 Demo（>5 个按钮）" = "TrabahoTabBarCtrl";
 "JobsTimer" = "JobsTimer";
@@ -250,6 +256,7 @@
 "Masonry的应用与实践" = "Paglalapat at pagsasanay ng Pagmamason";
 "Method" = "Pamamaraan";
 "Moya 全量用法 Demo" = "Buong Paggamit ng Moya sa Demo";
+"Moya 全量用法" = "Buong Paggamit ng Moya sa";
 "NEW" = "BAGO";
 "NO MESSAGES FOUND" = "NO MESSAGES FOUND";
 "NSTimer" = "NSimer";
@@ -262,6 +269,7 @@
 "OC动态添加类、方法列表、属性列表" = "Ang OC ay dynamic na nagdaragdag ng mga klase, mga listahan ng pamamaraan, at mga listahan ng katangian";
 "OK" = "OK";
 "ObjectBox CRUD Demo" = "Demo ng ObjectBox CRUD";
+"ObjectBox CRUD" = "ObjectBox CRUD";
 "Objective-C中实现协议扩展" = "Pagpapatupad ng mga extension ng protocol sa Objective-C";
 "Order No." = "Order No.";
 "Order Time" = "Oras ng Order";
@@ -279,6 +287,7 @@
 "Pods集成@网络请求适用示例" = "Pods: Mga Halimbawa ng Networking";
 "Progress" = "Pag-unlad";
 "PromiseKit Demo" = "Pangakong \"Kit Demo \"";
+"PromiseKit" = "Pangakong \"Kit \"";
 "Promo" = "Promo";
 "Push from Bottom" = "Pagtulak Mula sa Ilalim";
 "Push from Left" = "Pagtulak Mula sa Kaliwa";
@@ -314,6 +323,7 @@
 "Support" = "Suporta";
 "Sure" = "Oo naman";
 "Swift Package Manager 综合 Demo" = "Pinatatag ang Demo ng Swift pakete";
+"Swift Package Manager 综合" = "Pinatatag ng Swift pakete";
 "Swift Package Manager 集成示例" = "Mga Halimbawa ng Swift Package Manager";
 "Swift 热更新 Demo" = "Swift Hottest Update Demo";
 "Swift 热更新演示" = "Mabilis at Mainit na Paglalarawan";
@@ -342,6 +352,7 @@
 "UI 控件与动效" = "Mga kontrol at animation ng UI";
 "UIButton 内部 JobsTimer 正在倒计时：%@ 秒" = "Ang panloob na UIButton na JobsTimer ay nagbibilang pababa: %@ segundo";
 "UIButton 数字动效 Demo" = "UI Buttton Digital Dynamic Demo";
+"UIButton 数字动效" = "UI Buttton Digital Dynamic";
 "UIButton 语法糖 Demo" = "UI Buttton Syntax Sugar Demo";
 "UIButton.titleLabel" = "UIButton.titleLabel";
 "UIButton前景图(主副标题) ➤ 字符串网络图（指定 Kingfisher、失败兜底）@Kingfisher" = "UI Button Foreground Map (pangunahing subtitulo) ➤ String Network Chart (pagkakaiba sa Kingfisher, bigong background) @Kingfisher";
@@ -1676,6 +1687,7 @@
 "示例 · 返水页签" = "Halimbawa: Bumalik sa pahina sign";
 "神秘彩金等你来拿" = "Hinihintay kong makuha mo ang sekretong pera.";
 "禁止截屏 Demo" = "Demo ng proteksiyon laban sa screenshot";
+"禁止截屏" = "proteksiyon laban sa screenshot";
 "离线交互 +1" = "Bilang nang walang koneksiyon +1";
 "离线包缺失，请重新构建主 App。" = "Wala ang paketeng walang koneksiyon. Buuin muli ang pangunahing app.";
 "秒" = "Segundo";
@@ -2384,3 +2396,7 @@
 
 "测试数据" = "Test na data";
 "真实日志" = "Mga naitalang pag-crash";
+"拍摄" = "Kumuha";
+"照片" = "Larawan";
+"照片或视频" = "Larawan o video";
+"从手机相册选择" = "Pumili mula sa photo library";

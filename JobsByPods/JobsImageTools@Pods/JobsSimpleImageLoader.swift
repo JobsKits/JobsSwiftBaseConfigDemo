@@ -10,16 +10,14 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import Foundation
 import ImageIO
+import Foundation
 import AVFoundation
-
 #if canImport(Kingfisher)
-import Kingfisher
+import Kingfisher  // 网络图片下载与缓存
 #endif
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage  // 图片加载与动图解码
 #endif
 
 public enum JobsImageLoaderPreference {

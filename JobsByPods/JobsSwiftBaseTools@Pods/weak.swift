@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 @inlinable
 public func jobs_weakify<Owner: AnyObject>(_ owner: Owner,

@@ -7,11 +7,15 @@
 
 #if DEBUG
 import UIKit
-import JobsByUIKit
+import JobsByUIKit  // UIKit 控件与配置封装
 
 enum JobsDebugPanelResource {
 
     static let buttonImage: UIImage? = {
+        #if SWIFT_PACKAGE
+        return UIImage.make(named: "JobsDebugPanelButton",
+                            in: .module)
+        #else
         let frameworkBundle = Bundle(for: JobsDebugButtonVC.self)
         let candidates = [frameworkBundle, Bundle.main]
         for candidate in candidates {
@@ -25,6 +29,7 @@ enum JobsDebugPanelResource {
             return image
         }
         return nil
+        #endif
     }()
 }
 #endif

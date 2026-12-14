@@ -12,7 +12,7 @@ import UIKit
 #endif
 
 #if canImport(Kingfisher)
-import Kingfisher
+import Kingfisher  // 网络图片下载与缓存
 extension UIImageView {
 
     @discardableResult

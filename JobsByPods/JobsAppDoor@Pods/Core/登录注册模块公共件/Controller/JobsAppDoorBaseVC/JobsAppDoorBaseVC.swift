@@ -6,15 +6,15 @@
 //
 
 import UIKit
-import AVFoundation
 import MediaPlayer
-import JobsByUIKit
-import JobsInheritance
-import JobsSwiftBaseDefines
-import JobsSwiftCountryCodeCtrl
-import JobsSwiftDSL
-import SnapKit
-import JobsSwiftGraphicCaptcha
+import AVFoundation
+import SnapKit                   // 自动布局约束
+import JobsByUIKit               // UIKit 控件与配置封装
+import JobsSwiftDSL              // 链式配置扩展
+import JobsInheritance           // 页面和控件基类
+import JobsSwiftBaseDefines      // 基础常量与系统工具
+import JobsSwiftGraphicCaptcha   // 图形验证码组件
+import JobsSwiftCountryCodeCtrl  // 国家和电话区号选择
 
 public enum JobsAppDoorSubmissionState {
 

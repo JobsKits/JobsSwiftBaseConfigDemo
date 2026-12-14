@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import SVGKit
+import SVGKit  // 加载与渲染矢量图
 
 extension String {
 

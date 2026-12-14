@@ -7,7 +7,7 @@
 
 import WebKit
 import XCTest
-import JobsByWebKit
+import JobsByWebKit  // 网页视图封装
 
 final class JobsByWebKitStabilityTests: XCTestCase {
 

@@ -8,7 +8,7 @@
 import UIKit
 
 #if canImport(Flutter)
-import Flutter
+import Flutter  // 嵌入式 Flutter 宿主
 
 extension AppDelegate {
 

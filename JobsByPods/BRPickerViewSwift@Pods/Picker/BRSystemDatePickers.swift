@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 
 // MARK: - System UIDatePicker wrappers (iOS 12+)
 public final class BRSystemDatePicker: BRBasePicker<Date> {

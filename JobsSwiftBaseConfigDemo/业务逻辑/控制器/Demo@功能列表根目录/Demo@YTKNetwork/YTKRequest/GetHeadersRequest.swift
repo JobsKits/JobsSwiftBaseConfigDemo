@@ -11,8 +11,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import YTKNetwork
+import YTKNetwork  // 原有网络请求管理
 /// GET /headers => {"headers": {...}}
 
 final class GetHeadersRequest: YTKRequest {

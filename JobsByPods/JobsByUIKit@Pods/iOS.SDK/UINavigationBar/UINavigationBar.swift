@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 // MARK: - 直接赋值@单参数
 extension UINavigationBar {
@@ -306,33 +305,27 @@ extension UINavigationBar {
     @available(iOS 13.0, *)
     @discardableResult
     public func byStandardAppearance(_ builder: jobsByNavigationBarAppearanceBlock) -> Self {
-        if #available(iOS 13.0, *) {
-            let appearance = standardAppearance          // @NSCopying：这里拿到的是 copy
-            builder(appearance)
-            standardAppearance = appearance
-        }
+        let appearance = standardAppearance          // @NSCopying：这里拿到的是 copy
+        builder(appearance)
+        standardAppearance = appearance
         return self
     }
     /// 配置 compactAppearance@闭包版（紧凑高度）
     @available(iOS 13.0, *)
     @discardableResult
     public func byCompactAppearance(_ builder: jobsByNavigationBarAppearanceBlock) -> Self {
-        if #available(iOS 13.0, *) {
-            let appearance = compactAppearance ?? standardAppearance
-            builder(appearance)
-            compactAppearance = appearance
-        }
+        let appearance = compactAppearance ?? standardAppearance
+        builder(appearance)
+        compactAppearance = appearance
         return self
     }
     /// 配置 scrollEdgeAppearance@闭包版（滚动到边缘时）
     @available(iOS 13.0, *)
     @discardableResult
     public func byScrollEdgeAppearance(_ builder: jobsByNavigationBarAppearanceBlock) -> Self {
-        if #available(iOS 13.0, *) {
-            let appearance = scrollEdgeAppearance ?? standardAppearance
-            builder(appearance)
-            scrollEdgeAppearance = appearance
-        }
+        let appearance = scrollEdgeAppearance ?? standardAppearance
+        builder(appearance)
+        scrollEdgeAppearance = appearance
         return self
     }
     /// 配置 compactScrollEdgeAppearance@闭包版（紧凑 + 滚动到边缘）
@@ -353,15 +346,13 @@ extension UINavigationBar {
     @available(iOS 13.0, *)
     @discardableResult
     public func byUnifiedAppearance(_ builder: jobsByNavigationBarAppearanceBlock) -> Self {
-        if #available(iOS 13.0, *) {
-            let appearance = standardAppearance
-            builder(appearance)
-            standardAppearance = appearance
-            scrollEdgeAppearance = appearance
-            compactAppearance = appearance
-            if #available(iOS 15.0, *) {
-                compactScrollEdgeAppearance = appearance
-            }
+        let appearance = standardAppearance
+        builder(appearance)
+        standardAppearance = appearance
+        scrollEdgeAppearance = appearance
+        compactAppearance = appearance
+        if #available(iOS 15.0, *) {
+            compactScrollEdgeAppearance = appearance
         }
         return self
     }

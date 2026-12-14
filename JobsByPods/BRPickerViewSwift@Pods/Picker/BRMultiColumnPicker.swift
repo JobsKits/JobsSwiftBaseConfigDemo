@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 
 public final class BRMultiColumnPicker: BRBasePicker<[String]>,
                                         UIPickerViewDelegate,

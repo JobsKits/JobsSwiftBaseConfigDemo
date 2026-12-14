@@ -10,13 +10,12 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
 
 // MARK: - SDWebImage
 
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage  // 图片加载与动图解码
 public struct SDButtonLoadConfig {
 
     public var url: URL?

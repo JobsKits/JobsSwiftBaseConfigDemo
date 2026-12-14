@@ -15,7 +15,7 @@
 | 资产 | 当前接线 |
 | --- | --- |
 | 入口 | 系统能力与硬件通信 → Rust OCR 离线识别 |
-| 页面源码 | `../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@RustOCR/JobsRustOCRDemoVC.swift` |
+| 页面源码 | `../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@RustOCR/JobsRustOCRDemoVC.swift` |
 | 核心归属 | `JobsByPods/JobsRustOCR@Pods`，共享 Rust 核心的 Apple 封装 |
 | 输入 | 包内真实样例、相册照片、设备真实相机拍照；权限与真机验收见本批记录 |
 | 操作 | 开始离线识别；运行中改为取消；空态可重新加载 |
@@ -63,7 +63,7 @@
 | 自有核心源码 | SDK 的 `Source/JobsOCR` 包含 Cargo 清单、锁文件、src、C接口、测试与许可 | 不依赖开发机外部OCR目录；源码可直接研究修改；六SDK的21份Source／Scripts／忽略规则逐字节同源，自检与Cargo.lock可见性已验 |
 | 构建入口 | [BuildRustOCR.command](<../../JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)；[参数及依赖](<../../JobsByPods/JobsRustOCR@Pods/Scripts/README.md>) | 先手动运行再执行原有pod install／构建；CI显式--non-interactive；源码变化后重新执行 |
 | 本地产物 | `Frameworks/JobsOCRCore.xcframework` 的.a与 `.build-rust-ocr/` 缓存 | Git忽略；当前暂存中的自建.a精确移除并保留本地文件；不擅自重写历史 |
-| 第三方与模型 | 锁定官方ONNX Runtime 1.24.2 ZIP并核对SHA；原模型／许可继续随资源bundle分发 | 自有Rust本地编译与第三方官方依赖下载分别声明；首次构建可能联网，准备完可显式离线 |
+| 第三方与模型 | 默认 Apple 全平台构建锁定 ONNX Runtime 1.24.2 CocoaPods 归档。iOS 流水线使用 `--ios-only`，锁定同版本 Microsoft NuGet 官方包 | 两种归档分别核验 SHA256。现有模型与许可随资源包提供，两个模式均支持使用已校验归档离线构建 |
 | 运行行为 | 既有入口、手动识别、取消、真实结果、错误重试、十语三主题 | 默认值、偏好和生命周期沿原合同，不新增假识别回退；本批实际构建及运行另记 |
 | GitHub验收 | 五个Demo分别核对本批实际提交与全部必需workflow | 本地检查、远端运行和旧证据分别记账；未完成前不写通过 |
 

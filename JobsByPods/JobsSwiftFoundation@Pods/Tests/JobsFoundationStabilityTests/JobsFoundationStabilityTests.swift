@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import Foundation
 import XCTest
-
-import JobsSwiftFoundation
+import Foundation
+import JobsSwiftFoundation  // 基础系统框架扩展
 
 final class JobsFoundationStabilityTests: XCTestCase {
 

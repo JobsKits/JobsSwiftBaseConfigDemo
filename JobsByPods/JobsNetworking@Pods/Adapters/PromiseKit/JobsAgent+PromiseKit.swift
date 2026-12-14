@@ -7,7 +7,7 @@
 
 #if canImport(PromiseKit)
 import Foundation
-import PromiseKit
+import PromiseKit  // 异步任务链
 
 public extension JobsAgent {
 

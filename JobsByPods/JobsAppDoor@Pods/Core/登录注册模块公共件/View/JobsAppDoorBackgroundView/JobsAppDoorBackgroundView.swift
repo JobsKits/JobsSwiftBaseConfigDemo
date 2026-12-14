@@ -5,12 +5,12 @@
 //  Created by Jobs on 2026年7月22日，星期三.
 //
 
-import AVFoundation
 import UIKit
-import JobsByUIKit
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
-import SnapKit
+import AVFoundation
+import SnapKit               // 自动布局约束
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsAppDoorBackgroundView: UIView {
 

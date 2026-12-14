@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年7月13日，星期一.
 //
 
-import CoreBluetooth
 import Foundation
+import CoreBluetooth
 
 /// 内部状态统一在主线程；业务回调统一在 callbackQueue。
 public final class JobsBluetoothManager: NSObject {

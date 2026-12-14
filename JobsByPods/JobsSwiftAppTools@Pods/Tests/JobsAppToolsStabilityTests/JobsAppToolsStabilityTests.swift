@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import CoreGraphics
 import XCTest
-
-import JobsSwiftAppTools
+import CoreGraphics
+import JobsSwiftAppTools  // 应用层工具
 
 final class JobsAppToolsStabilityTests: XCTestCase {
 

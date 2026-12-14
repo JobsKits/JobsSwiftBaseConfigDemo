@@ -5,10 +5,10 @@
 //  Created by Jobs on 2026年11月16日，星期一.
 //
 
-import Foundation
 import XCTest
+import Foundation
 #if canImport(JobsSwiftBaseConfigDemo)
-@testable import JobsSwiftBaseConfigDemo
+@testable import JobsSwiftBaseConfigDemo  // Swift 示例应用测试入口
 #endif
 
 final class WorldClockCatalogTests: XCTestCase {

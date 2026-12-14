@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-@_exported import JobsGetWindow
+@_exported import JobsGetWindow  // 前台窗口定位
 
 #if os(iOS)
 @available(iOS 10.3, *)

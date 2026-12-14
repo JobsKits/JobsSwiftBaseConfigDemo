@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
-import SnapKit
+import SnapKit       // 自动布局约束
+import JobsSwiftDSL  // 链式配置扩展
 
 extension UIView {
 

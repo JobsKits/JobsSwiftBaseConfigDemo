@@ -8,10 +8,8 @@
 #if os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import SnapKit
-
-import JobsSwiftDSL
+import SnapKit       // 自动布局约束
+import JobsSwiftDSL  // 链式配置扩展
 
 public final class JobsScreenshotProtectionView: UIView {
 

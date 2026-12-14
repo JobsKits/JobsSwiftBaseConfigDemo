@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftTimer
-import JobsSwiftBaseDefines
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - iOS 14 及以下 UIButton 状态快照（用于 stop(resetUI: true) 复原）
 

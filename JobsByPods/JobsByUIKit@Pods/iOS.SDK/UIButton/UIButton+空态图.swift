@@ -13,7 +13,7 @@ import UIKit
 
 #if canImport(SnapKit)
 // MARK: 为空态按钮附加自定义布局闭包
-import SnapKit
+import SnapKit  // 自动布局约束
 public var _jobsEmptyLayoutKey: UInt8 = 0
 extension UIButton {
 

@@ -6,7 +6,7 @@
 //
 
 import XCTest
-@testable import JobsAudioRecorder
+@testable import JobsAudioRecorder  // 录音控制
 
 final class JobsAudioRecorderStabilityTests: XCTestCase {
 

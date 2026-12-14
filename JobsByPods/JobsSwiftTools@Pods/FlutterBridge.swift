@@ -5,19 +5,17 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
+#if canImport(Flutter) && canImport(FlutterPluginRegistrant)
+
 #if os(OSX)
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsSwiftDSL
-
-#if canImport(Flutter)
-import Flutter
-import FlutterPluginRegistrant
-#endif
+import Flutter                  // 嵌入式 Flutter 宿主
+import FlutterPluginRegistrant  // Flutter 插件注册
+import JobsByUIKit              // UIKit 控件与配置封装
+import JobsSwiftDSL             // 链式配置扩展
 
 /// https://github.com/JobsKits/JobsDocs/blob/main/iOS相关的文档和资料.md/Swift ➤ Flutter.md/Swift ➤ Flutter.md
 /// 需要安装Flutter环境
@@ -335,3 +333,5 @@ private final class WeakBox<T: AnyObject> {
         self.value = value
     }
 }
+
+#endif

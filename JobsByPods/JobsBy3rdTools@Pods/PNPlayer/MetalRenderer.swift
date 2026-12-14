@@ -5,17 +5,16 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
+import simd
 #if os(OSX)
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import Metal
 import MetalKit
-import JobsSwiftMetalKit
-import JobsSwiftDSL
-import simd
+import JobsSwiftDSL       // 链式配置扩展
+import JobsSwiftMetalKit  // 图形渲染工具
 
 struct Uniforms {
 
@@ -74,8 +73,11 @@ public class MetalRenderer: NSObject {
                                            userInfo: [NSLocalizedDescriptionKey: "Metal command queue is unavailable."]))
             return
         }
-        // ✅ 重点：MetalRenderer 在 JobsBy3rdTools（Pod/Framework）里时，默认库通常在 framework bundle
+        #if SWIFT_PACKAGE
+        let rendererBundle = Bundle.module
+        #else
         let rendererBundle = Bundle(for: MetalRenderer.self)
+        #endif
         var library: MTLLibrary?
         // 1) iOS16+/tvOS16+/macOS13+：从指定 bundle 取默认库（最稳）
         if #available(iOS 16.0, tvOS 16.0, macOS 13.0, *) {

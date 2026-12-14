@@ -6,8 +6,7 @@
 //
 
 import Foundation
-
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 
 // ================================== SafeDefault：类型级默认值 ==================================
 public protocol SafeDefault {

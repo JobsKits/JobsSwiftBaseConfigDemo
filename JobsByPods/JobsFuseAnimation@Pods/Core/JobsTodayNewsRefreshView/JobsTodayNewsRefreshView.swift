@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import QuartzCore
-import JobsByUIKit
-import JobsSwiftDSL
+import JobsByUIKit   // UIKit 控件与配置封装
+import JobsSwiftDSL  // 链式配置扩展
 
 /// 按真实录屏还原的今日头条红色闭合轮廓刷新动画。
 public final class JobsTodayNewsRefreshView: UIView,

@@ -5,14 +5,13 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
+import simd
 #if os(OSX)
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
-import simd
+import JobsSwiftDSL  // 链式配置扩展
 /// UIKit Swift 版 SphereView：3D 球形标签云
 /// - Features:
 ///   - Auto rotate (CADisplayLink)

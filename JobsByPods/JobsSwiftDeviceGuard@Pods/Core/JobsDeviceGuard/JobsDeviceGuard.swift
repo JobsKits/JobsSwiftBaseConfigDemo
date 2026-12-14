@@ -5,9 +5,9 @@
 //  Created by Jobs on 2026年10月27日，星期二.
 //
 
-import Foundation
-import Darwin
 import MachO
+import Darwin
+import Foundation
 
 /// 只提供本地运行时风险信号；不能介入 iOS 安装流程，也不保证识别所有越狱。
 public enum JobsDeviceGuard {

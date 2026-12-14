@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsImageTools
+import JobsImageTools  // 图片处理工具
 
 final class JobsImageToolsStabilityTests: XCTestCase {
 

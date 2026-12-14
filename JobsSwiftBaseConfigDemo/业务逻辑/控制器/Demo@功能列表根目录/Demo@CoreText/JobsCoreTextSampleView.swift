@@ -5,13 +5,12 @@
 //  Created by Jobs on 2026年11月24日，星期二.
 //
 
-import CoreText
 import UIKit
-
-import Jobsl10n
-import JobsByUIKit
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
+import CoreText
+import Jobsl10n              // 界面本地化
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsCoreTextSampleView: UIView {
 

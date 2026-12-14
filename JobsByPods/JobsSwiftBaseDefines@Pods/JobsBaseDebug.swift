@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 // MARK: - DEBUG 模式下才允许做的事
 /// ✅ Debug 才执行：并保证在 MainActor/主线程运行（复用 onMainAsync）

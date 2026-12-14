@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public var _jobsCfgBgImageKey: UInt8 = 0
 private var _jobsBGGenerationKey: UInt8 = 0

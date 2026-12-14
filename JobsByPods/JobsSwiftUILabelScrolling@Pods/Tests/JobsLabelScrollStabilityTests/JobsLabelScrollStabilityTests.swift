@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftUILabelScrolling
+import JobsSwiftUILabelScrolling  // 标签滚动显示
 
 final class JobsLabelScrollStabilityTests: XCTestCase {
 

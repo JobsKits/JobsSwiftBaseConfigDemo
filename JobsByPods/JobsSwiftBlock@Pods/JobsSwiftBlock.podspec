@@ -20,23 +20,22 @@ Pod::Spec.new do |s|
 
   # 全局排除脚本 / 图标 / 未列入此Pod的文件
   s.exclude_files = [
+    'Package.swift',
     '【MacOS】🫘JobsPublishPods.command',
     'Resource/icon.png',
     'LICENSE',
     'README.md'
   ]
 
-  # ====================== 根层基础工具（根目录 Swift） ======================
-  s.source_files = '**/*.{swift,h,m,mm}'
-  
   # ====================== 系统库依赖：所有代码共享 ======================
   s.ios.frameworks = 'UIKit',
                      'WebKit'
 #                     
    s.dependency 'SnapKit'
-   s.dependency 'YTKNetwork'
    s.dependency 'Kingfisher'
    s.dependency 'Moya'
+
+  s.default_subspecs = 'Core'
 
   # Jobs production boundary: keep validation and temporary sources out of release targets.
   s.exclude_files = Array(s.attributes_hash['exclude_files']) + [
@@ -52,6 +51,11 @@ Pod::Spec.new do |s|
     '**/*UITests.swift',
     '**/*.tmp.*',
   ]
+
+  s.subspec 'Core' do |subspec|
+    subspec.source_files = '**/*.swift'
+    subspec.exclude_files = Array(s.attributes_hash['exclude_files'])
+  end
 
   # Stability 单独编译 Tests；保留生产源码的测试排除规则。
   s.test_spec 'Stability' do |test_spec|

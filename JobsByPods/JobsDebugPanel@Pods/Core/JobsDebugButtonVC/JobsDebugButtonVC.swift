@@ -7,10 +7,10 @@
 
 #if DEBUG
 import UIKit
-import JobsInheritance
-import JobsByUIKit
-import JobsSwiftBaseDefines
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsInheritance       // 页面和控件基类
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsDebugButtonVC: BaseVC {
 

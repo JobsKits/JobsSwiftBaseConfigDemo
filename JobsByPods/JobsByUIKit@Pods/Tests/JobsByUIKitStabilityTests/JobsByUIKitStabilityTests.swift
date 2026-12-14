@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsByUIKit
-import JobsSwiftBaseDefines
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsByUIKitStabilityTests: XCTestCase {
 

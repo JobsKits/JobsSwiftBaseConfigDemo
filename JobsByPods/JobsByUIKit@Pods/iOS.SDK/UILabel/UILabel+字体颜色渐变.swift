@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
 import ObjectiveC
-import JobsSwiftBaseDefines
-import JobsByQuartzCore
+import JobsSwiftDSL          // 链式配置扩展
+import JobsByQuartzCore      // 图层与动画封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 private var jobsGradientTextScaleKey: UInt8 = 0
 

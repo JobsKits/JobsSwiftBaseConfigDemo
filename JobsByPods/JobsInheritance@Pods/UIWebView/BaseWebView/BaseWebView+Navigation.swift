@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import SafariServices
 import WebKit
-import JobsSwiftDSL
+import SafariServices
+import JobsSwiftDSL  // 链式配置扩展
 
 extension BaseWebView: WKNavigationDelegate {
 

@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftTimer
+import JobsSwiftTimer  // 计时器封装
 
 // MARK: - 公共配置体
 public struct JobsCountdownBtnConfig {

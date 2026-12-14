@@ -6,8 +6,7 @@
 //
 
 import XCTest
-
-@testable import JobsSwiftDeviceGuard
+@testable import JobsSwiftDeviceGuard  // 设备与运行环境核验
 
 final class JobsDeviceGuardStabilityTests: XCTestCase {
 

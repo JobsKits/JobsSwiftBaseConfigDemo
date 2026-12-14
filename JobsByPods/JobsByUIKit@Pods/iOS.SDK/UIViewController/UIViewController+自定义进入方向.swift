@@ -9,12 +9,11 @@
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
-import JobsViewPush
+import JobsViewPush          // 页面跳转与导航
 #endif
-
-import JobsSwiftBlock
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 内部：CATransition 的方向映射（含上下互换修正）
 public extension JobsPushDirection {

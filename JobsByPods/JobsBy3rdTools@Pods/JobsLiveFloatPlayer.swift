@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsSwiftDSL
+import JobsByUIKit   // UIKit 控件与配置封装
+import JobsSwiftDSL  // 链式配置扩展
 
 #if canImport(BMPlayer)
-import BMPlayer
+import BMPlayer      // 媒体播放器
 /// 全局悬浮直播播放器：不进新 VC，直接在当前界面/窗口浮出一个小窗直播
 @MainActor
 open class JobsLiveFloatPlayer : NSObject {

@@ -8,12 +8,11 @@
 #if os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
-import JobsInheritance
-import JobsByUIKit
-import GKNavigationBarSwift
-import SnapKit
+import SnapKit               // 自动布局约束
+import GKNavigationBarSwift  // 自定义导航栏与页面转场
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsInheritance       // 页面和控件基类
 
 @MainActor
 public final class JobsOpenWebViewController: BaseVC {

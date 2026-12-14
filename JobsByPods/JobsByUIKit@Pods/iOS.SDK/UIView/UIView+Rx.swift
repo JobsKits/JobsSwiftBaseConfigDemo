@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import RxSwift
-import RxCocoa
-import NSObject_Rx
+import RxSwift      // 响应式事件流
+import RxCocoa      // 界面响应式绑定
+import NSObject_Rx  // 为对象提供订阅释放容器
 
 extension Reactive where Base: UIView {
 

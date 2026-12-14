@@ -5,12 +5,12 @@
 //  Created by Jobs on 2026年11月28日，星期六.
 //
 
-import AVFoundation
-import BMPlayer
-import JobsByUIKit
-import JobsSwiftDSL
-import SnapKit
 import UIKit
+import AVFoundation
+import SnapKit       // 自动布局约束
+import BMPlayer      // 媒体播放器
+import JobsByUIKit   // UIKit 控件与配置封装
+import JobsSwiftDSL  // 链式配置扩展
 
 @MainActor
 public final class JobsAvatarHistoryVideoView: UIView, BMPlayerLayerViewDelegate {
@@ -196,29 +196,40 @@ public final class JobsAvatarHistoryVideoView: UIView, BMPlayerLayerViewDelegate
     }
 
     public nonisolated func bmPlayer(player: BMPlayerLayerView, playerStateDidChange state: BMPlayerState) {
-        DispatchQueue.main.async { [weak self, weak player] in
-            guard let self, let player, self.player === player else {
-                return
+        let update: @MainActor @Sendable (JobsAvatarHistoryVideoView, BMPlayerLayerView) -> Void
+        switch state {
+        case .buffering:
+            update = { view, _ in
+                view.buffering.startAnimating()
             }
-            switch state {
-            case .buffering:
-                self.buffering.startAnimating()
-            case .bufferFinished:
-                self.buffering.stopAnimating()
+        case .bufferFinished:
+            update = { view, player in
+                view.buffering.stopAnimating()
                 player.player?.play()
-            case .playedToTheEnd:
-                player.seek(to: 0) { [weak self, weak player] in
-                    guard let self, let player, self.player === player else {
+            }
+        case .playedToTheEnd:
+            update = { view, player in
+                player.seek(to: 0) { [weak view, weak player] in
+                    guard let view, let player, view.player === player else {
                         return
                     }
                     player.play()
                 }
-            case .error, .notSetURL:
-                self.releasePlayer()
-                self.soundButton.byHidden(true)
-            case .readyToPlay:
-                break
             }
+        case .error, .notSetURL:
+            update = { view, _ in
+                view.releasePlayer()
+                view.soundButton.byHidden(true)
+            }
+        case .readyToPlay:
+            return
+        }
+        DispatchQueue.main.async { [weak self, weak player] in
+            guard let self, let player, self.player === player else {
+                return
+            }
+            update(self,
+                   player)
         }
     }
 

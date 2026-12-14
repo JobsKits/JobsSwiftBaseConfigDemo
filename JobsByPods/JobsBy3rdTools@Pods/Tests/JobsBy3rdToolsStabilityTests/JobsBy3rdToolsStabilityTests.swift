@@ -6,8 +6,8 @@
 //
 
 import XCTest
-import JobsBy3rdTools
-import JobsByUIKit
+import JobsByUIKit     // UIKit 控件与配置封装
+import JobsBy3rdTools  // 第三方组件的 Jobs 适配
 
 final class JobsBy3rdToolsStabilityTests: XCTestCase {
 

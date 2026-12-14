@@ -7,10 +7,10 @@
 
 #if DEBUG
 import UIKit
-import JobsDebugPanel
-import JobsNetworking
-import JobsByUIKit
-import JobsInheritance
+import JobsByUIKit      // UIKit 控件与配置封装
+import JobsDebugPanel   // 调试入口与面板
+import JobsNetworking   // 网络请求封装
+import JobsInheritance  // 页面和控件基类
 
 extension AppDelegate {
 

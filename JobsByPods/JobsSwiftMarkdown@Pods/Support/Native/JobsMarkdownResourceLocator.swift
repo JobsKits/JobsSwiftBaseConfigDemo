@@ -13,6 +13,9 @@ final class JobsMarkdownResourceToken {}
 enum JobsMarkdownResourceLocator {
 
     static func runtimeBundle() -> Bundle? {
+        #if SWIFT_PACKAGE
+        return .module
+        #else
         let bundleName = "JobsSwiftMarkdownResources"
         let candidates = [
             Bundle.main,
@@ -27,6 +30,7 @@ enum JobsMarkdownResourceLocator {
             return bundle
         }
         return nil
+        #endif
     }
 
     static func templateURL() -> URL? {

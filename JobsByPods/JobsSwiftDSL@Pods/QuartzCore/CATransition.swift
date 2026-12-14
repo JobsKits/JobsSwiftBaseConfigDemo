@@ -6,7 +6,7 @@
 //
 
 import QuartzCore
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 extension CATransition {
 

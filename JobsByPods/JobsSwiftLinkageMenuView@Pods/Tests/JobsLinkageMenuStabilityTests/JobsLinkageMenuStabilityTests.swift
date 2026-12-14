@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftLinkageMenuView
+import JobsSwiftLinkageMenuView  // 联动菜单组件
 
 final class JobsLinkageMenuStabilityTests: XCTestCase {
 

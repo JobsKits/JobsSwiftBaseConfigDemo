@@ -12,9 +12,9 @@ import UIKit
 #endif
 
 #if canImport(MJRefresh)
-import MJRefresh
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
+import MJRefresh             // 下拉刷新与上拉加载
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 extension MJRefreshNormalHeader {
 
     static func customHeader(refreshingTarget target: Any?,

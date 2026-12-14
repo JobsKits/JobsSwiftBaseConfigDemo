@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsTextTools
-import JobsSwiftBaseDefines
+import JobsTextTools         // 文本布局与处理
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: 设置富文本
 extension UITextView {

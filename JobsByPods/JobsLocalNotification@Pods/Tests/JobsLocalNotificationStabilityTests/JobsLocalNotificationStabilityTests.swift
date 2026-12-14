@@ -6,8 +6,8 @@
 //
 
 import XCTest
-import JobsByUIKit
-import JobsLocalNotification
+import JobsByUIKit            // UIKit 控件与配置封装
+import JobsLocalNotification  // 本地通知封装
 
 final class JobsLocalNotificationStabilityTests: XCTestCase {
 

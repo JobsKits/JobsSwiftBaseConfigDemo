@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import ObjectiveC
 import WebKit
+import ObjectiveC
 
 // MARK: —— CreatedBy@Jobs
 /// 全局@基础
@@ -86,7 +85,6 @@ public typealias jobsByViewBlock = (UIView) -> Void
 public typealias jobsByUIContextMenuInteractionBlock = (UIContextMenuInteraction?) -> Void
 @available(iOS 13.0, *)
 public typealias jobsByContextMenuInteractionBlock = (UIContextMenuInteraction) -> Void
-public typealias JobsYTKProgress = (_ progress: Progress) -> Void
 public typealias jobsByAnyStringBlock = (Any?, String?) -> Void
 public typealias MobileActionBlock = (_ body: [String: Any], _ reply: @escaping jobsByAnyBlock) -> Void
 public typealias NativeBlock = (_ payload: Any?, _ reply: @escaping jobsByAnyBlock) -> Void

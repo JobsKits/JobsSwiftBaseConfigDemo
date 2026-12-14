@@ -5,7 +5,9 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
-import JobsSwiftBaseDefines
+import Foundation
+import JobsSwiftBaseDefines  // 基础常量与系统工具
+
 /// 一些用结构体定义的小工具
 
 public struct JobsValidators {

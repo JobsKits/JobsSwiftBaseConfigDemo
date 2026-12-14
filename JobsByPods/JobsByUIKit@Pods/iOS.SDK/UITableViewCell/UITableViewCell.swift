@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 // MARK: - 工厂：按样式创建（便于老系统 detailTextLabel 显示）
 extension UITableViewCell {

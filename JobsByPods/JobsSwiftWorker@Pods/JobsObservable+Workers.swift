@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import JobsSwiftTaskCenter
+import JobsSwiftTaskCenter  // 任务生命周期管理
 
 public extension JobsValueListenable {
 

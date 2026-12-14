@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import Foundation
 import XCTest
-
-import JobsTextTools
+import Foundation
+import JobsTextTools  // 文本布局与处理
 
 final class JobsTextStabilityTests: XCTestCase {
 

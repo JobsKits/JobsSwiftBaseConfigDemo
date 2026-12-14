@@ -5,10 +5,10 @@
 //  Created by Jobs on 2026年11月29日，星期日.
 //
 
-import XCTest
-import JobsByUIKit
-@testable import JobsVoicePlayback
 import UIKit
+import XCTest
+import JobsByUIKit                  // UIKit 控件与配置封装
+@testable import JobsVoicePlayback  // 语音播放与波形
 
 final class JobsVoicePlaybackStabilityTests: XCTestCase {
 
@@ -58,9 +58,20 @@ final class JobsVoicePlaybackStabilityTests: XCTestCase {
     @MainActor
     func testPlaybackBarFollowsPlayingPausedAndClearedStates() throws {
         let bar = JobsVoicePlaybackBar(frame: .zero)
-        bar.playLabel = "Play"
-        bar.pauseLabel = "Pause"
-        bar.rateLabel = "Playback speed"
+            .byColors(panel: .systemGray,
+                      primary: .label,
+                      secondary: .secondaryLabel,
+                      accent: .systemBlue)
+            .byPlayLabel("Play")
+            .byPauseLabel("Pause")
+            .byRateLabel("Playback speed")
+            .byCloseLabel("Close")
+        XCTAssertEqual(bar.backgroundColor,
+                       .systemGray)
+        let close = try button(in: bar,
+                               identifiedBy: "voice.playback.close")
+        XCTAssertEqual(close.accessibilityLabel,
+                       "Close")
         XCTAssertTrue(bar.isHidden)
 
         let toggle = try button(in: bar, identifiedBy: "voice.playback.toggle")
@@ -87,11 +98,17 @@ final class JobsVoicePlaybackStabilityTests: XCTestCase {
 
     @MainActor
     func testPlaybackBarButtonsCallTheirOwnActions() throws {
-        let bar = JobsVoicePlaybackBar(frame: .zero)
         var actions: [String] = []
-        bar.onToggle = { actions.append("toggle") }
-        bar.onChangeRate = { actions.append("rate") }
-        bar.onClose = { actions.append("close") }
+        let bar = JobsVoicePlaybackBar(frame: .zero)
+            .byOnToggle {
+                actions.append("toggle")
+            }
+            .byOnChangeRate {
+                actions.append("rate")
+            }
+            .byOnClose {
+                actions.append("close")
+            }
         bar.show(JobsVoicePlayback.State(id: "clip", elapsed: 0, duration: 8, rate: 1, isPlaying: false),
                  title: "Clip")
 
@@ -104,9 +121,10 @@ final class JobsVoicePlaybackStabilityTests: XCTestCase {
 
     @MainActor
     func testCancelledPlayDoesNotPublishPlaybackState() async {
-        let player = JobsVoicePlayback()
         var updates: [JobsVoicePlayback.State?] = []
-        player.onChange = { updates.append($0) }
+        let player = JobsVoicePlayback().byOnChange { state in
+            updates.append(state)
+        }
         let url = temporaryAudioURL()
         let task = Task { @MainActor in
             withUnsafeCurrentTask { current in

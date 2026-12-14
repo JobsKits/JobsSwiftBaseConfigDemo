@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import Foundation
 import XCTest
-
-import JobsSwiftOpen
+import Foundation
+import JobsSwiftOpen  // 链接和系统页面跳转
 
 final class JobsOpenStabilityTests: XCTestCase {
 

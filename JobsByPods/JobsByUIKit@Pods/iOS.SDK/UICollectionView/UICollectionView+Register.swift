@@ -91,9 +91,19 @@ extension UICollectionView {
     @discardableResult
     public func byRegisterSupplementaryView<T: UICollectionReusableView>(_ viewClass: T.Type,
                                                                          kind: String) -> Self {
+        return byRegisterSupplementaryView(viewClass,
+                                           kind: kind,
+                                           reuseID: String(describing: viewClass))
+    }
+    // MARK: - register@SupplementaryView（Class with ID）
+    /// 使用指定的复用 ID 注册 SupplementaryView
+    @discardableResult
+    public func byRegisterSupplementaryView<T: UICollectionReusableView>(_ viewClass: T.Type,
+                                                                         kind: String,
+                                                                         reuseID: String) -> Self {
         register(viewClass,
                  forSupplementaryViewOfKind: kind,
-                 withReuseIdentifier: String(describing: viewClass))
+                 withReuseIdentifier: reuseID)
         return self
     }
     // MARK: - register@SupplementaryView（Nib）

@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 
 // MARK: - DSL
 extension UICollectionView {
@@ -448,7 +447,7 @@ private final class JobsCollectionViewBlocksProxy: NSObject,
 // MARK: - Associated
 private enum JobsCollectionViewBlocksAssociatedKeys {
 
-    static var proxyKey = "jobs.collectionview.blocks.proxy.key"
+    static var proxyKey: UInt8 = 0
 }
 
 extension UICollectionView {
@@ -549,7 +548,7 @@ extension UICollectionView {
         if let mux = objc_getAssociatedObject(self,
                                               &JobsCollectionViewDelegateMuxAssociatedKeys.muxKey) as? JobsCollectionViewDelegateMux {
             if let d = delegate as AnyObject?, d !== mux {
-                mux.secondary = delegate as? NSObjectProtocol
+                mux.secondary = delegate
                 self.jobs_setDelegate_swizzled(mux) // 再次调用原始 setter，把 mux 设置回去
             }
         }

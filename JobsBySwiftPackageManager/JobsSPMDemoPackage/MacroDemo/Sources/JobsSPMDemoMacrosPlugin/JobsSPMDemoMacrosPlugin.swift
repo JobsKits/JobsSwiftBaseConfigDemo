@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年6月21日，星期日.
 //
 
-import SwiftCompilerPlugin
-import SwiftSyntaxMacros
+import SwiftSyntaxMacros    // Swift 宏展开接口
+import SwiftCompilerPlugin  // Swift 编译器插件入口
 
 @main
 struct JobsSPMDemoMacrosPlugin: CompilerPlugin {

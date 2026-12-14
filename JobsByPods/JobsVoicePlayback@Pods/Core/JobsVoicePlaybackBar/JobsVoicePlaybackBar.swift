@@ -5,10 +5,10 @@
 //  Created by Jobs on 2026年11月27日，星期五.
 //
 
-import JobsByUIKit
-import JobsSwiftDSL
-import SnapKit
 import UIKit
+import SnapKit       // 自动布局约束
+import JobsByUIKit   // UIKit 控件与配置封装
+import JobsSwiftDSL  // 链式配置扩展
 
 @MainActor
 public final class JobsVoicePlaybackBar: UIView {
@@ -79,6 +79,62 @@ public final class JobsVoicePlaybackBar: UIView {
         times.byTextColor(secondary)
         progress.progressTintColor = accent
         progress.trackTintColor = secondary.withAlphaComponent(0.22)
+    }
+
+    @discardableResult
+    public func byColors(
+        panel: UIColor,
+        primary: UIColor,
+        secondary: UIColor,
+        accent: UIColor
+    ) -> Self {
+        setColors(panel: panel,
+                  primary: primary,
+                  secondary: secondary,
+                  accent: accent)
+        return self
+    }
+
+    @discardableResult
+    public func byPlayLabel(_ text: String) -> Self {
+        playLabel = text
+        return self
+    }
+
+    @discardableResult
+    public func byPauseLabel(_ text: String) -> Self {
+        pauseLabel = text
+        return self
+    }
+
+    @discardableResult
+    public func byRateLabel(_ text: String) -> Self {
+        rateLabel = text
+        return self
+    }
+
+    @discardableResult
+    public func byCloseLabel(_ text: String) -> Self {
+        closeLabel = text
+        return self
+    }
+
+    @discardableResult
+    public func byOnToggle(_ action: (() -> Void)?) -> Self {
+        onToggle = action
+        return self
+    }
+
+    @discardableResult
+    public func byOnChangeRate(_ action: (() -> Void)?) -> Self {
+        onChangeRate = action
+        return self
+    }
+
+    @discardableResult
+    public func byOnClose(_ action: (() -> Void)?) -> Self {
+        onClose = action
+        return self
     }
 
     public func show(_ state: JobsVoicePlayback.State?, title text: String) {

@@ -13,7 +13,7 @@ import UIKit
 
 // MARK: - SDWebImage 版本
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage  // 图片加载与动图解码
 extension URL {
 
     // ================================== iOS 13+ async/await 入口 ==================================

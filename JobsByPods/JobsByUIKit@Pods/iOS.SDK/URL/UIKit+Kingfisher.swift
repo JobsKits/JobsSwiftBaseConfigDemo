@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 #if canImport(Kingfisher)
-import Kingfisher
+import Kingfisher            // 网络图片下载与缓存
 extension URL {
 
     // ================================== iOS 13+ async/await 入口 ==================================

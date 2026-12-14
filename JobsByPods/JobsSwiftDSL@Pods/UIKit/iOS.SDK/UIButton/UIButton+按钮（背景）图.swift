@@ -10,9 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: 按钮背景图加载（UIImage / Base64 / URL）
 public enum JobsImageSource: Equatable {

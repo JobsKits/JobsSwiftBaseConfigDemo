@@ -28,6 +28,8 @@
 </details>
 <!-- jobs-toc:end -->
 
+[启动随仓直播示例](<../../../Scripts/【MacOS】⚙️双击运行本地直播服务器.command/README.md>)。服务器仍在示例的 `local-live-server/` 运行。
+
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、实践目的 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 服务器（本地）：以**MacOS**和本地局域网为基础，辅以[**Homebrew**](https://brew.sh/) ➤ [**node**](https://nodejs.org/en) ➤ [**node-media-server@2.3.8**](https://github.com/codivoire/node-media-server)

@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
-import JobsByUIKit
-import Jobsl10n
-import SnapKit
+import SnapKit               // 自动布局约束
+import Jobsl10n              // 界面本地化
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public typealias JobsSwiftCountryCodeHandler = (_ countryName: String, _ code: String) -> Void
 
@@ -180,10 +179,14 @@ private extension JobsSwiftCountryCodeCtrl {
     }
 
     func loadCountryCodeDictionary() -> [String: [String]] {
+        #if SWIFT_PACKAGE
+        let bundles = [Bundle.module, Bundle.main]
+        #else
         let bundles = [
             Bundle(for: JobsSwiftCountryCodeCtrl.self),
             Bundle.main
         ]
+        #endif
         for bundle in bundles {
             if let url = bundle.url(forResource: plistName,
                                     withExtension: "plist"),

@@ -7,7 +7,7 @@
 
 import PDFKit
 import XCTest
-import JobsByPDFKit
+import JobsByPDFKit  // 文档视图封装
 
 final class JobsByPDFKitStabilityTests: XCTestCase {
 

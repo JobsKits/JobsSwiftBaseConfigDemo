@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import Foundation
 import XCTest
-
-import JobsBluetooth
+import Foundation
+import JobsBluetooth  // 蓝牙操作封装
 
 final class JobsBluetoothStabilityTests: XCTestCase {
 

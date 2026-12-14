@@ -6,8 +6,7 @@
 //
 
 import XCTest
-
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 final class JobsBlockStabilityTests: XCTestCase {
 

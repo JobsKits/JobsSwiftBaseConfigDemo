@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsProgressBar
+import JobsProgressBar  // 进度条控件
 
 final class JobsProgressBarStabilityTests: XCTestCase {
 

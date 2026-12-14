@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBaseDefines
-import enum JobsImageTools.JobsImageCacheCleaner
+import enum JobsImageTools.JobsImageCacheCleaner  // 图片处理工具
+import JobsSwiftBaseDefines                       // 基础常量与系统工具
 /// 用于区分不同图片加载器的 token 空间，避免互相干扰。
 
 internal enum JobsButtonImageLoader: UInt8 {

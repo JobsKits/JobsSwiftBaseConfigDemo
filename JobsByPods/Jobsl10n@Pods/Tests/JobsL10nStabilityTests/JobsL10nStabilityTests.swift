@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import Foundation
 import XCTest
-
-@testable import Jobsl10n
+import Foundation
+@testable import Jobsl10n  // 界面本地化
 
 final class JobsL10nStabilityTests: XCTestCase {
 

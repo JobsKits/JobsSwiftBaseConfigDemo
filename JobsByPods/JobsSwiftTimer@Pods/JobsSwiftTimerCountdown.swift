@@ -220,7 +220,7 @@ public final class JobsSwiftTimerCountdown: @unchecked Sendable {
                                           queue: queue,
                                           callbackDeliveryPolicy: .coalesceLatest)
         let t = JobsTimer(kind: kind,
-                          config: config) { [weak self] in
+                          config: config) { [weak self, token] in
             self?.handleTick(token: token)
         }
         let shouldStartTimer = withLock { () -> Bool in

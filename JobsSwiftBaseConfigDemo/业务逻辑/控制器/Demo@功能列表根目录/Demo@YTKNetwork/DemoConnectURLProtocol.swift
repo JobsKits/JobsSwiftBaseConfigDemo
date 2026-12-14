@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年11月25日，星期三.
 //
 
-import Foundation
 import Network
+import Foundation
 
 /// Runs the CONNECT example on YTKNetwork's normal request completion path.
 final class DemoConnectURLProtocol: URLProtocol, @unchecked Sendable {

@@ -53,9 +53,7 @@ JobsBySwiftPackageManager/
 │       │   ├── JobsSPMDemoMacrosPlugin/
 │       │   └── JobsSPMDemoClient/
 │       └── Tests/JobsSPMDemoMacroTests/
-├── README.md
-├── 【MacOS】🧠编译通过方可集成进SPM.command
-└── 【MacOS】⏬双击下载swift-syntax.command
+└── README.md
 ```
 
 Product 是宿主工程可以链接的模块，Target 是 Package 内部编译单元。iOS App 只链接根 Package 的 `JobsSPMDemoKit`，因此 Clean / Build 不会解析 `swift-syntax`；嵌套 `MacroDemo` 的宏 Product 只由命令行 Client 和宏测试执行。
@@ -82,7 +80,7 @@ let results = await repository.search("resource")
 - 执行完整门禁：
 
   ```shell
-  JOBS_SKIP_README=1 './JobsBySwiftPackageManager/【MacOS】🧠编译通过方可集成进SPM.command'
+  JOBS_SKIP_README=1 './Scripts/【MacOS】🧠编译通过方可集成进SPM.command/【MacOS】🧠编译通过方可集成进SPM.command'
   ```
 
   脚本递归验证基础库与独立 Macro Demo，依次执行 `swift package resolve`、`swift build`、`swift test`，并只在存在 Client Product 的 Package 中执行 `swift run JobsSPMDemoClient`。
@@ -91,7 +89,7 @@ let results = await repository.search("resource")
 
   ```shell
   DO_RESET=1 JOBS_SKIP_README=1 \
-    './JobsBySwiftPackageManager/【MacOS】🧠编译通过方可集成进SPM.command'
+    './Scripts/【MacOS】🧠编译通过方可集成进SPM.command/【MacOS】🧠编译通过方可集成进SPM.command'
   ```
 
 `swift-syntax` 由嵌套 `MacroDemo` 通过 SwiftPM 下载官方精确版本，不再维护容易失配的源码副本，也不再进入 iOS App 的 Package 依赖图。

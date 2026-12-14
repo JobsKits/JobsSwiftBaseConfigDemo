@@ -8,10 +8,10 @@
 import UIKit
 import XCTest
 #if canImport(JobsSwiftBaseDefines)
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines               // 基础常量与系统工具
 #endif
 #if canImport(JobsSwiftBaseConfigDemo)
-@testable import JobsSwiftBaseConfigDemo
+@testable import JobsSwiftBaseConfigDemo  // Swift 示例应用测试入口
 #endif
 
 final class RootFloatingClockLayoutTests: XCTestCase {

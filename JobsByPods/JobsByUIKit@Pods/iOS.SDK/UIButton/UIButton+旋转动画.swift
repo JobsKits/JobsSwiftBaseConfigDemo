@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByQuartzCore
-import JobsSwiftDSL
+import JobsSwiftDSL      // 链式配置扩展
+import JobsByQuartzCore  // 图层与动画封装
 
 // MARK: - 旋转动画
 extension UIButton {

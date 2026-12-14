@@ -5,9 +5,11 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
-import Foundation
-import Darwin // Darwin 层的 C 标准库 + POSIX + 系统底层 API
 import UIKit
+import Darwin
+import Foundation
+
+// Darwin：Darwin 层的 C 标准库 + POSIX + 系统底层 API
 
 // ================================== CrashLogCenter ==================================
 /// 负责写入/读取/清理 app sandbox Documents 下的 jobs_crash.log

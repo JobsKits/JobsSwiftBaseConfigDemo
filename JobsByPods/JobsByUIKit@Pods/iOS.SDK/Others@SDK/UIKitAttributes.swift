@@ -14,6 +14,25 @@ import UIKit
 @available(iOS 15.0, tvOS 15.0, watchOS 8.0, *)
 extension AttributeContainer {
 
+    @usableFromInline
+    internal func jobsSettingUIKitAttribute(
+        _ key: NSAttributedString.Key,
+        value: Any?
+    ) -> Self {
+        if let value {
+            return merging(AttributeContainer([key: value]))
+        }
+        guard let existing = Dictionary(self)[key] else {
+            return self
+        }
+        // 只移除指定的 UIKit 属性，保留宿主自定义的 AttributeScope。
+        let text = AttributedString(" ",
+                                    attributes: self)
+        let cleared = text.replacingAttributes(AttributeContainer([key: existing]),
+                                               with: AttributeContainer())
+        return cleared.runs.first?.attributes ?? self
+    }
+
     // MARK: - UIKitAttributes
     @discardableResult
     @inlinable
@@ -26,9 +45,8 @@ extension AttributeContainer {
     @discardableResult
     @inlinable
     public func byParagraphStyle(_ style: NSParagraphStyle?) -> Self {
-        var c = self
-        c.uiKit.paragraphStyle = style
-        return c
+        return jobsSettingUIKitAttribute(.paragraphStyle,
+                                        value: style)
     }
 
     @discardableResult
@@ -106,9 +124,8 @@ extension AttributeContainer {
     @discardableResult
     @inlinable
     public func byShadow(_ shadow: NSShadow?) -> Self {
-        var c = self
-        c.uiKit.shadow = shadow
-        return c
+        return jobsSettingUIKitAttribute(.shadow,
+                                        value: shadow)
     }
     /// 这个类型在 SDK 里通常是 String（NSAttributedString.Key.textEffect 的值）
     @discardableResult
@@ -147,9 +164,8 @@ extension AttributeContainer {
     @discardableResult
     @inlinable
     public func byAttachment(_ attachment: NSTextAttachment?) -> Self {
-        var c = self
-        c.uiKit.attachment = attachment
-        return c
+        return jobsSettingUIKitAttribute(.attachment,
+                                        value: attachment)
     }
     // MARK: - Obliqueness / Expansion (TextKit2 not supported，但 API 仍在)
     @available(iOS 15.0, *)

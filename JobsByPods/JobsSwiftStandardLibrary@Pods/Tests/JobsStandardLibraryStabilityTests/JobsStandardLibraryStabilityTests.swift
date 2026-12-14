@@ -6,8 +6,7 @@
 //
 
 import XCTest
-
-import JobsSwiftStandardLibrary
+import JobsSwiftStandardLibrary  // 标准库常用扩展
 
 final class JobsStandardLibraryStabilityTests: XCTestCase {
 

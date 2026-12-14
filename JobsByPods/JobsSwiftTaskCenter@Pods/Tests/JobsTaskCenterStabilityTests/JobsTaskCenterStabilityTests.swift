@@ -6,8 +6,7 @@
 //
 
 import XCTest
-
-import JobsSwiftTaskCenter
+import JobsSwiftTaskCenter  // 任务生命周期管理
 
 final class JobsTaskCenterStabilityTests: XCTestCase {
 

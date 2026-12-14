@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsAppDoor
+import JobsAppDoor  // 认证入口与表单组件
 
 final class JobsAppDoorStabilityTests: XCTestCase {
 

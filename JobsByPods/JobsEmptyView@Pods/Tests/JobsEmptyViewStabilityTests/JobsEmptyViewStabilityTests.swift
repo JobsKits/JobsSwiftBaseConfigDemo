@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsByUIKit
-import JobsEmptyView
+import JobsByUIKit    // UIKit 控件与配置封装
+import JobsEmptyView  // 空状态视图
 
 final class JobsEmptyViewStabilityTests: XCTestCase {
 

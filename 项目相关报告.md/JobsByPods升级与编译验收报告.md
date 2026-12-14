@@ -29,7 +29,7 @@
 | 实际 App 隐私资源 | **17/17 存在，plist 内容与源码相同** | [实际 App 验证](</tmp/jobs-pods-upgrade-build/app-privacy-validation.json>) |
 | 原生 Release Simulator 整工程 | **通过**；exit 0，1988.37 秒；内嵌 Flutter Debug | [FinalReleaseVerified](</tmp/jobs-pods-upgrade-build/FinalReleaseVerified/results.json>) |
 
-持久化证据：[最终验收摘要](../.github/tests/JobsPodsUpgrade/Acceptance-2026-10-05.json) 的总状态为 `passed`，记录逐 Pod / 宿主编译历史、原生回归、真实 xcresult 计数、17 个 App 清单及 1020 项生产输入快照与配置散列；[README / Podspec 静态验收](../.github/tests/JobsPodsUpgrade/StaticValidation-2026-10-05.json) 记录 65 份 README、288 个本地链接、17 份源清单及 15 个显式 subspec，其中 12 个声明源码、1 个纯资源、2 个仅依赖入口。最终核对源码及两个测试文件散列无变化，Podfile.lock 与 Pods/Manifest.lock 一致。
+持久化证据：[最终验收摘要](../Scripts/Tests/JobsPodsUpgrade/Acceptance-2026-10-05.json) 的总状态为 `passed`，记录逐 Pod / 宿主编译历史、原生回归、真实 xcresult 计数、17 个 App 清单及 1020 项生产输入快照与配置散列；[README / Podspec 静态验收](../Scripts/Tests/JobsPodsUpgrade/StaticValidation-2026-10-05.json) 记录 65 份 README、288 个本地链接、17 份源清单及 15 个显式 subspec，其中 12 个声明源码、1 个纯资源、2 个仅依赖入口。最终核对源码及两个测试文件散列无变化，Podfile.lock 与 Pods/Manifest.lock 一致。
 
 完整日志和 xcresult 保留在本机 `/tmp/jobs-pods-upgrade-build/`；仓库保存验收摘要及散列，不打包全部临时构建产物。清理临时目录后，可用本报告中的门禁命令重新验证。
 
@@ -85,7 +85,7 @@ Networking 与 SwiftTools 的隐私 bundle 放在 Core subspec，显式子模块
 
 JobsOCDSL 原交付缺少 helper 和引用的实现目录，本次规范为可编译的兼容入口，保留 Core 名称，公开版本与已交付 category 清单，缺失 category 条件导入。**当前 category 清单为空，没有复原 OC 侧完整 DSL**，也没有把未使用模块加入宿主依赖。两空目录不生成虚构实现。
 
-新增 `.github/tests/JobsPodsUpgrade/` 的原生回归和逐 Pod 编译 runner，并将门禁接入现有 CI：原生回归、逐 Pod、完整宿主、hosted XCTest、失败证据上传。CI 配置本地校验通过，本次没有提交或触发远程流水线。
+新增 `Scripts/Tests/JobsPodsUpgrade/` 的原生回归和逐 Pod 编译 runner，并将门禁接入现有 CI：原生回归、逐 Pod、完整宿主、hosted XCTest、失败证据上传。CI 配置本地校验通过，本次没有提交或触发远程流水线。
 
 ## 三、兼容迁移说明 <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -192,7 +192,7 @@ JobsOCDSL 原交付缺少 helper 和引用的实现目录，本次规范为可�
 | 真实 WebKit | 实际 HTML、Jobs JS、原样 vendor 资源、CSP/规则、锚点 | 同上 20/21.log；禁止 HTTP 0、允许 HTTP 7，不把环境自身无法联网当通过 |
 | Network 原生回归 | 实际 Crypto、BLE Core + Mock、Alamofire、controlled client、localhost HTTP/WebSocket、选定 Swift 6 值模型 | `/tmp/jobs-pods-upgrade-build/FinalNetworkVerified/results.json`；26 个编译/运行步骤全部通过，包含 12 个独立析构重入场景；Mock 不证明真实外设 |
 | AppIcon 生成器 | 真实 swiftc 和文件发布、坏输入、路径碰撞/越界 | 6 场景通过；临时目录实跑，不修改原资源 |
-| UIKit hosted XCTest | 颜色、空容器、Picker取消、Web配置/JS nil、周日历、深评论树、Scale、验证码/重入 | `.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift` 13 个 test method；最终运行状态见第一节 |
+| UIKit hosted XCTest | 颜色、空容器、Picker取消、Web配置/JS nil、周日历、深评论树、Scale、验证码/重入 | `Scripts/Tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift` 13 个 test method；最终运行状态见第一节 |
 | 原有宿主测试 | 手势 Demo 和 Timer/TimerMgr 生命周期、背压、替换、精准取消、Scope | 14 个 test method，继续使用真实 iOS 模块 |
 | Podspec / README / CI | 65 个 spec 语义加载、隐私清单、生产排除、README/脚本和 YAML | 本地静态检查；不等于远程流水线、发布审核或全量旧系统兼容 |
 
@@ -201,14 +201,14 @@ Core 的 ISO formatter 创建工厂 / Foundation DSL 再导出 fixture 和 Netwo
 在工程根目录复现，命令会真实编译并将日志留在外部目录：
 
 ```sh
-ruby .github/tests/JobsPodsUpgrade/validate_builds.rb \
+ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb \
   --output-dir /tmp/JobsPodsBuild \
   --derived-data /tmp/JobsPodsBuildDerivedData
 
-ruby .github/tests/JobsPodsUpgrade/Core/run_regressions.rb \
+ruby Scripts/Tests/JobsPodsUpgrade/Core/run_regressions.rb \
   --output /tmp/JobsPodsCore --webkit
 
-ruby .github/tests/JobsPodsUpgrade/Network/run_regressions.rb \
+ruby Scripts/Tests/JobsPodsUpgrade/Network/run_regressions.rb \
   --output-dir /tmp/JobsPodsNetwork
 ```
 

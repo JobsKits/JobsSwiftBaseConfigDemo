@@ -6,9 +6,9 @@
 //
 
 import UIKit
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 enum JobsDatabaseActionArtwork {
 

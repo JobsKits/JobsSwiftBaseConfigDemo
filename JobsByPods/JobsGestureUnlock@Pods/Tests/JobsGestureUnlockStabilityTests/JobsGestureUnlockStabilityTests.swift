@@ -6,7 +6,7 @@
 //
 
 import XCTest
-@testable import JobsGestureUnlock
+@testable import JobsGestureUnlock  // 手势解锁控件
 
 final class JobsGestureUnlockStabilityTests: XCTestCase {
 

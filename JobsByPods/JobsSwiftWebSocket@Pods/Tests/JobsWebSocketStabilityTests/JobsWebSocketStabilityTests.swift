@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import Foundation
 import XCTest
-
-import JobsSwiftWebSocket
+import Foundation
+import JobsSwiftWebSocket  // 长连接通信封装
 
 final class JobsWebSocketStabilityTests: XCTestCase {
 

@@ -10,20 +10,20 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import Photos
-import PhotosUI
 import ImageIO
-import AVFoundation
+import PhotosUI
 import ObjectiveC
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsByPhotosUI
-import JobsSwiftBaseDefines
-
+import AVFoundation
 #if canImport(UniformTypeIdentifiers)
-import UniformTypeIdentifiers // iOS 14+
+import UniformTypeIdentifiers
+
+// UniformTypeIdentifiers：iOS 14+
 #endif
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsByPhotosUI        // 相册选择封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public enum MediaPickerError: Error {
 
@@ -97,10 +97,9 @@ public final class MediaPickerService: NSObject {
                     return
                 }
                 if #available(iOS 14, *) {
-                    var config = PHPickerConfiguration(photoLibrary: PHPhotoLibrary.shared())
-                    config
-                        .bySelectionLimit(maxSelection <= 0 ? 0 : maxSelection) // 0=不限制
-                    .byFilter(imagesOnly ? .images : .any(of: [.images, .livePhotos, .videos]))
+                    let config = PHPickerConfiguration(photoLibrary: .shared())
+                        .bySelectionLimit(maxSelection)
+                        .byFilter(imagesOnly ? .images : .any(of: [.images, .livePhotos, .videos]))
                     let proxy = PHPickerProxy(timeout: loadTimeout,
                                               thumbnailMaxPixelSize: thumbnailMaxPixelSize,
                                               jobsByVoidBlock: onImages)
@@ -202,7 +201,7 @@ public final class MediaPickerService: NSObject {
                 }
                 // 2) 能力检查：哪个摄像头支持 video
                 let chooseDevice: UIImagePickerController.CameraDevice? = {
-                    func supportsVideo(_ device: UIImagePickerController.CameraDevice) -> Bool {
+                    @MainActor func supportsVideo(_ device: UIImagePickerController.CameraDevice) -> Bool {
                         guard UIImagePickerController.isCameraDeviceAvailable(device),
                               let modes = UIImagePickerController.availableCaptureModes(for: device) else {
                             return false

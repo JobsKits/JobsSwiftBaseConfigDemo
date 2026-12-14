@@ -10,14 +10,13 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import AVFoundation
 import MediaPlayer
-import JobsSwiftBlock
+import AVFoundation
+import JobsSwiftBlock  // 闭包类型封装
 
 #if canImport(SnapKit) && canImport(BMPlayer)
-import SnapKit
-import BMPlayer
+import SnapKit         // 自动布局约束
+import BMPlayer        // 媒体播放器
 // MARK: - 链式配置（byX）
 extension BMPlayer {
 

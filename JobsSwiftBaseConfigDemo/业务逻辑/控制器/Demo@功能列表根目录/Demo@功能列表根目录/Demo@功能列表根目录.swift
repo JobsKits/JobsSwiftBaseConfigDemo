@@ -10,38 +10,35 @@
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
-import JobsViewPush
+import JobsViewPush              // 页面跳转与导航
 #endif
-
-import Jobsl10n
-import JobsSwiftSearcher
-
-import JobsSwiftDSL
-import JobsScale
-import JobsToast
-import JobsByUIKit
-import JobsSwiftRefresher
-import JobsTextTools
-import JobsSwiftTimer
-import JobsSwiftTimerMgr
-import JobsSwiftPatch
-import JobsFuseAnimation
-import JobsBy3rdTools
-import JobsInheritance
-import JobsSwiftAppTools
-import JobsSwiftBaseDefines
-import JobsSwiftSplash
-import JobsSwiftCountryCodeCtrl
-import JobsSwiftCalendar
-import JobsScreenCapture
-import GKNavigationBarSwift
-import SnapKit
-import MJRefresh
-
+import SnapKit                   // 自动布局约束
+import MJRefresh                 // 下拉刷新与上拉加载
+import GKNavigationBarSwift      // 自定义导航栏与页面转场
+import Jobsl10n                  // 界面本地化
+import JobsScale                 // 界面尺寸与字号适配
+import JobsToast                 // 短时提示
+import JobsByUIKit               // UIKit 控件与配置封装
+import JobsSwiftDSL              // 链式配置扩展
+import JobsTextTools             // 文本布局与处理
+import JobsSwiftTimer            // 计时器封装
+import JobsSwiftPatch            // 系统 API 兼容工具
+import JobsBy3rdTools            // 第三方组件的 Jobs 适配
 #if DEBUG
-import JobsDebugPanel
-import JobsSwiftDebugTools
+import JobsDebugPanel            // 调试入口与面板
+import JobsSwiftDebugTools       // 本机调试工具
 #endif
+import JobsInheritance           // 页面和控件基类
+import JobsSwiftSplash           // 启动页与开屏
+import JobsSwiftSearcher         // 列表查找与搜索
+import JobsSwiftTimerMgr         // 多计时器管理
+import JobsFuseAnimation         // 融合动画组件
+import JobsSwiftAppTools         // 应用层工具
+import JobsSwiftCalendar         // 日历组件
+import JobsScreenCapture         // 屏幕截图功能
+import JobsSwiftRefresher        // 列表刷新工具
+import JobsSwiftBaseDefines      // 基础常量与系统工具
+import JobsSwiftCountryCodeCtrl  // 国家和电话区号选择
 
 final class RootListVC: BaseVC {
 
@@ -309,6 +306,7 @@ final class RootListVC: BaseVC {
             ("🌛 朋友圈@GKPhotoBrowserByUIKit", GKPhotoBrowserByUIKitDemoVC.self),
             ("🌛 朋友圈@GKPhotoBrowserByTexture", GKPhotoBrowserByTextureSwiftSupportDemoVC.self),
             ("📖 Texture", ComponentKitLikeKitchenSinkVC.self),
+            ("JobsAsyncUIKit", JobsAsyncUIKitDemoVC.self),
             ("📅 日历", LunarDemoVC.self),
             ("📊 Excel", XLSXDemoVC.self),
             ("🪵 PDF", PDFDemoVC.self),
@@ -352,6 +350,9 @@ final class RootListVC: BaseVC {
                     ("PWA：原生离线包与 Service Worker", JobsPWADemoVC.self)
                 ]),
             (title: "数据库".tr, items: Self.databaseDemos),
+            (title: "基础功能与导航容器".tr, items: [
+                    ("九宫格".tr, JobsMediaGridMenuVC.self)
+                ]),
             (title: "系统能力与硬件通信".tr, items: [
                     ("应用间跳转".tr, JobsAppJumpDemoVC.self),
                     ("Rust OCR 离线识别", JobsRustOCRDemoVC.self),
@@ -505,6 +506,8 @@ final class RootListVC: BaseVC {
     private var suspendTimeAvailableArea: CGRect?
     private var suspendTimeLayoutSignature: String?
     private var suspendTimeDragOffset: CGPoint?
+    private var suspendTimePressStart = CGPoint.zero
+    private var suspendTimeDidMove = false
     private var didPlaceSuspendTimeButton = false
 
     private var suspendTimeFontSize: CGFloat {
@@ -540,8 +543,10 @@ final class RootListVC: BaseVC {
             .byTitleAlignment(.center)
             .byTitleColor(JobsCor.white,
                           for: .normal)
-            .byBackgroundColor(UIColor(r: 21, g: 101, b: 192, a: 1),
-                               for: .normal)
+            .byBackgroundColor(
+                JobsThemeCenter.shared.color(.floatingControl),
+                for: .normal
+            )
             .byCornerRadius(10)
             .byMasksToBounds(true)
             .onLongPress(minimumPressDuration: 0.45) { [weak self] _, gesture in
@@ -803,9 +808,7 @@ final class RootListVC: BaseVC {
     private weak var loadedFunctionMenuSurface: UIView?
 
     private var functionMenuBackgroundColor: UIColor {
-        RootListPreferences.darkModeEnabled
-            ? UIColor(r: 35, g: 44, b: 40, a: 1)
-            : UIColor(r: 232, g: 239, b: 235, a: 1)
+        return JobsThemeCenter.shared.color(.menuSurface)
     }
 
     private let functionMenuRowHeight: CGFloat = 48
@@ -865,9 +868,7 @@ final class RootListVC: BaseVC {
     }()
 
     private var demoSearchActionColor: UIColor {
-        RootListPreferences.darkModeEnabled
-            ? UIColor(r: 139, g: 196, b: 235, a: 1)
-            : UIColor(r: 25, g: 94, b: 131, a: 1)
+        return JobsThemeCenter.shared.color(.actionText)
     }
 
     private lazy var demoSearcherView: JobsSwiftSearcherView = {
@@ -1172,12 +1173,19 @@ extension RootListVC {
     private func handleSuspendTimeDrag(_ gesture: UILongPressGestureRecognizer) {
         let point = gesture.location(in: view)
         let area = view.bounds.inset(by: view.safeAreaInsets)
+        // 记录整次长按中的移动，拖回起点仍按拖动处理。
+        if suspendTimeDragOffset != nil && !suspendTimeDidMove {
+            suspendTimeDidMove = hypot(point.x - suspendTimePressStart.x,
+                                       point.y - suspendTimePressStart.y) >= 8
+        }
         switch gesture.state {
         case .began:
+            suspendTimePressStart = point
+            suspendTimeDidMove = false
             suspendTimeDragOffset = CGPoint(x: point.x - suspendBtn.frame.minX,
                                              y: point.y - suspendBtn.frame.minY)
         case .changed:
-            guard let offset = suspendTimeDragOffset else {
+            guard suspendTimeDidMove, let offset = suspendTimeDragOffset else {
                 return
             }
             let proposed = CGRect(origin: CGPoint(x: point.x - offset.x,
@@ -1192,6 +1200,16 @@ extension RootListVC {
                 return
             }
             suspendTimeDragOffset = nil
+            guard suspendTimeDidMove else {
+                if gesture.state == .ended,
+                   homeInteractive,
+                   !demoSearchEnabled,
+                   !homeSplashVisible {
+                    RootListPreferences.showsSuspendTimeButton = false
+                    refreshSuspendTimeButtonVisibility()
+                }
+                return
+            }
             let target = RootFloatingClockLayout.dockedFrame(suspendBtn.frame,
                                                              availableArea: area)
             UIView.jobsAnimateWithOptions(0.25,
@@ -1207,13 +1225,10 @@ extension RootListVC {
     }
 
     private func refreshSuspendTimeButtonVisibility() {
-        var visible = RootListPreferences.showsSuspendTimeButton
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
-            visible = true
-        }
-        #endif
-        visible = visible && !demoSearchEnabled && !homeSplashVisible && homeInteractive
+        let visible = RootListPreferences.showsSuspendTimeButton
+            && !demoSearchEnabled
+            && !homeSplashVisible
+            && homeInteractive
         suspendBtn.byVisible(visible)
         if visible {
             suspendBtnTimer?.resume()

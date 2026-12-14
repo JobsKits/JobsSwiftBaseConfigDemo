@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 
 extension UIImagePickerController {
 

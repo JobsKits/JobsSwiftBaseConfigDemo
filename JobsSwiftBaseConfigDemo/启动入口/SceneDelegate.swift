@@ -11,23 +11,21 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import AVFoundation
 import ImageIO
-import JobsByUIKit
-import Jobsl10n
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
-import JobsBy3rdTools
-import JobsSwiftTools
-import JobsSwiftSplash
-import JobsSwiftOpen
-import LiveChat
-import JobsViewPush
-
+import AVFoundation
 #if canImport(Flutter)
-import Flutter
+import Flutter               // 嵌入式 Flutter 宿主
 #endif
+import LiveChat              // 直播聊天组件
+import Jobsl10n              // 界面本地化
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsViewPush          // 页面跳转与导航
+import JobsSwiftOpen         // 链接和系统页面跳转
+import JobsBy3rdTools        // 第三方组件的 Jobs 适配
+import JobsSwiftTools        // 通用应用工具
+import JobsSwiftSplash       // 启动页与开屏
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 class SceneDelegate: UIResponder,
                      UIWindowSceneDelegate {
@@ -186,19 +184,19 @@ class SceneDelegate: UIResponder,
             return .remoteImage(url)
         /// 使用 App Bundle 内的视频开屏
         case .localVideo:
-            return .localVideo(name: "welcome_video",
-                               fileExtension: "mp4")
+            return .localVideo(name: JobsAppSplashVideo.name,
+                               fileExtension: JobsAppSplashVideo.fileExtension)
         /// 使用远程视频开屏
         case .remoteVideo:
             guard let url = URL(
                 string: "https://raw.githubusercontent.com/JobsKits/JobsSwiftBaseConfigDemo/main/JobsSwiftBaseConfigDemo/Resources/%E8%A7%86%E9%A2%91/welcome_video.mp4"
             ) else {
-                return .localVideo(name: "welcome_video",
-                                   fileExtension: "mp4")
+                return .localVideo(name: JobsAppSplashVideo.name,
+                                   fileExtension: JobsAppSplashVideo.fileExtension)
             }
             return .remoteVideo(url,
-                                fallbackName: "welcome_video",
-                                fallbackFileExtension: "mp4")
+                                fallbackName: JobsAppSplashVideo.name,
+                                fallbackFileExtension: JobsAppSplashVideo.fileExtension)
         }
     }
 

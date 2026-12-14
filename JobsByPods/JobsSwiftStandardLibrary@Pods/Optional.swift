@@ -10,11 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import CoreGraphics
-
 #if canImport(JobsSwiftBaseDefines)
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 #endif
 
 // MARK: - 标准库：纯值与集合

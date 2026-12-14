@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import JobsSwiftGraphicCaptcha
+import JobsSwiftGraphicCaptcha  // 图形验证码组件
 
 public struct JobsAppDoorGraphicCaptchaCharacterType: OptionSet {
 

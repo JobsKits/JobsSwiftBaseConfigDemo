@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsAvatarHistory
-import JobsSwiftDSL
+import JobsSwiftDSL       // 链式配置扩展
+import JobsAvatarHistory  // 头像历史组件
 
 final class JobsAvatarHistoryStabilityTests: XCTestCase {
 

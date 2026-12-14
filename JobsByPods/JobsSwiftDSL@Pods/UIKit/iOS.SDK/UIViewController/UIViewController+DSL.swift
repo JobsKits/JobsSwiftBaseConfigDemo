@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
-import JobsSwiftBaseDefines
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 @MainActor
 // MARK: - 直接赋值@单参数
@@ -22,6 +21,12 @@ extension UIViewController {
     @discardableResult
     public func byTitle(_ title: String?) -> Self {
         self.title = title
+        return self
+    }
+
+    @discardableResult
+    public func byRightBarButtonItem(_ item: UIBarButtonItem?) -> Self {
+        navigationItem.rightBarButtonItem = item
         return self
     }
 

@@ -10,10 +10,9 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import Lottie
-import SnapKit
+import Lottie       // 矢量动画播放
+import SnapKit      // 自动布局约束
+import JobsByUIKit  // UIKit 控件与配置封装
 
 /// Lottie 刷新插件；拖拽进度同步到动画进度，刷新态自动循环。
 public final class JobsLottieRefreshView: UIView,

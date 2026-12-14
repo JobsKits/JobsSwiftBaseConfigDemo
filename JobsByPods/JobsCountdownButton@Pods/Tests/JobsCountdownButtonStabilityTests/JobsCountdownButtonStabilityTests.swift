@@ -7,7 +7,7 @@
 
 import UIKit
 import XCTest
-import JobsCountdownButton
+import JobsCountdownButton  // 倒计时按键
 
 final class JobsCountdownButtonStabilityTests: XCTestCase {
 

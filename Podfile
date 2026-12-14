@@ -2,19 +2,46 @@
 # ================================== Podfile ==================================
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 require 'fileutils'
+require 'rbconfig'
+require 'shellwords'
 require 'tmpdir'
 
 jobs_pod_install_guard_path = File.join(
   __dir__,
-  'ScriptsByPods',
+  'Scripts/ScriptsByPods',
   '【MacOS】📦Pod Install离线保护.command',
   'jobs_pod_install_offline_guard.rb', 'jobs_pod_install_offline_guard.rb'
 )
 require jobs_pod_install_guard_path
 JobsPodInstallOfflineGuard.guard!(__dir__)
 
+def generate_jobs_spm_manifests
+  spm_generator = File.join(__dir__, 'Scripts/ScriptsByPods', 'jobs_podspec_to_spm.rb', 'jobs_podspec_to_spm.rb')
+  begin
+    if !File.file?(spm_generator)
+      warn "[JobsSPM] 找不到生成器，继续 pod install：#{spm_generator}"
+    elsif !system(RbConfig.ruby, spm_generator, chdir: __dir__)
+      warn '[JobsSPM] 本地 Swift Package 清单生成失败，继续 pod install。'
+    end
+  rescue SystemCallError => error
+    warn "[JobsSPM] 生成器启动失败，继续 pod install：#{error.message}"
+  end
+end
+
+# 安装启动时先用当前沙盒生成清单。成功退出时再读取这次安装的锁文件。
+if JobsPodInstallOfflineGuard.pod_install_command?
+  generate_jobs_spm_manifests
+  at_exit do
+    install_error = $!
+    if install_error.nil? || (install_error.is_a?(SystemExit) && install_error.success?)
+      generate_jobs_spm_manifests
+    end
+  end
+end
+
+
 # 同步准备当前安装进程的网络链路，让选源和后续源码下载继承同一配置。
-jobs_pod_network_dir = File.join(__dir__, 'ScriptsByPods', '【MacOS】🌐CocoaPods网络适配.command')
+jobs_pod_network_dir = File.join(__dir__, 'Scripts/ScriptsByPods', '【MacOS】🌐CocoaPods网络适配.command')
 jobs_pod_network_path = File.join(jobs_pod_network_dir, 'jobs_cocoapods_network.rb', 'jobs_cocoapods_network.rb')
 begin
   if File.file?(jobs_pod_network_path)
@@ -47,7 +74,7 @@ end
 # 源选择必须同步完成，才能影响本次依赖解析。
 jobs_specs_source_path = File.join(
   __dir__,
-  'ScriptsByPods',
+  'Scripts/ScriptsByPods',
   '【MacOS】🌐CocoaPods源自动选择.command',
   'jobs_cocoapods_source.rb', 'jobs_cocoapods_source.rb'
 )
@@ -77,7 +104,7 @@ JOBS_DISABLE_SCRIPT_SANDBOXING = 'NO'
 platform :ios, "#{JOBS_DEPLOYMENT_TARGET}"
 
 # ScriptsByPods 下脚本已升级为"脚本完整文件名/脚本本体"结构；Podfile 统一走解析器兼容新旧路径。
-JOBS_SCRIPTS_BY_PODS_DIR = File.expand_path('ScriptsByPods', __dir__)
+JOBS_SCRIPTS_BY_PODS_DIR = File.expand_path('Scripts/ScriptsByPods', __dir__)
 # 判断当前 iOS 工程是否集成了 Unity（或存在 Unity 导出的工程痕迹）
 #
 # 命中任一条件即可认为"有 Unity"：
@@ -155,11 +182,22 @@ def jobs_confirm_pod_install_scripts?
   $jobs_confirm_pod_install_scripts = !input.nil? && input.chomp.empty?
 end
 
+# 用专用描述符核对返回请求，保留子脚本真实退出码，包括业务失败的 75。
+def jobs_run_child_with_config_back(script_env, command, base_dir)
+  IO.pipe do |reader, writer|
+    succeeded = system(script_env.merge('JOBS_POD_CONFIG_PARENT' => '1'), *command, 9 => writer, chdir: base_dir)
+    exit_status = $?&.exitstatus
+    writer.close
+    back_requested = exit_status == 75 && reader.read_nonblock(1, exception: false) == 'B'
+    [succeeded, back_requested]
+  end
+end
+
 # 统一运行外置脚本（chmod +x / 统一输出 / 统一失败提示）
 #
 # 用法：
 # jobs_run_external_script(
-#   'ScriptsByPods/xxx.sh', # 兼容 ScriptsByPods/xxx.sh/xxx.sh
+#   'Scripts/ScriptsByPods/xxx.sh', # 兼容 Scripts/ScriptsByPods/xxx.sh/xxx.sh
 #   desc: 'xxx',
 #   log_path: '/tmp/xxx.log',
 #   required: false,
@@ -167,8 +205,8 @@ end
 # )
 
 # 解析 ScriptsByPods 新目录结构：
-# - 旧结构：ScriptsByPods/xxx.sh
-# - 新结构：ScriptsByPods/xxx.sh/xxx.sh
+# - 旧结构：Scripts/ScriptsByPods/xxx.sh
+# - 新结构：Scripts/ScriptsByPods/xxx.sh/xxx.sh
 # 这样 Podfile 调用方仍传旧式相对路径，真正执行时自动落到同名文件夹里的脚本本体。
 def jobs_resolve_external_script_path(rel_path, base_dir: __dir__)
   direct_path = File.expand_path(rel_path, base_dir)
@@ -196,15 +234,14 @@ def jobs_external_script_command(script_path)
   [script_path]
 end
 
-def jobs_run_external_script(rel_path, desc:, base_dir: __dir__, log_path: nil, required: false, condition: nil, confirm: true)
+def jobs_run_external_script(rel_path, desc:, base_dir: __dir__, log_path: nil, required: false, condition: nil, confirm: true, reconfirm: nil)
   return false unless jobs_interactive_auxiliary_scripts?
 
-  # === [MOD] 在脚本真正执行前统一拦截：回车执行 / 任意字符跳过 ==========
+  initial_confirmation = confirm && $jobs_confirm_pod_install_scripts.nil?
   if confirm && !jobs_confirm_pod_install_scripts?
     puts "⏭️  [Podfile] Skip script: #{desc}"
     return false
   end
-  # ========================================================================
 
   requested_script = File.expand_path(rel_path, base_dir)
   script = jobs_resolve_external_script_path(rel_path, base_dir: base_dir)
@@ -228,14 +265,32 @@ def jobs_run_external_script(rel_path, desc:, base_dir: __dir__, log_path: nil, 
     return false
   end
 
-  puts "🔧 [Podfile] #{desc}"
   command = jobs_external_script_command(script)
-  puts "🔧 [Podfile] Run: #{command.join(' ')}"
-  ok = system(
-    { 'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_POD_INSTALL_INTERACTION' => 'interactive' },
-    *command,
-    chdir: base_dir
-  )
+  can_return_to_parent = initial_confirmation || reconfirm
+  ok = loop do
+    puts "🔧 [Podfile] #{desc}"
+    puts "🔧 [Podfile] Run: #{command.join(' ')}"
+    script_env = { 'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_POD_INSTALL_INTERACTION' => 'interactive' }
+    if can_return_to_parent
+      succeeded, back_requested = jobs_run_child_with_config_back(script_env, command, base_dir)
+    else
+      script_env['JOBS_POD_CONFIG_PARENT'] = nil
+      succeeded = system(script_env, *command, chdir: base_dir)
+      back_requested = false
+    end
+    break succeeded unless back_requested
+
+    if initial_confirmation
+      $jobs_confirm_pod_install_scripts = nil
+      confirmed = jobs_confirm_pod_install_scripts?
+    else
+      confirmed = reconfirm.call
+    end
+    unless confirmed
+      puts "⏭️  [Podfile] Skip script: #{desc}"
+      return false
+    end
+  end
 
   if ok
     puts "✅ [Podfile] Done: #{desc}"
@@ -397,7 +452,8 @@ def run_spm_validation_script
   return false if ENV['JOBS_POD_INSTALL_PURE'] == '1'
 
   relative_path = File.join(
-    'JobsBySwiftPackageManager',
+    'Scripts',
+    '【MacOS】🧠编译通过方可集成进SPM.command',
     '【MacOS】🧠编译通过方可集成进SPM.command'
   )
   script_path = File.expand_path(relative_path, __dir__)
@@ -408,16 +464,7 @@ def run_spm_validation_script
   end
 
   return false unless jobs_interactive_auxiliary_scripts?
-  puts
-  puts '🧠 [SPMValidation] 是否执行本地 Swift Package 编译、测试与 Client 验证？'
-  print '👉 直接回车跳过；输入任意字符后回车执行：'
-  input = STDIN.gets
-  should_run = !input.nil? && !input.chomp.empty?
-
-  unless should_run
-    puts "⏭️  [SPMValidation] 用户选择跳过，pod install 继续。"
-    return false
-  end
+  return false unless jobs_confirm_spm_validation?
 
   jobs_run_external_script(
     relative_path,
@@ -425,17 +472,50 @@ def run_spm_validation_script
     base_dir: __dir__,
     log_path: '/tmp/【MacOS】🧠编译通过方可集成进SPM.log',
     required: true,
-    confirm: false
+    confirm: false,
+    reconfirm: method(:jobs_confirm_spm_validation?)
   )
 end
 
+# 选择是否进入 SPM 门禁；子脚本回退时重新展示相同的授权页。
+def jobs_confirm_spm_validation?
+  puts
+  puts '🧠 [SPMValidation] 是否执行本地 Swift Package 编译、测试与 Client 验证？'
+  print '👉 直接回车跳过；输入任意字符后回车执行：'
+  input = STDIN.gets
+  # 终端转义序列可能来自返回时仍按住的方向键；不构成执行授权。
+  should_run = !input.nil? && !input.chomp.empty? && !input.include?("\e")
+
+  unless should_run
+    puts "⏭️  [SPMValidation] 用户选择跳过，pod install 继续。"
+    return false
+  end
+
+  true
+end
+
+
+# CocoaPods 写入工作区后同步恢复 PIF 会话。
+def recover_xcode_pif_after_pod_install!
+  script_name = '【MacOS】🧹恢复Xcode PIF构建会话.command'
+  script_path = File.join(__dir__, 'Scripts/ScriptsByPods', script_name, script_name)
+  unless File.file?(script_path)
+    raise Pod::Informative, "[PIF] 找不到恢复脚本：#{script_path}"
+  end
+
+  command = ['/bin/zsh', script_path, '--pod-install-hook', '--project-root', __dir__]
+  return if system(*command, chdir: __dir__)
+
+  raise Pod::Informative, "[PIF] 工程已集成，但 PIF 恢复失败，CocoaPods 尚未完成收尾。处理后请重新运行 pod install。\n" \
+                          "如需单独恢复和验证 PIF，可运行：#{Shellwords.join(command)}"
+end
 
 # 统一执行 pod install 后置脚本；子脚本失败只警告，不改变安装结果。
-def run_pod_install_post_scripts
+def run_pod_install_post_scripts(pif_recovered: false)
   return if JobsPodInstallOfflineGuard.skip_scripts?
 
   script_path = jobs_resolve_external_script_path(
-    File.join('ScriptsByPods', '【MacOS】📦Pod Install离线保护.command'),
+    File.join('Scripts/ScriptsByPods', '【MacOS】📦Pod Install离线保护.command'),
     base_dir: __dir__
   )
 
@@ -449,7 +529,11 @@ def run_pod_install_post_scripts
     arguments << '--check-only'
   end
   succeeded = system(
-    { 'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_POD_INSTALL_INTERACTION' => JobsPodInstallOfflineGuard.interaction_mode },
+    {
+      'JOBS_POD_INSTALL_HOOK' => '1',
+      'JOBS_POD_INSTALL_INTERACTION' => JobsPodInstallOfflineGuard.interaction_mode,
+      'JOBS_POD_INSTALL_PIF_RECOVERED' => pif_recovered ? '1' : nil
+    },
     '/bin/zsh',
     *arguments,
     chdir: __dir__
@@ -607,7 +691,7 @@ FLUTTER_APPLICATION_PATH = File.expand_path('./my_flutter', __dir__)
 
 # 每次 pod install 都先检查 Flutter 环境（FVM 安装支持 Homebrew → 官方回退）
 jobs_run_external_script(
-  'ScriptsByPods/【MacOS】配置Flutter环境.sh',
+  'Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh',
   desc: 'Prepare Flutter environment (FVM with official fallback + flutter pub get)',
   base_dir: __dir__,
   log_path: '/tmp/配置Flutter环境.log',
@@ -617,7 +701,7 @@ jobs_run_external_script(
 unless jobs_flutter_podhelper_ready?(FLUTTER_APPLICATION_PATH)
   # 遍历工程找到 Flutter 目录，执行 flutter pub get，刷新 podhelper.rb / Generated.xcconfig
   jobs_run_external_script(
-    'ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh',
+    'Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh',
     desc: 'Ensure Flutter podhelper.rb (flutter pub get)',
     base_dir: __dir__,
     log_path: '/tmp/拉取Flutter侧三方资源.log',
@@ -660,7 +744,7 @@ pre_install do |installer|
   jobs_clean_unity_build_artifacts!(__dir__) if jobs_unity_integrated?(__dir__)
 
   jobs_run_external_script(
-    'ScriptsByPods/【MacOS】清理Unity缓存.sh',
+    'Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh',
     desc: 'Clean Unity cache (optional)',
     base_dir: __dir__,
     log_path: '/tmp/清理Unity缓存.log',
@@ -670,7 +754,7 @@ pre_install do |installer|
   )
 
   jobs_run_external_script(
-    'ScriptsByPods/【MacOS】解压Unity大资源.sh',
+    'Scripts/ScriptsByPods/【MacOS】解压Unity大资源.sh',
     desc: 'Unpack Unity large resources (optional)',
     base_dir: __dir__,
     log_path: '/tmp/解压Unity大资源.log',
@@ -699,7 +783,27 @@ post_install do |installer|
 
 end
 
+# 将项目选定的 AI Skills 安装留在已完成 CocoaPods 集成的工程内。
+def jobs_install_project_ai_skills
+  skip_keys = %w[JOBS_SKIP_AI_SKILLS JOBS_POD_INSTALL_PURE JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS]
+  return if skip_keys.any? { |key| %w[1 true yes y on].include?(ENV.fetch(key, '').strip.downcase) }
+
+  script_path = File.join(__dir__, 'Scripts', 'ScriptsByAI.command', 'ScriptsByAI.command')
+  unless File.file?(script_path)
+    warn "[ScriptsByAI] 安装入口不存在：#{script_path}"
+    return
+  end
+
+  unless system('/bin/zsh', script_path, '--yes', chdir: __dir__)
+    warn '[ScriptsByAI] 项目 Skills 安装失败，CocoaPods 集成结果已保留。'
+  end
+rescue SystemCallError => error
+  warn "[ScriptsByAI] 无法启动安装入口：#{error.message}"
+end
+
 post_integrate do |installer|
   jobs_patch_pods_project_podfile_references!(installer)
-  run_pod_install_post_scripts
+  recover_xcode_pif_after_pod_install! unless installer.update
+  run_pod_install_post_scripts(pif_recovered: !installer.update)
+  jobs_install_project_ai_skills unless installer.update
 end

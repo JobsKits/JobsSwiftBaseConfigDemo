@@ -9,7 +9,7 @@
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
-import JobsSwiftDSL
+import JobsSwiftDSL  // 链式配置扩展
 #endif
 
 public final class JobsSwiftCalendar: UIView {

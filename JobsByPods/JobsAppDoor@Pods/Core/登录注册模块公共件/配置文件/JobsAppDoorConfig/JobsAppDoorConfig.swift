@@ -5,10 +5,10 @@
 //  Created by Jobs on 2026年7月22日，星期三.
 //
 
-import CoreGraphics
-import Foundation
 import UIKit
-import JobsSwiftBaseDefines
+import Foundation
+import CoreGraphics
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public enum JobsAppDoorBackgroundType: Equatable {
 

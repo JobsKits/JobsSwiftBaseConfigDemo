@@ -15,7 +15,6 @@ Pod::Spec.new do |s|
   s.swift_version = '5.0'
   s.source        = { :path => '.' }
 
-  s.source_files  = '**/*.{swift,h,m,mm}'
   s.ios.frameworks = 'UIKit',
                       'Foundation',
                       'QuartzCore',
@@ -37,10 +36,11 @@ Pod::Spec.new do |s|
   s.dependency 'SnapKit'
   s.dependency 'BMPlayer'
   s.dependency 'GKNavigationBarSwift'
-  s.dependency 'YTKNetwork'
-  s.dependency 'AFNetworking'
+  s.default_subspecs = 'Core'
+
   # Jobs production boundary: keep validation and temporary sources out of release targets.
   s.exclude_files = Array(s.attributes_hash['exclude_files']) + [
+    'Package.swift',
     '**/Tests/**/*',
     '**/Test/**/*',
     '**/Example/**/*',
@@ -53,6 +53,11 @@ Pod::Spec.new do |s|
     '**/*UITests.swift',
     '**/*.tmp.*',
   ]
+
+  s.subspec 'Core' do |subspec|
+    subspec.source_files = '**/*.swift'
+    subspec.exclude_files = Array(s.attributes_hash['exclude_files'])
+  end
 
   # Stability 单独编译 Tests；保留生产源码的测试排除规则。
   s.test_spec 'Stability' do |test_spec|

@@ -10,7 +10,6 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
 
 // MARK: - DSL
@@ -184,8 +183,8 @@ private final class JobsScrollDelegateMux: NSObject {
 // MARK: - Associated
 private enum JobsScrollViewBlocksAssociatedKeys {
 
-    static var scrollProxyKey = "jobs.scrollview.blocks.proxy.key"
-    static var delegateMuxKey = "jobs.scrollview.blocks.delegate.mux.key"
+    static var scrollProxyKey: UInt8 = 0
+    static var delegateMuxKey: UInt8 = 0
 }
 
 extension UIScrollView {

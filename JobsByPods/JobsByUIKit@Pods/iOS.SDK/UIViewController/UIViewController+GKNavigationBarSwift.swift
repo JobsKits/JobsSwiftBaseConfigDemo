@@ -10,19 +10,17 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import Jobsl10n
-import JobsScale
-import JobsTextTools
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-
 #if canImport(SnapKit)
-import SnapKit
+import SnapKit               // 自动布局约束
 #endif
+import Jobsl10n              // 界面本地化
+import JobsScale             // 界面尺寸与字号适配
+import JobsSwiftDSL          // 链式配置扩展
+import JobsTextTools         // 文本布局与处理
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 #if canImport(GKNavigationBarSwift)
-import GKNavigationBarSwift
+import GKNavigationBarSwift  // 自定义导航栏与页面转场
 
 private let jobsDemoThemeButtonTag = 0x4A54484D
 private var jobsDemoThemeButtonAssociatedKey: UInt8 = 0

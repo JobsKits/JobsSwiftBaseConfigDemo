@@ -5,13 +5,12 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
+import simd
 #if os(OSX)
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import simd
 
 class CameraController {
 

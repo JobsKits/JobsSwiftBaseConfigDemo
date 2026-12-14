@@ -10,15 +10,14 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - SnapKit
 
 #if canImport(SnapKit)
-import SnapKit
+import SnapKit               // 自动布局约束
 private var addClosureKey: UInt8 = 0
 extension UIView {
 
@@ -96,9 +95,7 @@ extension UIView {
     @discardableResult
     public func byArrangedTo(_ container: UIStackView?,
                              _ closure: ((ConstraintMaker) -> Void)? = nil) -> Self {
-        guard
-        let stackView = container as? UIStackView
-        else {
+        guard let stackView = container else {
             return self
         }
         stackView.addArrangedSubview(self)

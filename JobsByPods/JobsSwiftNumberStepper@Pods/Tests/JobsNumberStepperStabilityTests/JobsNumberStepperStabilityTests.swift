@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftNumberStepper
+import JobsSwiftNumberStepper  // 数字步进控件
 
 final class JobsNumberStepperStabilityTests: XCTestCase {
 

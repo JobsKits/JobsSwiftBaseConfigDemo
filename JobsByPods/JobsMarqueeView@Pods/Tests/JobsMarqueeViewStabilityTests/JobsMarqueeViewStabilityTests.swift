@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsByUIKit
-import JobsMarqueeView
+import JobsByUIKit      // UIKit 控件与配置封装
+import JobsMarqueeView  // 滚动文字控件
 
 final class JobsMarqueeViewStabilityTests: XCTestCase {
 

@@ -10,22 +10,20 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftDSL
-import SnapKit
-import NSObject_Rx
-import SDWebImage
-import Kingfisher
-
+import SnapKit               // 自动布局约束
+#if canImport(RxSwift) && canImport(RxCocoa)
+import RxSwift               // 响应式事件流
+import RxCocoa               // 界面响应式绑定
+#endif
+import SDWebImage            // 图片加载与动图解码
+import Kingfisher            // 网络图片下载与缓存
+import NSObject_Rx           // 为对象提供订阅释放容器
+import JobsSwiftDSL          // 链式配置扩展
 #if canImport(JobsSwiftBlock)
-import JobsSwiftBlock
+import JobsSwiftBlock        // 闭包类型封装
 #endif
 #if canImport(JobsSwiftBaseDefines)
-import JobsSwiftBaseDefines
-#endif
-#if canImport(RxSwift) && canImport(RxCocoa)
-import RxSwift
-import RxCocoa
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 #endif
 
 // ================================== 构建 & 配置 ==================================
@@ -204,8 +202,8 @@ extension UIAlertController {
 }
 // ================================== TextField：RAC 监听（可选） ==================================
 #if canImport(RxSwift) && canImport(RxCocoa)
-import RxSwift
-import RxCocoa
+import RxSwift               // 响应式事件流
+import RxCocoa               // 界面响应式绑定
 
 final class JobsTextFieldDelegateProxy: DelegateProxy<UITextField, UITextFieldDelegate>,
                                         DelegateProxyType,
@@ -404,7 +402,7 @@ extension UIAlertController {
                         self._drainPreBGTasks()
                     }
                 },
-                           completion: { _ in
+                           completion: { [self] _ in
                     self._drainPostBGTasks()
                     DispatchQueue.main.async { [weak self] in
                         self?._installLocalBGIfPending()

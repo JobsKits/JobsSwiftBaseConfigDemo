@@ -8,8 +8,7 @@
 #if os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
+import JobsByUIKit  // UIKit 控件与配置封装
 
 public final class JobsOpen: NSObject {
 
@@ -60,6 +59,8 @@ public final class JobsOpen: NSObject {
         }
         UIApplication.shared.open(configuration.url,
                                   options: [:],
-                                  completionHandler: configuration.completion)
+                                  completionHandler: { [completion = configuration.completion] didOpen in
+            completion?(didOpen)
+        })
     }
 }

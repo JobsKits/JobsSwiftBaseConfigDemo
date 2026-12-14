@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import Jobsl10n
+import Jobsl10n  // 界面本地化
 
 private var _jobs_swizzled: Bool = false
 extension Bundle {

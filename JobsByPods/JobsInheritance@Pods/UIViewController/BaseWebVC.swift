@@ -10,16 +10,15 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsByWebKit
-import JobsSwiftFoundation
-import JobsSwiftBaseDefines
-import JobsSwiftStandardLibrary
-import SnapKit
-import GKNavigationBarSwift
+import SnapKit                   // 自动布局约束
+import GKNavigationBarSwift      // 自定义导航栏与页面转场
+import JobsByUIKit               // UIKit 控件与配置封装
+import JobsSwiftDSL              // 链式配置扩展
+import JobsByWebKit              // 网页视图封装
+import JobsSwiftFoundation       // 基础系统框架扩展
+import JobsSwiftBaseDefines      // 基础常量与系统工具
+import JobsSwiftStandardLibrary  // 标准库常用扩展
 
 /**
      BaseWebVC()

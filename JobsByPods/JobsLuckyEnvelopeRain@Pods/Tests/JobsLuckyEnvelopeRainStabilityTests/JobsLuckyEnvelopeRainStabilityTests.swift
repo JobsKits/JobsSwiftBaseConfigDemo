@@ -7,7 +7,7 @@
 
 import UIKit
 import XCTest
-@testable import JobsLuckyEnvelopeRain
+@testable import JobsLuckyEnvelopeRain  // 红包雨动画
 
 final class JobsLuckyEnvelopeRainStabilityTests: XCTestCase {
 

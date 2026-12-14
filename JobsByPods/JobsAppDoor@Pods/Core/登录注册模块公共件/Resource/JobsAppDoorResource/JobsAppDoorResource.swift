@@ -6,13 +6,16 @@
 //
 
 import UIKit
-import Jobsl10n
+import Jobsl10n  // 界面本地化
 
 private final class JobsAppDoorBundleToken: NSObject { }
 
 public enum JobsAppDoorResource {
 
     public static var bundle: Bundle {
+        #if SWIFT_PACKAGE
+        return .module
+        #else
         let sourceBundle = Bundle(for: JobsAppDoorBundleToken.self)
         guard let bundleURL = sourceBundle.url(forResource: "JobsAppDoorResources",
                                                withExtension: "bundle"),
@@ -20,6 +23,7 @@ public enum JobsAppDoorResource {
             return sourceBundle
         }
         return resourceBundle
+        #endif
     }
 
     public static func image(named name: String) -> UIImage? {

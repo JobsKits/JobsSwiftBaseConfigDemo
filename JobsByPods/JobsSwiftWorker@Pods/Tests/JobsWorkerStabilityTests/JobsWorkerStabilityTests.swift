@@ -6,8 +6,7 @@
 //
 
 import XCTest
-
-import JobsSwiftWorker
+import JobsSwiftWorker  // 异步任务执行工具
 
 final class JobsWorkerStabilityTests: XCTestCase {
 

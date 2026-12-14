@@ -12,7 +12,7 @@ import UIKit
 #endif
 
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage  // 图片加载与动图解码
 extension UIImageView {
 
     @discardableResult

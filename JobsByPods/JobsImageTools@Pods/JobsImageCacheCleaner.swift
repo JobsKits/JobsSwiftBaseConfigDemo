@@ -5,18 +5,18 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
+import UIKit
 import Foundation
 import ObjectiveC
-import JobsSwiftBlock
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
-
 #if canImport(Kingfisher)
-import Kingfisher
+import Kingfisher            // 网络图片下载与缓存
 #endif
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage            // 图片加载与动图解码
 #endif
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public enum JobsImageLoaderKind: Int {
 

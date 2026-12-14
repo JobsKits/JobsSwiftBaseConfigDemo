@@ -6,9 +6,9 @@
 //
 
 import UIKit
-import JobsByUIKit
-import JobsSwiftDSL
-import SnapKit
+import SnapKit       // 自动布局约束
+import JobsByUIKit   // UIKit 控件与配置封装
+import JobsSwiftDSL  // 链式配置扩展
 
 public final class JobsAppDoorStyle2VC: JobsAppDoorBaseVC {
 

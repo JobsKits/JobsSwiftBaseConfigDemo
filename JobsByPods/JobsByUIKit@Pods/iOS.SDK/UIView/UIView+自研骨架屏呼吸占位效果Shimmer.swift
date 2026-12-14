@@ -5,16 +5,15 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
+import os.lock
 #if os(OSX)
 import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import os.lock
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 //  ================================== 自述 ==================================
 //  这是一个给任意 UIView 添加「Shimmer / 骨架屏扫光」效果的扩展。

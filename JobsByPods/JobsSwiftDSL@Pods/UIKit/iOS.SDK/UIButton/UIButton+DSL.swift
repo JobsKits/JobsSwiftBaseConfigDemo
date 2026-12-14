@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 基础链式
 private var _jobsTitleFontDictKey: UInt8 = 0
@@ -63,12 +62,6 @@ extension UIButton {
     @discardableResult
     public func byConfiguration(_ cfg: UIButton.Configuration?) -> Self {
         self.configuration = cfg
-        return self
-    }
-
-    @discardableResult
-    public func bySemanticContentAttribute(_ attribute: UISemanticContentAttribute) -> Self {
-        self.semanticContentAttribute = attribute
         return self
     }
 
@@ -259,12 +252,6 @@ extension UIButton {
     @discardableResult
     public func byConfiguration(_ builder: () -> UIButton.Configuration?) -> Self {
         self.configuration = builder()
-        return self
-    }
-
-    @discardableResult
-    public func bySemanticContentAttribute(_ builder: () -> UISemanticContentAttribute) -> Self {
-        self.semanticContentAttribute = builder()
         return self
     }
 
@@ -1056,7 +1043,7 @@ extension UIButton {
 
     @discardableResult
     public func byBackgroundImageContentMode(_ mode: UIView.ContentMode) -> Self {
-        if #available(iOS 15.0, *), var cfg = self.configuration {
+        if #available(iOS 15.0, *), let cfg = self.configuration {
             self.configuration = cfg.byBackground(cfg.background.byImageContentMode(mode))// .scaleAspectFill / .scaleAspectFit
         }
         return self

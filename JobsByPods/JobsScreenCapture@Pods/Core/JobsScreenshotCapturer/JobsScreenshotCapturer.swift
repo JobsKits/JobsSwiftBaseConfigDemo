@@ -8,7 +8,6 @@
 #if os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import Photos
 
 public final class JobsScreenshotCapturer {

@@ -10,15 +10,14 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 /// 定义于 Swift 标准库
 
 public extension Double {
 
     // MARK: - 把 Double 转换成 金额字符串，始终保留 两位小数
-    public func toAmount() -> String? {
+    func toAmount() -> String? {
         let format = NumberFormatter.init()
         format.numberStyle = .none
         //format.numberStyle = .currencyPlural

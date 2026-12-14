@@ -10,16 +10,13 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-
 #if os(iOS) || os(tvOS)
 import AudioToolbox
 import AVFoundation
 #endif
-
-import JobsSwiftBlock
-import JobsFuseAnimation
+import JobsSwiftBlock     // 闭包类型封装
+import JobsFuseAnimation  // 融合动画组件
 
 @MainActor
 private struct JobsAssocKeys {

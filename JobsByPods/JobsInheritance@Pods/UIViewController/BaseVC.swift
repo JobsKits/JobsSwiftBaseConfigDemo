@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
-import JobsSwiftDebugTools
-import JobsByUIKit
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftDebugTools   // 本机调试工具
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 open class BaseVC: UIViewController,
                    UIViewControllerDebugDeinitProtocol {

@@ -6,8 +6,8 @@
 //
 
 import AppKit
-import Foundation
 import ImageIO
+import Foundation
 
 private enum RibbonGeneratorError: LocalizedError {
 

@@ -12,8 +12,8 @@ import UIKit
 #endif
 
 #if canImport(SnapKit) && canImport(GKNavigationBarSwift)
-import SnapKit
-import GKNavigationBarSwift
+import SnapKit               // 自动布局约束
+import GKNavigationBarSwift  // 自定义导航栏与页面转场
 @MainActor
 extension UIView {
 

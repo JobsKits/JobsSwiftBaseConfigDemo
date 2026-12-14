@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsToast
+import JobsToast  // 短时提示
 
 final class JobsToastStabilityTests: XCTestCase {
 

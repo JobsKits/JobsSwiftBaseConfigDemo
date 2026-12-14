@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 /// 旧系统的选词粒度；现代 WebKit 固定按字符处理。
 public enum JobsWebSelectionGranularity: Int {

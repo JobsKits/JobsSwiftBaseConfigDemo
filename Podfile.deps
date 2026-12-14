@@ -9,7 +9,6 @@ def swiftAppCommon
   pod 'HTMLReader'                         # https://github.com/nolanw/HTMLReader               ❤️
   pod 'GKPhotoBrowser'                     # https://github.com/QuintGao/GKPhotoBrowser         ❤️ 图片浏览器（仿微信、今日头条）
   pod 'GKNavigationBarSwift'               # https://github.com/QuintGao/GKNavigationBarSwift   ❤️
-  pod 'YTKNetwork'                         # https://github.com/kanyun-inc/YTKNetwork           ❤️ 猿题库出品的网络请求框架@Objc
   # WCDB 2.1.16 修复 Xcode 26.4 编译，当前工具链需要该修复。
   # https://github.com/Tencent/wcdb/releases/tag/v2.1.16
   pod 'WCDB', '>= 2.1.16'
@@ -96,10 +95,13 @@ def byJobs
     pod 'JobsBy3rdTools',                     :path => 'JobsByPods/JobsBy3rdTools@Pods',            :testspecs => ['Stability']
     pod 'JobsByPhotosUI',                     :path => 'JobsByPods/JobsByPhotosUI@Pods',            :testspecs => ['Stability']
     pod 'JobsByUIKit',                        :path => 'JobsByPods/JobsByUIKit@Pods',               :testspecs => ['Stability']
+    pod 'JobsAsyncUIKit',                     :path => 'JobsByPods/JobsAsyncUIKit@Pods',            :testspecs => ['Stability']
+    pod 'JobsMediaGrid',                      :path => 'JobsByPods/JobsMediaGrid@Pods',             :testspecs => ['Stability']
+    pod 'JobsAsyncMediaGrid',                 :path => 'JobsByPods/JobsAsyncMediaGrid@Pods',        :testspecs => ['Stability']
     jobs_rust_ocr_dir = File.join(__dir__, 'JobsByPods', 'JobsRustOCR@Pods')
     if File.file?(File.join(jobs_rust_ocr_dir, 'JobsRustOCR.podspec')) &&
        !Dir.glob(File.join(jobs_rust_ocr_dir, '**', '*.xcframework', 'Info.plist')).empty?
-      pod 'JobsRustOCR',                      :path => 'JobsByPods/JobsRustOCR@Pods'
+      pod 'JobsRustOCR',                      :path => 'JobsByPods/JobsRustOCR@Pods',               :testspecs => ['Stability']
     end
     pod 'JobsByWebKit',                       :path => 'JobsByPods/JobsByWebKit@Pods',              :testspecs => ['Stability']
     pod 'JobsSwiftMarkdown',                  :path => 'JobsByPods/JobsSwiftMarkdown@Pods',         :testspecs => ['Stability']
@@ -147,6 +149,7 @@ def byJobs
     pod 'JobsAvatarHistory',                  :path => 'JobsByPods/JobsAvatarHistory@Pods',         :testspecs => ['Stability']
     pod 'JobsPhotoSourceSheet',               :path => 'JobsByPods/JobsPhotoSourceSheet@Pods',      :testspecs => ['Stability']
     pod 'JobsVoicePlayback',                  :path => 'JobsByPods/JobsVoicePlayback@Pods',         :testspecs => ['Stability']
+    pod 'JobsAvatarInitials',                 :path => 'JobsByPods/JobsAvatarInitials@Pods',        :testspecs => ['Stability']
     pod 'JobsContactIndex',                   :path => 'JobsByPods/JobsContactIndex@Pods',          :testspecs => ['Stability']
     pod 'JobsSwiftUILabelScrolling',          :path => 'JobsByPods/JobsSwiftUILabelScrolling@Pods', :testspecs => ['Stability']
     pod 'JobsEmptyView',                      :path => 'JobsByPods/JobsEmptyView@Pods',             :testspecs => ['Stability']
@@ -188,6 +191,10 @@ target 'JobsSwiftBaseConfigDemo' do
     testPods
     swiftAppCommon
     byJobs
+
+    # YTKNetwork Demo 使用的旧版网络依赖
+    pod 'YTKNetwork'
+    pod 'AFNetworking'
 
     target 'JobsSwiftBaseConfigDemoTests' do
         inherit! :search_paths

@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsNavBar
+import JobsNavBar  // 导航栏组件
 
 final class JobsNavBarStabilityTests: XCTestCase {
 

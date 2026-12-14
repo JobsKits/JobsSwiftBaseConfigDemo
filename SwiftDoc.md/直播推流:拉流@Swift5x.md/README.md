@@ -19,6 +19,8 @@
 </details>
 <!-- jobs-toc:end -->
 
+[启动随仓直播示例](<../../Scripts/【MacOS】⚙️双击运行本地直播服务器.command/README.md>)。服务器仍在示例的 `local-live-server/` 运行。
+
 - 服务器（本地）：以**MacOS**和本地局域网为基础，辅以[**Homebrew**](https://brew.sh/) ➤ [**node**](https://nodejs.org/en) ➤ [**node-media-server@2.3.8**](https://github.com/codivoire/node-media-server)
 
 - 视频采集端：**iOS**@[**Swift**](https://www.swift.org/)5x➕ [**HaishinKit**](https://github.com/HaishinKit/HaishinKit.swift) ➤ 输出视频流

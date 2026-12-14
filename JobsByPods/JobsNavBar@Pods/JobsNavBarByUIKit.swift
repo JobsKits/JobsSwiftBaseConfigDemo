@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import WebKit
-import JobsSwiftBlock
-import JobsSwiftDSL
-import SnapKit
-import SwiftMessages
+import SnapKit         // 自动布局约束
+import SwiftMessages   // 应用内提示消息
+import JobsSwiftDSL    // 链式配置扩展
+import JobsSwiftBlock  // 闭包类型封装
 
 extension UILabel {
 

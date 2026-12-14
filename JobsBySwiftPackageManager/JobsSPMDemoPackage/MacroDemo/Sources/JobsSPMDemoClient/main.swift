@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年6月21日，星期日.
 //
 
-import JobsSPMDemoKit
-import JobsSPMDemoMacros
+import JobsSPMDemoKit     // 自维护包示例接口
+import JobsSPMDemoMacros  // 自维护宏示例入口
 
 @EquatableBy("id")
 private struct ClientUser {

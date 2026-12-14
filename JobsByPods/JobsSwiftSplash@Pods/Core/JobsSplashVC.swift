@@ -8,15 +8,14 @@
 #if os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import AVFoundation
-import JobsSwiftBaseDefines
-import JobsInheritance
-import JobsByUIKit
-import JobsCountdownButton
-import JobsSwiftDSL
-import JobsSwiftOpen
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftOpen         // 链接和系统页面跳转
+import JobsInheritance       // 页面和控件基类
+import JobsCountdownButton   // 倒计时按键
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 public final class JobsSplashVC: BaseVC {
 

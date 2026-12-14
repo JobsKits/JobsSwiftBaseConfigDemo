@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import Foundation
 import XCTest
-
-import JobsNetworking
+import Foundation
+import JobsNetworking  // 网络请求封装
 
 final class JobsNetworkingStabilityTests: XCTestCase {
 

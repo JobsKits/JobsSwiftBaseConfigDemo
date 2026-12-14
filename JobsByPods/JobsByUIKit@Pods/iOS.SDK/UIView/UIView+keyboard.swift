@@ -10,16 +10,15 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import RxSwift
-import RxCocoa
-import NSObject_Rx
+import RxSwift      // 响应式事件流
+import RxCocoa      // 界面响应式绑定
+import NSObject_Rx  // 为对象提供订阅释放容器
 
 // MARK: - UIView.keyboardHeight (Observable<CGFloat>)
 
 #if canImport(RxSwift) && canImport(RxCocoa)
-import RxSwift
-import RxCocoa
+import RxSwift      // 响应式事件流
+import RxCocoa      // 界面响应式绑定
 private var kKeyboardHeightKey: UInt8 = 0
 public extension UIView {
 

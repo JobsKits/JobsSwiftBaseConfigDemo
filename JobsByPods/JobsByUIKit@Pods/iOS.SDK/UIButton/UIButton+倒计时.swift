@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftBlock
-import JobsSwiftTimer
-import JobsTextTools
-import JobsSwiftBaseDefines
+import JobsTextTools         // 文本布局与处理
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftTimer        // 计时器封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - Associated Keys
 private var _timerTickAnyKey: UInt8 = 0

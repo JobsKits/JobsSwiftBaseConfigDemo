@@ -135,6 +135,8 @@
 
 > 本文以 `JobsSwiftBaseConfigDemo` 当前可运行工程为样板，说明一个 Jobs [**Swift**](https://www.swift.org/) 项目从宿主、启动、基础 Pod、功能 Pod、资源、扩展到验证工具的完整配置方案。文中的代码不是脱离工程的 API 摘抄，凡与当前源码冲突时，以自建 Pod 实现、`*.podspec`、`Podfile.deps`、`Podfile` 和 Xcode target 配置为准。
 
+- **JobsAsyncUIKit** 通过 Swift 本地 Pod 接入。`JobsAsyncUIKitControls` 创建原生交互控件，SnapKit 管理宿主约束。文本、图片和图形在后台准备，主线程校验任务后提交。控件目录按 UIKit 类型组织，朋友圈独立归档。模块与测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)。
+
 - 权威源优先级：
 
   1. `JobsByPods/` 下 Jobs 自建 Pod 的当前实现与 `*.podspec`。
@@ -205,7 +207,7 @@
 - `Podfile.deps` 负责声明 `ObjectBox`，`Podfile.lock` 负责记录实际版本；首次或依赖结构变化后按官方 `Pods/ObjectBox/setup.rb` 结果维护 `[OBX] Update Sourcery Generated Files` 构建阶段。
 - App Target 必须保持 `ENABLE_USER_SCRIPT_SANDBOXING = NO`，否则构建阶段无法更新生成文件。
 - `Human.swift` 的 `// objectbox: entity` 是代码生成标记；`model-JobsSwiftBaseConfigDemo.json` 和 `Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift` 是稳定实体 ID 的工程基线，实体变更时三者一起复核并提交。
-- Demo 代码统一位于 `JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/`；数据库初始化以 `Result` 暴露失败，不用 `try!` 把存储目录或 Store 初始化错误升级为启动崩溃。
+- Demo 代码统一位于 `JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@ObjectBox/`；数据库初始化以 `Result` 暴露失败，不用 `try!` 把存储目录或 Store 初始化错误升级为启动崩溃。
 
 - `swiftAppCommon` 管理通用外部依赖，`byJobs` 管理 Jobs 自建 Pod；新依赖先判断归属，再加入对应函数。
 - 页面已经有 Jobs 封装时，不直接导入第三方实现。确实需要第三方类型作为公开参数时，由功能 Pod 明确承担耦合。
@@ -3480,7 +3482,7 @@ DemoDetailVC().onResult { name in
 - 独占搜索通过 `JobsDebugPanel.shared.byFloatingEntrySuppressed(Bool)` 临时门禁隔离调试入口、摇动恢复及显式打开；解除时不改变原长按隐藏状态，也不重建浮层或重置拖动位置。宿主首页负责成对设置，临时状态不持久化。
 - `JobsNetworkingDebugEnvironment.shared.byBaseURL(URL?)` 仅在 Debug 编译，作用于保留 agent 的下一次相对路径请求。Release 使用原 `JobsRequestConfig.baseURL`，已发出的请求和绝对 URL 不改目标。环境改变通知用于刷新展示，不能替代网络配置更新。
 - 调试按钮仅使用打包的 `JobsDebugPanelButton.png` 圆形背景，[**iconfont**](https://www.iconfont.cn/) 检索无法核查匹配资源许可后采用官方 [**Ant Design Icons**](https://github.com/ant-design/ant-design-icons) MIT bug 图；源 SVG 与许可证保存在 Pod 的 `Resource/`，Demo 入口放在宿主 `Assets.xcassets/JobsDebugPanelIcon.imageset`。
-- `UIView.byAccessibilityLabel(_:) -> Self` 补齐无障碍标签链式配置，位于 `JobsSwiftDSL` 的 UIView 层；控制器、窗口、按钮、Cell 与 SnapKit 均延用真实类型的既有 Jobs DSL。公共 CodeSnippets 的 `JobsDebugPanel` 模板与 AppDelegate 示例保持同签名。
+- `UIView` 通过 `byIsAccessibilityElement`、`byAccessibilityLabel`、`byAccessibilityValue`、`byAccessibilityTraits` 配置无障碍，通过 `byAccessibilityCustomActions(_:)` 设置自定义操作（传入 `nil` 可清除），通过 `bySemanticContentAttribute` 设置语义方向。返回 `Self`，因此配置完仍可继续使用子类 DSL。控制器可通过 `byRightBarButtonItem` 设置右侧导航项。
 - `UIImage.make(named:in:compatibleWith:configure:) -> UIImage?` 在 `JobsByUIKit` 的真实 UIImage 工厂层承接资源 Bundle 加载，保留资源不存在的 `nil`，调试框架资源适配层只调用该工厂。
 
 * 引入框架 **`JobsSwiftDebugTools`**
@@ -3516,8 +3518,8 @@ DemoDetailVC().onResult { name in
 
 ### <span id="jobs-toc-heading-63" data-jobs-toc="v2">3.4、工程脚本与 JobsGenesis <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `ScriptsByDevTools/`：面向开发机环境、Xcode 配件、打包和效率工具。
-- `ScriptsByPods/`：由 `Podfile` 可选调用的 Flutter、Unity、SPM、依赖图和 [**CodeGraph**](https://github.com/colbymchenry/codegraph) 工程脚本。
+- `Scripts/ScriptsByDevTools/`：面向开发机环境、Xcode 配件、打包和效率工具。
+- `Scripts/ScriptsByPods/`：由 `Podfile` 可选调用的 Flutter、Unity、SPM、依赖图和 [**CodeGraph**](https://github.com/colbymchenry/codegraph) 工程脚本。
 - 简单系统编排优先使用 zsh；结构化解析、跨平台数据处理或现有工具链更适合 [**Python**](https://www.python.org) 时可以使用 Python，不把语言偏好凌驾于可维护性和验证性。
 - 每个双击脚本需要配套 README、内置自述、防误触、日志和语法检查。
 
@@ -3742,6 +3744,8 @@ private lazy var tableView: UITableView = { [unowned self] in
 
 ### <span id="jobs-toc-heading-74" data-jobs-toc="v2">5.8、`UICollectionView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+用 `byRegisterSupplementaryView(_:kind:reuseID:)` 在配置链中注册补充视图。数据源取用补充视图时传入相同的种类和复用 ID，省略复用 ID 的注册方式使用类名。
+
 ```swift
 private lazy var collectionView: UICollectionView = { [unowned self] in
     UICollectionView(frame: .zero, collectionViewLayout: self.flowLayout)
@@ -3752,6 +3756,9 @@ private lazy var collectionView: UICollectionView = { [unowned self] in
         .byDelegate(self) // 设置代理
         .byDataSource(self) // 设置数据源
         .byBackgroundColor(JobsCor.systemBackground) // 设置背景色
+        .byRegisterSupplementaryView(UICollectionReusableView.self,
+                                     kind: UICollectionView.elementKindSectionHeader,
+                                     reuseID: "sectionHeader") // 注册分区页眉
         .byAddTo(self.view) { make in // 加入父视图并部署约束
             make.edges.equalToSuperview()
         }
@@ -3784,8 +3791,8 @@ private lazy var collectionView: UICollectionView = { [unowned self] in
 ├── JobsBySwiftPackageManager/      # 本地 SPM Library、Macro Demo 与验证脚本
 ├── JobsSwiftWidgetExtension/            # WidgetKit Extension
 ├── JobsSwiftWidgetShared/               # App 与 Widget 共享状态
-├── ScriptsByPods/                  # Podfile 可选调用的工程脚本
-├── ScriptsByDevTools/              # 开发机环境与效率脚本
+├── Scripts/ScriptsByPods/                  # Podfile 可选调用的工程脚本
+├── Scripts/ScriptsByDevTools/              # 开发机环境与效率脚本
 ├── Podfile                         # 安装策略、脚本、Build Settings、安装钩子
 ├── Podfile.deps                    # 外部依赖与 Jobs 本地 Pod 声明
 ├── PodspecDependencyReport/        # 自动生成的 Pod 依赖分析产物
@@ -3887,6 +3894,7 @@ sequenceDiagram
 ### <span id="jobs-toc-heading-84" data-jobs-toc="v2">7.4、全局主题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `JobsThemeCenter` 位于 `JobsSwiftBaseDefines`，负责读取主工程 `JobsThemeResources.json`、持久化主题状态、维护弱引用绑定并发布 `.JobsThemeDidChange`。
+- 支持 `background.emphasizedCard`、`text.onEmphasizedCard`、`text.onEmphasizedCard.secondary`、`background.floatingControl`、`background.menu`、`text.action`、`background.foldCard`、`text.selectedTab` 和 `separator.opaque` 九个语义色，涵盖卡片、悬浮操作、菜单、Tab 和设置分隔线。内建明暗值由宿主主题 JSON 定义，缺少这些角色的旧包使用基础层回退。
 - `JobsSwiftDSL` 在 `byBackgroundColor(...)`、`byTextColor(...)`、`byTitleColor(...)` 等入口识别 `JobsCor` 主题 Key；切换时重放这些已标记资源，不遍历 Scene、Window 或控制器树，不写入全局 `overrideUserInterfaceStyle`。
 - `byAccessoryType(...)` / `byEditingAccessoryType(...)` 为原生 Cell 箭头绑定局部外观，保持系统形状并跟随 App 主题；移除箭头或改用自定义附件时恢复原外观，调用方显式指定的外观优先。
 - 数据包属于 App 业务资源，不下沉到 Pod；框架只定义可扩展 Key、解析器和绑定机制。默认主题范围是背景色与文字色，图片只有显式使用 `byThemeImage(...)` 时才参与。
@@ -4055,7 +4063,7 @@ JobsByPods/FeatureName@Pods/
 ### <span id="jobs-toc-heading-102" data-jobs-toc="v2">10.2、Flutter Module <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `my_flutter/` 是可选 Flutter module；`Podfile` 先检查生成的 `podhelper.rb` 与 `Generated.xcconfig`。
-- 环境或生成文件缺失时，通过 `ScriptsByPods/配置Flutter环境.sh/` 和 `拉取Flutter侧三方资源.sh/` 尝试准备；失败默认降级为占位 helper，不阻塞原生主流程。
+- 环境或生成文件缺失时，通过 `Scripts/ScriptsByPods/配置Flutter环境.sh/` 和 `拉取Flutter侧三方资源.sh/` 尝试准备；失败默认降级为占位 helper，不阻塞原生主流程。
 - `FlutterEngine` 由 `AppDelegate` 长期持有并注册 `FlutterBridge`，避免页面每次进入重复冷启动。
 - Flutter 生成目录不作为手工维护源码；业务桥接协议放在 Jobs 自维护边界。
 
@@ -4161,7 +4169,7 @@ ruby -c Podfile.deps
 - `pod install`、`xcodebuild`、清缓存、下载依赖等有副作用命令，只在任务确实需要时执行并明确范围。
 - workspace 构建失败时区分本轮改动、项目格式 / 缓存、第三方依赖和既有环境错误，不把所有失败都归因于当前文档或组件。
 - 静态通过、模块编译通过、App 编译通过、模拟器表现和真机表现是五种不同证据，交付时分别说明。
-- 页面巡检清单与执行脚本放在本工程 `ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/`，分别支持 iOS 模拟器与 iPhone 真机。Debug 的 `--jobs-coverage-route` 入口复用真实页面工厂，目标真正入窗后才发布就绪标记；Release 不启用该路由。登录 Demo 仍执行本地输入校验，未接入的服务端认证不能记录为登录成功。
+- 页面巡检清单与执行脚本放在本工程 `Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/`，分别支持 iOS 模拟器与 iPhone 真机。Debug 的 `--jobs-coverage-route` 入口复用真实页面工厂，目标真正入窗后才发布就绪标记；Release 不启用该路由。登录 Demo 仍执行本地输入校验，未接入的服务端认证不能记录为登录成功。
 - `JobsGestureUnlock` 的 Debug 公开入口 `debugReplayNodeSequence(_:)` 复用原节点命中、补点、去重与结束回调，只作为组件状态机测试，不生成系统触摸。九宫格 Demo 同时保留真实短轨迹及四点 A/B 触摸场景，报告分开统计；巡检保存图案和目录排序使用独立偏好键，不覆盖正常演示状态。调用方式见对应 Pod 的 README 与宿主 Demo；公共 Xcode CodeSnippets 当前没有该测试入口的既有片段。
 
 ### <span id="jobs-toc-heading-115" data-jobs-toc="v2">12.3、文档防漂移 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -4197,13 +4205,13 @@ ruby -c Podfile.deps
 
 ```shell
 JOBS_POD_INSTALL_PURE=1 pod install --no-repo-update
-ruby .github/tests/JobsPodsUpgrade/validate_builds.rb
-ruby .github/tests/JobsPodsUpgrade/validate_builds.rb --host-only --configuration Release
+ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb
+ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --host-only --configuration Release
 ```
 
 全量验证器先逐个编译自建 Pod；每个 Pod 必须存在对应的集成 scheme，全部单元成功才构建 workspace 主 App。`--pods JobsNetworking --skip-host` 可用于定向修复，不能替代最终全量验收。JSON 结果与逐模块日志可追溯；DerivedData 位于临时目录，避开主工程成功打包阶段会重新整理的 `build/`。
 
-核心数值、任务、Worker、Patch、加密回归与 UIKit / WebView / Picker 的 XCTest 位于 [.github/tests/JobsPodsUpgrade](<../../.github/tests/JobsPodsUpgrade/>)（从工程根目录定位）。Timer fixture 仅验证上层状态机，实际 Timer 仍由 iOS 模块编译与宿主 XCTest 检查。单元编译、App 编译、模拟器测试与真机行为分别记录，不互相代替。
+核心数值、任务、Worker、Patch、加密回归与 UIKit / WebView / Picker 的 XCTest 位于 [Scripts/Tests/JobsPodsUpgrade](<../../Scripts/Tests/JobsPodsUpgrade/>)（从工程根目录定位）。Timer fixture 仅验证上层状态机，实际 Timer 仍由 iOS 模块编译与宿主 XCTest 检查。单元编译、App 编译、模拟器测试与真机行为分别记录，不互相代替。
 
 升级与编译的历史证据见项目相关报告目录《JobsByPods升级与编译验收报告.md》。当前自建模块的空壳排查与清理范围见[双端空壳排查报告](../../项目相关报告.md/OC新工程与Swift空壳排查报告.md)；历史验收数量不代表当前模块数量。
 

@@ -10,19 +10,18 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsInheritance
-import JobsScale
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftBlock
-import JobsSwiftBaseDefines
-import JobsSwiftTools
-import JobsSwiftBaseTools
-import JobsTextTools
-import JobsBy3rdTools
-import SwiftEntryKit
-import SnapKit
+import SnapKit               // 自动布局约束
+import SwiftEntryKit         // 浮层与提示入口
+import JobsScale             // 界面尺寸与字号适配
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsTextTools         // 文本布局与处理
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftTools        // 通用应用工具
+import JobsBy3rdTools        // 第三方组件的 Jobs 适配
+import JobsInheritance       // 页面和控件基类
+import JobsSwiftBaseTools    // 基础工具封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: 🔔 通用弹窗提示
 public func presentAlert(for urlString: String,

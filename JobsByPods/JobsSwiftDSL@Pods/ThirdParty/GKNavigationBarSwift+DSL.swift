@@ -10,11 +10,10 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 #if canImport(GKNavigationBarSwift)
-import GKNavigationBarSwift
+import GKNavigationBarSwift  // 自定义导航栏与页面转场
 extension GKNavigationBarConfigure {
 
     // MARK: - 顶层 DSL 入口（全局一次性配置 & 后续增量更新）

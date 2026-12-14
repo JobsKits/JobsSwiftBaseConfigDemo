@@ -11,7 +11,7 @@ import AppKit
 import UIKit
 #endif
 #if canImport(JobsGetWindow)
-import JobsGetWindow
+import JobsGetWindow  // 前台窗口定位
 #endif
 
 // MARK: - 快捷屏幕宽高（保持你原来接口）

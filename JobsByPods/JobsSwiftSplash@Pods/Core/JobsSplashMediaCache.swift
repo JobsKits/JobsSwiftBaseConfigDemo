@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年6月24日，星期三.
 //
 
-import Foundation
 import ImageIO
+import Foundation
 import AVFoundation
 
 public final class JobsSplashMediaCache {

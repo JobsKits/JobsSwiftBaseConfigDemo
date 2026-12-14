@@ -10,20 +10,18 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsSwiftDSL
-import JobsByUIKit
-import JobsSwiftTimer
-import JobsSwiftBaseDefines
-import SnapKit
-
+import SnapKit               // 自动布局约束
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage            // 图片加载与动图解码
 #endif
 #if canImport(Kingfisher)
-import Kingfisher
+import Kingfisher            // 网络图片下载与缓存
 #endif
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftTimer        // 计时器封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 /// 统一「跑马灯」&「轮播图」的视图组件
 /// 数据源：`[UIButton]`

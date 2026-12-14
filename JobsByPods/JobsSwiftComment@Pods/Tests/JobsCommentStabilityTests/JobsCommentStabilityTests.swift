@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftComment
+import JobsSwiftComment  // 评论界面组件
 
 final class JobsCommentStabilityTests: XCTestCase {
 

@@ -5,12 +5,11 @@
 //  Created by Jobs on 2026年7月25日，星期六.
 //
 
-import CoreText
-import JobsImageTools
-import ObjectiveC
 import UIKit
-
-import JobsSwiftDSL
+import CoreText
+import ObjectiveC
+import JobsSwiftDSL    // 链式配置扩展
+import JobsImageTools  // 图片处理工具
 
 public enum JobsIconfontRemoteAsset: CaseIterable {
 
@@ -411,6 +410,9 @@ private extension JobsIconfont {
     final class BundleToken {}
 
     var resourceBundle: Bundle {
+        #if SWIFT_PACKAGE
+        return .module
+        #else
         let ownerBundle = Bundle(for: BundleToken.self)
         let urls = [
             ownerBundle.url(forResource: "JobsIconfontAssets",
@@ -426,6 +428,7 @@ private extension JobsIconfont {
             }
         }
         return ownerBundle
+        #endif
     }
 
     func registerFont(filename: String) {

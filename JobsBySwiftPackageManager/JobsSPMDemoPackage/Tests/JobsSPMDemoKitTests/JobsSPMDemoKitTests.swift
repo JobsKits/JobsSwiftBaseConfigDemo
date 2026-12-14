@@ -6,7 +6,7 @@
 //
 
 import Testing
-@testable import JobsSPMDemoKit
+@testable import JobsSPMDemoKit  // 自维护包示例接口
 
 // 用途：验证 JobsSPMDemoKit 的打包资源能正确解码，以及 Actor 仓库的异步检索结果。
 // 运行：在 JobsSPMDemoPackage 目录执行 swift test，由 Package.swift 的 testTarget 发现这些 Swift Testing 用例。

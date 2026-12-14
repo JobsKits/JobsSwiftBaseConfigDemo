@@ -5,9 +5,9 @@
 //  Created by Jobs on 2026年6月21日，星期日.
 //
 
-import SwiftSyntax
-import SwiftSyntaxBuilder
-import SwiftSyntaxMacros
+import SwiftSyntax         // Swift 语法树访问
+import SwiftSyntaxMacros   // Swift 宏展开接口
+import SwiftSyntaxBuilder  // Swift 语法树构建
 
 public struct EquatableByMacro: ExtensionMacro, MemberMacro {
     public static func expansion(

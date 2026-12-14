@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import BRPickerViewSwift
+import BRPickerViewSwift  // 滚轮选择器与日期面板
 
 final class BRPickerViewSwiftStabilityTests: XCTestCase {
 

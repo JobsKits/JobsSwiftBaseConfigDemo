@@ -41,10 +41,11 @@
 
 - 最终包需包含 `Frameworks/JobsOCRCore.xcframework`，由同一 Rust 静态库与 ORT 静态库组成；当前目录只提供桥接源码和 podspec，框架由核心构建步骤产生。
 - `Resource/JobsRustOCRResources.bundle/Models` 必须至少有 `meta.json`、`det.onnx`、`rec.onnx`；正式完整语言包与逐文件哈希由核心工程的模型清单维护。
-- 资源只从类所在 bundle／App 主 bundle 寻找，不使用开发机绝对路径、用户缓存或首次运行下载。
+- 从 Swift Package Manager 接入时，优先在模块 bundle 中查找内嵌的 `JobsRustOCRResources.bundle`。类所在 bundle 和 App 主 bundle 继续作为资源查找入口，图片与模型均在本地读取。
 - `sample.png` 取自 Indra 指定的韩文扫描样本，原数据集为 FinePDFs、许可 ODC-BY 1.0；准确来源与许可说明见包内 `SAMPLE-SOURCE.txt`。模型许可不由本桥接层代码许可替代。
-- ORT Apple 配对包为1.24.2，官方最低要求 iOS15.1／MacOS14.0，使用 C API17。链接 `c++`，弱链接 CoreML，并依平台链接 UIKit／AppKit、ImageIO、CoreGraphics。
+- ORT Apple 配对包为1.24.2，官方最低要求 iOS15.1／MacOS14.0，使用 C API17。链接 `c++`，并依平台链接 UIKit／AppKit、ImageIO、CoreGraphics。CocoaPods 弱链接 CoreML，iOS SwiftPM 产品在最低支持版本 iOS15.1 上直接链接 CoreML。
 - 本地 Pod 以 `JobsRustOCR.podspec` 装配。直接集成主工程时，源码、私有头、静态框架、资源 bundle 与链接选项必须同时加入；仅复制公开头不能执行 OCR。
+- 采用 Swift Package Manager 时，将本目录作为本地包引入并链接 `JobsRustOCR` 产品。仍先执行本页顶部的 Rust 核心构建步骤，生成清单引用的本地 XCFramework。
 - 自有源包使用真实根级 `Core/`、`Support/`、`Resource/`；公开类位于 `Core/JobsRustOCR`，私有头由 `JobsPodspecKitForJobsRustOCR` 映射 `Support/JobsRustOCRPrivate`，资源 bundle 整包复制。
 
 ## 三、<span id="lifecycle">线程、取消与像素边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -57,6 +58,10 @@
 
 ## 四、<span id="validation">当前验证</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-macOS14 与 arm64 iOS15.1 模拟器目标的实际 Clang Objective-C++ 语法检查通过。真实核心链接、文字精度、方向、取消、多页与界面运行尚待最终 SDK 和 Demo 验收，不把语法检查计为识别通过。
+在隔离副本中，使用 SwiftPM 打包并完成 iOS 模拟器编译，产物包含模型和样本。复用同一桥接源码的 macOS SwiftPM 验证程序识别包内样本并输出 35 行。
+
+初版通过 macOS 14 与 arm64 iOS 15.1 模拟器目标的 Clang Objective-C++ 语法检查。
+
+生成本地核心后，Swift UIKit 工程的依赖配置同时集成 `Stability`。2026-12-04 已在 iOS 27.2 模拟器通过核心版本、随包样例与损坏输入主线程回调三项测试。完整模型识别另由核心 E2E 验证。 [Swift 独立测试入口](../../ScriptsByPods/jobs_swift_pods_tests.rb/README.md) · [测试源码](./Tests/JobsRustOCRStabilityTests.swift)
 
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>

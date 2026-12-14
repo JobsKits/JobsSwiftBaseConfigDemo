@@ -12,8 +12,8 @@ import UIKit
 #endif
 
 #if canImport(NSObject_Rx) && canImport(RxSwift)
-import RxSwift
-import NSObject_Rx
+import RxSwift      // 响应式事件流
+import NSObject_Rx  // 为对象提供订阅释放容器
 extension NSObject {
 
     /// 语法糖：tf.disposeBag 实际转发到 rx.disposeBag

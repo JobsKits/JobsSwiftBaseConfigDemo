@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsSwiftRefresher
+import JobsSwiftRefresher  // 列表刷新工具
 
 final class JobsRefresherStabilityTests: XCTestCase {
 

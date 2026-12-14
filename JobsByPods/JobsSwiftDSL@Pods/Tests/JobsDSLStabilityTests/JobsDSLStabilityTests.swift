@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsSwiftBlock
-import JobsSwiftDSL
+import JobsSwiftDSL    // 链式配置扩展
+import JobsSwiftBlock  // 闭包类型封装
 
 final class JobsDSLStabilityTests: XCTestCase {
 

@@ -11,20 +11,18 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
-import JobsIconfont
-import JobsImageRotation
-import JobsSwiftDSL
-import JobsSwiftAppTools
-import JobsSwiftBaseDefines
-import JobsSwiftCountryCodeCtrl
-import JobsSwiftUILabelScrolling
-import SnapKit
-
+import SnapKit                    // 自动布局约束
+import JobsByUIKit                // UIKit 控件与配置封装
+import JobsIconfont               // 图标字体资源
+import JobsSwiftDSL               // 链式配置扩展
 #if DEBUG
-import JobsDebugPanel
+import JobsDebugPanel             // 调试入口与面板
 #endif
+import JobsImageRotation          // 图片旋转交互
+import JobsSwiftAppTools          // 应用层工具
+import JobsSwiftBaseDefines       // 基础常量与系统工具
+import JobsSwiftCountryCodeCtrl   // 国家和电话区号选择
+import JobsSwiftUILabelScrolling  // 标签滚动显示
 
 // ================================== RootFoldTableCell（折叠 + 内嵌Table） ==================================
 final class RootFoldTableCell: UITableViewCell,
@@ -61,12 +59,6 @@ final class RootFoldTableCell: UITableViewCell,
     private static let innerTop: CGFloat = 10
     private static let innerBottom: CGFloat = 10
     private static let innerCellReuseID = "RootFoldInnerCell"
-    private static let animatedTitleIconSize = CGSize(width: 22,
-                                                      height: 22)
-    private static let animatedTitleIconTextGap: CGFloat = 6
-    private static var animatedTitleTextLeadingInset: CGFloat {
-        animatedTitleIconSize.width + animatedTitleIconTextGap
-    }
     // MARK: - Data
     private var items: [DemoItem] = []
     private var innerSections: [(title: String?, rows: Range<Int>)] = [(nil, 0..<0)]
@@ -300,10 +292,6 @@ final class RootFoldTableCell: UITableViewCell,
         super.layoutSubviews()
         applyInsets()      // 水平边距@距离TableView
         applyCornerStyle() // 圆角
-        innerTableView.visibleCells.forEach {
-            positionAnimatedTitleIcon(in: $0)
-            syncAnimatedTitleTextBoundary(for: $0)
-        }
     }
 
     override func didMoveToWindow() {
@@ -598,24 +586,20 @@ extension RootFoldTableCell {
             item.vcType == JobsProgressDemoVC.self
     }
 
-    private func hasAnimatedTitleIcon(_ item: DemoItem) -> Bool {
-        item.vcType == ClockDemoVC.self || isChargingProgressItem(item)
-    }
-
-    private static func animatedTitleTextPrefix(for font: UIFont) -> String {
-        let blank = "\u{00A0}"
-        let blankWidth = max(1,
-                             (blank as NSString).size(withAttributes: [.font: font]).width)
-        let count = Int(ceil(animatedTitleTextLeadingInset / blankWidth))
-        return String(repeating: blank,
-                      count: count)
-    }
-
-    private func displayTitle(for item: DemoItem) -> String {
-        guard hasAnimatedTitleIcon(item) else {
-            return item.title
+    private static func splitLeadingEmoji(_ title: String) -> (emoji: String?, text: String) {
+        let trimmed = title.drop(while: { $0.isWhitespace })
+        guard let first = trimmed.first else {
+            return (nil, title)
         }
-        return "\(Self.animatedTitleTextPrefix(for: Self.innerTitleFont))\(item.title)"
+        let scalars = first.unicodeScalars
+        let isEmoji = scalars.contains(where: { $0.properties.isEmojiPresentation })
+            || ((scalars.contains("\u{FE0F}") || scalars.contains("\u{20E3}"))
+                && scalars.contains(where: { $0.properties.isEmoji }))
+        guard isEmoji, !scalars.contains("\u{FE0E}") else {
+            return (nil, title)
+        }
+        let text = trimmed.dropFirst().drop(while: { $0.isWhitespace })
+        return (String(first), String(text))
     }
 
     private func displaySecondaryText(for item: DemoItem) -> String? {
@@ -632,7 +616,8 @@ extension RootFoldTableCell {
             guard let itemIndex = itemIndex(at: indexPath),
                   isChargingProgressItem(items[itemIndex]),
                   let cell = innerTableView.cellForRow(at: indexPath),
-                  let progressIcon = chargingProgressIcon(in: cell) else {
+                  let demoCell = cell as? RootFoldDemoItemCell,
+                  let progressIcon = demoCell.titleChargingProgress else {
                 continue
             }
             progressIcon.update(phase: chargingProgressPhase)
@@ -643,10 +628,7 @@ extension RootFoldTableCell {
         innerTableView.visibleCells.forEach(syncTextScrollingState(for:))
     }
 
-    private func applyTextDisplayStrategy(to label: UILabel?) {
-        guard let label else {
-            return
-        }
+    private func applyTextDisplayStrategy(to label: UILabel) {
         switch RootListPreferences.cellTextDisplayStrategy {
         /// 处理 .normal 分支
         case .normal:
@@ -675,169 +657,59 @@ extension RootFoldTableCell {
     }
 
     private func syncTextScrollingState(for cell: UITableViewCell) {
-        [cell.textLabel, cell.detailTextLabel]
-            .compactMap {
-                $0
+        guard let cell = cell as? RootFoldDemoItemCell else {
+            return
+        }
+        for label in [cell.titleLabel, cell.subtitleLabel] {
+            if window != nil, isExpanded {
+                label.byResumeTextScroll()
+            } else {
+                label.byPauseTextScroll()
             }
-            .forEach { label in
-                if window != nil, isExpanded {
-                    label.byResumeTextScroll()
-                } else {
-                    label.byPauseTextScroll()
+        }
+        if let clock = cell.animatedIcon as? JobsClockIconView {
+            if window != nil, isExpanded, !UIAccessibility.isReduceMotionEnabled {
+                if !clock.isRunning {
+                    clock.start()
                 }
+            } else {
+                clock.stop(reset: false)
             }
-        syncAnimatedTitleIconState(for: cell)
-        syncAnimatedTitleTextBoundary(for: cell)
+        }
     }
 
     private func stopVisibleInnerTextScrolling() {
-        innerTableView.visibleCells.forEach { cell in
-            cell
-                .byTextLabel {
-                    $0.byStopTextScroll()
-                }
-                .byDetailTextLabel {
-                    $0.byStopTextScroll()
-                }
-            clockIcon(in: cell)?.stop(reset: false)
+        for case let cell as RootFoldDemoItemCell in innerTableView.visibleCells {
+            cell.titleLabel.byStopTextScroll()
+            cell.subtitleLabel.byStopTextScroll()
+            (cell.animatedIcon as? JobsClockIconView)?.stop(reset: false)
         }
     }
 
-    private func installAnimatedTitleIcon(for item: DemoItem,
-                                          in cell: UITableViewCell) {
-        removeAnimatedTitleIcons(from: cell)
-        guard cell.textLabel != nil else {
-            return
-        }
-        if item.vcType == ClockDemoVC.self {
-            JobsClockIconView(interval: JobsClockIconView.defaultInterval)
+    private func configureRowIcons(for item: DemoItem,
+                                   emoji: String?,
+                                   cell: RootFoldDemoItemCell) {
+        let isProgressItem = isChargingProgressItem(item)
+        let leadingEmoji = isProgressItem ? nil : emoji
+        let clock: JobsClockIconView?
+        if leadingEmoji == nil, item.vcType == ClockDemoVC.self {
+            clock = JobsClockIconView(interval: JobsClockIconView.defaultInterval)
                 .byTintColor(RootListPreferences.foldSecondaryTextColor)
-                .byAddTo(cell.contentView) { make in
-                    make.left.top.equalToSuperview()
-                    make.size.equalTo(Self.animatedTitleIconSize)
-                }
-        } else if isChargingProgressItem(item) {
-            JobsChargingProgressIconView()
-                .byTintColor(RootListPreferences.foldSecondaryTextColor)
-                .byAddTo(cell.contentView) { make in
-                    make.left.top.equalToSuperview()
-                    make.size.equalTo(Self.animatedTitleIconSize)
-                }
-                .update(phase: chargingProgressPhase)
-        }
-        positionAnimatedTitleIcon(in: cell)
-        syncAnimatedTitleIconState(for: cell)
-        syncAnimatedTitleTextBoundary(for: cell)
-    }
-
-    private func positionAnimatedTitleIcon(in cell: UITableViewCell,
-                                           retryIfNeeded: Bool = true) {
-        guard let titleLabel = cell.textLabel,
-              let animatedIcon = (clockIcon(in: cell) as UIView?) ?? chargingProgressIcon(in: cell)
-        else {
-            return
-        }
-        guard titleLabel.bounds.width > 0,
-              titleLabel.bounds.height > 0 else {
-            guard retryIfNeeded else {
-                return
-            }
-            DispatchQueue.main.async { [weak self, weak cell] in
-                guard let self,
-                      let cell,
-                      cell.window != nil else {
-                    return
-                }
-                self.positionAnimatedTitleIcon(in: cell,
-                                               retryIfNeeded: false)
-            }
-            return
-        }
-        let titleFrame = cell.contentView.convert(titleLabel.bounds,
-                                                  from: titleLabel)
-        let iconOrigin = CGPoint(x: titleFrame.minX,
-                                 y: titleFrame.midY - Self.animatedTitleIconSize.height / 2)
-        animatedIcon.snp.updateConstraints { make in
-            make.left.equalToSuperview().offset(iconOrigin.x)
-            make.top.equalToSuperview().offset(iconOrigin.y)
-        }
-    }
-
-    private func removeAnimatedTitleIcons(from cell: UITableViewCell) {
-        [cell.textLabel, cell.detailTextLabel]
-            .compactMap {
-                $0
-            }
-            .forEach {
-                $0.layer.byMask(nil)
-            }
-        cell.contentView.subviews.forEach { subview in
-            if let clockIcon = subview as? JobsClockIconView {
-                clockIcon.stop()
-                clockIcon.byRemoveFromSuperview()
-            } else if subview is JobsChargingProgressIconView {
-                subview.byRemoveFromSuperview()
-            }
-        }
-    }
-
-    private func clockIcon(in cell: UITableViewCell) -> JobsClockIconView? {
-        cell.contentView.subviews
-            .compactMap {
-                $0 as? JobsClockIconView
-            }
-            .first
-    }
-
-    private func chargingProgressIcon(in cell: UITableViewCell) -> JobsChargingProgressIconView? {
-        cell.contentView.subviews
-            .compactMap {
-                $0 as? JobsChargingProgressIconView
-            }
-            .first
-    }
-
-    private func syncAnimatedTitleIconState(for cell: UITableViewCell) {
-        guard let clockIcon = clockIcon(in: cell) else {
-            return
-        }
-        if window != nil,
-           isExpanded,
-           !UIAccessibility.isReduceMotionEnabled {
-            if !clockIcon.isRunning {
-                clockIcon.start()
-            }
         } else {
-            clockIcon.stop(reset: false)
+            clock = nil
         }
-    }
+        let image = leadingEmoji == nil && clock == nil
+            ? Self.demoIconImage(for: item, traitCollection: traitCollection) : nil
+        cell.setLeadingIcon(image: image, emoji: leadingEmoji, animated: clock)
 
-    private func syncAnimatedTitleTextBoundary(for cell: UITableViewCell) {
-        let hasAnimatedIcon = clockIcon(in: cell) != nil ||
-            chargingProgressIcon(in: cell) != nil
-        [cell.textLabel, cell.detailTextLabel]
-            .compactMap {
-                $0
-            }
-            .forEach { label in
-                guard hasAnimatedIcon,
-                      label.bounds.width > Self.animatedTitleTextLeadingInset,
-                      label.bounds.height > 0 else {
-                    label.layer.byMask(nil)
-                    return
-                }
-                label.layer.byMask(
-                CALayer
-                    .jobsMake { _ in }
-                    .byFrame(
-                    CGRect(x: Self.animatedTitleTextLeadingInset,
-                           y: 0,
-                           width: label.bounds.width - Self.animatedTitleTextLeadingInset,
-                           height: label.bounds.height)
-                )
-                    .byBackgroundColor(JobsCor.black)
-            )
-            }
+        guard isProgressItem else {
+            cell.setTitleChargingProgress(nil)
+            return
+        }
+        let progress = JobsChargingProgressIconView()
+            .byTintColor(RootListPreferences.foldSecondaryTextColor)
+        progress.update(phase: UIAccessibility.isReduceMotionEnabled ? 2 : chargingProgressPhase)
+        cell.setTitleChargingProgress(progress)
     }
 
     private static let fallbackDemoIconSymbolName = "questionmark.square.dashed"
@@ -851,6 +723,7 @@ extension RootFoldTableCell {
             "JobsIconfontDemoListVC": "square.text.square.fill",
             "BRPickerDemoVC": "slider.horizontal.3", "GKPhotoBrowserByUIKitDemoVC": "photo.on.rectangle",
             "GKPhotoBrowserByTextureSwiftSupportDemoVC": "photo.stack", "ComponentKitLikeKitchenSinkVC": "square.3.layers.3d",
+            "JobsAsyncUIKitDemoVC": "cpu",
             "LunarDemoVC": "calendar", "XLSXDemoVC": "tablecells", "JobsSwiftExcelDemoVC": "tablecells.fill",
             "ObjectBoxDemoVC": "shippingbox",
             "PDFDemoVC": "doc.richtext", "PromiseKitDemoVC": "link", "LottieDemoVC": "sparkles",
@@ -1100,49 +973,32 @@ extension RootFoldTableCell: UITableViewDataSource,
 
     func tableView(_ tableView: UITableView,
                    cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: Self.innerCellReuseID) ??
-            UITableViewCell(style: .subtitle,
-                            reuseIdentifier: Self.innerCellReuseID)
+        let cell = tableView.dequeueReusableCell(withIdentifier: Self.innerCellReuseID) as? RootFoldDemoItemCell
+            ?? RootFoldDemoItemCell(style: .default, reuseIdentifier: Self.innerCellReuseID)
+        (cell.animatedIcon as? JobsClockIconView)?.stop()
         guard let itemIndex = itemIndex(at: indexPath) else {
-            removeAnimatedTitleIcons(from: cell)
+            cell.setLeadingIcon(image: nil, emoji: nil, animated: nil)
+            cell.setTitleChargingProgress(nil)
+            cell.titleLabel.byStopTextScroll().byText(nil)
+            cell.subtitleLabel.byStopTextScroll().byText(nil)
             return cell
-                .byContentConfiguration(nil)
-                .byText(nil)
-                .byDetailText(nil)
-                .byDetailAttributedText(nil)
-                .byImage(nil)
                 .byAccessoryView(nil)
                 .byAccessoryType(.none)
         }
         let item = items[itemIndex]
-        let title = displayTitle(for: item)
+        let title = Self.splitLeadingEmoji(item.title)
         let subtitle = displaySecondaryText(for: item)
+        configureRowIcons(for: item, emoji: title.emoji, cell: cell)
+        configureRowLabel(cell.titleLabel,
+                          text: title.text,
+                          font: Self.innerTitleFont,
+                          color: RootListPreferences.foldPrimaryTextColor)
+        configureRowLabel(cell.subtitleLabel,
+                          text: subtitle,
+                          font: Self.innerSubTitleFont,
+                          color: RootListPreferences.foldSecondaryTextColor)
+        cell.subtitleLabel.byHidden(subtitle?.isEmpty ?? true)
         cell.byAccessibilityIdentifier("jobs.coverage.root.demo." + String(describing: item.vcType))
-        cell
-            .byContentConfiguration(nil)
-            .byContentConfiguration { configuration in
-                configuration.text = title
-                configuration.secondaryText = subtitle
-                configuration.image = Self.demoIconImage(for: item, traitCollection: traitCollection)
-                if let highlightedTitle = SearchResultHighlight.attributedText(title, matching: searchKeyword) {
-                    configuration.attributedText = highlightedTitle
-                }
-                if let subtitle,
-                   let highlightedSubtitle = SearchResultHighlight.attributedText(subtitle, matching: searchKeyword) {
-                    configuration.secondaryAttributedText = highlightedSubtitle
-                }
-            }
-            .byTitleFont(Self.innerTitleFont)
-            .byTitleCor(RootListPreferences.foldPrimaryTextColor)
-            .byDetailText(subtitle)
-            .byDetailTitleFont(Self.innerSubTitleFont)
-            .byDetailTitleCor(RootListPreferences.foldSecondaryTextColor)
-            .byTextLabel {
-                applyTextDisplayStrategy(to: $0)
-            }
-            .byDetailTextLabel {
-                applyTextDisplayStrategy(to: $0)
-            }
             .bySelectionStyle(.default)
             .bySelectedBackgroundView(
             UIView
@@ -1154,14 +1010,7 @@ extension RootFoldTableCell: UITableViewDataSource,
             .byContentView {
                 $0.byBackgroundColor(JobsCor.clear)
             }
-            .byImageView {
-                $0
-                    .byTintColor(RootListPreferences.foldSecondaryTextColor)
-                    .byContentMode(.scaleAspectFit)
-            }
             .byAccessoryView(nil)
-        installAnimatedTitleIcon(for: item,
-                                 in: cell)
         if pinAccessoryIndex == itemIndex {
             cell
                 .byAccessoryType(.none)
@@ -1173,6 +1022,24 @@ extension RootFoldTableCell: UITableViewDataSource,
         return cell
     }
 
+    private func configureRowLabel(_ label: UILabel,
+                                   text: String?,
+                                   font: UIFont,
+                                   color: UIColor) {
+        label.byStopTextScroll()
+            .byFont(font)
+            .byTextColor(color)
+        if let text,
+           let highlighted = SearchResultHighlight.attributedText(
+               text, matching: searchKeyword, attributes: [.font: font, .foregroundColor: color]
+           ) {
+            label.byAttributedString(highlighted)
+        } else {
+            label.byText(text)
+        }
+        applyTextDisplayStrategy(to: label)
+    }
+
     func tableView(_ tableView: UITableView,
                    heightForRowAt indexPath: IndexPath) -> CGFloat {
         Self.innerRowH
@@ -1180,20 +1047,17 @@ extension RootFoldTableCell: UITableViewDataSource,
     func tableView(_ tableView: UITableView,
                    willDisplay cell: UITableViewCell,
                    forRowAt indexPath: IndexPath) {
-        positionAnimatedTitleIcon(in: cell)
         syncTextScrollingState(for: cell)
     }
     func tableView(_ tableView: UITableView,
                    didEndDisplaying cell: UITableViewCell,
                    forRowAt indexPath: IndexPath) {
-        cell
-            .byTextLabel {
-                $0.byPauseTextScroll()
-            }
-            .byDetailTextLabel {
-                $0.byPauseTextScroll()
-            }
-        clockIcon(in: cell)?.stop(reset: false)
+        guard let cell = cell as? RootFoldDemoItemCell else {
+            return
+        }
+        cell.titleLabel.byPauseTextScroll()
+        cell.subtitleLabel.byPauseTextScroll()
+        (cell.animatedIcon as? JobsClockIconView)?.stop(reset: false)
     }
     func tableView(_ tableView: UITableView,
                    didSelectRowAt indexPath: IndexPath) {

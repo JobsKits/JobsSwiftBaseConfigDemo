@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
 import CoreGraphics
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 /// 基础绘制
 
 extension UIImage {

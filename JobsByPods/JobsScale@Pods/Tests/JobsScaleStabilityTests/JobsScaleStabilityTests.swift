@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsScale
-import JobsSwiftBlock
+import JobsScale       // 界面尺寸与字号适配
+import JobsSwiftBlock  // 闭包类型封装
 
 final class JobsScaleStabilityTests: XCTestCase {
 

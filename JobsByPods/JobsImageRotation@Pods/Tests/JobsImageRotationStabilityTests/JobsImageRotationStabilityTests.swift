@@ -7,8 +7,8 @@
 
 import UIKit
 import XCTest
-import JobsSwiftDSL
-@testable import JobsImageRotation
+import JobsSwiftDSL                 // 链式配置扩展
+@testable import JobsImageRotation  // 图片旋转交互
 
 final class JobsImageRotationStabilityTests: XCTestCase {
 

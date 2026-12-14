@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsByUIKit
+import JobsByUIKit  // UIKit 控件与配置封装
 
 #if os(iOS) || os(tvOS)
 public enum JobsWorkerBinder {

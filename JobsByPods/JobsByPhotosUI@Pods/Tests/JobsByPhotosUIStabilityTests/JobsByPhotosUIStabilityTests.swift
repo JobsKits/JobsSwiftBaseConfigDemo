@@ -5,9 +5,9 @@
 //  Created by Jobs on 2026年11月14日，星期六.
 //
 
-import PhotosUI
 import XCTest
-import JobsByPhotosUI
+import PhotosUI
+import JobsByPhotosUI  // 相册选择封装
 
 final class JobsByPhotosUIStabilityTests: XCTestCase {
 

@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ObjectiveC
-import JobsByUIKit
+import JobsByUIKit      // UIKit 控件与配置封装
 
 #if canImport(JXSegmentedView)
-import JXSegmentedView
+import JXSegmentedView  // 分页分段控件
 // MARK: - 便捷工厂
 extension JXSegmentedListContainerView {
 

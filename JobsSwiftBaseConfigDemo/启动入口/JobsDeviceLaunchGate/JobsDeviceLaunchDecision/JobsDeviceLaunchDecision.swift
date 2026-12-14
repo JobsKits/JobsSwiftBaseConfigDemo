@@ -5,7 +5,7 @@
 //  Created by Jobs on 2026年10月27日，星期二.
 //
 
-import JobsSwiftDeviceGuard
+import JobsSwiftDeviceGuard  // 设备与运行环境核验
 
 struct JobsDeviceLaunchDecision {
 

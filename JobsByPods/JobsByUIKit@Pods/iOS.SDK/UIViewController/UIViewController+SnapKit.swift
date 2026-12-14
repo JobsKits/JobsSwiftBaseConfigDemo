@@ -10,12 +10,11 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
-import JobsSwiftDSL
+import JobsSwiftDSL    // 链式配置扩展
+import JobsSwiftBlock  // 闭包类型封装
 
 #if canImport(SnapKit)
-import SnapKit
+import SnapKit         // 自动布局约束
 /// 利用SnapKit 给 UIViewController 加背景图（UIImageView）
 extension UIViewController {
 

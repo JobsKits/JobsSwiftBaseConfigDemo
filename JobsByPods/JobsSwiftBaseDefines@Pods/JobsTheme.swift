@@ -81,6 +81,15 @@ public struct JobsThemeColorKey: RawRepresentable,
     public static let textTertiary = JobsThemeColorKey(rawValue: "text.tertiary")
     public static let textQuaternary = JobsThemeColorKey(rawValue: "text.quaternary")
     public static let textPlaceholder = JobsThemeColorKey(rawValue: "text.placeholder")
+    public static let emphasizedCard = JobsThemeColorKey(rawValue: "background.emphasizedCard")
+    public static let onEmphasizedCard = JobsThemeColorKey(rawValue: "text.onEmphasizedCard")
+    public static let onEmphasizedCardSecondary = JobsThemeColorKey(rawValue: "text.onEmphasizedCard.secondary")
+    public static let floatingControl = JobsThemeColorKey(rawValue: "background.floatingControl")
+    public static let menuSurface = JobsThemeColorKey(rawValue: "background.menu")
+    public static let actionText = JobsThemeColorKey(rawValue: "text.action")
+    public static let foldCard = JobsThemeColorKey(rawValue: "background.foldCard")
+    public static let selectedTab = JobsThemeColorKey(rawValue: "text.selectedTab")
+    public static let opaqueSeparator = JobsThemeColorKey(rawValue: "separator.opaque")
 }
 
 public struct JobsThemeImageKey: RawRepresentable,
@@ -525,7 +534,8 @@ public final class JobsThemeCenter {
         switch key {
         case .backgroundPrimary:
             return darkModeEnabled ? .black : .white
-        case .backgroundSecondary:
+        /// 兼容缺少新卡片或菜单角色的主题包。
+        case .backgroundSecondary, .emphasizedCard, .menuSurface, .foldCard:
             return darkModeEnabled
                 ? UIColor(red: 0x1C / 255,
                           green: 0x1C / 255,
@@ -562,9 +572,11 @@ public final class JobsThemeCenter {
                           green: 0xF2 / 255,
                           blue: 0xF7 / 255,
                           alpha: 1)
-        case .textPrimary:
+        /// 旧主题的卡片标题和操作文字采用当前主题主文字。
+        case .textPrimary, .onEmphasizedCard, .actionText, .selectedTab:
             return darkModeEnabled ? .white : .black
-        case .textSecondary:
+        /// 旧主题的卡片说明采用同主题的次要文字。
+        case .textSecondary, .onEmphasizedCardSecondary:
             return darkModeEnabled
                 ? UIColor(red: 0xEB / 255,
                           green: 0xEB / 255,
@@ -604,6 +616,20 @@ public final class JobsThemeCenter {
                           green: 0x3C / 255,
                           blue: 0x43 / 255,
                           alpha: 0.3)
+        /// 为旧包补充不透明的设置分隔线。
+        case .opaqueSeparator:
+            return UIColor(
+                white: darkModeEnabled ? 0.22 : 0.89,
+                alpha: 1
+            )
+        /// 悬浮控件在旧主题包中继续使用独立的操作底色。
+        case .floatingControl:
+            return UIColor(
+                red: 21 / 255,
+                green: 101 / 255,
+                blue: 192 / 255,
+                alpha: 1
+            )
         default:
             return .clear
         }

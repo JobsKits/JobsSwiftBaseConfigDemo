@@ -10,19 +10,16 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
 import ImageIO
-import JobsByUIKit
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-
 #if canImport(Lottie)
-import Lottie
+import Lottie                // 矢量动画播放
 #endif
-
 #if canImport(SDWebImage)
-import SDWebImage
+import SDWebImage            // 图片加载与动图解码
 #endif
+import JobsByUIKit           // UIKit 控件与配置封装
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 文案配置
 @MainActor

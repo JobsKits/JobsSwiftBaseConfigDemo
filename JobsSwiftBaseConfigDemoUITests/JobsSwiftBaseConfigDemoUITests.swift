@@ -42,7 +42,7 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     }
 
     @MainActor
-    func testHomeSearchKeepsGroupNumberAndNormalContactProfileRow() {
+    func testHomeSearchKeepsGroupNumberAndNormalContactProfileRow() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--jobs-coverage-route", "RootListVC", "-AppleLanguages", "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
@@ -51,6 +51,9 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
 
         let menu = app.buttons["jobs.root.functionMenu.open"]
         XCTAssertTrue(menu.waitForExistence(timeout: 15))
+        let homeOrder = app.staticTexts["jobs.root.groupOrder"]
+        XCTAssertTrue(homeOrder.waitForExistence(timeout: 5))
+        let homeIndex = try XCTUnwrap(homeOrder.label.split(separator: ",").firstIndex(of: "MessageListDemoVC"))
         menu.tap()
         let search = app.tables["jobs.root.functionMenu.panel"].cells.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 5))
@@ -65,9 +68,42 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
         XCTAssertTrue(profile.waitForExistence(timeout: 5))
         let group = app.cells["jobs.coverage.root.group.LGOEditProfileDemoVC"]
         XCTAssertTrue(group.exists)
-        XCTAssertTrue(group.label.hasPrefix("14. "), group.label)
-        XCTAssertTrue(profile.staticTexts["🔥 编辑个人资料"].exists)
+        XCTAssertTrue(group.label.hasPrefix("\(homeIndex + 1). "), group.label)
+        XCTAssertTrue(profile.staticTexts["编辑个人资料"].exists)
+        XCTAssertFalse(profile.staticTexts["🔥 编辑个人资料"].exists)
         XCTAssertFalse(profile.staticTexts["LGOEditProfileDemoVC"].exists)
+    }
+
+    @MainActor
+    func testHomeSearchShowsTheTwoProgressEntries() async throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--jobs-coverage-route", "RootListVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
+        app.launch()
+        defer { app.terminate() }
+
+        let menu = app.buttons["jobs.root.functionMenu.open"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 15))
+        menu.tap()
+        let search = app.tables["jobs.root.functionMenu.panel"].cells.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        let field = app.textFields["jobs.root.search.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("进度条")
+
+        let system = app.cells["jobs.coverage.root.demo.JobsSysProgressDemoVC"]
+        let custom = app.cells["jobs.coverage.root.demo.JobsProgressDemoVC"]
+        XCTAssertTrue(system.waitForExistence(timeout: 5))
+        XCTAssertTrue(custom.isHittable)
+        for sample in 1...6 {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = "首页进度 Demo 充电相位 \(sample)"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            try await Task.sleep(nanoseconds: 280_000_000)
+        }
     }
 
     @MainActor

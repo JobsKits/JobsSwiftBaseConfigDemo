@@ -7,8 +7,8 @@
 
 import UIKit
 import QuartzCore
-import JobsSwiftDSL
-import JobsSwiftTimer
+import JobsSwiftDSL    // 链式配置扩展
+import JobsSwiftTimer  // 计时器封装
 
 private enum JobsLabelScrollAttribute {
 

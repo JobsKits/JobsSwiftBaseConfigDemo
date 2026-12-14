@@ -6,11 +6,11 @@
 //
 
 import UIKit
-import JobsByUIKit
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
-import SnapKit
-import JobsSwiftGraphicCaptcha
+import SnapKit                  // 自动布局约束
+import JobsByUIKit              // UIKit 控件与配置封装
+import JobsSwiftDSL             // 链式配置扩展
+import JobsSwiftBaseDefines     // 基础常量与系统工具
+import JobsSwiftGraphicCaptcha  // 图形验证码组件
 
 #if DEBUG
 private final class JobsAppDoorCoverageValidationLabel: UILabel {

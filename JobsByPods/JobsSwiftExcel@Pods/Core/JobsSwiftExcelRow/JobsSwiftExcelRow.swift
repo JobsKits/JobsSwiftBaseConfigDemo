@@ -6,8 +6,7 @@
 //
 
 import Foundation
-
-import JobsSwiftUILabelScrolling
+import JobsSwiftUILabelScrolling  // 标签滚动显示
 
 public struct JobsSwiftExcelRow {
 

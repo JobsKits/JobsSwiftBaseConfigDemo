@@ -75,6 +75,7 @@
 "Action 2" = "ལས་འགུལ་  2";
 "Agree" = "མོས་མཐུན།";
 "Alamofire 全量用法 Demo" = "Alamofire སྤྱོད་ཐབས་ཆ་ཚང་གི་དཔེ་སྟོན།";
+"Alamofire 全量用法" = "Alamofire སྤྱོད་ཐབས་ཆ་ཚང་གི་དཔེ་སྟོན།";
 "All" = "ཚང་མ།";
 "Already have account?" = "རྩིས་ཁྲ་ཡོད་དམ།";
 "Amount" = "དངུལ་འབོར།";
@@ -110,6 +111,7 @@
 "Confirm to exit ?" = "ཕྱིར་ཐོན་རྒྱུ་གཏན་འཁེལ་ལམ།";
 "Core 修正" = "Core བཅོས་སྒྲིག";
 "CoreMotion 体感 Demo" = "CoreMotion ལུས་ཚོར་དཔེ་སྟོན།";
+"CoreMotion 体感" = "CoreMotion ལུས་ཚོར་དཔེ་སྟོན།";
 "CoreText UILabel 文字滚动" = "CoreText UILabel ཡི་གེ་འགྲིལ་བ།";
 "CoreText 完整排版 + CALayer 绘制 + JobsSwiftTimer 驱动。只有文字溢出时才进入滚动管线。" = "CoreText ཡིས་ཆ་ཚང་བཀོད་སྒྲིག + CALayer ཡིས་འབྲི་བ་ + JobsSwiftTimer ཡིས་འཁོར་སྐྱོད་བྱེད། ཡི་གེ་ས་ཁོངས་ལས་བརྒལ་དུས་ཁོ་ན་འགྲིལ་བའི་ལས་རིམ་དུ་འཇུག";
 "CoreTextLearningVC" = "CoreTextLearningVC";
@@ -181,6 +183,7 @@
 "JobsAppDoor-1" = "JobsAppDoor-1";
 "JobsAppDoor-2" = "JobsAppDoor-2";
 "JobsBluetooth 全能力 Demo" = "JobsBluetooth ནུས་པ་ཚང་མའི་དཔེ་སྟོན།";
+"JobsBluetooth 全能力" = "JobsBluetooth ནུས་པ་ཚང་མའི་དཔེ་སྟོན།";
 "JobsButton Demo：4种模式 + 点击/长按（叠加不覆盖）\n\n• 点击：会依次触发多段回调（叠加）\n• 长按：同样支持叠加\n• 图片：前景图/背景图都用 Kingfisher 链式加载" = "JobsButton དཔེ་སྟོན།：རྣམ་པ་ 4 + མནན་པ་/ཡུན་རིང་མནན་པ།（རིམ་སྣོན་བྱེད། ཚབ་མི་བརྗེ།）\n\n• མནན་པ།：ཕྱིར་འབོད་མང་པོ་གོ་རིམ་ལྟར་འགོ་འཛུགས།（རིམ་སྣོན།）\n• ཡུན་རིང་མནན་པ།：རིམ་སྣོན་རྒྱབ་སྐྱོར་བྱེད།\n• པར་རིས།：མདུན་ལྗོངས་/རྒྱབ་ལྗོངས་པར་གཉིས་ཀ་ Kingfisher ཕྲེང་མཐུད་ཀྱིས་ལེན།";
 "JobsComment" = "JobsComment";
 "JobsDropDownListVC" = "JobsDropDownListVC";
@@ -212,10 +215,13 @@
 "JobsSwiftCountryCodeCtrl" = "JobsSwiftCountryCodeCtrl";
 "JobsSwiftTimer 倒计时 Demo" = "JobsSwiftTimer ཕྱིར་རྩིས་དུས་ཚོད་དཔེ་སྟོན།";
 "JobsSwiftTimer 按钮倒计时 Demo" = "JobsSwiftTimer མཐེབ་གཞོང་ཕྱིར་རྩིས་དུས་ཚོད་དཔེ་སྟོན།";
+"JobsSwiftTimer 按钮倒计时" = "JobsSwiftTimer མཐེབ་གཞོང་ཕྱིར་རྩིས་དུས་ཚོད་དཔེ་སྟོན།";
 "JobsSwiftTimer@红包雨 Demo" = "JobsSwiftTimer@ཤོག་དམར་ཆར་པའི་དཔེ་སྟོན།";
+"JobsSwiftTimer@红包雨" = "JobsSwiftTimer@ཤོག་དམར་ཆར་པའི་དཔེ་སྟོན།";
 "JobsSwiftTimerMgr 的价值不是“再造一个 Timer”，而是给 GCD、DisplayLink、NSTimer 加上统一的 identifier 管理、去重替换、暂停恢复、后台策略和集中清理。下面按步骤操作，状态与日志会同步变化。" = "JobsSwiftTimerMgr ཡི་རིན་ཐང་ནི་ Timer གསར་པ་ཡང་བསྐྱར་བཟོ་བ་མིན། GCD、DisplayLink、NSTimer ལ་ identifier མཉམ་སྒྲིག་དོ་དམ། བསྐྱར་ཟློས་བསལ་ནས་ཚབ་བརྗེ། མཚམས་འཇོག་དང་སླར་གསོ། རྒྱབ་སྟེགས་ཐབས་ཇུས་དང་མཉམ་དུ་གཙང་བཟོ་སྣོན་པ་ཡིན། འོག་གི་གོ་རིམ་ལྟར་བྱེད་ན་གནས་སྟངས་དང་ཉིན་ཐོ་མཉམ་དུ་འགྱུར།";
 "JobsSwiftTimer系列衍生产品" = "JobsSwiftTimer རིགས་ཀྱི་འཕྲོས་ཐོན།";
 "JobsSwiftWorker Demo" = "JobsSwiftWorker དཔེ་སྟོན།";
+"JobsSwiftWorker" = "JobsSwiftWorker དཔེ་སྟོན།";
 "JobsTabBarCtr" = "JobsTabBarCtr";
 "JobsTabBarCtrl@横滑 Demo（>5 个按钮）" = "JobsTabBarCtrl@འཕྲེད་འདྲེད་དཔེ་སྟོན།（མཐེབ་གཞོང་ >5）";
 "JobsTimer" = "JobsTimer";
@@ -250,6 +256,7 @@
 "Masonry的应用与实践" = "Masonry སྤྱོད་པ་དང་ལག་ལེན།";
 "Method" = "ཐབས་ལམ།";
 "Moya 全量用法 Demo" = "Moya སྤྱོད་ཐབས་ཆ་ཚང་གི་དཔེ་སྟོན།";
+"Moya 全量用法" = "Moya སྤྱོད་ཐབས་ཆ་ཚང་གི་དཔེ་སྟོན།";
 "NEW" = "གསར་པ།";
 "NO MESSAGES FOUND" = "འཕྲིན་ཡིག་མ་རྙེད།";
 "NSTimer" = "NSTimer";
@@ -262,6 +269,7 @@
 "OC动态添加类、方法列表、属性列表" = "OC འགུལ་རྣམ་གྱིས་རིགས། བྱེད་ཐབས་རེའུ་མིག་དང་ངོ་བོའི་རེའུ་མིག་སྣོན་པ།";
 "OK" = "འགྲིག";
 "ObjectBox CRUD Demo" = "ObjectBox CRUD སྟོན་ཐབས།";
+"ObjectBox CRUD" = "ObjectBox CRUD སྟོན་ཐབས།";
 "Objective-C中实现协议扩展" = "Objective-C ནང་གྲོས་མཐུན་རྒྱ་སྐྱེད་ལག་བསྟར།";
 "Order No." = "མངགས་ཐོའི་ཨང་གྲངས།";
 "Order Time" = "མངགས་ཐོའི་དུས་ཚོད།";
@@ -279,6 +287,7 @@
 "Pods集成@网络请求适用示例" = "Pods མཉམ་སྒྲིག་@དྲ་རྒྱའི་རེ་ཞུ་སྤྱོད་ཐབས་དཔེ་སྟོན།";
 "Progress" = "འཕེལ་རིམ།";
 "PromiseKit Demo" = "PromiseKit དཔེ་སྟོན།";
+"PromiseKit" = "PromiseKit དཔེ་སྟོན།";
 "Promo" = "ཁེ་ཕན་ལས་འགུལ།";
 "Push from Bottom" = "འོག་ནས་ Push བྱེད་པ།";
 "Push from Left" = "ཕྱོགས་གཡོན་ནས་འགུལ་";
@@ -314,6 +323,7 @@
 "Support" = "རྒྱབ་སྐྱོར།";
 "Sure" = "ངེས་གཏན།";
 "Swift Package Manager 综合 Demo" = "Swift Package Manager ཕྱོགས་བསྡུས་དཔེ་སྟོན།";
+"Swift Package Manager 综合" = "Swift Package Manager ཕྱོགས་བསྡུས་དཔེ་སྟོན།";
 "Swift Package Manager 集成示例" = "Swift Package Manager མཉམ་སྒྲིག་དཔེ་སྟོན།";
 "Swift 热更新 Demo" = "Swift འཁོར་སྐྱོད་སྐབས་གསར་སྒྱུར་དཔེ་སྟོན།";
 "Swift 热更新演示" = "Swift འཁོར་སྐྱོད་སྐབས་གསར་སྒྱུར་དཔེ་སྟོན།";
@@ -342,6 +352,7 @@
 "UI 控件与动效" = "UI ཚོད་འཛིན་ཆས་དང་འགུལ་རིས།";
 "UIButton 内部 JobsTimer 正在倒计时：%@ 秒" = "UIButton ནང་གི་ JobsTimer ཕྱིར་རྩིས་བྱེད་བཞིན་ཡོད། སྐར་ཆ་ %@";
 "UIButton 数字动效 Demo" = "UIButton ཨང་གྲངས་འགུལ་རིས་དཔེ་སྟོན།";
+"UIButton 数字动效" = "UIButton ཨང་གྲངས་འགུལ་རིས་དཔེ་སྟོན།";
 "UIButton 语法糖 Demo" = "UIButton བརྗོད་ཚུལ་སྟབས་བདེའི་དཔེ་སྟོན།";
 "UIButton.titleLabel" = "UIButton.titleLabel";
 "UIButton前景图(主副标题) ➤ 字符串网络图（指定 Kingfisher、失败兜底）@Kingfisher" = "UIButton མདུན་ལྗོངས་པར།（ཁ་བྱང་གཙོ་/ཕལ།）➤ ཡིག་ཕྲེང་དྲ་རྒྱའི་པར།（Kingfisher གཏན་འཁེལ། ཕམ་པའི་མཐའ་སྲུང་།）@Kingfisher";
@@ -1676,6 +1687,7 @@
 "示例 · 返水页签" = "དཔེ་སྟོན། · ཕྱིར་སྤྲོད་ཁེ་ཕན་ཤོག་བྱང་།";
 "神秘彩金等你来拿" = "གསང་བའི་བྱ་དགའི་དངུལ་ཁྱེད་ཀྱིས་ལེན་པར་སྒུག་ཡོད།";
 "禁止截屏 Demo" = "བརྙན་ཡོལ་པར་ལེན་འགོག་པའི་དཔེ་སྟོན།";
+"禁止截屏" = "བརྙན་ཡོལ་པར་ལེན་འགོག་པའི་དཔེ་སྟོན།";
 "离线交互 +1" = "དྲ་མེད་ཕན་ཚུན་བྱ་བ། +1";
 "离线包缺失，请重新构建主 App。" = "དྲ་མེད་ཐུམ་སྒྲིལ་མེད། སྣེ་ལེན་App བསྐྱར་བཟོ་བྱེད་རོགས།";
 "秒" = "སྐར་ཆ།";
@@ -2403,3 +2415,7 @@
 
 "测试数据" = "ཚོད་ལྟའི་གཞི་གྲངས།";
 "真实日志" = "ཆག་སྒོའི་ཟིན་ཐོ།";
+"拍摄" = "པར་ལེན།";
+"照片" = "པར་རིས།";
+"照片或视频" = "པར་རིས་སམ་བརྙན།";
+"从手机相册选择" = "ཁ་པར་གྱི་པར་མཛོད་ནས་འདེམས།";

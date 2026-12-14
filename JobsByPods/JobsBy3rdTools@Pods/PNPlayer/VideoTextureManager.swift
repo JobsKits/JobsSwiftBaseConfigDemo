@@ -5,9 +5,9 @@
 //  Created by Jobs on 2026年5月13日，星期三.
 //
 
-import AVFoundation
 import Metal
 import CoreVideo
+import AVFoundation
 
 @MainActor
 public protocol VideoTextureManagerDelegate: AnyObject {

@@ -7,9 +7,9 @@
 
 import UIKit
 import XCTest
-import JobsByUIKit
-import JobsSwiftDeviceGuard
-@testable import JobsSwiftBaseConfigDemo
+import JobsByUIKit                        // UIKit 控件与配置封装
+import JobsSwiftDeviceGuard               // 设备与运行环境核验
+@testable import JobsSwiftBaseConfigDemo  // Swift 示例应用测试入口
 
 // 用途：验证设备风险启动门禁的一次性决策、默认拦截策略、拦截页创建与 Scene 启动隔离。
 // 运行：Debug 下由 JobsSwiftBaseConfigDemoTests 自动发现，在 Xcode 按 ⌘U 或由 CI 执行。

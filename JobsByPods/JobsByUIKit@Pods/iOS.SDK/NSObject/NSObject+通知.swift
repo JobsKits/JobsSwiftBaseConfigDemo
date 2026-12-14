@@ -7,8 +7,8 @@
 
 import Foundation
 import ObjectiveC
-import JobsSwiftBlock
-import JobsSwiftBaseDefines
+import JobsSwiftBlock        // 闭包类型封装
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 使用方式（建议看完）
 /// =============================== 发通知（对齐系统参数） ===============================
@@ -176,7 +176,7 @@ extension NotificationCenter {
     @discardableResult
     public static func _onBase(_ name: Notification.Name,
                                object: AnyObject? = nil,
-                               queue queue: OperationQueue? = nil,
+                               queue: OperationQueue? = nil,
                                handler: @escaping jobsByNotiBlock) -> JobsNotificationToken {
         let token = NotificationCenter.default.addObserver(forName: name,
                                                            object: object,
@@ -190,7 +190,7 @@ extension NotificationCenter {
     public static func on(_ rawName: String,
                           owner: NSObject,
                           object: AnyObject? = nil,
-                          queue queue: OperationQueue? = nil,
+                          queue: OperationQueue? = nil,
                           handler: @escaping jobsByNotiBlock) {
         let t = _onBase(Notification.Name(rawName),
                         object: object,
@@ -203,7 +203,7 @@ extension NotificationCenter {
     public static func on(_ name: Notification.Name,
                           owner: NSObject,
                           object: AnyObject? = nil,
-                          queue queue: OperationQueue? = nil,
+                          queue: OperationQueue? = nil,
                           handler: @escaping jobsByNotiBlock) {
         let t = _onBase(name,
                         object: object,
@@ -296,7 +296,7 @@ extension NSObject {
     /// 只拿 object（Any?）
     public func onObject(_ name: String,
                          object filter: AnyObject? = nil,
-                         queue queue: OperationQueue? = nil,
+                         queue: OperationQueue? = nil,
                          _ block: @escaping jobsByAnyBlock) {
         NotificationCenter.on(Notification.Name(name),
                               owner: self,
@@ -308,7 +308,7 @@ extension NSObject {
     /// 强类型：直接拿到 CGFloat / Int / Model 等（从 noti.object 转）
     public func onObject<T>(_ name: String,
                             object filter: AnyObject? = nil,
-                            queue queue: OperationQueue? = nil,
+                            queue: OperationQueue? = nil,
                             _ block: @escaping jobsByTypeBlock<T>) {
         NotificationCenter.on(Notification.Name(name),
                               owner: self,
@@ -320,7 +320,7 @@ extension NSObject {
     /// 同时拿：noti / object / userInfo（都可选）
     public func on(_ name: String,
                    object filter: AnyObject? = nil,
-                   queue queue: OperationQueue? = nil,
+                   queue: OperationQueue? = nil,
                    _ block: @escaping jobsByNotiObjUserInfoBlock) {
         NotificationCenter.on(Notification.Name(name),
                               owner: self,
@@ -334,7 +334,7 @@ extension NSObject {
     /// 如果想拿完整 Notification
     public func onNotification(_ name: String,
                                object filter: AnyObject? = nil,
-                               queue queue: OperationQueue? = nil,
+                               queue: OperationQueue? = nil,
                                _ block: @escaping jobsByNotiBlock) {
         NotificationCenter.on(Notification.Name(name),
                               owner: self,
@@ -346,7 +346,7 @@ extension NSObject {
     @discardableResult
     public class func onObject(_ name: String,
                                object filter: AnyObject? = nil,
-                               queue queue: OperationQueue? = nil,
+                               queue: OperationQueue? = nil,
                                _ block: @escaping jobsByAnyBlock) -> JobsNotificationToken {
         NotificationCenter._onBase(Notification.Name(name),
                                    object: filter,
@@ -358,7 +358,7 @@ extension NSObject {
     @discardableResult
     public class func onObject<T>(_ name: String,
                                   object filter: AnyObject? = nil,
-                                  queue queue: OperationQueue? = nil,
+                                  queue: OperationQueue? = nil,
                                   _ block: @escaping jobsByTypeBlock<T>) -> JobsNotificationToken {
         NotificationCenter._onBase(Notification.Name(name),
                                    object: filter,
@@ -370,7 +370,7 @@ extension NSObject {
     @discardableResult
     public class func on(_ name: String,
                          object filter: AnyObject? = nil,
-                         queue queue: OperationQueue? = nil,
+                         queue: OperationQueue? = nil,
                          _ block: @escaping jobsByNotiObjUserInfoBlock) -> JobsNotificationToken {
         NotificationCenter._onBase(Notification.Name(name),
                                    object: filter,

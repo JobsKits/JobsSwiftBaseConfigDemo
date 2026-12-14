@@ -6,7 +6,7 @@
 //
 
 import XCTest
-import JobsIconfont
+import JobsIconfont  // 图标字体资源
 
 final class JobsIconfontStabilityTests: XCTestCase {
 

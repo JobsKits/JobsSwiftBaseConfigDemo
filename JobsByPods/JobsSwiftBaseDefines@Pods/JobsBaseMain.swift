@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBlock
+import JobsSwiftBlock  // 闭包类型封装
 
 // MARK: - 文件设计总览
 /**
@@ -316,14 +315,10 @@ public func onMainImmediateOrAsyncWeak(
 @inline(__always)
 public func onMainImmediateOrAsyncWeak<Object: AnyObject>(_ object: Object?,
                                                           _ block: @escaping (Object) -> Void) {
-    guard object != nil else {
+    guard let object else {
         return
     }
     if Thread.isMainThread {
-        weak var weakObject = object
-        guard let object = weakObject else {
-            return
-        }
         block(object)
     } else {
         DispatchQueue.main.async { [weak object] in
@@ -500,6 +495,29 @@ public func onMainTask<Object: AnyObject>(_ object: Object?,
 // MARK: - Observe AsyncSequence on MainActor
 #if compiler(>=5.5)
 
+// 旧系统的 next() 没有隔离参数；每个观察任务独占并顺序推进一个迭代器。
+@available(iOS 13.0, tvOS 13.0, macOS 10.15, *)
+private func jobsLegacyNext<S: AsyncSequence>(_ sequence: S) -> () async throws -> S.Element? {
+    var iterator = sequence.makeAsyncIterator()
+    return {
+        try await iterator.next()
+    }
+}
+
+@available(iOS 13.0, tvOS 13.0, macOS 10.15, *)
+@MainActor
+private func jobsNextOnMain<S: AsyncSequence>(_ sequence: S) -> @MainActor () async throws -> S.Element? {
+    #if compiler(>=6.0)
+    if #available(iOS 18.0, tvOS 18.0, macOS 15.0, watchOS 11.0, *) {
+        var iterator = sequence.makeAsyncIterator()
+        return {
+            try await iterator.next(isolation: MainActor.shared)
+        }
+    }
+    #endif
+    return jobsLegacyNext(sequence)
+}
+
 /// 在 MainActor 上消费一个 AsyncSequence，并返回可取消任务。
 ///
 /// - 适用场景：
@@ -518,7 +536,8 @@ public func observeOnMain<S: AsyncSequence>(_ sequence: S,
                                             _ handler: @MainActor @escaping (S.Element) -> Void) -> Task<Void, Never> {
     Task { @MainActor in
         do {
-            for try await value in sequence {
+            let next = jobsNextOnMain(sequence)
+            while let value = try await next() {
                 handler(value)
             }
         } catch {
@@ -556,7 +575,8 @@ public func observeOnMain<Object: AnyObject, S: AsyncSequence>(_ object: Object?
     }
     return Task { @MainActor [weak object] in
         do {
-            for try await value in sequence {
+            let next = jobsNextOnMain(sequence)
+            while let value = try await next() {
                 guard let object else {
                     return
                 }
@@ -587,7 +607,8 @@ public func observeOnMain<Object: AnyObject, S: AsyncSequence>(_ object: Object?
 public func observeOnMainThrowing<S: AsyncSequence>(_ sequence: S,
                                                     _ handler: @MainActor @escaping (S.Element) throws -> Void) -> Task<Void, Error> {
     Task { @MainActor in
-        for try await value in sequence {
+        let next = jobsNextOnMain(sequence)
+        while let value = try await next() {
             try handler(value)
         }
     }
@@ -609,7 +630,8 @@ public func observeOnMainThrowing<Object: AnyObject, S: AsyncSequence>(_ object:
         return nil
     }
     return Task { @MainActor [weak object] in
-        for try await value in sequence {
+        let next = jobsNextOnMain(sequence)
+        while let value = try await next() {
             guard let object else {
                 return
             }

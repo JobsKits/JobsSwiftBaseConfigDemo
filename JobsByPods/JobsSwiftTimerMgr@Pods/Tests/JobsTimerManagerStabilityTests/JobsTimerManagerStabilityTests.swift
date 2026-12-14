@@ -6,9 +6,8 @@
 //
 
 import XCTest
-
-import JobsSwiftTimer
-import JobsSwiftTimerMgr
+import JobsSwiftTimer     // 计时器封装
+import JobsSwiftTimerMgr  // 多计时器管理
 
 final class JobsTimerManagerStabilityTests: XCTestCase {
 

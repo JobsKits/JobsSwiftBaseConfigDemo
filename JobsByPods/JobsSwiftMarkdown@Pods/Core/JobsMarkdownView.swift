@@ -8,10 +8,9 @@
 
 import UIKit
 import WebKit
-
-import JobsSwiftDSL
-import JobsSwiftBaseDefines
-import SnapKit
+import SnapKit               // 自动布局约束
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 @MainActor
 public protocol JobsMarkdownViewDelegate: AnyObject {

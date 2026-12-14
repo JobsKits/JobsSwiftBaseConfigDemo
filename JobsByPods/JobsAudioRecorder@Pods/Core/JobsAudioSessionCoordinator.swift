@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年10月5日，星期一.
 //
 
-import AVFoundation
 import Foundation
+import AVFoundation
 
 func jobsAudioOnMain<T>(_ action: () throws -> T) rethrows -> T {
     if Thread.isMainThread {

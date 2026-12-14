@@ -10,8 +10,7 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsTextTools
+import JobsTextTools  // 文本布局与处理
 
 // MARK: - 通用于 UITableViewCell 和 UICollectionViewCell 的模型组件
 public struct JobsBaseCellConfig {

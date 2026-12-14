@@ -10,9 +10,8 @@ import AppKit
 #elseif os(iOS) || os(tvOS)
 import UIKit
 #endif
-
-import JobsSwiftBaseDefines
-import JobsSwiftDSL
+import JobsSwiftDSL          // 链式配置扩展
+import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 // MARK: - 公共类型@右上角角标
 public enum RTBadgeContent {
@@ -329,7 +328,7 @@ extension UIView {
                 .byFont(config.font)
                 .byNumberOfLines(1)
                 .byContentInsets(config.insets)
-                .byAddTo(container) { [unowned self] make in
+                .byAddTo(container) { make in
                     make.edges.equalToSuperview()
                 }
             label.setContentCompressionResistancePriority(.required,
@@ -344,7 +343,7 @@ extension UIView {
                 .byFont(config.font)
                 .byNumberOfLines(1)
                 .byContentInsets(config.insets)
-                .byAddTo(container) { [unowned self] make in
+                .byAddTo(container) { make in
                     make.edges.equalToSuperview()
                 }
             label.setContentCompressionResistancePriority(.required,
@@ -353,7 +352,7 @@ extension UIView {
                                             for: .horizontal)
         /// 处理 .custom 分支
         case .custom(let view):
-            view.byAddTo(container) { [unowned self] make in
+            view.byAddTo(container) { make in
                 make.edges.equalToSuperview().inset(config.insets)
             }
         }

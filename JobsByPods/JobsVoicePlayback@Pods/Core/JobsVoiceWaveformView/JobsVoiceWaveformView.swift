@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年11月27日，星期五.
 //
 
-import AVFoundation
 import UIKit
+import AVFoundation
 
 @MainActor
 public final class JobsVoiceWaveformView: UIView, UIGestureRecognizerDelegate {
