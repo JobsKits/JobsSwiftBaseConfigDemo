@@ -25,8 +25,7 @@ let package = Package(
                 "【MacOS】🫘JobsPublishPods.command"
             ],
             sources: [
-                "JobsScale.swift",
-                "Package.swift"
+                "JobsScale.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit")

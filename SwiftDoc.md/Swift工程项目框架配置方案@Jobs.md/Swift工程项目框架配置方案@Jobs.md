@@ -190,7 +190,7 @@
 
 ### <span id="jobs-toc-heading-7" data-jobs-toc="v2">3.1、外部依赖分层 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-> 下面只列工程中具有代表性的依赖类别，不复制完整 `Podfile.deps`。依赖是否真实接入、版本和 subspec 选择始终以 `Podfile.deps` 与 `Podfile.lock` 为准。
+> 下面只列代表性的依赖类别。接入范围和 subspec 选择看 [`Podfile`](../../Podfile) 与 [`Podfile.deps`](../../Podfile.deps)，实际安装版本看 [`Podfile.lock`](../../Podfile.lock)。
 
 | 层级 | 代表依赖 | 接入原则 |
 | --- | --- | --- |
@@ -3525,11 +3525,12 @@ DemoDetailVC().onResult { name in
 
 ### <span id="jobs-toc-heading-64" data-jobs-toc="v2">3.5、将组件库 Pod 化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `Podfile.deps` 只维护依赖声明；完整清单直接读取 `swiftAppCommon`、`debugPods`、`testPods` 和 `byJobs`，不要在文档里复制一份很快过期的全量列表。
+- `Podfile.deps` 只定义 `debugPods`、`testPods`、`swiftAppCommon` 和 `byJobs` 四组依赖。`Podfile` 加载分组后声明主 target 和测试 target，主 target 负责接入 Flutter 并保留旧版网络 Demo 的两项依赖。
 - `Podfile` 负责安装策略、静态 framework、统一部署目标、Build Settings、Flutter/Unity/SPM 可选脚本和安装后的依赖报告。
 - 最小结构示意：
 
   ```ruby
+  # Podfile.deps
   def byJobs
     pod 'JobsSwiftBaseDefines', :path => 'JobsByPods/JobsSwiftBaseDefines@Pods'
     pod 'JobsSwiftDSL',         :path => 'JobsByPods/JobsSwiftDSL@Pods'
@@ -3538,11 +3539,16 @@ DemoDetailVC().onResult { name in
     pod 'JobsNetworking/Async', :path => 'JobsByPods/JobsNetworking@Pods'
   end
 
+  # Podfile 加载依赖分组后
   target 'JobsSwiftBaseConfigDemo' do
-    swiftAppCommon
     debugPods
     testPods
+    swiftAppCommon
     byJobs
+
+    target 'JobsSwiftBaseConfigDemoTests' do
+      inherit! :search_paths
+    end
   end
   ```
 
@@ -4095,7 +4101,7 @@ JobsByPods/FeatureName@Pods/
 - [ ] 修改 App、Tests、UITests、Extension target 名称和 Scheme。
 - [ ] 修改 Bundle ID、Display Name、Development Team、版本号和 AppIcon。
 - [ ] 统一部署目标、Swift 版本、静态链接和 User Script Sandboxing。
-- [ ] 在 `Podfile.deps` 修改 target 名，并删除新项目不需要的外部依赖与功能 Pod。
+- [ ] 在 `Podfile` 的「目标工程」段修改主 target 和测试 target 名，按需移除旧版网络 Demo 依赖。在 `Podfile.deps` 中裁剪分组内的依赖。
 - [ ] 保留 `JobsSwiftBaseDefines → JobsSwiftDSL → JobsByUIKit → JobsInheritance` 的基础依赖方向。
 - [ ] 按真实需求决定 Flutter、Unity、SPM、Widget 和 App Group，不把演示能力全部带进生产项目。
 

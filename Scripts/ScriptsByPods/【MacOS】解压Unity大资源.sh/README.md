@@ -21,7 +21,7 @@
 
 ---
 
-由 Podfile 首次进入 Flutter / Unity 辅助流程时，自述页的 `←` 返回总确认。
+由 Podfile 首次进入 Flutter / Unity 辅助流程时，自述页的回车提示单独占一行。在下一行按回车继续，按 `←` 返回总确认。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
@@ -59,6 +59,8 @@
   ```
 
 - 自动从脚本位置解析工程根目录；保留旧的 `工程根目录/【MacOS】解压Unity大资源.sh/脚本本体` 单层布局兼容，不要求拖入目录。
+- 由 `pod install` 或 `pod update` 挂载时，合并脚本保留自述、目标目录和文件操作确认，跳过 Homebrew / `fzf` 环境自检页。单独运行仍可选择自检。
+- 多个子卷目录才需要 `fzf`。已有命令直接使用。缺少命令且本次有已验证的 Homebrew 时，回车取消合并，非空输入确认只安装 `fzf`。无可用 Homebrew 或禁止安装时给出提示并取消合并。
 - 需要明确跳过写入任务时：
 
   ```shell
@@ -87,7 +89,7 @@
 
 - 目标脚本本身可能有副作用，本脚本只负责定位并执行它；目标失败时只记录警告，不中断外层流程。
 - 涉及安装、更新、升级类动作时，交互统一为“直接回车跳过；输入任意字符后回车执行”。
-- 涉及危险删除动作时，必须输入 `YES` 才会继续。
+- 在目标脚本的覆盖或删除询问处，直接回车会覆盖已有文件或删除对应子卷目录，输入任意字符后回车跳过该操作。复用 Homebrew 检查结果不会自动确认这些操作。
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">六、日志文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -7,9 +7,11 @@ digraph PodspecDependencies {
   "JobsAdvancedMessageList";
   "JobsAppDoor";
   "JobsAppIconRibbon";
+  "JobsAsyncMediaGrid";
   "JobsAsyncUIKit";
   "JobsAudioRecorder";
   "JobsAvatarHistory";
+  "JobsAvatarInitials";
   "JobsBluetooth";
   "JobsBy3rdTools";
   "JobsByPDFKit";
@@ -34,6 +36,8 @@ digraph PodspecDependencies {
   "JobsLocalNotification";
   "JobsLuckyEnvelopeRain";
   "JobsMarqueeView";
+  "JobsMediaGrid";
+  "JobsMobileDB";
   "JobsNavBar";
   "JobsNetworking";
   "JobsPhotoSourceSheet";
@@ -91,6 +95,8 @@ digraph PodspecDependencies {
   "JobsAppDoor" -> "JobsSwiftCountryCodeCtrl";
   "JobsAppDoor" -> "JobsSwiftDSL";
   "JobsAppDoor" -> "JobsSwiftGraphicCaptcha";
+  "JobsAsyncMediaGrid" -> "JobsAsyncUIKit";
+  "JobsAsyncMediaGrid" -> "JobsMediaGrid";
   "JobsAudioRecorder" -> "JobsByUIKit";
   "JobsAudioRecorder" -> "JobsFuseAnimation";
   "JobsAudioRecorder" -> "JobsSwiftBaseDefines";
@@ -129,6 +135,7 @@ digraph PodspecDependencies {
   "JobsByUIKit" -> "Jobsl10n";
   "JobsByWebKit" -> "JobsByUIKit";
   "JobsByWebKit" -> "JobsSwiftDSL";
+  "JobsContactIndex" -> "JobsAvatarInitials";
   "JobsCountdownButton" -> "JobsByUIKit";
   "JobsCountdownButton" -> "JobsSwiftBaseDefines";
   "JobsCountdownButton" -> "JobsSwiftDSL";
@@ -177,6 +184,8 @@ digraph PodspecDependencies {
   "JobsMarqueeView" -> "JobsSwiftBaseDefines";
   "JobsMarqueeView" -> "JobsSwiftDSL";
   "JobsMarqueeView" -> "JobsSwiftTimer";
+  "JobsMediaGrid" -> "JobsPhotoSourceSheet";
+  "JobsMediaGrid" -> "JobsSwiftDSL";
   "JobsNavBar" -> "JobsSwiftBaseDefines";
   "JobsNavBar" -> "JobsSwiftBlock";
   "JobsNavBar" -> "JobsSwiftDSL";

@@ -290,6 +290,12 @@ end
 swift = ['xcrun', 'swiftc', '-swift-version', '5', '-Onone', '-parse-as-library']
 search = ['-I', output, '-L', output, '-Xlinker', '-rpath', '-Xlinker', output]
 pod = ->(name, file) { File.join('JobsByPods', "#{name}@Pods", file) }
+# SwiftPM 清单位于 Pod 根目录，只能由包管理器解析。
+pod_root_sources = lambda do |name|
+  files = Dir.glob('*.swift', base: File.join(root, pod.call(name, ''))).sort - ['Package.swift']
+  abort "#{name} 缺少可编译的 Swift 源码" if files.empty?
+  files.map { |file| pod.call(name, file) }
+end
 fixture = ->(name) { File.join(__dir__, 'Fixtures', name) }
 module_build = lambda do |name, sources, dependencies = []|
   run.call(swift + search + dependencies.map { |dependency| "-l#{dependency}" } +
@@ -314,9 +320,8 @@ executable.call('JobsNumericRegression', [pod.call('JobsSwiftBaseTools', 'SafeCo
 executable.call('JobsPatchRegression', [pod.call('JobsSwiftPatch', 'JobsSwiftPatch.swift'), File.join(__dir__, 'JobsPatchRegression.swift')])
 
 module_build.call('JobsSwiftTimer', ['JobsSwiftTimerDefs.swift', 'JobsSwiftTimerConfig.swift', 'JobsSwiftTimerProtocol.swift'].map { |file| pod.call('JobsSwiftTimer', file) } + [fixture.call('TimerFixture.swift')])
-task_sources = Dir.glob(pod.call('JobsSwiftTaskCenter', '*.swift')).sort
-module_build.call('JobsSwiftTaskCenter', task_sources, ['JobsSwiftTimer'])
-module_build.call('JobsSwiftWorker', Dir.glob(pod.call('JobsSwiftWorker', '*.swift')).sort, ['JobsSwiftTaskCenter', 'JobsSwiftTimer', 'JobsByUIKit', 'JobsSwiftBlock'])
+module_build.call('JobsSwiftTaskCenter', pod_root_sources.call('JobsSwiftTaskCenter'), ['JobsSwiftTimer'])
+module_build.call('JobsSwiftWorker', pod_root_sources.call('JobsSwiftWorker'), ['JobsSwiftTaskCenter', 'JobsSwiftTimer', 'JobsByUIKit', 'JobsSwiftBlock'])
 executable.call('JobsWorkerTaskRegression', [File.join(__dir__, 'JobsWorkerTaskRegression.swift')], ['JobsSwiftWorker', 'JobsSwiftTaskCenter', 'JobsSwiftTimer', 'JobsByUIKit', 'JobsSwiftBlock'])
 
 l10n_sources = ['Jobsl10n.swift', 'LanguageManager.swift', 'TRLang.swift', 'TRAutoRefresh.swift',

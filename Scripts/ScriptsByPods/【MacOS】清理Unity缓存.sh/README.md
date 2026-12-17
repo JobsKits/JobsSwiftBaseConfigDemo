@@ -21,7 +21,7 @@
 
 ---
 
-由 Podfile 首次进入 Flutter / Unity 辅助流程时，自述页的 `←` 返回总确认。精确 `YES` 的缓存删除确认页按 `←` 返回自述，继续后重新盘点缓存目录。
+自述页和 Unity 缓存确认页的提示单独占一行，在下一行输入。由 Podfile 首次进入 Flutter / Unity 辅助流程时，自述页的 `←` 返回总确认。列出 Unity 缓存后按 `←` 返回自述，继续后重新盘点缓存目录。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
@@ -33,7 +33,7 @@
 
 - Unity Bee / Tundra / Il2cppBuildCache 缓存导致跨机器或路径编译异常时。
 - 需要清理 `Library/BuildCache`、`Library/ScriptAssemblies` 等缓存时。
-- 需要保留危险删除的 `YES` 二次确认时。
+- 需要先核对实际缓存目录，再决定是否清理时。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -44,6 +44,9 @@
   ```
 
 - 默认 `interactive`：每次展示固定内置说明并等待回车；`Ctrl+C` 取消，EOF 或无 TTY 在初始化日志和业务前停止。`JOBS_SKIP_README`、`JOBS_POD_INSTALL_HOOK` 不代替确认。
+- 完整模式下，[Podfile](../../../Podfile) 的 `pre_install` 先单独询问是否清理现有的 `.DerivedDataUnity/Build/Intermediates`。本脚本只处理 Unity 的 `Library` 缓存。跳过 Flutter / Unity 总确认时，两处均跳过。
+- Unity 缓存确认页会列出目标。**直接回车清理，输入任意字符后回车跳过**。空格和 `YES` 都算输入，EOF 跳过。没有可清理的目录时直接进入下一步。
+- 检测到 Homebrew 时，脚本会单独询问是否执行 `brew cleanup`。**直接回车清理旧版本包和缓存，输入任意字符后回车跳过**。空格也算输入，EOF 跳过。
 - `JOBS_POD_INSTALL_INTERACTION=check-only` 或 `skip`：只展示说明并跳过整个清理任务，不清空日志、不删除缓存、不执行 `brew cleanup`；其它模式值报错退出。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、执行前检查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -77,33 +80,40 @@
     C --> D["检查 Unity 目录"]
     D --> D1["目录不存在：跳到清理收尾"]
     D --> D2["目录存在：收集 Unity 缓存目录"]
-    D2 --> E["要求输入 YES"]
-    E --> E1["未输入 YES：取消删除"]
-    E --> E2["已输入 YES：删除指定缓存目录"]
-    D1 --> H["按需执行 brew cleanup"]
+    D2 -->|"有缓存"| E{"列出缓存并询问"}
+    D2 -->|"无缓存"| H
+    E -->|"←"| B
+    E -->|"非空输入或 EOF"| E1["跳过 Unity 清理"]
+    E -->|"直接回车"| E2["复核并清理有效目录"]
+    D1 --> H{"检测到 Homebrew？"}
     E1 --> H
     E2 --> H
-    H --> Z["写入日志并结束"]
+    H -->|"有"| I{"单独询问是否清理"}
+    I -->|"直接回车"| J["执行 brew cleanup"]
+    I -->|"非空输入或 EOF"| Z["写入日志并结束"]
+    H -->|"无"| Z
+    J --> Z
   ```
 
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">五、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 脚本包含 `rm -rf` 删除缓存目录，必须输入 `YES` 才会执行删除；非交互环境默认取消删除。
-- 涉及安装、更新、升级类动作时，交互统一为“直接回车跳过；输入任意字符后回车执行”。
-- 涉及危险删除动作时，必须输入 `YES` 才会继续。
+- 只清理 `Unity/` 及其子工程 `Library/` 下的 `Il2cppBuildCache`、`Bee`、`BuildCache`、`ScriptAssemblies`、`Tundra`。脚本在列出目标时和清理前检查路径，跳过普通文件、符号链接和经过符号链接的目录。
+- 这些目录由构建过程重新生成，清理后首次构建可能更慢。请避开正在编译的时段，也不要将手工文件放入这些目录。
+- `brew cleanup` 会清理本机 Homebrew 的旧版本包和缓存，范围超出当前工程。即使跳过 Unity 缓存删除，也会在检测到 Homebrew 时单独询问。清理失败只显示警告，主流程继续。
+- Pod 挂载时优先使用本次已核验的 Homebrew 路径。清理仍需单独确认，后续分卷合并不再询问通用环境自检。
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">六、日志文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 日志会同步写入：
 
   ```text
-  /tmp/清理Unity缓存.log
+  /tmp/【MacOS】清理Unity缓存.log
   ```
 
 ## <span id="jobs-toc-heading-8" data-jobs-toc="v2">七、验证与限制 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `zsh -n` 静态检查及[四脚本入口隔离回归](../【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb)通过；伪终端验证回车与 EOF，业务函数替换为临时标记，没有删除真实缓存或执行 Homebrew。
-- 如检测到 [**Homebrew**](https://brew.sh/)，可按提示执行 `brew cleanup` 清理旧版本包和缓存。
+- `zsh -n` 静态检查及[脚本入口隔离回归](../【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb)通过。测试以临时目录和命令替身验证两处 Unity 确认、子工程缓存收集及符号链接跳过，未清理真实缓存。
+- 使用命令替身验证 `brew cleanup` 仅在终端直接回车时执行一次。输入字符、`YES`、空格、EOF 或管道空行均跳过。
 
 
 **终端配色保护：** 独立运行时，在支持完整保存与恢复配色的交互终端中临时使用黑底白字及统一强调色；正常结束、失败或可捕获中断后恢复进入前的配色，不修改终端全局偏好或 Shell 启动配置。不支持完整保护、无交互终端、`NO_COLOR`、既有纯文本模式和 Sourcetree 场景不切换配色，并沿用纯文本输出约定。强制终止（如 `kill -9`）无法由脚本自身保证恢复，请使用运行时显示的独立恢复入口。

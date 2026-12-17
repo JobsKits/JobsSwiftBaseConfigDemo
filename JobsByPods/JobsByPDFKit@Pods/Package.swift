@@ -24,8 +24,7 @@ let package = Package(
                 "【MacOS】🫘JobsPublishPods.command"
             ],
             sources: [
-                "JobsByPDFKitDSLBridge.swift",
-                "Package.swift"
+                "JobsByPDFKitDSLBridge.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit")

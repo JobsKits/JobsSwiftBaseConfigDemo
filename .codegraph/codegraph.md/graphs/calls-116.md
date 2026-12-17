@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:UILabel::underline<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+富文本.swift:56"]
-  T1["method:ASMutableAttributedStringBuilder::addAttribute:value:range:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASMutableAttributedStringBuilder.mm:129"]
+  S1["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_TensorRT_V2<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1404"]
+  T1["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S1 -->|calls| T1
-  S2["method:UILabel::underline<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+富文本.swift:56"]
-  T2["method:ASMutableAttributedStringBuilder::addAttribute:value:range:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASMutableAttributedStringBuilder.mm:129"]
+  S2["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_MIGraphX<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1410"]
+  T2["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S2 -->|calls| T2
-  S3["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T3["method:JobsTaskExecutionSequence::filter<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:70"]
+  S3["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_MIGraphX<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1410"]
+  T3["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S3 -->|calls| T3
-  S4["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T4["method:JobsTaskExecutionSequence::forEach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:104"]
+  S4["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_CANN<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1416"]
+  T4["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S4 -->|calls| T4
-  S5["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T5["method:CATextLayer::byString<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CATextLayer.swift:18"]
+  S5["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_CANN<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1416"]
+  T5["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S5 -->|calls| T5
-  S6["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T6["method:CATextLayer::byFontSize<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CATextLayer.swift:37"]
+  S6["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_Dnnl<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1422"]
+  T6["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S6 -->|calls| T6
-  S7["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T7["method:AttributeContainer::byFont<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIKitAttributes.swift:17"]
+  S7["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_Dnnl<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1422"]
+  T7["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S7 -->|calls| T7
-  S8["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T8["method:AttributeContainer::byForegroundColor<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIKitAttributes.swift:33"]
+  S8["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1428"]
+  T8["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S8 -->|calls| T8
-  S9["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T9["method:CATextLayer::byString<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CATextLayer.swift:18"]
+  S9["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1428"]
+  T9["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S9 -->|calls| T9
-  S10["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T10["method:CALayer::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:22"]
+  S10["function:Ort::detail::SessionOptionsAppendEP<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1451"]
+  T10["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S10 -->|calls| T10
-  S11["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T11["method:CALayer::byTransform<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:52"]
+  S11["function:Ort::detail::SessionOptionsAppendEP<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1451"]
+  T11["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S11 -->|calls| T11
-  S12["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T12["method:EKAttributes::byPosition<br/>JobsByPods/JobsBy3rdTools@Pods/EKAttributes/EKAttributes.swift:20"]
+  S12["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_V2<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1468"]
+  T12["method:Ort::detail::KeyValuePairsImpl::GetKeyValuePairs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:636"]
   S12 -->|calls| T12
-  S13["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T13["method:CALayer::byAnchorPoint<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:40"]
+  S13["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_V2<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1468"]
+  T13["function:Ort::detail::SessionOptionsAppendEP<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1451"]
   S13 -->|calls| T13
-  S14["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T14["method:CALayer::byTransform<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:52"]
+  S14["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_V2<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1479"]
+  T14["function:Ort::detail::SessionOptionsAppendEP<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1451"]
   S14 -->|calls| T14
-  S15["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T15["method:EKAttributes::byPosition<br/>JobsByPods/JobsBy3rdTools@Pods/EKAttributes/EKAttributes.swift:20"]
+  S15["method:Ort::detail::SessionOptionsImpl::SetEpSelectionPolicy<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1497"]
+  T15["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S15 -->|calls| T15
-  S16["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T16["method:CALayer::byAnchorPoint<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:40"]
+  S16["method:Ort::detail::SessionOptionsImpl::SetEpSelectionPolicy<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1497"]
+  T16["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S16 -->|calls| T16
-  S17["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T17["method:CALayer::byTransform<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:52"]
+  S17["method:Ort::detail::SessionOptionsImpl::SetEpSelectionPolicy<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1503"]
+  T17["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S17 -->|calls| T17
-  S18["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T18["method:EKAttributes::byPosition<br/>JobsByPods/JobsBy3rdTools@Pods/EKAttributes/EKAttributes.swift:20"]
+  S18["method:Ort::detail::SessionOptionsImpl::SetEpSelectionPolicy<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1503"]
+  T18["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S18 -->|calls| T18
-  S19["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T19["method:CALayer::byAnchorPoint<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:40"]
+  S19["method:Ort::detail::SessionOptionsImpl::SetCustomCreateThreadFn<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1509"]
+  T19["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S19 -->|calls| T19
-  S20["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T20["method:UIView::byAddSublayer<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:465"]
+  S20["method:Ort::detail::SessionOptionsImpl::SetCustomCreateThreadFn<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1509"]
+  T20["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S20 -->|calls| T20
-  S21["method:UILabel::transformLayer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+方向变换.swift:19"]
-  T21["method:UILabel::byTextColor<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UILabel/UILabel+DSL.swift:39"]
+  S21["method:Ort::detail::SessionOptionsImpl::SetCustomThreadCreationOptions<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1515"]
+  T21["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S21 -->|calls| T21
-  S22["method:UILabel::onTap<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+点击事件.swift:18"]
-  T22["method:UIGestureRecognizer::byConfig<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIGestureRecognizer/UIGestureRecognizer+Block.swift:26"]
+  S22["method:Ort::detail::SessionOptionsImpl::SetCustomThreadCreationOptions<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1515"]
+  T22["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S22 -->|calls| T22
-  S23["method:UILabel::onTap<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+点击事件.swift:18"]
-  T23["method:UIView::jobs_addGesture<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:624"]
+  S23["method:Ort::detail::SessionOptionsImpl::SetCustomJoinThreadFn<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1521"]
+  T23["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S23 -->|calls| T23
-  S24["method:UILabel::onLongPress<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+点击事件.swift:42"]
-  T24["method:UIView::jobs_addGesture<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:624"]
+  S24["method:Ort::detail::SessionOptionsImpl::SetCustomJoinThreadFn<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1521"]
+  T24["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S24 -->|calls| T24
-  S25["method:UILabel::onLongPress<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UILabel/UILabel+点击事件.swift:42"]
-  T25["method:UIGestureRecognizer::byConfig<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIGestureRecognizer/UIGestureRecognizer+Block.swift:26"]
+  S25["method:Ort::detail::SessionOptionsImpl::AppendExecutionProvider_OpenVINO<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:1527"]
+  T25["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_inline.h:44"]
   S25 -->|calls| T25
 ```
 

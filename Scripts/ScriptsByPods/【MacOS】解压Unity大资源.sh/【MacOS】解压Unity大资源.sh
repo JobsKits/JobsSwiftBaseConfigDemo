@@ -349,8 +349,21 @@ jobs_prompt_color_ready() {
 # 去掉原有 SGR，提示整段着色并在换行前复位。
 jobs_prompt_format() {
   /usr/bin/awk -v mode="$1" '
+    function withExitColor(value, result, at, size, code, prefix, style) {
+      result = ""
+      while (match(value, /(退出码|退出状态码|[Ee]xit [Cc]ode|命令返回)[[:space:]:=：为]*-?[0-9]+/)) {
+        at = RSTART; size = RLENGTH; code = substr(value, at, size)
+        match(code, /-?[0-9]+$/); code = substr(code, RSTART)
+        prefix = substr(value, 1, at + size - length(code) - 1)
+        style = ""
+        if (match(prefix, esc "\\[[0-9;:]*m")) style = substr(prefix, RSTART, RLENGTH)
+        result = result prefix esc (code + 0 == 0 ? "[1;32m" : "[1;31m") code esc "[0m" style
+        value = substr(value, at + size)
+      }
+      return result value
+    }
     function render(value) {
-      if (mode == "display") return value
+      if (mode == "display") return withExitColor(value)
       gsub(esc "\\[[0-9;]*m", "", value)
       if (mode == "prompt" && value != "") return esc "[1;31m" value esc "[0m"
       return value
@@ -561,7 +574,7 @@ show_readme_and_wait() {
     exit 1
   fi
   if [[ "${JOBS_POD_CONFIG_PARENT:-}" == 1 ]]; then
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：'
+    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
     local intro_result=0
     read_config_line || intro_result=$?
     if (( intro_result == 10 )); then

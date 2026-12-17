@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsL10nRegression::installBindingCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:101"]
-  T1["method:TRAutoRefresh::register<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:109"]
+  S1["function:install<br/>.jobs-markdown-toc/MarkdownToc.mjs:442"]
+  T1["function:localValues<br/>.jobs-markdown-toc/MarkdownToc.mjs:337"]
   S1 -->|calls| T1
-  S2["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T2["method:LanguageManager::switchTo<br/>JobsByPods/Jobsl10n@Pods/LanguageManager.swift:58"]
+  S2["function:install<br/>.jobs-markdown-toc/MarkdownToc.mjs:442"]
+  T2["function:statePath<br/>.jobs-markdown-toc/MarkdownToc.mjs:360"]
   S2 -->|calls| T2
-  S3["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T3["method:LanguageManager::followSystemLanguage<br/>JobsByPods/Jobsl10n@Pods/LanguageManager.swift:68"]
+  S3["function:install<br/>.jobs-markdown-toc/MarkdownToc.mjs:442"]
+  T3["function:sourceUpdates<br/>.jobs-markdown-toc/MarkdownToc.mjs:364"]
   S3 -->|calls| T3
-  S4["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T4["method:JobsL10nRegression::installProviderCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:88"]
+  S4["function:install<br/>.jobs-markdown-toc/MarkdownToc.mjs:442"]
+  T4["function:expectedConfiguration<br/>.jobs-markdown-toc/MarkdownToc.mjs:354"]
   S4 -->|calls| T4
-  S5["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T5["method:JobsL10nRegression::installProviderCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:88"]
+  S5["function:install<br/>.jobs-markdown-toc/MarkdownToc.mjs:442"]
+  T5["function:replaceLocal<br/>.jobs-markdown-toc/MarkdownToc.mjs:344"]
   S5 -->|calls| T5
-  S6["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T6["method:JobsL10nRegression::installBindingCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:101"]
+  S6["function:install<br/>.jobs-markdown-toc/MarkdownToc.mjs:442"]
+  T6["function:replaceDocuments<br/>.jobs-markdown-toc/MarkdownToc.mjs:301"]
   S6 -->|calls| T6
-  S7["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T7["method:TRAutoRefresh::register<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:109"]
+  S7["function:install<br/>.jobs-markdown-toc/MarkdownToc.mjs:442"]
+  T7["function:replaceLocal<br/>.jobs-markdown-toc/MarkdownToc.mjs:344"]
   S7 -->|calls| T7
-  S8["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T8["method:JobsL10nRegression::installBindingCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:101"]
+  S8["function:install<br/>.jobs-markdown-toc/MarkdownToc.mjs:442"]
+  T8["function:refreshSourceStats<br/>.jobs-markdown-toc/MarkdownToc.mjs:373"]
   S8 -->|calls| T8
-  S9["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T9["method:TRAutoRefresh::unbind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:171"]
+  S9["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T9["function:requireRepository<br/>.jobs-markdown-toc/MarkdownToc.mjs:328"]
   S9 -->|calls| T9
-  S10["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T10["method:JobsL10nRegression::installBindingCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:101"]
+  S10["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T10["function:statePath<br/>.jobs-markdown-toc/MarkdownToc.mjs:360"]
   S10 -->|calls| T10
-  S11["method:JobsL10nRegression::verifyProviderAndReleaseReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift:109"]
-  T11["method:TRAutoRefresh::refreshAll<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:137"]
+  S11["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T11["function:localValues<br/>.jobs-markdown-toc/MarkdownToc.mjs:337"]
   S11 -->|calls| T11
-  S12["method:MarkdownProbe::userContentController<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:57"]
-  T12["function:body<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode.mm:427"]
+  S12["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T12["function:managedFiles<br/>.jobs-markdown-toc/MarkdownToc.mjs:276"]
   S12 -->|calls| T12
-  S13["method:MarkdownProbe::userContentController<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:57"]
-  T13["function:body<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode.mm:427"]
+  S13["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T13["function:readDocument<br/>.jobs-markdown-toc/MarkdownToc.mjs:289"]
   S13 -->|calls| T13
-  S14["method:MarkdownProbe::userContentController<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:57"]
-  T14["function:body<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode.mm:427"]
+  S14["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T14["function:cleanMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:236"]
   S14 -->|calls| T14
-  S15["method:JobsMarkdownWebKitRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:69"]
-  T15["method:String::add<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+通用工具.swift:21"]
+  S15["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T15["function:replaceLocal<br/>.jobs-markdown-toc/MarkdownToc.mjs:344"]
   S15 -->|calls| T15
-  S16["method:JobsMarkdownWebKitRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:69"]
-  T16["method:String::add<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+通用工具.swift:21"]
+  S16["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T16["function:replaceDocuments<br/>.jobs-markdown-toc/MarkdownToc.mjs:301"]
   S16 -->|calls| T16
-  S17["method:JobsMarkdownWebKitRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:69"]
-  T17["method:JobsAppIconRibbonGenerator::run<br/>JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbonGenerator.swift:158"]
+  S17["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
+  T17["function:replaceLocal<br/>.jobs-markdown-toc/MarkdownToc.mjs:344"]
   S17 -->|calls| T17
-  S18["method:JobsMarkdownWebKitRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:69"]
-  T18["method:JobsAppIconRibbonGenerator::run<br/>JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbonGenerator.swift:158"]
+  S18["function:main<br/>.jobs-markdown-toc/MarkdownToc.mjs:501"]
+  T18["function:cleanMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:236"]
   S18 -->|calls| T18
-  S19["method:JobsMarkdownWebKitRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:69"]
-  T19["method:ASTextContainer::encodeWithCoder:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/TextExperiment/Component/ASTextLayout.mm:167"]
+  S19["function:main<br/>.jobs-markdown-toc/MarkdownToc.mjs:501"]
+  T19["function:smudgeMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:232"]
   S19 -->|calls| T19
-  S20["method:JobsMarkdownWebKitRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:69"]
-  T20["method:JobsAppIconRibbonGenerator::run<br/>JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbonGenerator.swift:158"]
+  S20["function:main<br/>.jobs-markdown-toc/MarkdownToc.mjs:501"]
+  T20["function:uninstall<br/>.jobs-markdown-toc/MarkdownToc.mjs:477"]
   S20 -->|calls| T20
-  S21["method:JobsMarkdownWebKitRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift:69"]
-  T21["method:JobsAppIconRibbonGenerator::run<br/>JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbonGenerator.swift:158"]
+  S21["function:main<br/>.jobs-markdown-toc/MarkdownToc.mjs:501"]
+  T21["function:requireRepository<br/>.jobs-markdown-toc/MarkdownToc.mjs:328"]
   S21 -->|calls| T21
-  S22["class:NumericReleaseCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsNumericRegression.swift:13"]
-  T22["field:NumericReleaseCapture::onRelease<br/>.github/tests/JobsPodsUpgrade/Core/JobsNumericRegression.swift:14"]
+  S22["function:main<br/>.jobs-markdown-toc/MarkdownToc.mjs:501"]
+  T22["function:managedFiles<br/>.jobs-markdown-toc/MarkdownToc.mjs:276"]
   S22 -->|calls| T22
-  S23["method:ClockResults::record<br/>.github/tests/JobsPodsUpgrade/Core/JobsNumericRegression.swift:41"]
-  T23["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S23["function:main<br/>.jobs-markdown-toc/MarkdownToc.mjs:501"]
+  T23["function:checkMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:264"]
   S23 -->|calls| T23
-  S24["property:ClockResults::rejectsRollback<br/>.github/tests/JobsPodsUpgrade/Core/JobsNumericRegression.swift:50"]
-  T24["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S24["function:main<br/>.jobs-markdown-toc/MarkdownToc.mjs:501"]
+  T24["function:git<br/>.jobs-markdown-toc/MarkdownToc.mjs:268"]
   S24 -->|calls| T24
-  S25["method:JobsNumericRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsNumericRegression.swift:70"]
-  T25["method:JobsNumericRegression::verifyStorageAndClockReentry<br/>.github/tests/JobsPodsUpgrade/Core/JobsNumericRegression.swift:169"]
+  S25["function:main<br/>.jobs-markdown-toc/MarkdownToc.mjs:501"]
+  T25["function:requireRepository<br/>.jobs-markdown-toc/MarkdownToc.mjs:328"]
   S25 -->|calls| T25
 ```
 

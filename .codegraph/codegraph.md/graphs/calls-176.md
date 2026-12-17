@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsFuseBubbleRunner::emit<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:65"]
-  T1["method:_ASDisplayView::addSubview:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/_ASDisplayView.mm:229"]
+  S1["method:TRAutoRefresh::register<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:116"]
+  T1["method:TRAutoRefresh::removeEntriesLocked<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:88"]
   S1 -->|calls| T1
-  S2["method:JobsFuseBubbleRunner::emit<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:65"]
-  T2["field:JobsFuseBubbleRunner::emitBlock<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:23"]
+  S2["method:TRAutoRefresh::refreshAll<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:141"]
+  T2["method:TRAutoRefresh::refreshAll<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:141"]
   S2 -->|calls| T2
-  S3["method:UIView::byFuseBubbleStart<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:120"]
-  T3["method:UIView::byFuseBubbleStop<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:152"]
+  S3["method:TRAutoRefresh::refreshAll<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:141"]
+  T3["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S3 -->|calls| T3
-  S4["method:UIView::byFuseBubbleStart<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:120"]
-  T4["method:JobsFuseBubbleRunner::start<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:45"]
+  S4["method:TRAutoRefresh::refreshAll<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:141"]
+  T4["method:TRAutoRefresh::removeEntriesLocked<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:88"]
   S4 -->|calls| T4
-  S5["method:UIView::byFuseBubbleStop<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:152"]
-  T5["method:JobsFuseBubbleRunner::stop<br/>JobsByPods/JobsFuseAnimation@Pods/Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift:60"]
+  S5["method:TRAutoRefresh::refreshAll<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:141"]
+  T5["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S5 -->|calls| T5
-  S6["enum:JobsFuseSoundStore<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:23"]
-  T6["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S6["method:TRAutoRefresh::refreshAll<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:141"]
+  T6["method:_ASPendingState::applyToLayer:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Private/_ASPendingState.mm:932"]
   S6 -->|calls| T6
-  S7["method:JobsFuseSoundStore::soundID<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:27"]
-  T7["method:JobsFuseSoundStore::soundURL<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:40"]
+  S7["method:TRAutoRefresh::unbind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:182"]
+  T7["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S7 -->|calls| T7
-  S8["method:JobsFuseSoundStore::soundID<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:27"]
-  T8["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S8["method:TRAutoRefresh::unbind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:182"]
+  T8["method:TRAutoRefresh::removeEntriesLocked<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:88"]
   S8 -->|calls| T8
-  S9["method:JobsFuseSoundStore::soundID<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:27"]
-  T9["variable:JobsFuseSoundStore::soundIDs<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:25"]
+  S9["property:TRAutoRefresh::bindingCount<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:192"]
+  T9["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S9 -->|calls| T9
-  S10["method:JobsFuseSoundStore::soundID<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:27"]
-  T10["variable:JobsFuseSoundStore::soundIDs<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:25"]
+  S10["property:TRAutoRefresh::bindingCount<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:192"]
+  T10["method:TRAutoRefresh::removeEntriesLocked<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:88"]
   S10 -->|calls| T10
-  S11["method:JobsFuseSoundStore::soundURL<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:40"]
-  T11["method:ASPhotosFrameworkImageRequestTests::urlForExampleImageRequest<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Tests/ASPhotosFrameworkImageRequestTests.mm:37"]
+  S11["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:209"]
+  T11["method:TRAutoRefresh::Marker::consume<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:35"]
   S11 -->|calls| T11
-  S12["method:JobsFuseSoundStore::soundURL<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:40"]
-  T12["method:ASPhotosFrameworkImageRequestTests::urlForExampleImageRequest<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Tests/ASPhotosFrameworkImageRequestTests.mm:37"]
+  S12["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:209"]
+  T12["method:TRAutoRefresh::unbind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:182"]
   S12 -->|calls| T12
-  S13["struct:JobsFuseOuterRingConfig<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:60"]
-  T13["method:ASIntegerMap::mapForUpdateWithOldCount:deleted:inserted:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASIntegerMap.mm:53"]
+  S13["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:209"]
+  T13["method:TRBind::applyOnMain<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:254"]
   S13 -->|calls| T13
-  S14["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T14["method:UIView::byFuseOuterRingStop<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:274"]
+  S14["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:209"]
+  T14["method:TRAutoRefresh::register<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:116"]
   S14 -->|calls| T14
-  S15["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T15["method:CALayer::byOpacity<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:225"]
+  S15["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:209"]
+  T15["method:_ASPendingState::applyToLayer:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Private/_ASPendingState.mm:932"]
   S15 -->|calls| T15
-  S16["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T16["method:CAShapeLayer::byStrokeEnd<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:58"]
+  S16["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:209"]
+  T16["method:TRBind::applyOnMain<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:254"]
   S16 -->|calls| T16
-  S17["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T17["method:CAShapeLayer::byStrokeStart<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:52"]
+  S17["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:235"]
+  T17["method:TRAutoRefresh::Marker::consume<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:35"]
   S17 -->|calls| T17
-  S18["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T18["method:CAShapeLayer::byLineJoin<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:88"]
+  S18["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:235"]
+  T18["method:TRAutoRefresh::register<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:116"]
   S18 -->|calls| T18
-  S19["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T19["method:CAShapeLayer::byLineCap<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:82"]
+  S19["method:TRBind::bind<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:235"]
+  T19["method:TRBind::applyOnMain<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:254"]
   S19 -->|calls| T19
-  S20["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T20["method:FTDashboardView::byLineWidth<br/>JobsByPods/JobsBy3rdTools@Pods/JobsInstrumentPanelView.swift:375"]
+  S20["method:TRBind::applyOnMain<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:254"]
+  T20["method:_ASPendingState::applyToLayer:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Private/_ASPendingState.mm:932"]
   S20 -->|calls| T20
-  S21["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T21["method:AttributeContainer::byStrokeColor<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIKitAttributes.swift:89"]
+  S21["method:TRBind::applyOnMain<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:254"]
+  T21["method:_ASPendingState::applyToLayer:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Private/_ASPendingState.mm:932"]
   S21 -->|calls| T21
-  S22["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T22["method:JobsProgressBar::byFillColor<br/>JobsByPods/JobsProgressBar@Pods/JobsProgressBar.swift:935"]
+  S22["method:TRBind::consumeMarkerIfNeeded<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:268"]
+  T22["method:TRAutoRefresh::Marker::consume<br/>JobsByPods/Jobsl10n@Pods/TRAutoRefresh.swift:35"]
   S22 -->|calls| T22
-  S23["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T23["method:CALayer::byContentsScale<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:161"]
+  S23["property:TRLang::bundleProvider<br/>JobsByPods/Jobsl10n@Pods/TRLang.swift:22"]
+  T23["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S23 -->|calls| T23
-  S24["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T24["method:CAShapeLayer::byStrokeEnd<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:58"]
+  S24["property:TRLang::bundleProvider<br/>JobsByPods/Jobsl10n@Pods/TRLang.swift:22"]
+  T24["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S24 -->|calls| T24
-  S25["method:UIView::byFuseOuterRingStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:189"]
-  T25["method:CAShapeLayer::byStrokeStart<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:52"]
+  S25["property:TRLang::localeCodeProvider<br/>JobsByPods/Jobsl10n@Pods/TRLang.swift:39"]
+  T25["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S25 -->|calls| T25
 ```
 

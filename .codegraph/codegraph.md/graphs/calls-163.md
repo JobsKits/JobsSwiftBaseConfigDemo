@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T1["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
+  S1["method:JobsMappedTaskExecutionSequence::AsyncIterator::next<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsMappedTaskExecutionSequence.swift:40"]
+  T1["field:JobsMappedTaskExecutionSequence::AsyncIterator::transform<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsMappedTaskExecutionSequence.swift:34"]
   S1 -->|calls| T1
-  S2["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T2["method:NSMapTable::setObject:forPage:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASPageTable.mm:135"]
+  S2["struct:JobsMergedTaskExecutionSequence::AsyncIterator<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsMergedTaskExecutionSequence.swift:28"]
+  T2["method:JobsTaskManager::addTask<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskManager.swift:68"]
   S2 -->|calls| T2
-  S3["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T3["method:UINavigationController::popToViewControllerByAnimated<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UINavigationController/UINavigationController+DSL.swift:131"]
+  S3["property:JobsTaskCenter::count<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:26"]
+  T3["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S3 -->|calls| T3
-  S4["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T4["method:NSMapTable::setObject:forPage:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASPageTable.mm:135"]
+  S4["class:JobsTaskCenter<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:12"]
+  T4["method:JobsTaskCenter::removeAll<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:98"]
   S4 -->|calls| T4
-  S5["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T5["method:UINavigationController::pushViewControllerByAnimated<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UINavigationController/UINavigationController+DSL.swift:107"]
+  S5["property:JobsTaskCenter::allTags<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:42"]
+  T5["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S5 -->|calls| T5
-  S6["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T6["method:NSMapTable::setObject:forPage:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASPageTable.mm:135"]
+  S6["method:JobsTaskCenter::add<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:53"]
+  T6["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S6 -->|calls| T6
-  S7["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T7["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S7["method:JobsTaskCenter::add<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:53"]
+  T7["method:JobsTaskCenter::detach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:82"]
   S7 -->|calls| T7
-  S8["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T8["method:UIViewController::byModalPresentationStyle<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIViewController/UIViewController+DSL.swift:40"]
+  S8["method:JobsTaskCenter::add<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:53"]
+  T8["field:JobsTaskCenter::lifecycleTokens<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:20"]
   S8 -->|calls| T8
-  S9["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T9["method:UINavigationController::byViewControllers<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UINavigationController/UINavigationController+DSL.swift:23"]
+  S9["method:JobsTaskCenter::add<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:53"]
+  T9["method:JobsTaskCenter::detach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:82"]
   S9 -->|calls| T9
-  S10["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T10["method:UIViewController::jobsDebugFollowTheme<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugNavigationRootVC/JobsDebugNavigationRootVC.swift:15"]
+  S10["method:JobsTaskCenter::remove<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:77"]
+  T10["method:JobsTaskCenter::detach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:82"]
   S10 -->|calls| T10
-  S11["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T11["method:UINavigationController::pushViewControllerByAnimated<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UINavigationController/UINavigationController+DSL.swift:107"]
+  S11["method:JobsTaskCenter::detach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:82"]
+  T11["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S11 -->|calls| T11
-  S12["method:JobsDebugPanel::open<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:179"]
-  T12["method:JobsDebugPanel::refreshFloatingButtonAccessibility<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:151"]
+  S12["method:JobsTaskCenter::detach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:82"]
+  T12["method:OrderedDictionary::removeValue<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/examples_extra/ASDKgram-Swift/ASDKgram-Swift/OrderedDictionary/OrderedDictionary.swift:193"]
   S12 -->|calls| T12
-  S13["method:JobsDebugPanel::select<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:249"]
-  T13["method:JobsDebugPanel::apply<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:257"]
+  S13["method:JobsTaskCenter::detach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:82"]
+  T13["method:OrderedDictionary::removeValue<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/examples_extra/ASDKgram-Swift/ASDKgram-Swift/OrderedDictionary/OrderedDictionary.swift:193"]
   S13 -->|calls| T13
-  S14["method:JobsDebugPanel::apply<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:257"]
-  T14["method:JobsMemoryCache::set<br/>JobsByPods/JobsNetworking@Pods/Cache/JobsCacheStore.swift:84"]
+  S14["method:JobsTaskCenter::detach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:82"]
+  T14["method:OrderedDictionary::removeValue<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/examples_extra/ASDKgram-Swift/ASDKgram-Swift/OrderedDictionary/OrderedDictionary.swift:193"]
   S14 -->|calls| T14
-  S15["method:JobsDebugPanel::apply<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:257"]
-  T15["field:JobsDebugPanel::environmentDidChange<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:25"]
+  S15["method:JobsTaskCenter::removeAll<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:98"]
+  T15["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S15 -->|calls| T15
-  S16["method:JobsDebugPanel::apply<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:257"]
-  T16["method:NSObject::post<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/NSObject/NSObject+通知.swift:193"]
+  S16["method:JobsTaskCenter::addTag<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:117"]
+  T16["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S16 -->|calls| T16
-  S17["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T17["method:UIBarButtonItem::byHidden<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:117"]
+  S17["method:JobsTaskCenter::addTag<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:117"]
+  T17["field:JobsTaskCenter::taskTags<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenter.swift:22"]
   S17 -->|calls| T17
-  S18["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T18["field:JobsDebugPanel::overlayWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:26"]
+  S18["property:JobsTaskCenterComponent::tag<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:19"]
+  T18["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S18 -->|calls| T18
-  S19["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T19["function:AS::filter<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Private/Layout/ASLayoutSpecUtilities.h:49"]
+  S19["property:JobsTaskCenterComponent::tag<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:19"]
+  T19["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S19 -->|calls| T19
-  S20["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T20["method:JobsTaskExecutionSequence::first<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:110"]
+  S20["method:JobsTaskCenterComponent::schedule<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:92"]
+  T20["method:JobsTaskCenterComponent::makeTask<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:251"]
   S20 -->|calls| T20
-  S21["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T21["method:JobsTaskExecutionSequence::first<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:110"]
+  S21["method:JobsTaskCenterComponent::schedule<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:92"]
+  T21["method:JobsPlan::every<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterDefine.swift:112"]
   S21 -->|calls| T21
-  S22["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T22["field:JobsDebugPanel::overlayWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:26"]
+  S22["method:JobsTaskCenterComponent::createOneShotTask<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:105"]
+  T22["method:JobsPlan::after<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterDefine.swift:138"]
   S22 -->|calls| T22
-  S23["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T23["method:UIBarButtonItem::byHidden<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:117"]
+  S23["method:JobsTaskCenterComponent::createOneShotTask<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:105"]
+  T23["method:JobsTaskCenterComponent::makeTask<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:251"]
   S23 -->|calls| T23
-  S24["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T24["method:JobsDebugOverlayWindow::byHostWindow<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugOverlayWindow/JobsDebugOverlayWindow.swift:23"]
+  S24["method:JobsTaskCenterComponent::createOneShotTask<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:126"]
+  T24["method:JobsTaskCenterComponent::createOneShotTask<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:105"]
   S24 -->|calls| T24
-  S25["method:JobsDebugPanel::refreshWindows<br/>JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanel/JobsDebugPanel.swift:263"]
-  T25["method:UIWindow::byRootViewController<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIWindow/UIWindow+DSL.swift:38"]
+  S25["method:JobsTaskCenterComponent::createOneShotTask<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:126"]
+  T25["method:JobsTaskCenterComponent::millisecondsClamped<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterComponent.swift:63"]
   S25 -->|calls| T25
 ```
 

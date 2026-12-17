@@ -40,8 +40,7 @@ let package = Package(
                 "JobsTaskManager.swift",
                 "JobsTaskManagerExecutionStream.swift",
                 "JobsTaskManagerStatusStream.swift",
-                "JobsWindowedTaskExecutionSequence.swift",
-                "Package.swift"
+                "JobsWindowedTaskExecutionSequence.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit")

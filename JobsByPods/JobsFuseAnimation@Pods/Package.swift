@@ -44,8 +44,7 @@ let package = Package(
                 "Core/JobsTodayNewsRefreshConfig/JobsTodayNewsRefreshConfig.swift",
                 "Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift",
                 "Core/UIView+JobsFuseBubbleAnimation/UIView+JobsFuseBubbleAnimation.swift",
-                "JobsFuseAnimation.swift",
-                "Package.swift"
+                "JobsFuseAnimation.swift"
             ],
             linkerSettings: [
                 .linkedFramework("AudioToolbox"),

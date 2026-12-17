@@ -30,7 +30,6 @@ let package = Package(
             ],
             sources: [
                 "JobsDebugLog.swift",
-                "Package.swift",
                 "UIViewController+DebugDeallocSwizzle.swift"
             ],
             resources: [

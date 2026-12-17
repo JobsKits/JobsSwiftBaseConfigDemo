@@ -92,6 +92,8 @@ class JobsPodspecToSPM
       path = Pathname(entry)
       if path.directory?
         name = path.basename.to_s
+        # 仅使用宿主的本地 Pod，避免汇总库再链接一份数据库核心。
+        Find.prune if path == @pods / 'JobsMobileDB@Pods'
         Find.prune if path.symlink? || name.start_with?('.', 'ManualBy') ||
                       IGNORED_DIRECTORIES.include?(name) || name == SUPPORT
       elsif !path.symlink? && path.extname == '.podspec'
@@ -154,7 +156,8 @@ class JobsPodspecToSPM
   end
 
   def populate_files(library, accessors)
-    source_paths = package_paths(library, accessors.flat_map(&:source_files))
+    # 再次生成时，Pod 的源码通配符也可能匹配上一次生成的根清单。
+    source_paths = package_paths(library, accessors.flat_map(&:source_files)) - ['Package.swift']
     swift, clang = source_paths.select { |path| File.extname(path) == '.swift' },
                    source_paths.select { |path| CLANG_SOURCES.include?(File.extname(path)) }
     library.headers = package_paths(library, accessors.flat_map(&:headers))

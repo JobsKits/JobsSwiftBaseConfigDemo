@@ -40,7 +40,6 @@ let package = Package(
                 "JobsSwiftBlockBridge.swift",
                 "JobsTheme.swift",
                 "Notification.swift",
-                "Package.swift",
                 "SnapKitBaseModel.swift"
             ],
             resources: [

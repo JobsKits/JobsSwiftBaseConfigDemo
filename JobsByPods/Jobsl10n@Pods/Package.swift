@@ -28,7 +28,6 @@ let package = Package(
                 "Foundation&UIKit/UIKit+多语言国际化.swift",
                 "Jobsl10n.swift",
                 "LanguageManager.swift",
-                "Package.swift",
                 "TRAutoRefresh.swift",
                 "TRLang.swift"
             ],

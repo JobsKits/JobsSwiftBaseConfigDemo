@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:UIButton::jobs_fgOverlayRect<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:543"]
-  T1["method:UIButton::jobs_effectiveContentRect<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:599"]
+  S1["method:Ort::Custom::OrtLiteCustomStruct::OrtLiteCustomStruct<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1005"]
+  T1["method:Ort::Custom::OrtLiteCustomStruct::SetCompute<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1029"]
   S1 -->|calls| T1
-  S2["method:UIButton::jobs_layoutFGOverlayIfNeeded<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:613"]
-  T2["method:UIButton::jobs_fgOverlayRect<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:543"]
+  S2["method:Ort::Custom::OrtLiteCustomStruct::OrtLiteCustomStruct<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1005"]
+  T2["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S2 -->|calls| T2
-  S3["method:UIButton::jobs_layoutFGOverlayIfNeeded<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:613"]
-  T3["method:UIView::jobs_updateShimmerLayout<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:407"]
+  S3["method:Ort::Custom::OrtLiteCustomStruct::OrtLiteCustomStruct<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1005"]
+  T3["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S3 -->|calls| T3
-  S4["method:UIButton::jobs_fgOverlay_layoutSubviews<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:634"]
-  T4["method:UIButton::jobs_fgOverlay_layoutSubviews<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:634"]
+  S4["method:Ort::Custom::OrtLiteCustomStruct::OrtLiteCustomStruct<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1005"]
+  T4["method:Ort::Custom::OrtLiteCustomStruct::SetShapeInfer<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1051"]
   S4 -->|calls| T4
-  S5["method:UIButton::jobs_fgOverlay_layoutSubviews<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:634"]
-  T5["method:UIButton::jobs_layoutFGOverlayIfNeeded<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:613"]
+  S5["method:Ort::Custom::OrtLiteCustomStruct::SetCompute<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1029"]
+  T5["method:Ort::Custom::OrtLiteCustomOp::ParseArgs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:641"]
   S5 -->|calls| T5
-  S6["method:UIButton::_jobs_startForegroundShimmerOverlay<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:644"]
-  T6["method:UIView::jobs_startShimmer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:360"]
+  S6["method:Ort::Custom::OrtLiteCustomStruct::SetCompute<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1029"]
+  T6["method:Ort::Custom::OrtLiteCustomOp::CreateTuple<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:417"]
   S6 -->|calls| T6
-  S7["method:UIButton::_jobs_stopForegroundShimmerOverlay<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:649"]
-  T7["method:UIView::jobs_stopShimmer<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+自研骨架屏呼吸占位效果Shimmer.swift:386"]
+  S7["method:Ort::Custom::OrtLiteCustomStruct::SetCompute<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1040"]
+  T7["method:Ort::Custom::OrtLiteCustomOp::ParseArgs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:641"]
   S7 -->|calls| T7
-  S8["property:UIViewController::jobsIsStandaloneDemoPage<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:41"]
-  T8["method:ASIntegerMap::mapForUpdateWithOldCount:deleted:inserted:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASIntegerMap.mm:53"]
+  S8["method:Ort::Custom::OrtLiteCustomStruct::SetCompute<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1040"]
+  T8["method:Ort::Custom::OrtLiteCustomOp::CreateTuple<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:417"]
   S8 -->|calls| T8
-  S9["function:UIViewController::jobsIsStandaloneDemoPage::isDemoRoot<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:48"]
-  T9["method:ASIntegerMap::mapForUpdateWithOldCount:deleted:inserted:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASIntegerMap.mm:53"]
+  S9["method:Ort::Custom::OrtLiteCustomStruct::SetCompute<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1040"]
+  T9["method:Ort::detail::Base::release<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:725"]
   S9 -->|calls| T9
-  S10["property:UIViewController::jobsIsStandaloneDemoPage<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:41"]
-  T10["function:UIViewController::jobsIsStandaloneDemoPage::isDemoRoot<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:48"]
+  S10["method:Ort::Custom::OrtLiteCustomStruct::SetShapeInfer<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_lite_custom_op.h:1051"]
+  T10["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/macos-arm64_x86_64/Headers/onnxruntime_cxx_api.h:189"]
   S10 -->|calls| T10
-  S11["property:UIViewController::jobsIsStandaloneDemoPage<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:41"]
-  T11["function:UIViewController::jobsIsStandaloneDemoPage::isDemoRoot<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:48"]
+  S11["function:line_features<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:51"]
+  T11["function:median<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:31"]
   S11 -->|calls| T11
-  S12["property:UIViewController::jobsIsStandaloneDemoPage<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:41"]
-  T12["function:UIViewController::jobsIsStandaloneDemoPage::isDemoRoot<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:48"]
+  S12["function:line_features<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:51"]
+  T12["function:digit<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:42"]
   S12 -->|calls| T12
-  S13["property:UIViewController::jobsDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:72"]
-  T13["method:UIBarButtonItem::bySelected<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:127"]
+  S13["function:top_down<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:147"]
+  T13["function:median<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:31"]
   S13 -->|calls| T13
-  S14["property:UIViewController::jobsDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:72"]
-  T14["method:UIButton::byClearConfigurationBackground<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIButton/UIButton+DSL.swift:423"]
+  S14["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
+  T14["function:top_down<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:147"]
   S14 -->|calls| T14
-  S15["property:UIViewController::jobsDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:72"]
-  T15["method:UIButton::custom<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIButton/UIButton+Init.swift:33"]
+  S15["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
+  T15["function:best_cut<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:159"]
   S15 -->|calls| T15
-  S16["property:UIViewController::jobsDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:72"]
-  T16["method:JobsAudioPlayerEngine::toggle<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioPlayerEngine.swift:39"]
+  S16["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
+  T16["function:best_cut<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:159"]
   S16 -->|calls| T16
-  S17["property:UIViewController::jobsDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:72"]
-  T17["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
+  S17["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
+  T17["function:order_xycut_subset<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:196"]
   S17 -->|calls| T17
-  S18["property:UIViewController::jobsDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:72"]
-  T18["method:UIViewController::jobsShowDemoActionMenu<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:455"]
+  S18["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
+  T18["function:top_down<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:147"]
   S18 -->|calls| T18
-  S19["property:UIViewController::jobsDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:72"]
-  T19["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
+  S19["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
+  T19["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
   S19 -->|calls| T19
-  S20["property:UIViewController::jobsDemoThemeBarButtonItem<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:107"]
-  T20["method:UIBarButtonItem::make<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:73"]
+  S20["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
+  T20["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
   S20 -->|calls| T20
-  S21["property:UIViewController::jobsDemoBusinessButtons<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:124"]
-  T21["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
+  S21["function:order_xycut_subset<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:196"]
+  T21["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
   S21 -->|calls| T21
-  S22["property:UIViewController::jobsDemoActionMenuOverlay<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:142"]
-  T22["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
+  S22["function:order_xycut<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:203"]
+  T22["function:order_xycut_subset<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:196"]
   S22 -->|calls| T22
-  S23["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
-  T23["method:JobsThemeCenter::unbind<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsTheme.swift:278"]
+  S23["function:block_order<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:316"]
+  T23["function:decode_order<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:107"]
   S23 -->|calls| T23
-  S24["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
-  T24["method:UIBarButtonItem::bySelected<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:127"]
+  S24["function:join_lines<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:339"]
+  T24["function:is_cjk<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:335"]
   S24 -->|calls| T24
-  S25["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
-  T25["method:NSTextAttachment::byImage<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/NSTextAttachment.swift:39"]
+  S25["function:join_lines<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:339"]
+  T25["function:is_cjk<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:335"]
   S25 -->|calls| T25
 ```
 

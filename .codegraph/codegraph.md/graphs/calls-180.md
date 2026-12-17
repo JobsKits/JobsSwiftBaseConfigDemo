@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsChargingAnimationView::jobs_layoutChargingSegments<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:747"]
-  T1["method:BRPickerTheme::byCornerRadius<br/>JobsByPods/BRPickerViewSwift@Pods/Theme/BRPickerTheme.swift:78"]
+  S1["method:ASCollectionNode::initWithFrame:collectionViewLayout:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:267"]
+  T1["method:ASCollectionNode::initWithFrame:collectionViewLayout:layoutFacilitator:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:277"]
   S1 -->|calls| T1
-  S2["method:JobsChargingAnimationView::jobs_layoutChargingSegments<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:747"]
-  T2["method:CALayer::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:22"]
+  S2["method:ASCollectionNode::initWithLayoutDelegate:layoutFacilitator:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:272"]
+  T2["method:ASCollectionNode::initWithFrame:collectionViewLayout:layoutFacilitator:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:277"]
   S2 -->|calls| T2
-  S3["method:JobsChargingAnimationView::jobs_applyChargingColors<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:767"]
-  T3["method:JobsOCCentralLab::beginWithLog:timeout:<br/>SwiftDoc.md/iOS蓝牙开发实战与面试.md/Demo/OC/JobsOCCentralLab.m:23"]
+  S3["method:ASCollectionNode::initWithLayoutDelegate:layoutFacilitator:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:272"]
+  T3["method:ASCollectionLayout::initWithLayoutDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Private/ASCollectionLayout.mm:47"]
   S3 -->|calls| T3
-  S4["method:JobsChargingAnimationView::jobs_applyChargingColors<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:767"]
-  T4["method:CALayer::byBackgroundColor<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:174"]
+  S4["method:ASCollectionNode::initWithFrame:collectionViewLayout:layoutFacilitator:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:277"]
+  T4["method:ASCollectionNode::setCollectionViewLayout:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:684"]
   S4 -->|calls| T4
-  S5["method:JobsChargingAnimationView::jobs_applyChargingColors<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:767"]
-  T5["method:CABasicAnimation::byFromValue<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CABasicAnimation.swift:12"]
+  S5["method:ASCollectionNode::initWithFrame:collectionViewLayout:layoutFacilitator:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:277"]
+  T5["method:ASCollectionView::_initWithFrame:collectionViewLayout:layoutFacilitator:owningNode:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:277"]
   S5 -->|calls| T5
-  S6["method:JobsChargingAnimationView::jobs_syncChargingTimerState<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:794"]
-  T6["method:JobsTimer::pause<br/>JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimer.swift:170"]
+  S6["method:ASCollectionNode::initWithFrame:collectionViewLayout:layoutFacilitator:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:277"]
+  T6["method:ASCollectionNode::collectionViewClass<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:248"]
   S6 -->|calls| T6
-  S7["method:JobsChargingAnimationView::jobs_syncChargingTimerState<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:794"]
-  T7["method:JobsTimer::resume<br/>JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimer.swift:217"]
+  S7["method:ASCollectionNode::dealloc<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:293"]
+  T7["function:ASPerformBlockOnMainThread<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASInternalHelpers.mm:133"]
   S7 -->|calls| T7
-  S8["method:JobsChargingAnimationView::jobs_syncChargingTimerState<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:794"]
-  T8["method:JobsChargingAnimationView::byAdvance<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:703"]
+  S8["method:ASCollectionNode::didLoad<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:306"]
+  T8["method:ASRangeController::updateCurrentRangeWithMode:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASRangeController.mm:157"]
   S8 -->|calls| T8
-  S9["method:JobsChargingAnimationView::jobs_stopChargingTimer<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:820"]
-  T9["method:JobsTimer::stop<br/>JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimer.swift:288"]
+  S9["method:ASCollectionNode::clearContents<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:376"]
+  T9["method:ASRangeController::clearContents<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASRangeController.mm:516"]
   S9 -->|calls| T9
-  S10["method:UITableViewCell::byChargingAnimationStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:848"]
-  T10["method:UIView::byAddTo<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+SnapKit.swift:61"]
+  S10["method:ASCollectionNode::interfaceStateDidChange:fromState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:382"]
+  T10["method:ASRangeController::layoutDebugOverlayIfNeeded<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Debug/AsyncDisplayKit+Debug.mm:254"]
   S10 -->|calls| T10
-  S11["method:UITableViewCell::byChargingAnimationStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:848"]
-  T11["method:UITableViewCell::byImage<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UITableViewCell/UITableViewCell+DSL.swift:291"]
+  S11["method:ASCollectionNode::didEnterPreloadState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:388"]
+  T11["function:ASHierarchyStateIncludesRangeManaged<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Private/ASDisplayNode+FrameworkPrivate.h:51"]
   S11 -->|calls| T11
-  S12["method:UITableViewCell::byChargingAnimationStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:848"]
-  T12["method:JobsChargingAnimationView::byStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:664"]
+  S12["method:ASCollectionNode::didEnterVisibleState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:401"]
+  T12["method:ASDisplayNode::didEnterVisibleState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/examples/CatDealsCollectionView/Sample/ASDisplayNode+CatDeals.mm:47"]
   S12 -->|calls| T12
-  S13["method:UITableViewCell::byChargingAnimationPause<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:880"]
-  T13["method:JobsChargingAnimationView::byPause<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:676"]
+  S13["method:ASCollectionNode::didExitVisibleState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:407"]
+  T13["method:ASDisplayNode::didExitVisibleState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/examples/CatDealsCollectionView/Sample/ASDisplayNode+CatDeals.mm:54"]
   S13 -->|calls| T13
-  S14["method:UITableViewCell::byChargingAnimationResume<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:887"]
-  T14["method:JobsChargingAnimationView::byResume<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:684"]
+  S14["method:ASCollectionNode::didExitPreloadState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:414"]
+  T14["method:ASRangeController::clearPreloadedData<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASRangeController.mm:527"]
   S14 -->|calls| T14
-  S15["method:UITableViewCell::byChargingAnimationStop<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:894"]
-  T15["method:JobsChargingAnimationView::byStop<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:692"]
+  S15["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
+  T15["method:_ASCollectionPendingState::init<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:74"]
   S15 -->|calls| T15
-  S16["method:UITableViewCell::jobs_chargingPlaceholderImage<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:903"]
-  T16["method:ASButtonNode::imageForState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASButtonNode.mm:390"]
+  S16["method:ASCollectionNode::setInverted:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:437"]
+  T16["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S16 -->|calls| T16
-  S17["class:SlideToUnlockView<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:20"]
-  T17["method:SlideToUnlockView::updateDirectionUI<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:201"]
+  S17["method:ASCollectionNode::inverted<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:448"]
+  T17["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S17 -->|calls| T17
-  S18["class:SlideToUnlockView<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:20"]
-  T18["method:SlideToUnlockView::updateShimmerMask<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:250"]
+  S18["method:ASCollectionNode::setLayoutInspector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:457"]
+  T18["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S18 -->|calls| T18
-  S19["class:SlideToUnlockView<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:20"]
-  T19["method:SlideToUnlockView::updateSkeletonState<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:241"]
+  S19["method:ASCollectionNode::layoutInspector<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:467"]
+  T19["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S19 -->|calls| T19
-  S20["property:SlideToUnlockView::progress<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:51"]
-  T20["method:SlideToUnlockView::updateLayoutForProgress<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:218"]
+  S20["method:ASCollectionNode::setLeadingScreensForBatching:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:476"]
+  T20["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S20 -->|calls| T20
-  S21["class:SlideToUnlockView<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:20"]
-  T21["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S21["method:ASCollectionNode::leadingScreensForBatching<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:486"]
+  T21["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S21 -->|calls| T21
-  S22["class:SlideToUnlockView<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:20"]
-  T22["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S22["method:ASCollectionNode::setDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:495"]
+  T22["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S22 -->|calls| T22
-  S23["class:SlideToUnlockView<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:20"]
-  T23["method:UIView::byAutoresizingMask<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:177"]
+  S23["method:ASCollectionNode::setDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:495"]
+  T23["function:ASPerformBlockOnMainThread<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASInternalHelpers.mm:133"]
   S23 -->|calls| T23
-  S24["class:SlideToUnlockView<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:20"]
-  T24["method:CALayer::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:22"]
+  S24["method:ASCollectionNode::delegate<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:513"]
+  T24["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S24 -->|calls| T24
-  S25["class:SlideToUnlockView<br/>JobsByPods/JobsGestureUnlock@Pods/Apple滑动开锁🔒.swift:20"]
-  T25["method:UIView::byAddTo<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+SnapKit.swift:61"]
+  S25["method:ASCollectionNode::setDataSource:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:522"]
+  T25["method:ASCollectionNode::pendingState<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionNode.mm:428"]
   S25 -->|calls| T25
 ```
 

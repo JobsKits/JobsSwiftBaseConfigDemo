@@ -18,7 +18,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-执行所属工具的隔离回归。
+隔离验证显式代理和空值、系统候选去重、Cache 备用链路、原进程环境及退出恢复。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

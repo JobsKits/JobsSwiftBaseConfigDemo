@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsGIFRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:111"]
-  T1["method:UIBarButtonItem::byHidden<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:117"]
+  S1["property:JobsSwiftWebSocketClient::reconnectBaseDelay<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:72"]
+  T1["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S1 -->|calls| T1
-  S2["method:JobsGIFRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:111"]
-  T2["method:JobsGIFRefreshView::byStop<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:96"]
+  S2["property:JobsSwiftWebSocketClient::reconnectBaseDelay<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:72"]
+  T2["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S2 -->|calls| T2
-  S3["method:JobsGIFRefreshView::jobs_setupGIFRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:150"]
-  T3["method:UIView::byUserInteractionEnabled<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:223"]
+  S3["property:JobsSwiftWebSocketClient::maximumReconnectDelay<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:85"]
+  T3["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S3 -->|calls| T3
-  S4["method:JobsGIFRefreshView::jobs_setupGIFRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:150"]
-  T4["method:UIView::byAddTo<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+SnapKit.swift:61"]
+  S4["property:JobsSwiftWebSocketClient::maximumReconnectDelay<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:85"]
+  T4["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S4 -->|calls| T4
-  S5["method:JobsGIFRefreshView::jobs_setupGIFRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:150"]
-  T5["method:UIView::byUserInteractionEnabled<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:223"]
+  S5["property:JobsSwiftWebSocketClient::maximumReconnectAttempts<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:98"]
+  T5["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S5 -->|calls| T5
-  S6["method:JobsGIFRefreshView::jobs_setupGIFRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:150"]
-  T6["method:UIView::byContentMode<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:211"]
+  S6["property:JobsSwiftWebSocketClient::maximumReconnectAttempts<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:98"]
+  T6["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S6 -->|calls| T6
-  S7["method:JobsGIFRefreshView::jobs_decodeGIF<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:160"]
-  T7["method:JobsGIFRefreshView::jobs_delay<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:185"]
+  S7["property:JobsSwiftWebSocketClient::onStateChange<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:111"]
+  T7["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S7 -->|calls| T7
-  S8["method:JobsGIFRefreshView::jobs_decodeGIF<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:160"]
-  T8["method:ASImageNode::setAnimatedImage:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASImageNode+AnimatedImage.mm:34"]
+  S8["property:JobsSwiftWebSocketClient::onStateChange<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:111"]
+  T8["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S8 -->|calls| T8
-  S9["method:JobsGIFRefreshView::jobs_decodeGIF<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsGIFRefreshView/JobsGIFRefreshView.swift:160"]
-  T9["method:JXSegmentedIndicatorImageView::byImage<br/>JobsByPods/JobsBy3rdTools@Pods/JXSegmentedView/JXSegmentedIndicator/JXSegmentedIndicatorImageView.swift:18"]
+  S9["property:JobsSwiftWebSocketClient::onTextMessage<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:127"]
+  T9["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S9 -->|calls| T9
-  S10["class:JobsImageRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:19"]
-  T10["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S10["property:JobsSwiftWebSocketClient::onTextMessage<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:127"]
+  T10["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S10 -->|calls| T10
-  S11["class:JobsImageRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:19"]
-  T11["method:JobsImageRefreshView::jobs_setupImageRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:159"]
+  S11["property:JobsSwiftWebSocketClient::onDataMessage<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:143"]
+  T11["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S11 -->|calls| T11
-  S12["class:JobsImageRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:19"]
-  T12["method:JobsImageRefreshView::jobs_setupImageRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:159"]
+  S12["property:JobsSwiftWebSocketClient::onDataMessage<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:143"]
+  T12["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S12 -->|calls| T12
-  S13["method:JobsImageRefreshView::didMoveToWindow<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:67"]
-  T13["method:JobsImageRefreshView::jobs_startTimerIfNeeded<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:170"]
+  S13["property:JobsSwiftWebSocketClient::state<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:159"]
+  T13["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
   S13 -->|calls| T13
-  S14["method:JobsImageRefreshView::byStart<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:76"]
-  T14["method:UIView::byHidden<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:48"]
+  S14["method:JobsSwiftWebSocketClient::withPropertyLock<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:165"]
+  T14["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S14 -->|calls| T14
-  S15["method:JobsImageRefreshView::byStart<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:76"]
-  T15["method:JobsImageRefreshView::jobs_startTimerIfNeeded<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:170"]
+  S15["method:JobsSwiftWebSocketClient::connect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:192"]
+  T15["method:JobsSwiftWebSocketClient::cancelReconnect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:444"]
   S15 -->|calls| T15
-  S16["method:JobsImageRefreshView::byResume<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:91"]
-  T16["method:UIView::byHidden<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:48"]
+  S16["method:JobsSwiftWebSocketClient::connect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:192"]
+  T16["method:JobsSwiftWebSocketClient::invalidateCurrentConnection<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:449"]
   S16 -->|calls| T16
-  S17["method:JobsImageRefreshView::byResume<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:91"]
-  T17["method:JobsTimer::resume<br/>JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimer.swift:217"]
+  S17["method:JobsSwiftWebSocketClient::connect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:192"]
+  T17["method:JobsSwiftWebSocketClient::cancelReconnect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:444"]
   S17 -->|calls| T17
-  S18["method:JobsImageRefreshView::byResume<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:91"]
-  T18["method:JobsImageRefreshView::jobs_startTimerIfNeeded<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:170"]
+  S18["method:JobsSwiftWebSocketClient::connect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:192"]
+  T18["method:JobsSwiftWebSocketClient::invalidateCurrentConnection<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:449"]
   S18 -->|calls| T18
-  S19["method:JobsImageRefreshView::byStop<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:102"]
-  T19["method:JobsImageRefreshView::jobs_showFrame<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:203"]
+  S19["method:JobsSwiftWebSocketClient::connect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:192"]
+  T19["method:JobsSwiftWebSocketClient::startConnection<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:280"]
   S19 -->|calls| T19
-  S20["method:JobsImageRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:120"]
-  T20["method:CALayer::byTransform<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:52"]
+  S20["method:JobsSwiftWebSocketClient::disconnect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:213"]
+  T20["method:JobsSwiftWebSocketClient::cancelReconnect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:444"]
   S20 -->|calls| T20
-  S21["method:JobsImageRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:120"]
-  T21["method:UIListContentConfiguration::byAlpha<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIListContentConfiguration.swift:169"]
+  S21["method:JobsSwiftWebSocketClient::disconnect<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:213"]
+  T21["method:JobsSwiftWebSocketClient::invalidateCurrentConnection<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:449"]
   S21 -->|calls| T21
-  S22["method:JobsImageRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:120"]
-  T22["method:UIBarButtonItem::byHidden<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:117"]
+  S22["method:JobsSwiftWebSocketClient::send<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:239"]
+  T22["type_alias:NSError<br/>Unity/xcode_effectTest/Classes/Unity/UnityForwardDecls.h:34"]
   S22 -->|calls| T22
-  S23["method:JobsImageRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:120"]
-  T23["method:JobsImageRefreshView::byStop<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:102"]
+  S23["method:JobsSwiftWebSocketClient::send<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:239"]
+  T23["method:JobsSwiftWebSocketClient::handleConnectionEnd<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:331"]
   S23 -->|calls| T23
-  S24["method:JobsImageRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:120"]
-  T24["method:CALayer::byTransform<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:52"]
+  S24["method:JobsSwiftWebSocketClient::receiveNextMessage<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:291"]
+  T24["method:JobsSwiftWebSocketClient::receiveNextMessage<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:291"]
   S24 -->|calls| T24
-  S25["method:JobsImageRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsImageRefreshView/JobsImageRefreshView.swift:120"]
-  T25["method:UIListContentConfiguration::byAlpha<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIListContentConfiguration.swift:169"]
+  S25["method:JobsSwiftWebSocketClient::receiveNextMessage<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:291"]
+  T25["method:JobsSwiftWebSocketClient::handleConnectionEnd<br/>JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift:331"]
   S25 -->|calls| T25
 ```
 

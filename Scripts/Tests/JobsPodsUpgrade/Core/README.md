@@ -45,7 +45,7 @@ ruby Scripts/Tests/JobsPodsUpgrade/Core/run_regressions.rb --webkit
 | Block 存储释放 | 真实 JobsCallbackable 清除/替换时捕获析构重入读写和调用，覆盖 NSObject 与纯 Swift 宿主 | 析构发生在宿主仍存活期间；存储安全不替代捕获业务状态的并发隔离 |
 | Numeric | 真实 SafeCodable、Snowflake、UserDefaults、Array Builder、BinaryInteger | ISO8601DateFormatter 工厂用 ByUIKitFixture 承接；DSLFixture 只再导出，不证明生产 UIKit / DSL 工厂 |
 | Patch | 真实 Runtime patch 管理器、继承隔离、ABI 拒绝、快照、乱序回滚、并发安装 | 普通对象返回的具体业务类型必须由调用方保证兼容 NSDictionary；运行时 `@` 不能证明具体类型 |
-| Worker / Task | 全部 TaskCenter / Worker 的 macOS 有效源码，双队列交叉 execute、等待取消、最后事件、异步 drain、弱释放、同键替换及中心回收 | TimerFixture 是独立 GCD 计时替身；真实 Timer 配置、枚举与协议参加编译，四内核实现、RunLoop 剩余时间与 iOS UI Binder 不在此组验证 |
+| Worker / Task | TaskCenter 和 Worker 根目录的 Swift 源码（排除 SwiftPM 清单 `Package.swift`，缺少源码时失败），双队列交叉 execute、等待取消、最后事件、异步 drain、弱释放、同键替换及中心回收 | TimerFixture 是独立 GCD 计时替身；真实 Timer 配置、枚举与协议参加编译，四内核实现、RunLoop 剩余时间与 iOS UI Binder 不在此组验证 |
 | l10n | 真实 Foundation 语言管理、Bundle override、slot 绑定、重绑与释放 | 使用隔离 UserDefaults suite；不改用户 standard 偏好；UIKit 独立属性设置由 iOS 测试覆盖 |
 | WebKit 可选组 | 真实 index.html、Jobs 自有 jobs-markdown.js 与原样第三方资源，真实 WKWebView / CSP / 内容规则 / 锚点 | 原生 UIKit JobsMarkdownView 未参加本探针；禁止模式必须零 HTTP 请求，允许模式必须大于零，使用对照排除环境自身不联网的假通过 |
 

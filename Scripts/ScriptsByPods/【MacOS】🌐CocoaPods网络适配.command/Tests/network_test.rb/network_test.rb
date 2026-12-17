@@ -254,6 +254,8 @@ class JobsCocoaPodsNetworkTest < Minitest::Test
   def setup
     @environment = ENV.to_hash
     Network.restore!
+    Network::PROXY_KEYS.each { |key| ENV.delete(key) }
+    ENV.update('GIT_CONFIG_GLOBAL' => File::NULL, 'GIT_CONFIG_NOSYSTEM' => '1')
     %w[JOBS_POD_PROXY_URL JOBS_POD_NETWORK_ADAPT JOBS_POD_NETWORK_PROBE_TIMEOUT JOB_POD_NETWORK_PROBE_TIMEOUT GIT_CONFIG_COUNT].each do |key|
       ENV.delete(key)
     end
@@ -421,6 +423,64 @@ class JobsCocoaPodsNetworkTest < Minitest::Test
     assert_equal [[:system_https, 'http://active.example:8080']], Network.parse_system_proxies(output)
   end
 
+  def test_empty_proxy_or_configured_route_never_injects_a_system_proxy
+    %w[JOBS_POD_PROXY_URL HTTPS_PROXY].each do |key|
+      Network.restore!
+      ENV[key] = ''
+      with_stub(:system_proxy_routes, ->(_timeout) { flunk('explicit empty overridden') }) do
+        assert_equal :unavailable, run_apply(->(**_arguments) { false }).first
+      end
+      assert_equal '', ENV.delete(key)
+    end
+  end
+
+  def test_slow_but_working_route_can_switch_to_a_faster_verified_system_proxy
+    route = Network.proxy_route(:system_https, 'http://fixture.example:8080')
+    times = [0, 4, 4, 4.2]
+    with_stub(:system_proxy_routes, ->(_timeout) { [route] }) do
+      with_stub(:monotonic_time, -> { times.shift }) do
+        with_stub(:run_bounded, ->(*_args) { ['', false, false] }) do
+          assert_equal :proxy, run_apply(->(**_arguments) { true }).first
+        end
+      end
+    end
+    assert_equal 'http://fixture.example:8080', ENV['HTTPS_PROXY']
+  end
+
+  def test_download_retry_honors_explicit_environment_and_repository_proxy_even_when_empty
+    url = 'https://github.com/hyperoslo/Cache.git'
+    with_stub(:system_proxy_routes, ->(_timeout) { raise 'explicit proxy overridden' }) do
+      %w[JOBS_POD_PROXY_URL HTTPS_PROXY].each do |key|
+        ENV[key] = ''
+        assert_empty Network.alternate_git_routes(url)
+        ENV.delete(key)
+      end
+      ENV.update('GIT_CONFIG_COUNT' => '1', 'GIT_CONFIG_KEY_0' => "http.#{url}.proxy", 'GIT_CONFIG_VALUE_0' => '')
+      assert_empty Network.alternate_git_routes(url)
+      ENV['GIT_CONFIG_VALUE_0'] = 'http://private.example:8080'
+      assert_empty Network.alternate_git_routes(url)
+      ENV['GIT_CONFIG_COUNT'] = 'invalid'
+      assert_empty Network.alternate_git_routes(url)
+    end
+  end
+
+  def test_failed_automatic_route_is_excluded_and_only_child_receives_alternative
+    url = 'https://github.com/hyperoslo/Cache.git'
+    first = Network.proxy_route(:system_https, 'http://one.example:8080')
+    second = Network.proxy_route(:system_socks, 'socks5h://two.example:8081')
+    with_stub(:system_proxy_routes, ->(_timeout) { [first, second] }) do
+      assert_equal [first, second], Network.alternate_git_routes(url)
+      capture_io { Network.remember_route(@project_root, first) }
+      before = ENV.to_hash
+      routes = Network.alternate_git_routes(url)
+      assert_equal [:system_socks, :inherited], routes.map { |route| route[:kind] }
+      assert_nil routes.last[:environment].fetch('HTTPS_PROXY')
+      assert_equal before, ENV.to_hash
+      ENV['HTTPS_PROXY'] = 'http://new.example:8080'
+      assert_empty Network.alternate_git_routes(url)
+    end
+  end
+
   def test_failed_current_route_automatically_tries_configured_system_proxy
     proxy = 'socks5h://localhost:1080'
     routes = [Network.proxy_route(:system_socks, proxy)]
@@ -515,10 +575,13 @@ class JobsCocoaPodsNetworkTest < Minitest::Test
 
   def test_timeout_values_are_bounded_and_legacy_name_is_supported
     assert_equal 6, Network.probe_timeout
+    assert_equal 12, Network.probe_timeout(default: 12)
     ENV['JOB_POD_NETWORK_PROBE_TIMEOUT'] = '8'
     assert_equal 8, Network.probe_timeout
+    assert_equal 8, Network.probe_timeout(default: 12)
     ENV['JOBS_POD_NETWORK_PROBE_TIMEOUT'] = '1'
     assert_equal 1, Network.probe_timeout
+    assert_equal 1, Network.probe_timeout(default: 12)
     %w[0 31 invalid 1.5].each do |value|
       ENV['JOBS_POD_NETWORK_PROBE_TIMEOUT'] = value
       assert_equal 6, Network.probe_timeout

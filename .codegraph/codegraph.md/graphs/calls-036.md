@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsAppDoorStyle2VC::setupLayout<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:61"]
-  T1["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
+  S1["method:Ort::detail::ConstValueImpl::GetStringTensorDataLength<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2256"]
+  T1["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S1 -->|calls| T1
-  S2["method:JobsAppDoorStyle2VC::setupLayout<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:61"]
-  T2["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
+  S2["method:Ort::detail::ConstValueImpl::GetStringTensorDataLength<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2256"]
+  T2["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S2 -->|calls| T2
-  S3["method:JobsAppDoorStyle2VC::setupLayout<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:61"]
-  T3["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
+  S3["method:Ort::detail::ConstValueImpl::GetStringTensorElementLength<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2263"]
+  T3["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S3 -->|calls| T3
-  S4["method:JobsAppDoorStyle2VC::setupLayout<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:61"]
-  T4["method:JobsAppDoorLogoView::configure<br/>JobsByPods/JobsAppDoor@Pods/Core/登录注册模块公共件/View/JobsAppDoorLogoView/JobsAppDoorLogoView.swift:39"]
+  S4["method:Ort::detail::ConstValueImpl::GetStringTensorElementLength<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2263"]
+  T4["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S4 -->|calls| T4
-  S5["method:JobsAppDoorStyle2VC::setupLayout<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:61"]
-  T5["method:ASTextLayout::offsetForTextPosition:lineIndex:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/TextExperiment/Component/ASTextLayout.mm:1370"]
+  S5["method:Ort::detail::ConstValueImpl::GetTensorSizeInBytes<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2270"]
+  T5["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S5 -->|calls| T5
-  S6["method:JobsAppDoorStyle2VC::setupLayout<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:61"]
-  T6["method:JobsAppDoorStyle2VC::installCustomerServiceConstraint<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:158"]
+  S6["method:Ort::detail::ConstValueImpl::GetTensorSizeInBytes<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2270"]
+  T6["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S6 -->|calls| T6
-  S7["method:JobsAppDoorStyle2VC::setupLayout<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:61"]
-  T7["method:UIView::byVisible<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:60"]
+  S7["method:Ort::detail::ConstValueImpl::GetTensorData<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2278"]
+  T7["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S7 -->|calls| T7
-  S8["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
-  T8["method:UIView::byAddTo<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+SnapKit.swift:61"]
+  S8["method:Ort::detail::ConstValueImpl::GetTensorData<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2278"]
+  T8["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S8 -->|calls| T8
-  S9["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
-  T9["field:JobsAppDoorStyle2VC::centerXConstraints<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:18"]
+  S9["method:Ort::detail::ConstValueImpl::GetTensorRawData<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2285"]
+  T9["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S9 -->|calls| T9
-  S10["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
-  T10["method:ASTextLayout::offsetForTextPosition:lineIndex:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/TextExperiment/Component/ASTextLayout.mm:1370"]
+  S10["method:Ort::detail::ConstValueImpl::GetTensorRawData<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2285"]
+  T10["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S10 -->|calls| T10
-  S11["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
-  T11["field:JobsAppDoorStyle2VC::topConstraints<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:19"]
+  S11["method:Ort::detail::ConstValueImpl::GetTypeInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2292"]
+  T11["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S11 -->|calls| T11
-  S12["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
-  T12["method:ASTextLayout::offsetForTextPosition:lineIndex:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/TextExperiment/Component/ASTextLayout.mm:1370"]
+  S12["method:Ort::detail::ConstValueImpl::GetTypeInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2292"]
+  T12["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S12 -->|calls| T12
-  S13["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
-  T13["method:JobsAppDoorStyle2VC::cardTop<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:198"]
+  S13["method:Ort::detail::ConstValueImpl::GetTensorTypeAndShapeInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2299"]
+  T13["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S13 -->|calls| T13
-  S14["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
-  T14["method:ASTextLayout::offsetForTextPosition:lineIndex:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/TextExperiment/Component/ASTextLayout.mm:1370"]
+  S14["method:Ort::detail::ConstValueImpl::GetTensorTypeAndShapeInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2299"]
+  T14["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S14 -->|calls| T14
-  S15["method:JobsAppDoorStyle2VC::install<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:79"]
-  T15["method:JobsAppDoorStyle2VC::cardHeight<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:212"]
+  S15["method:Ort::detail::ConstValueImpl::GetTensorMemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2306"]
+  T15["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S15 -->|calls| T15
-  S16["method:JobsAppDoorStyle2VC::makeForm<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:88"]
-  T16["method:JobsAppDoorStyle2VC::switchMode<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:113"]
+  S16["method:Ort::detail::ConstValueImpl::GetTensorMemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2306"]
+  T16["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S16 -->|calls| T16
-  S17["method:JobsAppDoorStyle2VC::makeForm<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:88"]
-  T17["method:JobsAppDoorBaseVC::dispatchSubmit<br/>JobsByPods/JobsAppDoor@Pods/Core/登录注册模块公共件/Controller/JobsAppDoorBaseVC/JobsAppDoorBaseVC.swift:258"]
+  S17["method:Ort::detail::ConstValueImpl::GetTensorMemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2306"]
+  T17["type_alias:Ort::ConstMemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:1004"]
   S17 -->|calls| T17
-  S18["method:JobsAppDoorStyle2VC::makeForm<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:88"]
-  T18["method:JobsAppDoorBaseVC::finishToHome<br/>JobsByPods/JobsAppDoor@Pods/Core/登录注册模块公共件/Controller/JobsAppDoorBaseVC/JobsAppDoorBaseVC.swift:218"]
+  S18["method:Ort::detail::ConstValueImpl::GetStringTensorElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2313"]
+  T18["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S18 -->|calls| T18
-  S19["method:JobsAppDoorStyle2VC::makeForm<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:88"]
-  T19["method:JobsAppDoorBaseVC::openCountryCodePicker<br/>JobsByPods/JobsAppDoor@Pods/Core/登录注册模块公共件/Controller/JobsAppDoorBaseVC/JobsAppDoorBaseVC.swift:209"]
+  S19["method:Ort::detail::ConstValueImpl::GetStringTensorElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2313"]
+  T19["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S19 -->|calls| T19
-  S20["method:JobsAppDoorStyle2VC::makeForm<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:88"]
-  T20["field:JobsAppDoorBaseVC::verificationCodeHandler<br/>JobsByPods/JobsAppDoor@Pods/Core/登录注册模块公共件/Controller/JobsAppDoorBaseVC/JobsAppDoorBaseVC.swift:45"]
+  S20["method:Ort::detail::ConstValueImpl::GetStringTensorElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2318"]
+  T20["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S20 -->|calls| T20
-  S21["method:JobsAppDoorStyle2VC::switchMode<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:113"]
-  T21["method:JobsAppDoorBaseVC::cancelSubmission<br/>JobsByPods/JobsAppDoor@Pods/Core/登录注册模块公共件/Controller/JobsAppDoorBaseVC/JobsAppDoorBaseVC.swift:226"]
+  S21["method:Ort::detail::ConstValueImpl::GetStringTensorElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2318"]
+  T21["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S21 -->|calls| T21
-  S22["method:JobsAppDoorStyle2VC::switchMode<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:113"]
-  T22["method:JobsAppDoorStyle2VC::form<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:180"]
+  S22["method:Ort::detail::ConstValueImpl::GetStringTensorElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2318"]
+  T22["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S22 -->|calls| T22
-  S23["method:JobsAppDoorStyle2VC::switchMode<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:113"]
-  T23["method:JobsAppDoorStyle2VC::form<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:180"]
+  S23["method:Ort::detail::ConstValueImpl::GetStringTensorElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2318"]
+  T23["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S23 -->|calls| T23
-  S24["method:JobsAppDoorStyle2VC::switchMode<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:113"]
-  T24["method:JobsSwiftCommentCell::update<br/>JobsByPods/JobsSwiftComment@Pods/Core/JobsSwiftCommentCell/JobsSwiftCommentCell.swift:49"]
+  S24["method:Ort::detail::ConstValueImpl::GetStringTensorContent<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2329"]
+  T24["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S24 -->|calls| T24
-  S25["method:JobsAppDoorStyle2VC::switchMode<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:113"]
-  T25["field:JobsAppDoorStyle2VC::topConstraints<br/>JobsByPods/JobsAppDoor@Pods/Core/JobsAppDoorStyle2/JobsAppDoorStyle2VC.swift:19"]
+  S25["method:Ort::detail::ConstValueImpl::GetStringTensorContent<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2329"]
+  T25["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S25 -->|calls| T25
 ```
 

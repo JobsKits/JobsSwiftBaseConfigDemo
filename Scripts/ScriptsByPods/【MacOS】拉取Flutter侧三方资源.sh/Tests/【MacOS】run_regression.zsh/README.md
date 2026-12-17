@@ -20,6 +20,8 @@
 
 用临时目录和假命令验证所属 Flutter 工具的确认、发现与失败恢复边界。
 
+[Xcode 离线恢复](../../README.md#xcode-offline)用例同时检查当前 SDK、工作目录与锁定参数。覆盖缺失和空索引、已有索引跳过、缺少锁文件、缓存不可用、命令成功却未生成文件、只读模式及非交互保护。SDK 网络适配器由[独立测试](../test_sdk_network.py/README.md)覆盖。
+
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 运行时：zsh；命名按实际解释器区分，Ruby 不加 `【MacOS】`，系统 zsh 使用 `【MacOS】`。

@@ -27,8 +27,7 @@ let package = Package(
                 "Tests"
             ],
             sources: [
-                "JobsSwiftLinkageMenuView.swift",
-                "Package.swift"
+                "JobsSwiftLinkageMenuView.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit")

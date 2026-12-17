@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T1["method:ASVideoNodeTests::doOnPlayIfVideoIsNotReadyInitializeSpinnerAndAddAsSubnodeWithUrl<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Tests/ASVideoNodeTests.mm:71"]
+  S1["method:UIFont::HYNuoMiTuanW::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+HYNuoMiTuanW.swift:18"]
+  T1["method:UIFont::SFArabic::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+SFArabic.swift:18"]
   S1 -->|calls| T1
-  S2["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T2["method:JobsPlan::every<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterDefine.swift:85"]
+  S2["method:UIFont::Montserrat::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:18"]
+  T2["method:UIFont::Roboto::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Roboto.swift:18"]
   S2 -->|calls| T2
-  S3["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T3["method:HumanBinding::collect<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:107"]
+  S3["method:UIFont::Montserrat::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:18"]
+  T3["method:UIFont::Mitr::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Mitr.swift:18"]
   S3 -->|calls| T3
-  S4["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T4["method:ASIntegerMap::mapForUpdateWithOldCount:deleted:inserted:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASIntegerMap.mm:53"]
+  S4["method:UIFont::Montserrat::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:18"]
+  T4["method:UIFont::SFArabic::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+SFArabic.swift:18"]
   S4 -->|calls| T4
-  S5["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T5["method:JobsPlan::doAsync<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterDefine.swift:171"]
+  S5["method:UIFont::Montserrat::Medium<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:36"]
+  T5["method:UIFont::Roboto::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Roboto.swift:18"]
   S5 -->|calls| T5
-  S6["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T6["method:JobsPlan::after<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterDefine.swift:110"]
+  S6["method:UIFont::Montserrat::Medium<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:36"]
+  T6["method:UIFont::Mitr::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Mitr.swift:18"]
   S6 -->|calls| T6
-  S7["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T7["method:Locked::update<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:22"]
+  S7["method:UIFont::Montserrat::Medium<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:36"]
+  T7["method:UIFont::SFArabic::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+SFArabic.swift:18"]
   S7 -->|calls| T7
-  S8["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T8["method:JobsTask::waitUntilFinished<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTask.swift:486"]
+  S8["method:UIFont::Montserrat::Semibold<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:54"]
+  T8["method:UIFont::Roboto::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Roboto.swift:18"]
   S8 -->|calls| T8
-  S9["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T9["method:JobsPlan::doAsync<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterDefine.swift:171"]
+  S9["method:UIFont::Montserrat::Semibold<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:54"]
+  T9["method:UIFont::Mitr::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Mitr.swift:18"]
   S9 -->|calls| T9
-  S10["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T10["method:JobsPlan::after<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterDefine.swift:110"]
+  S10["method:UIFont::Montserrat::Semibold<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:54"]
+  T10["method:UIFont::SFArabic::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+SFArabic.swift:18"]
   S10 -->|calls| T10
-  S11["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T11["method:Locked::update<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:22"]
+  S11["method:UIFont::Montserrat::SemiboldItalic<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:72"]
+  T11["method:UIFont::Roboto::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Roboto.swift:18"]
   S11 -->|calls| T11
-  S12["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T12["method:JobsTask::suspend<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTask.swift:156"]
+  S12["method:UIFont::Montserrat::SemiboldItalic<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:72"]
+  T12["method:UIFont::Mitr::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Mitr.swift:18"]
   S12 -->|calls| T12
-  S13["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T13["method:JobsTask::waitForNextExecution<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTask.swift:479"]
+  S13["method:UIFont::Montserrat::SemiboldItalic<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Montserrat.swift:72"]
+  T13["method:UIFont::SFArabic::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+SFArabic.swift:18"]
   S13 -->|calls| T13
-  S14["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T14["method:JobsTask::resume<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTask.swift:168"]
+  S14["method:UIFont::App::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:84"]
+  T14["method:UIFont::App::pick<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:97"]
   S14 -->|calls| T14
-  S15["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T15["method:JobsTask::waitUntilFinished<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTask.swift:486"]
+  S15["method:UIFont::App::Medium<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:88"]
+  T15["method:UIFont::App::pick<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:97"]
   S15 -->|calls| T15
-  S16["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T16["method:JobsObservable::map<br/>JobsByPods/JobsSwiftWorker@Pods/JobsObservable+Transform.swift:11"]
+  S16["method:UIFont::App::Semibold<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:92"]
+  T16["method:UIFont::App::pick<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:97"]
   S16 -->|calls| T16
-  S17["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T17["method:JobsWorkerFactory::once<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerFactory.swift:32"]
+  S17["method:UIFont::App::pick<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:97"]
+  T17["method:UIFont::App::roboto<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:118"]
   S17 -->|calls| T17
-  S18["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T18["method:Locked::update<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:22"]
+  S18["method:UIFont::App::pick<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:97"]
+  T18["method:UIFont::App::mitr<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:132"]
   S18 -->|calls| T18
-  S19["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T19["method:JobsObservable::accept<br/>JobsByPods/JobsSwiftWorker@Pods/JobsObservable.swift:67"]
+  S19["method:UIFont::App::pick<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:97"]
+  T19["method:UIFont::App::sfArabic<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:146"]
   S19 -->|calls| T19
-  S20["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T20["method:JobsObservable::accept<br/>JobsByPods/JobsSwiftWorker@Pods/JobsObservable.swift:67"]
+  S20["method:UIFont::App::pick<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:97"]
+  T20["method:UIFont::App::pingFang<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:160"]
   S20 -->|calls| T20
-  S21["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T21["method:JobsWorker::setDisposer<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:34"]
+  S21["method:UIFont::App::roboto<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:118"]
+  T21["method:UIFont::Roboto::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Roboto.swift:18"]
   S21 -->|calls| T21
-  S22["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T22["method:JobsWorker::dispose<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:48"]
+  S22["method:UIFont::App::roboto<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:118"]
+  T22["method:UIFont::Roboto::Medium<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Roboto.swift:23"]
   S22 -->|calls| T22
-  S23["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T23["method:JobsWorkerFactory::once<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerFactory.swift:32"]
+  S23["method:UIFont::App::roboto<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:118"]
+  T23["method:UIFont::Roboto::Semibold<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Roboto.swift:28"]
   S23 -->|calls| T23
-  S24["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T24["method:Locked::update<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:22"]
+  S24["method:UIFont::App::mitr<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:132"]
+  T24["method:UIFont::Mitr::Regular<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Mitr.swift:18"]
   S24 -->|calls| T24
-  S25["method:JobsWorkerTaskRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift:41"]
-  T25["method:JobsObservable::accept<br/>JobsByPods/JobsSwiftWorker@Pods/JobsObservable.swift:67"]
+  S25["method:UIFont::App::mitr<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont.swift:132"]
+  T25["method:UIFont::Mitr::Medium<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIFont/UIFont+Mitr.swift:23"]
   S25 -->|calls| T25
 ```
 

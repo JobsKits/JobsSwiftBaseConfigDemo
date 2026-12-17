@@ -38,7 +38,6 @@ let package = Package(
                 "Extensions/BRDispatch.swift",
                 "Extensions/BRiOS12SafePickerReload.swift",
                 "Models/BRAreaModels.swift",
-                "Package.swift",
                 "Picker/BRAreaPicker.swift",
                 "Picker/BRDatePicker.swift",
                 "Picker/BRHourMinutePicker.swift",

@@ -96,7 +96,6 @@ let package = Package(
                 "PNPlayer/SphereGeometry.swift",
                 "PNPlayer/VideoTextureDisplayLinkTarget.swift",
                 "PNPlayer/VideoTextureManager.swift",
-                "Package.swift",
                 "SDWebImage/SDWebImage.swift",
                 "SphereTagCloudView.swift",
                 "不规则形状的按钮.swift"

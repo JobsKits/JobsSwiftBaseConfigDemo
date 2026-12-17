@@ -22,7 +22,6 @@ let package = Package(
             ],
             sources: [
                 "Inlines.swift",
-                "Package.swift",
                 "UIApplication.swift",
                 "UIWindowScene.swift"
             ],

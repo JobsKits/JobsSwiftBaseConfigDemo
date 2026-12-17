@@ -1,5 +1,9 @@
 # pod install --repo-update
 # ================================== Podfile ==================================
+# 直连终端共用展示逻辑，Xcode 和 Sourcetree 已有输出管道时不重复接管。
+require_relative 'Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb'
+JobsPodOutput.attach!
+
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 require 'fileutils'
 require 'rbconfig'
@@ -138,18 +142,26 @@ def jobs_clean_unity_build_artifacts!(ios_dir)
 
   return unless File.directory?(intermediates)
 
-  return unless jobs_interactive_auxiliary_scripts?
-  if [derived, File.dirname(intermediates), intermediates].any? { |path| File.symlink?(path) }
-    puts '⚠️  [Podfile] Unity 缓存路径含符号链接，拒绝清理。'
+  return unless jobs_confirm_pod_install_scripts?
+  # 等待回车期间目录可能被替换，清理前再检查一次。
+  safe_path = lambda do
+    File.directory?(intermediates) &&
+      [derived, File.dirname(intermediates), intermediates].none? { |path| File.symlink?(path) }
+  end
+  unless safe_path.call
+    puts '⚠️  [Podfile] Unity 缓存路径无效或含符号链接，跳过清理。'
     return
   end
-  puts "🧹 [Podfile] 将删除 Unity 编译中间缓存：#{intermediates}"
-  print '👉 精确输入 YES 授权清理；其它输入或输入结束跳过：'
-  input = STDIN.gets
-  return unless input && input.chomp == 'YES'
+  puts "🧹 [Podfile] Unity 编译中间缓存（下次构建时重新生成）：#{intermediates}"
+  input = jobs_read_pod_choice('👉 直接回车清理 Unity 编译中间缓存，输入任意字符后回车跳过：')
+  return unless input && input.chomp.empty?
+  unless safe_path.call
+    puts '⚠️  [Podfile] Unity 缓存路径已变化，跳过清理。'
+    return
+  end
 
   begin
-    FileUtils.rm_rf(intermediates)
+    FileUtils.rm_r(intermediates)
     puts "✅ [Podfile] Cleaned: #{intermediates}"
   rescue => e
     puts "⚠️  [Podfile] Failed to clean Unity intermediates: #{e}"
@@ -170,6 +182,13 @@ def jobs_interactive_auxiliary_scripts?
   false
 end
 
+# 外层捕获 Pod 输出时 Ruby 会缓存管道，先交付整行问题再读终端。
+def jobs_read_pod_choice(question)
+  STDOUT.puts(question)
+  STDOUT.flush
+  STDIN.gets
+end
+
 # 总确认只负责本次辅助流程，子脚本仍保留各自的安装、升级和危险操作选择。
 def jobs_confirm_pod_install_scripts?
   return false unless jobs_interactive_auxiliary_scripts?
@@ -177,8 +196,7 @@ def jobs_confirm_pod_install_scripts?
 
   puts
   puts '🧩 [Podfile] 将进入 Flutter / Unity 辅助脚本，各项操作仍分别确认。'
-  print '👉 阅读说明后直接回车继续；输入其它内容跳过：'
-  input = STDIN.gets
+  input = jobs_read_pod_choice('👉 直接回车继续 Flutter / Unity 辅助流程，输入任意字符后回车跳过：')
   $jobs_confirm_pod_install_scripts = !input.nil? && input.chomp.empty?
 end
 
@@ -265,6 +283,7 @@ def jobs_run_external_script(rel_path, desc:, base_dir: __dir__, log_path: nil, 
     return false
   end
 
+  JobsPodInstallOfflineGuard.prepare_update_homebrew! if confirm
   command = jobs_external_script_command(script)
   can_return_to_parent = initial_confirmation || reconfirm
   ok = loop do
@@ -481,8 +500,7 @@ end
 def jobs_confirm_spm_validation?
   puts
   puts '🧠 [SPMValidation] 是否执行本地 Swift Package 编译、测试与 Client 验证？'
-  print '👉 直接回车跳过；输入任意字符后回车执行：'
-  input = STDIN.gets
+  input = jobs_read_pod_choice('👉 直接回车跳过 SPM 验证，输入任意字符后回车执行：')
   # 终端转义序列可能来自返回时仍按住的方向键；不构成执行授权。
   should_run = !input.nil? && !input.chomp.empty? && !input.include?("\e")
 
@@ -493,7 +511,6 @@ def jobs_confirm_spm_validation?
 
   true
 end
-
 
 # CocoaPods 写入工作区后同步恢复 PIF 会话。
 def recover_xcode_pif_after_pod_install!
@@ -637,6 +654,16 @@ def jobs_patch_user_projects!(installer)
   end
 end
 
+# SwiftPM 清单仅在自有 Pod 根目录生效，不处理手动集成的第三方源码。
+def jobs_local_pod_manifest?(ref)
+  return false unless ref&.path == 'Package.swift'
+
+  directory = ref.real_path.dirname
+  name = directory.basename.to_s
+  directory.parent.to_s == File.join(__dir__, 'JobsByPods') &&
+    name.end_with?('@Pods') && !name.start_with?('ManualBy')
+end
+
 # 给 Pods 工程写入设置
 def jobs_patch_pods_project!(installer)
   pods_project = installer.pods_project
@@ -649,6 +676,14 @@ def jobs_patch_pods_project!(installer)
         'IPHONEOS_DEPLOYMENT_TARGET'    => JOBS_DEPLOYMENT_TARGET
       }
     )
+    # 只在源码通配符误收 SwiftPM 清单的目标中排除它。
+    sources = t.build_phases.find { |phase| phase.isa == 'PBXSourcesBuildPhase' }
+    next unless sources&.files_references&.any? { |ref| jobs_local_pod_manifest?(ref) }
+
+    t.build_configurations.each do |config|
+      excluded = Array(config.build_settings.fetch('EXCLUDED_SOURCE_FILE_NAMES', '$(inherited)'))
+      config.build_settings['EXCLUDED_SOURCE_FILE_NAMES'] = excluded | ['Package.swift']
+    end
   end
   pods_project.save
 end
@@ -709,9 +744,7 @@ unless jobs_flutter_podhelper_ready?(FLUTTER_APPLICATION_PATH)
   )
 end
 
-jobs_load_flutter_podhelper(FLUTTER_APPLICATION_PATH)
-
-# 预留钩子，给 Podfile.deps 调用
+# 预留钩子，供主 target 按需调用
 def cocoPodsConfig
   # 按需扩展
 end
@@ -726,6 +759,39 @@ if deps_path
   puts "📦 [Podfile] Load: #{deps_path}"
   # 用 instance_eval 保持原有 DSL 兼容；并且不依赖 $LOAD_PATH
   instance_eval(File.read(deps_path), deps_path, 1)
+
+  # ============================== 目标工程（新工程记得改名） ==============================
+  # ❤️ 新工程需要修改这里：把目标名替换为实际 target 名字
+  target 'JobsSwiftBaseConfigDemo' do
+    inhibit_all_warnings!
+    use_frameworks! :linkage => :static
+    # use_frameworks! :linkage => :dynamic
+
+    flutter_application_path = FLUTTER_APPLICATION_PATH
+    flutter_podhelper = jobs_flutter_module_podhelper_path(flutter_application_path)
+    if defined?(jobs_load_flutter_podhelper) && jobs_load_flutter_podhelper(flutter_application_path)
+      install_all_flutter_pods(flutter_application_path) if defined?(install_all_flutter_pods)
+    elsif File.file?(flutter_podhelper)
+      load flutter_podhelper
+      install_all_flutter_pods(flutter_application_path) if defined?(install_all_flutter_pods)
+    else
+      puts "⚠️  [Podfile] 找不到 #{flutter_podhelper}，已跳过 Flutter Pods 集成"
+    end
+
+    debugPods
+    testPods
+    swiftAppCommon
+    byJobs
+
+    # YTKNetwork Demo 使用的旧版网络依赖
+    pod 'YTKNetwork'
+    pod 'AFNetworking'
+
+    target 'JobsSwiftBaseConfigDemoTests' do
+      inherit! :search_paths
+    end
+    # cocoPodsConfig
+  end
 else
   puts "⚠️  [Podfile] 找不到 Podfile.deps / Podfile.deps.rb（将跳过依赖定义加载；请确认文件已在工程根目录）"
 end

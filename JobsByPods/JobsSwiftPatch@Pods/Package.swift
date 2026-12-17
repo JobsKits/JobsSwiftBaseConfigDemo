@@ -18,8 +18,7 @@ let package = Package(
                 "Tests"
             ],
             sources: [
-                "JobsSwiftPatch.swift",
-                "Package.swift"
+                "JobsSwiftPatch.swift"
             ],
             linkerSettings: [
                 .linkedFramework("Foundation"),

@@ -47,8 +47,7 @@ let package = Package(
                 "JobsWorkerCenter.swift",
                 "JobsWorkerDefine.swift",
                 "JobsWorkerFactory.swift",
-                "JobsWorkerScheduler.swift",
-                "Package.swift"
+                "JobsWorkerScheduler.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit")

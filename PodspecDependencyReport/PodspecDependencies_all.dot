@@ -1,7 +1,6 @@
 digraph PodspecDependencies {
   rankdir=LR;
   node [shape=box, fontname="Helvetica"];
-  "AFNetworking";
   "Alamofire";
   "BMPlayer";
   "BRPickerViewSwift";
@@ -16,9 +15,11 @@ digraph PodspecDependencies {
   "JobsAdvancedMessageList";
   "JobsAppDoor";
   "JobsAppIconRibbon";
+  "JobsAsyncMediaGrid";
   "JobsAsyncUIKit";
   "JobsAudioRecorder";
   "JobsAvatarHistory";
+  "JobsAvatarInitials";
   "JobsBluetooth";
   "JobsBy3rdTools";
   "JobsByPDFKit";
@@ -43,6 +44,8 @@ digraph PodspecDependencies {
   "JobsLocalNotification";
   "JobsLuckyEnvelopeRain";
   "JobsMarqueeView";
+  "JobsMediaGrid";
+  "JobsMobileDB";
   "JobsNavBar";
   "JobsNetworking";
   "JobsPhotoSourceSheet";
@@ -120,6 +123,8 @@ digraph PodspecDependencies {
   "JobsAppDoor" -> "JobsSwiftDSL";
   "JobsAppDoor" -> "JobsSwiftGraphicCaptcha";
   "JobsAppDoor" -> "SnapKit";
+  "JobsAsyncMediaGrid" -> "JobsAsyncUIKit";
+  "JobsAsyncMediaGrid" -> "JobsMediaGrid";
   "JobsAudioRecorder" -> "JobsByUIKit";
   "JobsAudioRecorder" -> "JobsFuseAnimation";
   "JobsAudioRecorder" -> "JobsSwiftBaseDefines";
@@ -180,6 +185,7 @@ digraph PodspecDependencies {
   "JobsByUIKit" -> "lottie-ios";
   "JobsByWebKit" -> "JobsByUIKit";
   "JobsByWebKit" -> "JobsSwiftDSL";
+  "JobsContactIndex" -> "JobsAvatarInitials";
   "JobsCountdownButton" -> "JobsByUIKit";
   "JobsCountdownButton" -> "JobsSwiftBaseDefines";
   "JobsCountdownButton" -> "JobsSwiftDSL";
@@ -240,6 +246,9 @@ digraph PodspecDependencies {
   "JobsMarqueeView" -> "JobsSwiftTimer";
   "JobsMarqueeView" -> "Kingfisher";
   "JobsMarqueeView" -> "SDWebImage";
+  "JobsMediaGrid" -> "JobsPhotoSourceSheet";
+  "JobsMediaGrid" -> "JobsSwiftDSL";
+  "JobsMediaGrid" -> "SDWebImage";
   "JobsNavBar" -> "JobsSwiftBaseDefines";
   "JobsNavBar" -> "JobsSwiftBlock";
   "JobsNavBar" -> "JobsSwiftDSL";
@@ -285,7 +294,6 @@ digraph PodspecDependencies {
   "JobsSwiftBlock" -> "Kingfisher";
   "JobsSwiftBlock" -> "Moya";
   "JobsSwiftBlock" -> "SnapKit";
-  "JobsSwiftBlock" -> "YTKNetwork";
   "JobsSwiftCalendar" -> "JobsSwiftBaseDefines";
   "JobsSwiftCalendar" -> "JobsSwiftDSL";
   "JobsSwiftComment" -> "JobsByUIKit";
@@ -298,7 +306,6 @@ digraph PodspecDependencies {
   "JobsSwiftCountryCodeCtrl" -> "JobsSwiftDSL";
   "JobsSwiftCountryCodeCtrl" -> "Jobsl10n";
   "JobsSwiftCountryCodeCtrl" -> "SnapKit";
-  "JobsSwiftDSL" -> "AFNetworking";
   "JobsSwiftDSL" -> "BMPlayer";
   "JobsSwiftDSL" -> "GKNavigationBarSwift";
   "JobsSwiftDSL" -> "JobsGetWindow";
@@ -308,7 +315,6 @@ digraph PodspecDependencies {
   "JobsSwiftDSL" -> "RxCocoa";
   "JobsSwiftDSL" -> "RxSwift";
   "JobsSwiftDSL" -> "SnapKit";
-  "JobsSwiftDSL" -> "YTKNetwork";
   "JobsSwiftDebugTools" -> "JobsByUIKit";
   "JobsSwiftDebugTools" -> "JobsSwiftBaseDefines";
   "JobsSwiftDebugTools" -> "JobsToast";

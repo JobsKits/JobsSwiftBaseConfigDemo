@@ -36,8 +36,7 @@ let package = Package(
                 "JobsNavBar.swift",
                 "JobsNavBarByUIKit.swift",
                 "JobsNavBarDef.swift",
-                "JobsNavBarTools.swift",
-                "Package.swift"
+                "JobsNavBarTools.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit"),

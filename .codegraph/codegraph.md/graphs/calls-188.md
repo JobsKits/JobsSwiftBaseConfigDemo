@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["property:JobsIconfont::resourceBundle<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:307"]
-  T1["method:ASPhotosFrameworkImageRequestTests::urlForExampleImageRequest<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Tests/ASPhotosFrameworkImageRequestTests.mm:37"]
+  S1["method:ASCollectionView::convertIndexPathToCollectionNode:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:760"]
+  T1["method:ASCollectionView::validateIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:738"]
   S1 -->|calls| T1
-  S2["property:JobsIconfont::resourceBundle<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:307"]
-  T2["method:ASPhotosFrameworkImageRequestTests::urlForExampleImageRequest<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Tests/ASPhotosFrameworkImageRequestTests.mm:37"]
+  S2["method:ASCollectionView::convertIndexPathToCollectionNode:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:760"]
+  T2["method:ASElementMap::convertIndexPath:fromMap:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASElementMap.mm:156"]
   S2 -->|calls| T2
-  S3["method:JobsIconfont::registerFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:318"]
-  T3["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S3["method:ASCollectionView::convertIndexPathsToCollectionNode:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:769"]
+  T3["method:ASCollectionView::convertIndexPathToCollectionNode:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:760"]
   S3 -->|calls| T3
-  S4["method:JobsIconfont::registerFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:318"]
-  T4["method:ASPhotosFrameworkImageRequestTests::urlForExampleImageRequest<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Tests/ASPhotosFrameworkImageRequestTests.mm:37"]
+  S4["method:ASCollectionView::supplementaryNodeForElementKind:atIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:774"]
+  T4["method:ASElementMap::supplementaryElementOfKind:atIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASElementMap.mm:136"]
   S4 -->|calls| T4
-  S5["class:JobsClockIconView<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:17"]
-  T5["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S5["method:ASCollectionView::indexPathForNode:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:779"]
+  T5["method:ASElementMap::indexPathForElement:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASElementMap.mm:112"]
   S5 -->|calls| T5
-  S6["class:JobsClockIconView<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:17"]
-  T6["method:JobsClockIconView::commonInit<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:114"]
+  S6["method:ASCollectionView::visibleNodes<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:784"]
+  T6["variable:indexPathsForVisibleItems<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.h:235"]
   S6 -->|calls| T6
-  S7["class:JobsClockIconView<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:17"]
-  T7["method:JobsClockIconView::commonInit<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:114"]
+  S7["method:ASCollectionView::visibleNodes<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:784"]
+  T7["method:ASCollectionView::nodeForItemAtIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:716"]
   S7 -->|calls| T7
-  S8["method:JobsClockIconView::layoutSubviews<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:66"]
-  T8["method:UIView::byCenter<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+修改位置大小.swift:117"]
+  S8["method:ASCollectionView::modelIdentifierForElementAtIndexPath:inView:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:805"]
+  T8["method:ASCollectionView::convertIndexPathToCollectionNode:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:760"]
   S8 -->|calls| T8
-  S9["method:JobsClockIconView::layoutSubviews<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:66"]
-  T9["method:JobsClockIconView::layoutIcon<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:146"]
+  S9["method:ASCollectionView::_sizeForUIKitCellWithKind:atIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:844"]
+  T9["method:ASDelegateProxy::respondsToSelector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDelegateProxy.mm:196"]
   S9 -->|calls| T9
-  S10["method:JobsClockIconView::tintColorDidChange<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:74"]
-  T10["method:JobsClockIconView::applyTintColor<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:138"]
+  S10["method:ASCollectionView::_sizeForUIKitCellWithKind:atIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:844"]
+  T10["method:ASDelegateProxy::respondsToSelector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDelegateProxy.mm:196"]
   S10 -->|calls| T10
-  S11["method:JobsClockIconView::start<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:79"]
-  T11["method:JobsImageRotator::start<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsImageRotator/JobsImageRotator.swift:59"]
+  S11["method:ASCollectionView::_sizeForUIKitCellWithKind:atIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:844"]
+  T11["method:ASDelegateProxy::respondsToSelector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDelegateProxy.mm:196"]
   S11 -->|calls| T11
-  S12["method:JobsClockIconView::pause<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:88"]
-  T12["method:JobsImageRotator::pause<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsImageRotator/JobsImageRotator.swift:79"]
+  S12["method:ASCollectionView::beginUpdates<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:913"]
+  T12["function:initWithOldData:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Private/_ASHierarchyChangeSet.mm:136"]
   S12 -->|calls| T12
-  S13["method:JobsClockIconView::resume<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:96"]
-  T13["method:JobsImageRotator::resume<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsImageRotator/JobsImageRotator.swift:88"]
+  S13["method:ASCollectionView::beginUpdates<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:913"]
+  T13["method:ASDataController::itemCountsFromDataSource<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDataController.mm:438"]
   S13 -->|calls| T13
-  S14["method:JobsClockIconView::stop<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:104"]
-  T14["method:JobsImageRotator::stop<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsImageRotator/JobsImageRotator.swift:97"]
+  S14["method:ASCollectionView::endUpdatesAnimated:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:927"]
+  T14["method:ASDataController::updateWithChangeSet:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDataController.mm:542"]
   S14 -->|calls| T14
-  S15["method:JobsClockIconView::commonInit<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:114"]
-  T15["method:CAShapeLayer::byLineJoin<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:88"]
+  S15["method:ASCollectionView::performBatchAnimated:updates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:948"]
+  T15["method:ASCollectionView::beginUpdates<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:913"]
   S15 -->|calls| T15
-  S16["method:JobsClockIconView::commonInit<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:114"]
-  T16["method:CAShapeLayer::byLineCap<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:82"]
+  S16["method:ASCollectionView::performBatchAnimated:updates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:948"]
+  T16["method:ASCollectionView::endUpdatesAnimated:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:927"]
   S16 -->|calls| T16
-  S17["method:JobsClockIconView::commonInit<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:114"]
-  T17["method:CAShapeLayer::byFillColor<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:22"]
+  S17["method:ASCollectionView::performBatchUpdates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:963"]
+  T17["method:ASCollectionView::performBatchAnimated:updates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:948"]
   S17 -->|calls| T17
-  S18["method:JobsClockIconView::commonInit<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:114"]
-  T18["method:JobsClockIconView::applyTintColor<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:138"]
+  S18["method:ASCollectionView::insertSections:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:976"]
+  T18["method:ASCollectionView::performBatchUpdates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:963"]
   S18 -->|calls| T18
-  S19["method:JobsClockIconView::applyTintColor<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:138"]
-  T19["method:CAShapeLayer::byStrokeColor<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:34"]
+  S19["method:ASCollectionView::deleteSections:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:985"]
+  T19["method:ASCollectionView::performBatchUpdates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:963"]
   S19 -->|calls| T19
-  S20["method:JobsClockIconView::applyTintColor<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:138"]
-  T20["method:CAShapeLayer::byStrokeColor<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:34"]
+  S20["method:ASCollectionView::reloadSections:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:994"]
+  T20["method:ASCollectionView::performBatchUpdates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:963"]
   S20 -->|calls| T20
-  S21["method:JobsClockIconView::applyTintColor<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:138"]
-  T21["method:CAShapeLayer::byStrokeColor<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:34"]
+  S21["method:ASCollectionView::moveSection:toSection:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:1003"]
+  T21["method:ASCollectionView::performBatchUpdates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:963"]
   S21 -->|calls| T21
-  S22["method:JobsClockIconView::applyTintColor<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:138"]
-  T22["method:CAShapeLayer::byFillColor<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CAShapeLayer.swift:22"]
+  S22["method:ASCollectionView::contextForSection:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:1011"]
+  T22["method:ASElementMap::contextForSection:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASElementMap.mm:103"]
   S22 -->|calls| T22
-  S23["method:JobsClockIconView::layoutIcon<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:146"]
-  T23["method:FTDashboardView::byLineWidth<br/>JobsByPods/JobsBy3rdTools@Pods/JobsInstrumentPanelView.swift:375"]
+  S23["method:ASCollectionView::insertItemsAtIndexPaths:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:1017"]
+  T23["method:ASCollectionView::performBatchUpdates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:963"]
   S23 -->|calls| T23
-  S24["method:JobsClockIconView::layoutIcon<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:146"]
-  T24["method:CALayer::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CALayer.swift:22"]
+  S24["method:ASCollectionView::deleteItemsAtIndexPaths:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:1026"]
+  T24["method:ASCollectionView::performBatchUpdates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:963"]
   S24 -->|calls| T24
-  S25["method:JobsClockIconView::layoutIcon<br/>JobsByPods/JobsImageRotation@Pods/Core/JobsClockIconView/JobsClockIconView.swift:146"]
-  T25["method:UIWindow::jobsMake<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIWindow/UIWindow.swift:31"]
+  S25["method:ASCollectionView::reloadItemsAtIndexPaths:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:1035"]
+  T25["method:ASCollectionView::performBatchUpdates:completion:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:963"]
   S25 -->|calls| T25
 ```
 

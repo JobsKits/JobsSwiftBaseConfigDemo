@@ -29,7 +29,6 @@ let package = Package(
                 "PHPickerFilter.swift",
                 "PHPickerMode.swift",
                 "PHPickerResult.swift",
-                "Package.swift",
                 "PhotosPickerItem.swift",
                 "PhotosPickerSelectionBehavior.swift",
                 "PhotosPickerStyle.swift"

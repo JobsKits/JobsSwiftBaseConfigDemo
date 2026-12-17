@@ -18,7 +18,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-真实 CocoaPods 请求与 Http 解包流程；只把网络传输替换为本地受控夹具。
+使用真实 CocoaPods 请求，替换外部 Git 和 HTTP 传输，验证 Cache 首轮空响应、锁定提交、暂存目录及失败边界，并复测 AMPopTip 归档。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

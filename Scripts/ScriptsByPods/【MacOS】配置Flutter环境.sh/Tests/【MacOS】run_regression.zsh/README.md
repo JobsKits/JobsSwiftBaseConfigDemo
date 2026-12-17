@@ -26,6 +26,8 @@
 
 - 运行时：zsh；命名按实际解释器区分，Ruby 不加 `【MacOS】`，系统 zsh 使用 `【MacOS】`。
 - zsh 隔离回归入口；--run 明确执行测试，失败返回非零状态。
+- 首次安装的假 FVM 在创建 `default` 链接前核对 `PATH` 的第一项，避免 Homebrew 的 Flutter 抢先匹配。
+- 已有 stable 时，用本地假 FVM 返回带中文、空格路径的 `api context` JSON，由随包模块解析。默认源和自定义源各验证一次，确保来源标识不混入路径，复用健康缓存时只检查版本，不查询出口地区、不下载、不重新绑定。
 - 本脚本用于隔离回归；测试数据与替身命令由实现创建，不作为真实安装或构建入口。先阅读脚本中的夹具与断言，再按下列命令运行。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行与验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

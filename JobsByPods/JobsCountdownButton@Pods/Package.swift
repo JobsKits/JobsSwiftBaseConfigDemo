@@ -34,7 +34,6 @@ let package = Package(
                 "JobsCountdownBinder.swift",
                 "JobsCountdownBtnConfig.swift",
                 "JobsCountdownBtnCtrl.swift",
-                "Package.swift",
                 "UIButton+倒计时.swift"
             ],
             linkerSettings: [

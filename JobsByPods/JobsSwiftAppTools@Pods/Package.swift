@@ -46,8 +46,7 @@ let package = Package(
                 "【MacOS】🫘JobsPublishPods.command"
             ],
             sources: [
-                "JobsSwiftAppTools.swift",
-                "Package.swift"
+                "JobsSwiftAppTools.swift"
             ],
             resources: [
                 .process("Resource/PrivacyInfo.xcprivacy")

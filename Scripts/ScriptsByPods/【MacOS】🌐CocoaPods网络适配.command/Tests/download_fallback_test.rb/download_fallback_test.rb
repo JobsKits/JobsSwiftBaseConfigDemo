@@ -245,6 +245,7 @@ require 'fileutils'
 require 'open3'
 require 'stringio'
 require 'tmpdir'
+require_relative '../../jobs_cocoapods_network.rb/jobs_cocoapods_network'
 require_relative '../../jobs_cocoapods_download_fallback.rb/jobs_cocoapods_download_fallback'
 
 # 用途：通过真实 CocoaPods 请求和 Http 解包流程，验证 Git 下载失败后的官方归档回退及错误保留。
@@ -253,6 +254,7 @@ require_relative '../../jobs_cocoapods_download_fallback.rb/jobs_cocoapods_downl
 
 module DownloadFallbackTest
   ADAPTER = JobsCocoaPodsDownloadFallback
+  NETWORK = JobsCocoaPodsNetwork
   REPOSITORY = 'https://github.com/andreamazz/AMPopTip.git'.freeze
   COMMIT = 'db495eea0747a3493ca8b3c737d037c0090973db'.freeze
   NETWORK_MESSAGE = "fatal: unable to access '#{REPOSITORY}/': Failed to connect to github.com port 443 after 75003 ms: Couldn't connect to server".freeze
@@ -267,6 +269,9 @@ module DownloadFallbackTest
 
     # 每个用例清空网络替身与短日志。
     def check(name)
+      previous_environment = ENV.to_hash
+      ENV.delete('JOBS_POD_GITHUB_ARCHIVE_FALLBACK')
+      ENV.delete('JOBS_POD_NETWORK_ADAPT')
       self.git_error = Pod::Downloader::DownloaderError.new(NETWORK_MESSAGE)
       self.checkout_error = nil
       self.archive_error = nil
@@ -281,7 +286,7 @@ module DownloadFallbackTest
     ensure
       $stderr = previous_stderr
       Thread.current[ADAPTER::CONTEXT_KEY] = nil
-      ENV.delete('JOBS_POD_GITHUB_ARCHIVE_FALLBACK')
+      ENV.replace(previous_environment)
     end
 
     # 捕获原对象而非只比较文字，验证回退失败没有伪装成成功。
@@ -331,8 +336,9 @@ module DownloadFallbackTest
 
     # 验证挂载开关、版本保护和可重复挂载。
     def installation_checks
-      check('关闭开关时不挂载') do
+      check('同时关闭归档和换路时不挂载') do
         ENV['JOBS_POD_GITHUB_ARCHIVE_FALLBACK'] = '0'
+        ENV['JOBS_POD_NETWORK_ADAPT'] = '0'
         assert(!ADAPTER.install!)
         assert(!Pod::Downloader::Git.ancestors.include?(ADAPTER::GitArchiveFallback))
       end
@@ -354,6 +360,90 @@ module DownloadFallbackTest
         assert(ADAPTER.install!)
         assert(Pod::Downloader::Git.ancestors.count(ADAPTER::GitArchiveFallback) == 1)
       end
+    end
+
+    # 使用真实外部依赖请求，只有原 Git 命令和候选进程使用替身。
+    def cache_request(options = {})
+      Pod::Downloader::Request.new(name: 'Cache', params: { git: ADAPTER::CACHE_URL }.merge(options))
+    end
+
+    def cache_checks
+      routes = NETWORK.method(:alternate_git_routes)
+      runner = NETWORK.method(:run_bounded)
+      commands = []
+      mode = :ok
+      NETWORK.define_singleton_method(:alternate_git_routes) do |url|
+        raise 'unexpected repository' unless url == ADAPTER::CACHE_URL
+
+        [{ environment: { 'HTTPS_PROXY' => 'http://fixture.invalid:1234' } }]
+      end
+      NETWORK.define_singleton_method(:run_bounded) do |environment, command, directory, timeout|
+        commands << command
+        raise 'missing route' unless environment['HTTPS_PROXY'] == 'http://fixture.invalid:1234' && timeout.positive?
+
+        case command[1]
+        when 'ls-remote'
+          raise 'unexpected probe' unless command.last(2) == [ADAPTER::CACHE_URL, 'HEAD']
+          [mode == :no_head ? 'not a ref' : "#{COMMIT}\tHEAD\n", true, false]
+        when 'clone'
+          payload = Pathname(command[3])
+          payload.join('.git').mkpath
+          payload.join('Cache.podspec.json').write('{"name":"Cache","version":"7.4.0"}')
+          ['', mode != :timeout, mode == :timeout]
+        when 'rev-parse'
+          raise 'missing clone' unless File.directory?(File.join(directory, '.git'))
+          [mode == :wrong_head ? 'a' * 40 : COMMIT, true, false]
+        else
+          raise 'unexpected command'
+        end
+      end
+
+      check('Cache 空响应只重试一次浅克隆，按新检出记录锁版本，不依赖归档开关') do
+        ENV['JOBS_POD_GITHUB_ARCHIVE_FALLBACK'] = '0'
+        self.git_error = Pod::Informative.new('fatal: Empty reply from server')
+        before = ENV.to_hash
+        response, = download(cache_request)
+        assert(response.checkout_options == { git: ADAPTER::CACHE_URL, commit: COMMIT })
+        assert(response.spec.name == 'Cache' && response.location.join('.git').directory?)
+        assert(!response.location.join('partial-git').exist?)
+        assert(commands.map { |cmd| cmd[1] } == %w[ls-remote clone rev-parse])
+        assert(commands[1].drop(4) == %w[--template= --single-branch --depth 1])
+        assert(events.map(&:first) == [:clone] && ENV.to_hash == before)
+        assert(!@diagnostics.string.include?('fixture.invalid'))
+      end
+      check('Cache 指定旧 commit 时保留完整克隆及原 checkout') do
+        commands.clear
+        locked = 'b' * 40
+        response, = download(cache_request(commit: locked))
+        assert(response.checkout_options == { git: ADAPTER::CACHE_URL, commit: locked })
+        assert(commands[1].drop(4) == ['--template='])
+        assert(events.map(&:first) == [:clone, :checkout] && events.last.last.last == locked)
+      end
+      [:no_head, :timeout, :wrong_head].each do |failure|
+        check("Cache 换路失败保留原异常与残留，不误报成功：#{failure}") do
+          commands.clear
+          mode = failure
+          expect_error { download(cache_request) }
+          assert(commands.count { |cmd| cmd[1] == 'clone' } == (failure == :no_head ? 0 : 1))
+          assert(Pathname(@root).join('download-target/partial-git').file?)
+          assert(Dir.glob(File.join(@root, 'jobs-pod-cache-*')).empty?)
+        end
+      end
+      check('Cache 非网络故障、来源变更、子模块、分支、短提交及禁用换路均不重试') do
+        commands.clear
+        [{ git: 'https://github.com/other/Cache.git' }, { submodules: true }, { branch: 'other' }, { commit: 'abc' }].each do |options|
+          expect_error { download(cache_request(options)) }
+        end
+        self.git_error = Pod::Informative.new('fatal: Authentication failed: Empty reply from server')
+        expect_error { download(cache_request) }
+        ENV['JOBS_POD_NETWORK_ADAPT'] = '0'
+        self.git_error = Pod::Informative.new('fatal: Empty reply from server')
+        expect_error { download(cache_request) }
+        assert(commands.empty?)
+      end
+    ensure
+      NETWORK.define_singleton_method(:alternate_git_routes, routes)
+      NETWORK.define_singleton_method(:run_bounded, runner)
     end
 
     # 使用真实原请求、原 spec 与本地 tar 验证成功路径。
@@ -496,6 +586,7 @@ module DownloadFallbackTest
         @root = directory
         @normal_fixture = archive('normal')
         installation_checks
+        cache_checks
         successful_checks
         rejection_checks
         failure_checks

@@ -385,6 +385,10 @@ write_fake_fvm() {
   /bin/cat > "$FAKE_FVM" <<'FIXTURE'
 #!/bin/sh
 printf 'fvm %s\n' "$*" >> "$TRACE"
+if [ "$*" = 'global stable' ]; then
+  [ "${PATH%%:*}" = "$HOME/fvm/default/bin" ] || exit 82
+  /bin/ln -s "$HOME/fvm/versions/stable" "$HOME/fvm/default" || exit 83
+fi
 if [ "${1:-}" = --version ]; then
   printf '%s\n' '4.3.2-fixture'
 fi
@@ -640,12 +644,47 @@ test_failed_fvm_stops_flutter_flow() {
   fi
   assert_trace_count '^flutter-' 0
 }
+# 让随包解析器处理真实结构的 context，覆盖第三列来源标识和带空格的缓存路径。
+test_existing_stable_from_fvm_context() {
+  source "$TEST_NETWORK_MODULE" || return 1
+  unset FVM_FLUTTER_URL FLUTTER_PREBUILT_ENGINE_VERSION JOBS_FLUTTER_ROUTE_MODE
+  local cache_root="$HOME/自定义 FVM 缓存" provenance=""
+  local sdk_bin="$cache_root/versions/stable/bin"
+  /bin/mkdir -p "$sdk_bin/internal" "$sdk_bin/cache/dart-sdk/bin" \
+    "$sdk_bin/cache/artifacts/engine/ios/Flutter.xcframework" || return 1
+  print -r -- '0123456789abcdef0123456789abcdef01234567' > "$sdk_bin/internal/engine.version"
+  /bin/cp "$sdk_bin/internal/engine.version" "$sdk_bin/cache/engine-dart-sdk.stamp"
+  /bin/ln -s /usr/bin/true "$sdk_bin/cache/dart-sdk/bin/dart"
+  print -rl -- '#!/bin/sh' 'echo "sdk:$*" >> "$TRACE"' > "$sdk_bin/flutter"
+  /bin/chmod +x "$sdk_bin/flutter"
+  fixture_fvm_context() {
+    print -r -- "fvm $*" >> "$TRACE"
+    [[ "$*" == 'api context' ]] || return 1
+    /usr/bin/ruby -rjson -e '
+      url = "https://fixture.invalid/flutter.git"
+      config = ARGV[1] == "configured" ? {flutterUrl: url} : {}
+      puts JSON.generate(context: {flutterUrl: url, versionsCachePath: ARGV[0], config: config})
+    ' "$cache_root/versions" "$provenance"
+  }
+  FVM_BIN=fixture_fvm_context
+  jobs_flutter_fvm_install() { print -r -- forbidden-install >> "$TRACE"; return 1; }
+  jfs_route_region() { print -r -- forbidden-region >> "$TRACE"; exit 130; }
+  jfs_route_curl() { print -r -- forbidden-curl >> "$TRACE"; exit 130; }
+  for provenance in default configured; do
+    ensure_flutter_stable || return 1
+    [[ "$FVM_HOME" == "$cache_root" && "$FLUTTER_BIN" == "$sdk_bin/flutter" ]] || return 1
+    precache_flutter_ios || return 1
+  done
+  assert_trace_count '^fvm api context$' 2 || return 1
+  assert_trace_count '^sdk:--version$' 2 || return 1
+  assert_trace_count '^forbidden-|^fvm global|^sdk:upgrade|^sdk:precache' 0
+}
 # 公共wrapper实际隔离父环境，SDK成功后配置与普通pub业务只执行一次。
 test_sdk_network_phase_order() {
   JOBS_SWIFT_FLUTTER_NETWORK_MODULE="$TEST_NETWORK_MODULE"
   source "$JOBS_SWIFT_FLUTTER_NETWORK_MODULE" || return 1
   jobs_swift_flutter_network_load() { return 0; }
-  jfs_fvm_context_fields() { print -r -- "https://fixture.invalid/flutter.git"$'\t'"$HOME/fvm/versions"; }
+  jfs_fvm_context_fields() { print -r -- "https://fixture.invalid/flutter.git"$'\t'"$HOME/fvm/versions"$'\tconfigured'; }
   jobs_flutter_route_prepare() {
     local rounds="$(grep -c '^route:' "$TRACE" || true)"
     (( rounds<4 )) || return 130
@@ -743,6 +782,7 @@ run_regression_cases() {
       test_custom_directory_with_spaces \
       test_broken_path_shim_finds_official \
       test_failed_fvm_stops_flutter_flow \
+      test_existing_stable_from_fvm_context \
       test_sdk_network_phase_order \
       test_sdk_cancel_stops_followups \
       test_fvm_cancel_does_not_fallback \

@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:NetworkRegression::cancellationAndIdentity<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:127"]
-  T1["method:ControlledClient::complete<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:322"]
+  S1["method:Ort::detail::MemoryInfoImpl::operator==<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:312"]
+  T1["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S1 -->|calls| T1
-  S2["method:NetworkRegression::cancellationAndIdentity<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:127"]
-  T2["method:NetworkRegression::agent<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:121"]
+  S2["method:Ort::MemoryInfo::CreateCpu<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:320"]
+  T2["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S2 -->|calls| T2
-  S3["method:NetworkRegression::cancellationAndIdentity<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:127"]
-  T3["method:NetworkRegression::waitForCallback<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:258"]
+  S3["method:Ort::MemoryInfo::CreateCpu<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:320"]
+  T3["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S3 -->|calls| T3
-  S4["method:NetworkRegression::cancellationAndIdentity<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:127"]
-  T4["method:JobsDefaultAgent::send<br/>JobsByPods/JobsNetworking@Pods/Agent/JobsDefaultAgent.swift:45"]
+  S4["method:Ort::MemoryInfo::CreateCpu<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:320"]
+  T4["method:Ort::MemoryInfo::MemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:1012"]
   S4 -->|calls| T4
-  S5["method:NetworkRegression::cancellationAndIdentity<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:127"]
-  T5["method:JobsAnyNotificationToken::cancel<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/NSObject/NSObject+通知.swift:92"]
+  S5["method:Ort::MemoryInfo::MemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:326"]
+  T5["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S5 -->|calls| T5
-  S6["method:NetworkRegression::cancellationAndIdentity<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:127"]
-  T6["method:NetworkRegression::checkpoint<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:273"]
+  S6["method:Ort::MemoryInfo::MemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:326"]
+  T6["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S6 -->|calls| T6
-  S7["method:NetworkRegression::cancellationAndIdentity<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:127"]
-  T7["method:NetworkRegression::agent<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:121"]
+  S7["method:Ort::MemoryInfo::MemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:330"]
+  T7["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S7 -->|calls| T7
-  S8["method:NetworkRegression::cancellationAndIdentity<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:127"]
-  T8["method:JobsDefaultAgent::send<br/>JobsByPods/JobsNetworking@Pods/Agent/JobsDefaultAgent.swift:45"]
+  S8["method:Ort::MemoryInfo::MemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:330"]
+  T8["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S8 -->|calls| T8
-  S9["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T9["method:NetworkRegression::agent<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:121"]
+  S9["method:Ort::detail::ConstIoBindingImpl::GetOutputNames<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:338"]
+  T9["function:Ort::detail::binding_utils::GetOutputNamesHelper<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:395"]
   S9 -->|calls| T9
-  S10["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T10["method:JobsDefaultAgent::send<br/>JobsByPods/JobsNetworking@Pods/Agent/JobsDefaultAgent.swift:45"]
+  S10["method:Ort::detail::ConstIoBindingImpl::GetOutputNames<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:344"]
+  T10["function:Ort::detail::binding_utils::GetOutputNamesHelper<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:395"]
   S10 -->|calls| T10
-  S11["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T11["method:JobsAnyNotificationToken::cancel<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/NSObject/NSObject+通知.swift:92"]
+  S11["method:Ort::detail::ConstIoBindingImpl::GetOutputValues<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:349"]
+  T11["function:Ort::detail::binding_utils::GetOutputValuesHelper<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:422"]
   S11 -->|calls| T11
-  S12["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T12["method:JobsDefaultAgent::upload<br/>JobsByPods/JobsNetworking@Pods/Upload/JobsDefaultAgent+Upload.swift:12"]
+  S12["method:Ort::detail::ConstIoBindingImpl::GetOutputValues<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:355"]
+  T12["function:Ort::detail::binding_utils::GetOutputValuesHelper<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:422"]
   S12 -->|calls| T12
-  S13["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T13["method:JobsDefaultAgent::download<br/>JobsByPods/JobsNetworking@Pods/Download/JobsDefaultAgent+Download.swift:12"]
+  S13["method:Ort::detail::IoBindingImpl::BindInput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:360"]
+  T13["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S13 -->|calls| T13
-  S14["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T14["method:NetworkRegression::check<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:22"]
+  S14["method:Ort::detail::IoBindingImpl::BindInput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:360"]
+  T14["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S14 -->|calls| T14
-  S15["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T15["method:JobsDefaultAgent::download<br/>JobsByPods/JobsNetworking@Pods/Download/JobsDefaultAgent+Download.swift:12"]
+  S15["method:Ort::detail::IoBindingImpl::BindOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:365"]
+  T15["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S15 -->|calls| T15
-  S16["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T16["method:NetworkRegression::check<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:22"]
+  S16["method:Ort::detail::IoBindingImpl::BindOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:365"]
+  T16["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S16 -->|calls| T16
-  S17["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T17["method:JobsDefaultAgent::download<br/>JobsByPods/JobsNetworking@Pods/Download/JobsDefaultAgent+Download.swift:12"]
+  S17["method:Ort::detail::IoBindingImpl::BindOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:370"]
+  T17["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S17 -->|calls| T17
-  S18["method:NetworkRegression::parametersAndFiles<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:183"]
-  T18["method:NetworkRegression::check<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:22"]
+  S18["method:Ort::detail::IoBindingImpl::BindOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:370"]
+  T18["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S18 -->|calls| T18
-  S19["method:NetworkRegression::waitForCallback<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:258"]
-  T19["method:NetworkCallbackGate::complete<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:294"]
+  S19["method:Ort::detail::IoBindingImpl::ClearBoundInputs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:375"]
+  T19["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S19 -->|calls| T19
-  S20["method:NetworkRegression::checkpoint<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:273"]
-  T20["method:NetworkRegression::waitForCallback<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:258"]
+  S20["method:Ort::detail::IoBindingImpl::ClearBoundOutputs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:380"]
+  T20["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S20 -->|calls| T20
-  S21["method:NetworkRegression::checkpoint<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:273"]
-  T21["method:NetworkRegression::check<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:22"]
+  S21["method:Ort::detail::IoBindingImpl::SynchronizeInputs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:385"]
+  T21["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S21 -->|calls| T21
-  S22["property:NetworkCallbackGate::isCompleted<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:288"]
-  T22["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S22["method:Ort::detail::IoBindingImpl::SynchronizeInputs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:385"]
+  T22["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S22 -->|calls| T22
-  S23["method:NetworkCallbackGate::complete<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:294"]
-  T23["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S23["method:Ort::detail::IoBindingImpl::SynchronizeOutputs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:390"]
+  T23["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S23 -->|calls| T23
-  S24["method:ControlledClient::perform<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:314"]
-  T24["field:ControlledClient::prepared<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:306"]
+  S24["method:Ort::detail::IoBindingImpl::SynchronizeOutputs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:390"]
+  T24["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S24 -->|calls| T24
-  S25["method:ControlledClient::perform<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:314"]
-  T25["field:ControlledClient::callbacks<br/>.github/tests/JobsPodsUpgrade/Network/NetworkRegression.swift:307"]
+  S25["function:Ort::detail::binding_utils::GetOutputNamesHelper<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:395"]
+  T25["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S25 -->|calls| T25
 ```
 

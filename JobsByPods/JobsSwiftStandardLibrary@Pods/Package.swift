@@ -26,7 +26,6 @@ let package = Package(
             ],
             sources: [
                 "Optional.swift",
-                "Package.swift",
                 "容器/Array.swift",
                 "容器/Collection.swift",
                 "容器/Dictionary.swift",

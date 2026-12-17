@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsIconfont::iconFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:109"]
-  T1["method:JobsIconfont::registerFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:318"]
+  S1["method:ASCollectionView::setAsyncDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:509"]
+  T1["method:ASDelegateProxy::conformsToProtocol:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDelegateProxy.mm:186"]
   S1 -->|calls| T1
-  S2["method:JobsIconfont::iconFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:109"]
-  T2["method:JobsFont::systemFont<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsBaseFont.swift:16"]
+  S2["method:ASCollectionView::setAsyncDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:509"]
+  T2["method:ASDelegateProxy::respondsToSelector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDelegateProxy.mm:196"]
   S2 -->|calls| T2
-  S3["method:JobsIconfont::textFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:115"]
-  T3["method:JobsIconfont::registerFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:318"]
+  S3["method:ASCollectionView::setAsyncDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:509"]
+  T3["method:ASDelegateProxy::respondsToSelector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDelegateProxy.mm:196"]
   S3 -->|calls| T3
-  S4["method:JobsIconfont::textFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:115"]
-  T4["method:JobsFont::systemFont<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsBaseFont.swift:16"]
+  S4["method:ASCollectionView::setAsyncDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:509"]
+  T4["method:ASDelegateProxy::respondsToSelector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDelegateProxy.mm:196"]
   S4 -->|calls| T4
-  S5["method:JobsIconfont::iconImage<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:121"]
-  T5["method:ASButtonNode::imageForState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASButtonNode.mm:390"]
+  S5["method:ASCollectionView::setAsyncDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:509"]
+  T5["method:ASDelegateProxy::respondsToSelector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDelegateProxy.mm:196"]
   S5 -->|calls| T5
-  S6["method:JobsIconfont::iconImage<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:121"]
-  T6["method:JobsIconfont::iconFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:109"]
+  S6["method:ASCollectionView::setAsyncDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:509"]
+  T6["method:ASCollectionViewLayoutInspector::didChangeCollectionViewDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASCollectionViewLayoutInspector.mm:44"]
   S6 -->|calls| T6
-  S7["method:JobsIconfont::iconImage<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:121"]
-  T7["method:JobsSwiftCalendar::boundingRect<br/>JobsByPods/JobsSwiftCalendar@Pods/Core/JobsSwiftCalendar/JobsSwiftCalendar.swift:171"]
+  S7["method:ASCollectionView::setAsyncDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:509"]
+  T7["method:ASCollectionView::_asyncDelegateOrDataSourceDidChange<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:586"]
   S7 -->|calls| T7
-  S8["method:JobsIconfont::iconImage<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:121"]
-  T8["method:ASHighlightOverlayLayer::drawInContext:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASHighlightOverlayLayer.mm:70"]
+  S8["method:ASCollectionView::_asyncDelegateOrDataSourceDidChange<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:586"]
+  T8["method:ASDataController::clearData<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASDataController.mm:955"]
   S8 -->|calls| T8
-  S9["method:JobsIconfont::placeholderImage<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:158"]
-  T9["method:JobsIconfont::iconImage<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:121"]
+  S9["method:ASCollectionView::setCollectionViewLayout:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:595"]
+  T9["method:ASCollectionView::_configureCollectionViewLayout:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:830"]
   S9 -->|calls| T9
-  S10["method:JobsIconfont::load<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:166"]
-  T10["method:JobsIconfont::placeholderImage<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:158"]
+  S10["method:ASCollectionView::setCollectionViewLayout:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:595"]
+  T10["method:ASCollectionView::layoutInspector<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:609"]
   S10 -->|calls| T10
-  S11["method:JobsIconfont::load<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:166"]
-  T11["method:JobsIconfontLoadToken::cancel<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:81"]
+  S11["method:ASCollectionView::layoutInspector<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:609"]
+  T11["method:UICollectionViewLayout::asdk_layoutInspector<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/UICollectionViewLayout+ASConvenience.mm:18"]
   S11 -->|calls| T11
-  S12["method:JobsIconfont::load<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:166"]
-  T12["method:UIImageView::byImage<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIImageView/UIImageView+DSL.swift:19"]
+  S12["method:ASCollectionView::setLayoutInspector:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:628"]
+  T12["method:ASCollectionViewLayoutInspector::didChangeCollectionViewDelegate:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASCollectionViewLayoutInspector.mm:44"]
   S12 -->|calls| T12
-  S13["method:JobsIconfont::load<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:166"]
-  T13["method:UIImageView::byImage<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIImageView/UIImageView+DSL.swift:19"]
+  S13["method:ASCollectionView::setTuningParameters:forRangeType:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:645"]
+  T13["method:ASRangeController::setTuningParameters:forRangeMode:rangeType:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASRangeController.mm:491"]
   S13 -->|calls| T13
-  S14["method:JobsIconfont::load<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:166"]
-  T14["enum:JobsIconfontLoader<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:59"]
+  S14["method:ASCollectionView::tuningParametersForRangeType:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:650"]
+  T14["method:ASRangeController::tuningParametersForRangeMode:rangeType:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASRangeController.mm:496"]
   S14 -->|calls| T14
-  S15["method:JobsIconfont::load<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:166"]
-  T15["method:UIImageView::byImage<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIImageView/UIImageView+DSL.swift:19"]
+  S15["method:ASCollectionView::setTuningParameters:forRangeMode:rangeType:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:655"]
+  T15["method:ASRangeController::setTuningParameters:forRangeMode:rangeType:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASRangeController.mm:491"]
   S15 -->|calls| T15
-  S16["method:JobsIconfont::load<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:166"]
-  T16["method:JobsImageLoadToken::cancel<br/>JobsByPods/JobsImageTools@Pods/JobsSimpleImageLoader.swift:88"]
+  S16["method:ASCollectionView::tuningParametersForRangeMode:rangeType:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:660"]
+  T16["method:ASRangeController::tuningParametersForRangeMode:rangeType:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASRangeController.mm:496"]
   S16 -->|calls| T16
-  S17["method:JobsIconfont::cancelLoad<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:226"]
-  T17["method:JobsIconfontLoadToken::cancel<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:81"]
+  S17["method:ASCollectionView::sizeForElement:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:679"]
+  T17["method:ASElementMap::indexPathForElement:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASElementMap.mm:112"]
   S17 -->|calls| T17
-  S18["method:JobsIconfont::clearImageCache<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:232"]
-  T18["method:JobsImageLoader::clearMemoryCache<br/>JobsByPods/JobsImageTools@Pods/JobsSimpleImageLoader.swift:165"]
+  S18["method:ASCollectionView::sizeForElement:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:679"]
+  T18["method:ASCollectionView::_sizeForUIKitCellWithKind:atIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:844"]
   S18 -->|calls| T18
-  S19["method:JobsIconfont::clearImageCache<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:232"]
-  T19["method:JobsImageCacheCleaner::clearSDWebImageCache<br/>JobsByPods/JobsImageTools@Pods/JobsImageCacheCleaner.swift:43"]
+  S19["method:ASCollectionView::sizeForElement:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:679"]
+  T19["method:ASDisplayNode::layoutThatFits:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Layout.mm:83"]
   S19 -->|calls| T19
-  S20["method:JobsIconfont::clearImageCache<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:232"]
-  T20["method:JobsImageCacheCleaner::clearKingfisherCache<br/>JobsByPods/JobsImageTools@Pods/JobsImageCacheCleaner.swift:30"]
+  S20["method:ASCollectionView::calculatedSizeForNodeAtIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:707"]
+  T20["method:ASElementMap::elementForItemAtIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASElementMap.mm:126"]
   S20 -->|calls| T20
-  S21["method:UIImageView::byJobsIconfont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:246"]
-  T21["method:JobsIconfont::load<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:166"]
+  S21["method:ASCollectionView::calculatedSizeForNodeAtIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:707"]
+  T21["method:ASCollectionView::sizeForElement:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:679"]
   S21 -->|calls| T21
-  S22["method:UIImageView::byCancelJobsIconfontLoad<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:263"]
-  T22["method:JobsIconfont::cancelLoad<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:226"]
+  S22["method:ASCollectionView::nodeForItemAtIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:716"]
+  T22["method:ASElementMap::elementForItemAtIndexPath:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASElementMap.mm:126"]
   S22 -->|calls| T22
-  S23["method:UILabel::byJobsIconfont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:271"]
-  T23["method:JobsIconfont::iconFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:109"]
+  S23["method:ASCollectionView::convertIndexPathFromCollectionNode:waitingIfNeeded:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:721"]
+  T23["method:ASElementMap::convertIndexPath:fromMap:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/ASElementMap.mm:156"]
   S23 -->|calls| T23
-  S24["method:UILabel::byJobsIconfontText<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:283"]
-  T24["method:JobsIconfont::textFont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:115"]
+  S24["method:ASCollectionView::convertIndexPathFromCollectionNode:waitingIfNeeded:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:721"]
+  T24["method:ASCollectionView::waitUntilAllUpdatesAreCommitted<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:390"]
   S24 -->|calls| T24
-  S25["method:UIButton::byJobsIconfont<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:291"]
-  T25["method:JobsIconfont::iconImage<br/>JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift:121"]
+  S25["method:ASCollectionView::convertIndexPathFromCollectionNode:waitingIfNeeded:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:721"]
+  T25["method:ASCollectionView::convertIndexPathFromCollectionNode:waitingIfNeeded:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASCollectionView.mm:721"]
   S25 -->|calls| T25
 ```
 

@@ -241,6 +241,7 @@ end
 require 'fileutils'
 require 'open3'
 require 'pty'
+require 'rbconfig'
 require 'timeout'
 require 'tmpdir'
 
@@ -261,13 +262,13 @@ scripts = {
 total = 0
 
 # 真实 TTY 分支使用伪终端；等待确认提示后才送入回车或 EOF。
-def run_with_terminal(environment, driver, answer)
+def run_with_terminal(environment, driver, answer, prompt: '按回车继续', timeout: 8)
   output = +''.b
   result = nil
   PTY.spawn(environment, '/bin/zsh', '-f', driver) do |reader, writer, pid|
     begin
-      Timeout.timeout(8) do
-        until output.include?('按回车继续'.b)
+      Timeout.timeout(timeout) do
+        until output.include?(prompt.b)
           output << reader.readpartial(4096)
         end
         writer.write(answer)
@@ -282,7 +283,7 @@ def run_with_terminal(environment, driver, answer)
     rescue Timeout::Error
       Process.kill('TERM', pid) rescue nil
       Process.wait(pid) rescue nil
-      raise "伪终端未按预期结束：#{output}"
+        raise "伪终端未按预期结束：#{output.force_encoding(Encoding::UTF_8).scrub}"
     ensure
       reader.close rescue nil
       writer.close rescue nil
@@ -292,6 +293,75 @@ def run_with_terminal(environment, driver, answer)
 end
 
 Dir.mktmpdir('jobs-pod-script-interaction-') do |fixture_root|
+  # 用名字为 pod 的临时 Ruby 程序模拟直连终端，禁止调用实际 CocoaPods。
+  renderer = File.join(scripts_root, 'jobs_pod_output.rb', 'jobs_pod_output.rb')
+  fake_pod = File.join(fixture_root, 'pod')
+  File.write(fake_pod, <<~'POD')
+    require ENV.fetch('TEST_RENDERER')
+    JobsPodOutput.attach!
+    puts '[2026-12-16 08:46:45] ✔ 本次 source：测试源'
+    puts '⚠ 候选：https://example.test/sdk.git；网络：proxy socks5h://127.0.0.1:7990。'
+    print '👉 按回车继续：'
+    abort '缺少输入' unless STDIN.gets
+    if ENV['TEST_CASE'] == 'ok'
+      print '◒  Cloning repository…◐  Cloning repository….'
+      sleep 1.2
+      puts '◇  Repository cloned'
+      puts '│  ✓ jobs-swift (copied)'
+    else
+      puts '➤ 已跳过 Flutter stable 更新。'
+      exit 37 if ENV['TEST_CASE'] == 'error'
+    end
+  POD
+  driver = File.join(fixture_root, 'pod_output.zsh')
+  File.write(driver, 'exec "$TEST_RUBY" "$TEST_POD" "$TEST_VERB"')
+  %w[ok skip error].each do |mode|
+    verb = mode == 'ok' ? 'install' : 'update'
+    env = {
+      'TEST_RENDERER' => renderer, 'TEST_RUBY' => RbConfig.ruby, 'TEST_POD' => fake_pod,
+      'TEST_CASE' => mode, 'TEST_VERB' => verb, 'TERM' => 'xterm-256color',
+      'NO_COLOR' => nil, 'PLAIN_OUTPUT' => nil, 'IS_SOURCETREE_RUNTIME' => nil,
+      'JOBS_POD_OUTER_SUMMARY' => nil
+    }
+    ENV.keys.grep(/\A(?:SOURCETREE|SOURCE_TREE)/i).each { |key| env[key] = nil }
+    output, status = run_with_terminal(env, driver, "\n", prompt: '👉 按回车继续：')
+    unless output.include?("\e[32;4mhttps://example.test/sdk.git\e[0m\e[1;33m；网络：proxy \e[32;4msocks5h://127.0.0.1:7990\e[0m\e[1;33m。")
+      raise "Pod 候选地址或警告样式异常：#{output.inspect}"
+    end
+    color, code = { 'ok' => [32, 0], 'skip' => [33, 0], 'error' => [31, 37] }.fetch(mode)
+    raise "退出码异常：#{status}" unless status == code
+    prefix = "\e[1;#{color}m[#{mode.upcase}] pod #{verb} "
+    raise "结论重复或颜色错误：#{output}" unless output.include?(prefix) && output.scan(/\[(?:OK|SKIP|ERROR)\] pod /).length == 1
+    if mode == 'ok'
+      frames = output.scan(/Cloning repository(\.+) \d+s ([|\/\\-])/)
+      raise '克隆进度未刷新' unless frames.map(&:first).uniq == %w[. .. ...] && frames.map(&:last).uniq.length == 4
+      raise '安装成功行未标绿' unless output.include?("\e[1;32m│  ✓ jobs-swift (copied)\e[0m")
+    end
+    total += 1
+    puts "通过 #{total}：终端提示与结论 / #{mode}"
+  end
+
+  # 重放没有安装前置报告的更新流程。只在临时空目录选择目标，不接触真实 Unity 资源。
+  merge_name = '【MacOS】🧩子卷➤合而为一源文件.command'
+  merge_source = File.expand_path("../../Unity/xcode_effectTest/Libraries/#{merge_name}", scripts_root)
+  if File.file?(merge_source)
+    merge = File.read(merge_source)
+    raise '合并脚本日志无法隔离' unless merge.sub!(/^LOG_FILE=.*$/, 'LOG_FILE="$TMPDIR/merge.log"')
+    script = File.join(fixture_root, merge_name)
+    File.write(script, merge)
+    [true, false].each do |hook|
+      env = { 'TMPDIR' => fixture_root, 'HOME' => fixture_root, 'NO_COLOR' => '1',
+              'JOBS_AUTO_MERGE' => '0', 'JOBS_POD_INSTALL_HOOK' => hook ? '1' : nil,
+              'JOBS_POD_CHECKED_BREW' => nil, 'BASH_ENV' => nil }
+      output, status = Open3.capture2e(env, '/bin/bash', script, stdin_data: "\n\n\n", chdir: fixture_root)
+      unless status.success? && output.include?('使用脚本所在目录') && output.include?('是否进行环境自检') == !hook
+        raise "Unity 合并环境自检范围异常：#{output}"
+      end
+      total += 1
+      puts "通过 #{total}：Unity 分卷合并 / #{hook ? 'Pod 挂载' : '独立运行'}"
+    end
+  end
+
   scripts.each do |name, business|
     source_path = if name == 'SPM验证'
       File.join(scripts_root, '..', '【MacOS】🧠编译通过方可集成进SPM.command', '【MacOS】🧠编译通过方可集成进SPM.command')
@@ -361,6 +431,224 @@ Dir.mktmpdir('jobs-pod-script-interaction-') do |fixture_root|
       end
       total += 1
       puts "通过 #{total}：#{name} / #{label}"
+    end
+
+    if name == '【MacOS】清理Unity缓存.sh'
+      # 在临时工程中验证真实的目标收集与确认，用替身记录清理请求。
+      project = File.realpath(fixture_root)
+      cache = File.join(project, 'Unity', 'Library', 'Bee')
+      nested = File.join(project, 'Unity', '子 工程')
+      nested_cache = File.join(nested, 'Library', 'Tundra')
+      intermediates = File.join(project, '.DerivedDataUnity', 'Build', 'Intermediates')
+      settings = File.join(nested, 'ProjectSettings')
+      FileUtils.mkdir_p([cache, nested_cache, settings, intermediates])
+      File.write(File.join(settings, 'ProjectVersion.txt'), '')
+      File.symlink(intermediates, File.join(project, 'Unity', 'Library', 'BuildCache'))
+      File.write(driver, definitions + <<~'UNITY')
+        rm() { print -r -- "${@[-1]}" >> "$TRACE"; }
+        prepare_script_context
+        LOG_FILE="$TRACE.log"
+        collect_unity_cache_targets
+        delete_unity_cache_targets
+      UNITY
+      # 仅提取 Podfile 的清理函数，不加载 CocoaPods 或其它工程钩子。
+      podfile = File.read(File.join(scripts_root, '..', '..', 'Podfile'))
+      cleanup = podfile[/^def jobs_clean_unity_build_artifacts!\(ios_dir\).*?^end$/m] or raise '缺少 Unity 中间缓存清理函数'
+      read_choice = podfile[/^def jobs_read_pod_choice\(question\).*?^end$/m] or raise '缺少 Podfile 提示函数'
+      # Xcode 与终端脚本都可能经管道捕获输出。看见问题后才发送按键。
+      pod_driver = File.join(project, 'unity.rb')
+      File.write(pod_driver, read_choice + "\n" + cleanup + "\n" + <<~'POD')
+        module FileUtils
+          def self.rm_r(path)
+            File.open(ENV.fetch('TRACE'), 'a') { |file| file.puts(path) }
+          end
+        end
+        def jobs_confirm_pod_install_scripts?
+          STDIN.tty?
+        end
+        jobs_clean_unity_build_artifacts!(__dir__)
+      POD
+      pod_launcher = File.join(project, 'pod.sh')
+      File.write(pod_launcher, 'setopt pipefail; "$TEST_RUBY" "$POD_DRIVER" 2>&1 | /bin/cat')
+      choice_driver = File.join(project, "choice.rb")
+      {
+        'jobs_confirm_pod_install_scripts?' => ['继续 Flutter / Unity 辅助流程', "\n"],
+        'jobs_confirm_spm_validation?' => ['跳过 SPM 验证', "y\n"]
+      }.each do |method, (question, confirm)|
+        choice = podfile[/^def #{Regexp.escape(method)}$.*?^end$/m] or raise "缺少 #{method}"
+        File.write(choice_driver, [read_choice, choice, 'def jobs_interactive_auxiliary_scripts?; true; end',
+                                "puts #{method} ? 'confirmed' : 'skipped'"].join("\n"))
+        env = { 'TEST_RUBY' => RbConfig.ruby, 'POD_DRIVER' => choice_driver }
+        ["\n", "y\n", "\x04"].each do |key|
+          output, status = run_with_terminal(env, pod_launcher, key, prompt: question)
+          result = key == confirm ? 'confirmed' : 'skipped'
+          raise "#{method} 返回异常：#{output}" unless status == 0 && output.include?(result)
+          total += 1
+        end
+      end
+      trace = File.join(project, 'cleanup.trace')
+      env = { 'NO_COLOR' => '1', 'TRACE' => trace, 'TEST_RUBY' => RbConfig.ruby,
+              'POD_DRIVER' => pod_driver, 'JOBS_POD_INSTALL_PURE' => nil }
+      [
+        [driver, '直接回车清理以上 Unity 缓存', [cache, nested_cache]],
+        [pod_launcher, '直接回车清理 Unity 编译中间缓存', [intermediates]]
+      ].each do |entry, prompt, targets|
+        ["\n", "x\n", "YES\n", " \n", "\x04", nil].each do |answer|
+          File.write(trace, '')
+          if answer
+            output, status = run_with_terminal(env, entry, answer, prompt: prompt)
+          else
+            output, process = Open3.capture2e(env, '/bin/zsh', '-f', entry, stdin_data: "\n")
+            status = process.exitstatus
+          end
+          calls = File.readlines(trace, chomp: true)
+          unless status == 0 && calls == (answer == "\n" ? targets : [])
+            raise "#{prompt} / #{answer.inspect} 失败：status=#{status}, calls=#{calls.inspect}\n#{output}"
+          end
+          total += 1
+          puts "通过 #{total}：#{prompt} / #{answer.inspect}"
+        end
+      end
+
+      # 单独验证 Homebrew 提示，不查找本机 brew。
+      File.write(driver, definitions + <<~'BREW')
+        find_brew_bin() { print -r -- fake_brew; }
+        fake_brew() { print -r -- "$*" >> "$TRACE"; }
+        LOG_FILE="$TRACE.log"
+        run_brew_cleanup_if_available
+      BREW
+      prompt = '是否顺手执行 brew cleanup 清理 Homebrew 旧版本包和缓存（直接回车清理，输入任意字符后回车跳过）'
+      trace = File.join(fixture_root, 'brew.trace')
+      env = { 'NO_COLOR' => '1', 'TRACE' => trace }
+      [
+        ['回车清理一次', "\n", ['cleanup']],
+        ['输入字符跳过', "x\n", []],
+        ['YES 跳过', "YES\n", []],
+        ['空格跳过', " \n", []],
+        ['EOF 跳过', "\x04", []],
+        ['管道空行跳过', nil, []]
+      ].each do |label, answer, expected_calls|
+        File.write(trace, '')
+        if answer
+          output, status = run_with_terminal(env, driver, answer, prompt: prompt)
+        else
+          output, process = Open3.capture2e(env, '/bin/zsh', '-f', driver, stdin_data: "\n")
+          status = process.exitstatus
+        end
+        calls = File.readlines(trace, chomp: true)
+        unless status == 0 && calls == expected_calls && output.include?('已跳过 brew cleanup') == expected_calls.empty?
+          raise "brew cleanup #{label} 失败：status=#{status}, calls=#{calls.inspect}\n#{output}"
+        end
+        total += 1
+        puts "通过 #{total}：brew cleanup / #{label}"
+      end
+    end
+
+    next unless name == '【MacOS】配置Flutter环境.sh'
+
+    # 先等收到无换行的进度再回车，验证显示管道不阻塞，也不覆盖子命令的错误码。
+    copy = File.join(File.dirname(package), 'jobs_pod_output.rb', 'jobs_pod_output.rb')
+    FileUtils.mkdir_p(File.dirname(copy))
+    FileUtils.cp(renderer, copy)
+    File.write(driver, definitions + <<~'OUTPUT')
+      prepare_script_context
+      LOG_FILE="$TEST_SDK_LOG"
+      fixture_sdk() {
+        printf 'SDK 进度 10%%\r'
+        IFS= read -r reply || return 2
+        printf '\033[1;33m源：https://example.test/sdk(v1)；代理：http://127.0.0.1:7990。\033[0m\n' >&2
+        return 37
+      }
+      jobs_swift_flutter_command fixture_sdk
+    OUTPUT
+    %w[tty no_color pipe].each do |mode|
+      log = File.join(fixture_root, "sdk-#{mode}.log")
+      env = {
+        'TEST_SDK_LOG' => log, 'TERM' => 'xterm-256color', 'JOBS_TERMINAL_STYLE_REEXEC' => driver,
+        'NO_COLOR' => mode == 'no_color' ? '' : nil, 'PLAIN_OUTPUT' => nil, 'IS_SOURCETREE_RUNTIME' => nil
+      }
+      ENV.keys.grep(/\A(?:SOURCETREE|SOURCE_TREE)/i).each { |key| env[key] = nil }
+      if mode == 'pipe'
+        output, process = Open3.capture2e(env, '/bin/zsh', '-f', driver, stdin_data: "\n")
+        status = process.exitstatus
+      else
+        output, status = run_with_terminal(env, driver, "\n", prompt: 'SDK 进度 10%')
+      end
+      raise "SDK 命令退出码被覆盖：#{status}" unless status == 37
+      plain = "源：https://example.test/sdk(v1)；代理：http://127.0.0.1:7990。"
+      raise 'SDK 日志含控制码或丢失进度' unless File.read(log) == "SDK 进度 10%\r#{plain}\n"
+      if mode == 'tty'
+        expected = "\e[32;4mhttps://example.test/sdk(v1)\e[0m\e[1;33m；代理：\e[32;4mhttp://127.0.0.1:7990\e[0m\e[1;33m。"
+        raise "SDK 地址样式异常：#{output.inspect}" unless output.include?(expected)
+      elsif output.include?("\e") || !output.include?(plain)
+        raise "纯文本输出异常：#{output.inspect}"
+      end
+      total += 1
+      puts "通过 #{total}：Flutter SDK 输出 / #{mode}"
+    end
+
+    # 使用本地空仓和假命令，实际执行 stable 提示、分支检查、升级及绑定顺序。
+    fvm_home = File.join(fixture_root, '测试 FVM 路径')
+    sdk = File.join(fvm_home, 'versions', 'stable')
+    # 模拟 Homebrew 的 flutter 排在 FVM 之前，default 原先指向另一个 SDK。
+    other = File.join(fvm_home, 'versions', 'other')
+    FileUtils.mkdir_p(File.join(other, 'bin'))
+    File.symlink(other, File.join(fvm_home, 'default'))
+    FileUtils.touch(File.join(other, 'bin', 'flutter'))
+    FileUtils.chmod(0755, File.join(other, 'bin', 'flutter'))
+    FileUtils.mkdir_p(File.join(sdk, 'bin'))
+    git_env = { 'GIT_DIR' => nil, 'GIT_WORK_TREE' => nil, 'GIT_COMMON_DIR' => nil }
+    system(git_env, '/usr/bin/git', 'init', '-q', '-b', 'stable', sdk, exception: true)
+    system(git_env, '/usr/bin/git', '-C', sdk, 'config', '--local', 'branch.stable.merge', 'refs/heads/stable', exception: true)
+    flutter = File.join(sdk, 'bin', 'flutter')
+    File.write(flutter, <<~'SH')
+      #!/bin/sh
+      echo "$*" >> "$TRACE"
+      if [ "$1" = upgrade ]; then exit "$UPGRADE_STATUS"; fi
+      if [ "$1" = global ]; then
+        [ "${PATH%%:*}" = "$FVM_HOME/default/bin" ] || exit 81
+        [ "$BAD_LINK" = 1 ] || /bin/ln -sfn "$FVM_HOME/versions/stable" "$FVM_HOME/default"
+      fi
+    SH
+    FileUtils.chmod(0755, flutter)
+    File.write(driver, definitions + <<~'STABLE')
+      detect_fvm_home_and_flutter_bin() { FLUTTER_BIN="$FAKE_FLUTTER"; FVM_BIN="$FAKE_FLUTTER"; }
+      jobs_swift_flutter_sdk_run() { shift 4; "$@"; }
+      jobs_flutter_upgrade() { shift 4; "$@"; }
+      LOG_FILE="$TRACE.log"
+      ensure_flutter_stable
+    STABLE
+    [
+      ['回车更新并绑定', "\n", 0, ['--version', 'upgrade', 'global stable']],
+      ['输入字符跳过', "x\n", 0, ['--version']],
+      ['空格跳过', " \n", 0, ['--version']],
+      ['EOF 不更新', "\x04", 0, ['--version']],
+      ['非交互不更新已有 SDK', nil, 0, ['--version']],
+      ['升级失败不绑定', "\n", 17, ['--version', 'upgrade']],
+      ['绑定未切换 SDK', "\n", 1, ['--version', 'upgrade', 'global stable']]
+    ].each do |label, answer, expected_status, expected_calls|
+      File.unlink(File.join(fvm_home, 'default'))
+      File.symlink(other, File.join(fvm_home, 'default'))
+      trace = File.join(fixture_root, 'stable.trace')
+      File.write(trace, '')
+      env = {
+        'NO_COLOR' => '1', 'FAKE_FLUTTER' => flutter, 'TRACE' => trace,
+        'PATH' => "#{other}/bin:/usr/bin:/bin:/usr/sbin:/sbin", 'FVM_HOME' => fvm_home,
+        'BAD_LINK' => label == '绑定未切换 SDK' ? '1' : '0',
+        'UPGRADE_STATUS' => expected_status == 17 ? '17' : '0', 'JOBS_FLUTTER_AUTO_SETUP' => answer ? nil : '1'
+      }
+      if answer
+        output, status = run_with_terminal(env, driver, answer, prompt: '输入任意字符后回车跳过', timeout: 30)
+      else
+        output, process = Open3.capture2e(env, '/bin/zsh', '-f', driver, stdin_data: "\n")
+        status = process.exitstatus
+      end
+      calls = File.readlines(trace, chomp: true)
+      unless status == expected_status && calls == expected_calls
+        raise "stable #{label} 失败：status=#{status}, calls=#{calls.inspect}\n#{output}"
+      end
+      total += 1
+      puts "通过 #{total}：Flutter stable / #{label}"
     end
   end
 

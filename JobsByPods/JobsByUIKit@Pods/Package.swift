@@ -67,7 +67,6 @@ let package = Package(
             ],
             sources: [
                 "JobsByUIKitDSLBridge.swift",
-                "Package.swift",
                 "iOS.SDK/Bundle/Bundle+language.swift",
                 "iOS.SDK/DateFormatter/DateFormatter+预置.swift",
                 "iOS.SDK/DateFormatter/DateFormatter.swift",

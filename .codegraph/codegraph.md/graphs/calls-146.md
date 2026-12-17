@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
-  T1["method:UIButton::byImage<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIButton/UIButton+DSL.swift:873"]
+  S1["function:item_start<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:363"]
+  T1["function:decimal<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:47"]
   S1 -->|calls| T1
-  S2["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
-  T2["method:UIButton::byThemeImage<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/Theme/JobsTheme+DSL.swift:47"]
+  S2["function:table_rows<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:392"]
+  T2["function:median<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:31"]
   S2 -->|calls| T2
-  S3["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
-  T3["method:BRBasePicker::bind<br/>JobsByPods/BRPickerViewSwift@Pods/Core/BRBasePicker.swift:103"]
+  S3["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
+  T3["function:table_rows<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:392"]
   S3 -->|calls| T3
-  S4["method:UIViewController::jobsUpdateDemoTriggerPresentation<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:160"]
-  T4["method:UIBarButtonItem::bySelected<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:127"]
+  S4["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
+  T4["function:union_box<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:533"]
   S4 -->|calls| T4
-  S5["method:UIViewController::jobsBindGKNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:205"]
-  T5["method:BRBasePicker::bind<br/>JobsByPods/BRPickerViewSwift@Pods/Core/BRBasePicker.swift:103"]
+  S5["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
+  T5["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
   S5 -->|calls| T5
-  S6["method:UIViewController::jobsBindGKNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:205"]
-  T6["method:JobsThemeCenter::resolvedColor<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsTheme.swift:220"]
+  S6["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
+  T6["function:median<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:31"]
   S6 -->|calls| T6
-  S7["method:UIViewController::jobsBindGKNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:205"]
-  T7["method:JobsThemeCenter::resolvedColor<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsTheme.swift:220"]
+  S7["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
+  T7["function:median<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:31"]
   S7 -->|calls| T7
-  S8["method:UIViewController::jobsBindSystemNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:216"]
-  T8["method:BRBasePicker::bind<br/>JobsByPods/BRPickerViewSwift@Pods/Core/BRBasePicker.swift:103"]
+  S8["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
+  T8["function:median<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:31"]
   S8 -->|calls| T8
-  S9["method:UIViewController::jobsBindSystemNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:216"]
-  T9["method:JobsThemeCenter::resolvedColor<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsTheme.swift:220"]
+  S9["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
+  T9["function:median<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:31"]
   S9 -->|calls| T9
-  S10["method:UIViewController::jobsBindSystemNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:216"]
-  T10["method:JobsThemeCenter::resolvedColor<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsTheme.swift:220"]
+  S10["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
+  T10["function:escape<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:386"]
   S10 -->|calls| T10
-  S11["method:UIViewController::jobsBindSystemNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:216"]
-  T11["method:UINavigationBar::byBarTintColor<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UINavigationBar/UINavigationBar.swift:31"]
+  S11["function:markdown_part<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:549"]
+  T11["function:join_lines<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:339"]
   S11 -->|calls| T11
-  S12["method:UIViewController::jobsBindSystemNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:216"]
-  T12["method:UINavigationBar::byTitleTextAttributes<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UINavigationBar/UINavigationBar.swift:52"]
+  S12["function:markdown_part<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:549"]
+  T12["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
   S12 -->|calls| T12
-  S13["method:UIViewController::jobsBindSystemNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:216"]
-  T13["method:JobsTaskExecutionSequence::forEach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:104"]
+  S13["function:markdown_part<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:549"]
+  T13["function:item_start<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:363"]
   S13 -->|calls| T13
-  S14["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T14["method:JobsTaskExecutionSequence::dropFirst<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:82"]
+  S14["function:markdown_part<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:549"]
+  T14["function:join_lines<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:339"]
   S14 -->|calls| T14
-  S15["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T15["method:UIViewController::jobsBindSystemNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:216"]
+  S15["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T15["function:order_xycut<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:203"]
   S15 -->|calls| T15
-  S16["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T16["method:UIBarButtonItem::byHidden<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:117"]
+  S16["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T16["function:cut_groups<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:177"]
   S16 -->|calls| T16
-  S17["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T17["method:UINavigationController::byNavBarHidden<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UINavigationController/UINavigationController+DSL.swift:41"]
+  S17["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T17["function:median<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:31"]
   S17 -->|calls| T17
-  S18["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T18["method:UIViewController::jobsEnsureDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:391"]
+  S18["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T18["method:Model::order<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/runtime.rs:133"]
   S18 -->|calls| T18
-  S19["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T19["method:UIViewController::jobsBindGKNavigationTheme<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:205"]
+  S19["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T19["function:line_features<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:51"]
   S19 -->|calls| T19
-  S20["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T20["method:JobsTaskExecutionSequence::first<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:110"]
+  S20["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T20["function:valid_output<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:586"]
   S20 -->|calls| T20
-  S21["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T21["method:UIViewController::tr_setGKNavTitle<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:360"]
+  S21["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T21["function:valid_output<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:586"]
   S21 -->|calls| T21
-  S22["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T22["method:UIViewController::jobsEnsureDemoThemeButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:391"]
+  S22["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T22["function:valid_output<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:586"]
   S22 -->|calls| T22
-  S23["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T23["method:UIViewController::jobsEnsureNavigationBackButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:288"]
+  S23["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T23["function:cluster<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:208"]
   S23 -->|calls| T23
-  S24["method:UIViewController::jobsEnsureNavigationDefaults<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:244"]
-  T24["method:UIViewController::byGKNavBarHidden<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:588"]
+  S24["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T24["function:block_order<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:316"]
   S24 -->|calls| T24
-  S25["method:UIViewController::jobsEnsureNavigationBackButton<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+GKNavigationBarSwift.swift:288"]
-  T25["method:JobsTaskExecutionSequence::dropFirst<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:82"]
+  S25["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
+  T25["function:class_of<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:300"]
   S25 -->|calls| T25
 ```
 

@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T1["method:JobsCallbackable::jobs_callback<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:61"]
+  S1["method:Ort::detail::EpDeviceImpl::Device<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:727"]
+  T1["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S1 -->|calls| T1
-  S2["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T2["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S2["method:Ort::detail::EpDeviceImpl::GetMemoryInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:732"]
+  T2["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S2 -->|calls| T2
-  S3["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T3["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S3["method:Ort::detail::EpDeviceImpl::CreateSyncStream<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:738"]
+  T3["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S3 -->|calls| T3
-  S4["method:JobsSwiftBlockRegression::verifyPureSwiftCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:99"]
-  T4["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S4["method:Ort::detail::EpDeviceImpl::CreateSyncStream<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:738"]
+  T4["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S4 -->|calls| T4
-  S5["method:JobsSwiftBlockRegression::verifyPureSwiftCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:99"]
-  T5["method:JobsCallbackable::jobsCall<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:77"]
+  S5["method:Ort::EpDevice::EpDevice<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:745"]
+  T5["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S5 -->|calls| T5
-  S6["method:JobsSimulatorSelection::select<br/>.github/tests/SimulatorRuntime/select_simulator.rb:18"]
-  T6["method:JobsSimulatorSelection::version<br/>.github/tests/SimulatorRuntime/select_simulator.rb:11"]
+  S6["method:Ort::EpDevice::EpDevice<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:745"]
+  T6["function:Ort::GetEpApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:257"]
   S6 -->|calls| T6
-  S7["method:JobsSimulatorSelection::select<br/>.github/tests/SimulatorRuntime/select_simulator.rb:18"]
-  T7["method:JobsSimulatorSelection::version<br/>.github/tests/SimulatorRuntime/select_simulator.rb:11"]
+  S7["method:Ort::detail::EpAssignedSubgraphImpl::GetEpName<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:752"]
+  T7["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S7 -->|calls| T7
-  S8["class:Human<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:19"]
-  T8["type_alias:Human::EntityBindingType<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:20"]
+  S8["method:Ort::detail::EpAssignedSubgraphImpl::GetEpName<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:752"]
+  T8["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S8 -->|calls| T8
-  S9["method:HumanBinding::collect<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:107"]
-  T9["method:_ASTableViewCell::prepareForReuse<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASTableView.mm:155"]
+  S9["method:Ort::detail::EpAssignedSubgraphImpl::GetNodes<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:761"]
+  T9["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S9 -->|calls| T9
-  S10["method:HumanBinding::createEntity<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:116"]
-  T10["method:UnityWebRequestUploadStream::read:maxLength:<br/>Unity/xcode_effectTest/Classes/Unity/UnityWebRequest.mm:317"]
+  S10["method:Ort::detail::EpAssignedSubgraphImpl::GetNodes<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:761"]
+  T10["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S10 -->|calls| T10
-  S11["method:HumanBinding::createEntity<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:116"]
-  T11["method:UnityWebRequestUploadStream::read:maxLength:<br/>Unity/xcode_effectTest/Classes/Unity/UnityWebRequest.mm:317"]
+  S11["method:Ort::detail::EpAssignedNodeImpl::GetName<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:778"]
+  T11["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S11 -->|calls| T11
-  S12["method:HumanBinding::createEntity<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:116"]
-  T12["method:UnityWebRequestUploadStream::read:maxLength:<br/>Unity/xcode_effectTest/Classes/Unity/UnityWebRequest.mm:317"]
+  S12["method:Ort::detail::EpAssignedNodeImpl::GetName<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:778"]
+  T12["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S12 -->|calls| T12
-  S13["function:cModel<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:136"]
-  T13["method:Human::buildEntity<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:27"]
+  S13["method:Ort::detail::EpAssignedNodeImpl::GetDomain<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:787"]
+  T13["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S13 -->|calls| T13
-  S14["class:Store<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:143"]
-  T14["function:cModel<br/>Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift:136"]
+  S14["method:Ort::detail::EpAssignedNodeImpl::GetDomain<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:787"]
+  T14["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S14 -->|calls| T14
-  S15["method:BRSlideAnimation::animateIn<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:23"]
-  T15["method:UIView::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+修改位置大小.swift:111"]
+  S15["method:Ort::detail::EpAssignedNodeImpl::GetOperatorType<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:796"]
+  T15["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S15 -->|calls| T15
-  S16["method:BRSlideAnimation::animateIn<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:23"]
-  T16["method:UIView::byAlpha<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:54"]
+  S16["method:Ort::detail::EpAssignedNodeImpl::GetOperatorType<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:796"]
+  T16["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S16 -->|calls| T16
-  S17["method:BRSlideAnimation::animateIn<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:23"]
-  T17["method:UIView::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+修改位置大小.swift:111"]
+  S17["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:805"]
+  T17["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S17 -->|calls| T17
-  S18["method:BRSlideAnimation::animateIn<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:23"]
-  T18["method:UIView::byAlpha<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:54"]
+  S18["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:805"]
+  T18["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S18 -->|calls| T18
-  S19["method:BRSlideAnimation::animateOut<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:31"]
-  T19["method:UIView::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+修改位置大小.swift:111"]
+  S19["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:805"]
+  T19["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S19 -->|calls| T19
-  S20["method:BRSlideAnimation::animateOut<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:31"]
-  T20["method:UIView::byAlpha<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:54"]
+  S20["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:805"]
+  T20["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S20 -->|calls| T20
-  S21["method:BRSpringAnimation::animateIn<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:41"]
-  T21["method:UIView::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+修改位置大小.swift:111"]
+  S21["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:805"]
+  T21["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S21 -->|calls| T21
-  S22["method:BRSpringAnimation::animateIn<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:41"]
-  T22["method:UIView::byAlpha<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:54"]
+  S22["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:805"]
+  T22["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S22 -->|calls| T22
-  S23["method:BRSpringAnimation::animateIn<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:41"]
-  T23["method:UIView::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+修改位置大小.swift:111"]
+  S23["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:814"]
+  T23["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S23 -->|calls| T23
-  S24["method:BRSpringAnimation::animateIn<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:41"]
-  T24["method:UIView::byAlpha<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:54"]
+  S24["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:814"]
+  T24["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S24 -->|calls| T24
-  S25["method:BRSpringAnimation::animateOut<br/>JobsByPods/BRPickerViewSwift@Pods/Animation/BRPanelAnimation.swift:53"]
-  T25["method:UIView::byFrame<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+修改位置大小.swift:111"]
+  S25["method:Ort::Env::Env<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:814"]
+  T25["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S25 -->|calls| T25
 ```
 

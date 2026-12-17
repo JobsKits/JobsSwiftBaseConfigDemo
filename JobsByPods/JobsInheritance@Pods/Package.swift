@@ -48,7 +48,6 @@ let package = Package(
             ],
             sources: [
                 "JobsButton/JobsButton.swift",
-                "Package.swift",
                 "UILabel/JobsPaddedLabel.swift",
                 "UITableViewCell/BaseTableViewCellByDefault.swift",
                 "UITableViewCell/BaseTableViewCellBySubtitle.swift",

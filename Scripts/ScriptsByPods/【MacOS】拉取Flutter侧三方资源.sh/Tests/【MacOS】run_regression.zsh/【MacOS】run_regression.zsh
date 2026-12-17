@@ -377,6 +377,11 @@ initialize_test_runtime() {
   /bin/cat > "$TEST_ROOT/probe.zsh" <<'PROBE'
 source "$1"
 LOG_FILE="$TEST_LOG"
+# 隔离探针只运行夹具内的命令替身，SDK 适配器和下载选路另有独立测试。
+jobs_resource_sdk_command() {
+  [[ "$1" == "$TEST_CASE_ROOT"/* ]] || return 1
+  "$@"
+}
 functions[fixture_is_tool_available]="${functions[is_tool_available]}"
 # 固定系统目录映射到假工具，其它工具只允许来自本用例夹具。
 is_tool_available() {
@@ -397,6 +402,11 @@ case "$2" in
     ;;
   intro)
     show_script_intro_and_wait
+    ;;
+  xcode)
+    # 把脚本锚定到隔离工程，保留真实的入口和模式检查。
+    resolve_project_root() { print -r -- "$TEST_PROJECT"; }
+    main --xcode-offline </dev/null
     ;;
   core)
     ROOT_DIR="$TEST_PROJECT"
@@ -428,6 +438,14 @@ if [[ "$1" != pub || "$2" != get ]]; then
 fi
 if [[ "${TEST_PUB_RC:-0}" != 0 ]]; then
   exit "$TEST_PUB_RC"
+fi
+if [[ "${0:t}" == dart ]]; then
+  [[ "$*" == 'pub get --offline --enforce-lockfile' && "$PWD" == "$TEST_PROJECT/my_flutter" ]] || exit 92
+  [[ "$FLUTTER_ROOT" == "$TEST_CASE_ROOT/sdk" ]] || exit 93
+  [[ "${TEST_NO_CONFIG:-0}" == 1 ]] && exit 0
+  mkdir -p .dart_tool
+  print -r -- '{"configVersion":2,"packages":[]}' > .dart_tool/package_config.json
+  exit 0
 fi
 if [[ ! -f .ios/Flutter/Generated.xcconfig && "${TEST_REGEN_SIGNAL:-}" == TERM ]]; then
   print -r -- 'interrupted generated output' > .ios/Flutter/Generated.xcconfig
@@ -723,9 +741,35 @@ verify_config_parser_boundaries() {
   assert_probe missing_tool_keeps_configs 0 '未检测到 flutter / fvm' core
   assert_fixture_unchanged missing_tool_keeps_configs
 }
+# 验证构建前只使用已绑定 SDK 离线恢复索引，失败和只读模式均不改动 iOS 配置。
+verify_xcode_package_config() {
+  local name=xcode_offline case_root="$TEST_ROOT/xcode_offline"
+  local module="$case_root/project/my_flutter"
+  local config="$module/.dart_tool/package_config.json"
+  make_module_fixture "$name"
+  snapshot_fixture_configs "$name"
+  make_fake_tool "$case_root/sdk/bin/cache/dart-sdk/bin/dart" 0
+  print -r -- sentinel > "$case_root/log"
+  assert_probe "$name" 1 '当前没有可交互输入' xcode
+  assert_probe "$name" 0 '跳过 Flutter 资源拉取' xcode JOBS_FLUTTER_AUTO_SETUP=1 JOBS_POD_INSTALL_INTERACTION=check-only
+  assert_probe "$name" 1 'pubspec.lock' xcode JOBS_FLUTTER_AUTO_SETUP=1
+  [[ ! -e "$case_root/trace" ]] || exit 1
+  print -r -- locked > "$module/pubspec.lock"
+  assert_probe "$name" 1 '无法离线恢复' xcode JOBS_FLUTTER_AUTO_SETUP=1 TEST_PUB_RC=7
+  assert_probe "$name" 1 '无法离线恢复' xcode JOBS_FLUTTER_AUTO_SETUP=1 TEST_NO_CONFIG=1
+  assert_probe "$name" 0 '已离线恢复' xcode JOBS_FLUTTER_AUTO_SETUP=1 FLUTTER_ROOT=/stale
+  [[ -s "$config" ]] || exit 1
+  /bin/cp "$case_root/trace" "$case_root/before_skip"
+  assert_probe "$name" 0 'Xcode 离线准备' xcode JOBS_FLUTTER_AUTO_SETUP=1 TEST_PUB_RC=7
+  /usr/bin/cmp -s "$case_root/trace" "$case_root/before_skip" || exit 1
+  : > "$config"
+  assert_probe "$name" 0 '已离线恢复' xcode JOBS_FLUTTER_AUTO_SETUP=1
+  [[ -s "$config" && "$(< "$module/pubspec.lock")" == locked && "$(< "$case_root/log")" == sentinel ]] || exit 1
+  assert_fixture_unchanged "$name"
+}
 # 汇报已完成的隔离用例数。
 report_test_result() {
-  [[ "$TEST_COUNT" == 35 ]] || exit 1
+  [[ "$TEST_COUNT" == 43 ]] || exit 1
   print -r -- "✔ ${TEST_COUNT} 项隔离回归通过；未执行真实 Flutter / FVM / CocoaPods。"
 }
 # 编排自述、隔离环境和两类回归。
@@ -737,6 +781,7 @@ main() {
   verify_generated_config_migration # 验证跨电脑残留路径与缺失配置由官方命令重生成。
   verify_config_repair_failures # 验证失败恢复、严格复检及默认 module 的独立边界。
   verify_config_parser_boundaries # 验证真实路径别名、重复键与非执行式解析。
+  verify_xcode_package_config # 验证包索引缺失、空文件、健康跳过与锁定依赖。
   report_test_result # 汇报已通过的用例总数。
 }
 

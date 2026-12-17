@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsUIKitRegression::testScaleInvalidDesignDimensionsHaveFiniteWindowScale<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:228"]
-  T1["method:JobsScale::heightScale<br/>JobsByPods/JobsScale@Pods/JobsScale.swift:138"]
+  S1["method:Ort::ExternalInitializerInfo::ExternalInitializerInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:593"]
+  T1["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:44"]
   S1 -->|calls| T1
-  S2["method:JobsUIKitRegression::testServerCaptchaRejectsLocalAnswerAndIgnoresPreviousChallenge<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:235"]
-  T2["method:JobsSwiftGraphicCaptchaView::refreshCaptcha<br/>JobsByPods/JobsSwiftGraphicCaptcha@Pods/Core/JobsSwiftGraphicCaptchaView/JobsSwiftGraphicCaptchaView.swift:87"]
+  S2["method:Ort::ExternalInitializerInfo::ExternalInitializerInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:593"]
+  T2["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S2 -->|calls| T2
-  S3["method:JobsUIKitRegression::testServerCaptchaRejectsLocalAnswerAndIgnoresPreviousChallenge<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:235"]
-  T3["method:JobsSwiftGraphicCaptchaView::validateInput<br/>JobsByPods/JobsSwiftGraphicCaptcha@Pods/Core/JobsSwiftGraphicCaptchaView/JobsSwiftGraphicCaptchaView.swift:126"]
+  S3["method:Ort::ExternalInitializerInfo::Create<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:598"]
+  T3["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S3 -->|calls| T3
-  S4["method:JobsUIKitRegression::testServerCaptchaRejectsLocalAnswerAndIgnoresPreviousChallenge<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:235"]
-  T4["method:ASButtonNode::imageForState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASButtonNode.mm:390"]
+  S4["method:Ort::ExternalInitializerInfo::Create<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:598"]
+  T4["method:Ort::ExternalInitializerInfo::ExternalInitializerInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:932"]
   S4 -->|calls| T4
-  S5["method:JobsUIKitRegression::testServerCaptchaRejectsLocalAnswerAndIgnoresPreviousChallenge<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:235"]
-  T5["method:JobsSwiftGraphicCaptchaView::verifyInput<br/>JobsByPods/JobsSwiftGraphicCaptcha@Pods/Core/JobsSwiftGraphicCaptchaView/JobsSwiftGraphicCaptchaView.swift:133"]
+  S5["method:Ort::detail::KeyValuePairsImpl::GetValue<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:613"]
+  T5["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S5 -->|calls| T5
-  S6["method:JobsUIKitRegression::testCaptchaConsumeNotificationCanRefreshWithoutCancellingSuccess<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:275"]
-  T6["method:ASButtonNode::imageForState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASButtonNode.mm:390"]
+  S6["method:Ort::detail::KeyValuePairsImpl::GetKeyValuePairs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:618"]
+  T6["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S6 -->|calls| T6
-  S7["method:JobsUIKitRegression::testCaptchaConsumeNotificationCanRefreshWithoutCancellingSuccess<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:275"]
-  T7["method:JobsSwiftGraphicCaptchaView::refreshCaptcha<br/>JobsByPods/JobsSwiftGraphicCaptcha@Pods/Core/JobsSwiftGraphicCaptchaView/JobsSwiftGraphicCaptchaView.swift:87"]
+  S7["method:Ort::detail::KeyValuePairsImpl::GetKeyValuePairs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:636"]
+  T7["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S7 -->|calls| T7
-  S8["method:JobsUIKitRegression::testCaptchaConsumeNotificationCanRefreshWithoutCancellingSuccess<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:275"]
-  T8["method:JobsSwiftGraphicCaptchaView::verifyInput<br/>JobsByPods/JobsSwiftGraphicCaptcha@Pods/Core/JobsSwiftGraphicCaptchaView/JobsSwiftGraphicCaptchaView.swift:133"]
+  S8["method:Ort::KeyValuePairs::KeyValuePairs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:654"]
+  T8["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S8 -->|calls| T8
-  S9["method:JobsUIKitRegression::testCaptchaCancellationCallbackKeepsNewestVerification<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:320"]
-  T9["method:ASButtonNode::imageForState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASButtonNode.mm:390"]
+  S9["method:Ort::KeyValuePairs::KeyValuePairs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:658"]
+  T9["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S9 -->|calls| T9
-  S10["method:JobsUIKitRegression::testCaptchaCancellationCallbackKeepsNewestVerification<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:320"]
-  T10["method:JobsSwiftGraphicCaptchaView::verifyInput<br/>JobsByPods/JobsSwiftGraphicCaptcha@Pods/Core/JobsSwiftGraphicCaptchaView/JobsSwiftGraphicCaptchaView.swift:133"]
+  S10["method:Ort::KeyValuePairs::KeyValuePairs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:658"]
+  T10["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S10 -->|calls| T10
-  S11["method:JobsUIKitRegression::testCaptchaCancellationCallbackKeepsNewestVerification<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:320"]
-  T11["method:JobsSwiftGraphicCaptchaView::verifyInput<br/>JobsByPods/JobsSwiftGraphicCaptcha@Pods/Core/JobsSwiftGraphicCaptchaView/JobsSwiftGraphicCaptchaView.swift:133"]
+  S11["method:Ort::KeyValuePairs::Add<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:665"]
+  T11["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S11 -->|calls| T11
-  S12["method:JobsUIKitRegression::testCaptchaCancellationCallbackKeepsNewestVerification<br/>.github/tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift:320"]
-  T12["method:JobsSwiftGraphicCaptchaView::verifyInput<br/>JobsByPods/JobsSwiftGraphicCaptcha@Pods/Core/JobsSwiftGraphicCaptchaView/JobsSwiftGraphicCaptchaView.swift:133"]
+  S12["method:Ort::KeyValuePairs::Remove<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:669"]
+  T12["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S12 -->|calls| T12
-  S13["method:JobsSwiftBlockRegression::main<br/>.github/tests/JobsSwiftBlockRegression.swift:21"]
-  T13["method:JobsSwiftBlockRegression::verifyFactoryTypesAndConfiguration<br/>.github/tests/JobsSwiftBlockRegression.swift:29"]
+  S13["method:Ort::detail::SyncStreamImpl::GetHandle<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:675"]
+  T13["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S13 -->|calls| T13
-  S14["method:JobsSwiftBlockRegression::main<br/>.github/tests/JobsSwiftBlockRegression.swift:21"]
-  T14["method:JobsSwiftBlockRegression::verifyGenericAndDynamicMetatypes<br/>.github/tests/JobsSwiftBlockRegression.swift:53"]
+  S14["method:Ort::detail::HardwareDeviceImpl::Type<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:682"]
+  T14["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S14 -->|calls| T14
-  S15["method:JobsSwiftBlockRegression::main<br/>.github/tests/JobsSwiftBlockRegression.swift:21"]
-  T15["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
+  S15["method:Ort::detail::HardwareDeviceImpl::VendorId<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:687"]
+  T15["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S15 -->|calls| T15
-  S16["method:JobsSwiftBlockRegression::main<br/>.github/tests/JobsSwiftBlockRegression.swift:21"]
-  T16["method:JobsSwiftBlockRegression::verifyPureSwiftCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:99"]
+  S16["method:Ort::detail::HardwareDeviceImpl::DeviceId<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:692"]
+  T16["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S16 -->|calls| T16
-  S17["method:JobsSwiftBlockRegression::verifyFactoryTypesAndConfiguration<br/>.github/tests/JobsSwiftBlockRegression.swift:29"]
-  T17["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S17["method:Ort::detail::HardwareDeviceImpl::Vendor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:697"]
+  T17["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S17 -->|calls| T17
-  S18["method:JobsSwiftBlockRegression::verifyFactoryTypesAndConfiguration<br/>.github/tests/JobsSwiftBlockRegression.swift:29"]
-  T18["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S18["method:Ort::detail::HardwareDeviceImpl::Metadata<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:702"]
+  T18["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S18 -->|calls| T18
-  S19["method:JobsSwiftBlockRegression::verifyGenericAndDynamicMetatypes<br/>.github/tests/JobsSwiftBlockRegression.swift:53"]
-  T19["method:JobsSwiftBlockRegression::makeGeneric<br/>.github/tests/JobsSwiftBlockRegression.swift:64"]
+  S19["method:Ort::detail::EpDeviceImpl::EpName<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:707"]
+  T19["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S19 -->|calls| T19
-  S20["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T20["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S20["method:Ort::detail::EpDeviceImpl::EpVendor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:712"]
+  T20["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S20 -->|calls| T20
-  S21["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T21["method:JobsNSObjectMaking::jobsMake<br/>JobsByPods/JobsSwiftBlock@Pods/NSObject+Make.swift:17"]
+  S21["method:Ort::detail::EpDeviceImpl::EpMetadata<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:717"]
+  T21["type_alias:Ort::ConstKeyValuePairs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:961"]
   S21 -->|calls| T21
-  S22["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T22["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S22["method:Ort::detail::EpDeviceImpl::EpMetadata<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:717"]
+  T22["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S22 -->|calls| T22
-  S23["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T23["method:JobsCallbackable::jobs_callback<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:61"]
+  S23["method:Ort::detail::EpDeviceImpl::EpOptions<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:722"]
+  T23["type_alias:Ort::ConstKeyValuePairs<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:961"]
   S23 -->|calls| T23
-  S24["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T24["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S24["method:Ort::detail::EpDeviceImpl::EpOptions<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:722"]
+  T24["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:189"]
   S24 -->|calls| T24
-  S25["method:JobsSwiftBlockRegression::verifyCallbacks<br/>.github/tests/JobsSwiftBlockRegression.swift:68"]
-  T25["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S25["method:Ort::detail::EpDeviceImpl::Device<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:727"]
+  T25["type_alias:Ort::ConstHardwareDevice<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_api.h:1123"]
   S25 -->|calls| T25
 ```
 

@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:UINavigationController::_jobs_popViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:121"]
-  T1["method:UINavigationController::_jobs_popViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:121"]
+  S1["function:paragraph_join_preserves_cjk_and_rejoins_hyphenated_words<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:16"]
+  T1["function:join_lines<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:339"]
   S1 -->|calls| T1
-  S2["method:UINavigationController::_jobs_popViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:121"]
-  T2["method:UINavigationController::_jobs_popViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:121"]
+  S2["function:pairwise_search_reads_confident_precedence<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:26"]
+  T2["function:decode_order<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:107"]
   S2 -->|calls| T2
-  S3["method:UINavigationController::_jobs_popToViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:142"]
-  T3["method:UINavigationController::_jobs_popToViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:142"]
+  S3["function:average_linkage_does_not_join_groups_using_one_spurious_pair<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:32"]
+  T3["function:cluster<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:208"]
   S3 -->|calls| T3
-  S4["method:UINavigationController::_jobs_popToViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:142"]
-  T4["method:CATransition::byType<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CATransition.swift:21"]
+  S4["function:xycut_finishes_a_column_before_the_next_column<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:38"]
+  T4["function:order_xycut<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:203"]
   S4 -->|calls| T4
-  S5["method:UINavigationController::_jobs_popToViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:142"]
-  T5["method:String::add<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+通用工具.swift:21"]
+  S5["function:text_features_include_wide_characters_and_empty_line_band<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:49"]
+  T5["function:line_features<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:51"]
   S5 -->|calls| T5
-  S6["method:UINavigationController::_jobs_popToViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:142"]
-  T6["method:UINavigationController::_jobs_popToViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:142"]
+  S6["function:digit_features_follow_python_digit_instead_of_general_numeric<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:62"]
+  T6["function:line_features<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:51"]
   S6 -->|calls| T6
-  S7["method:UINavigationController::_jobs_popToViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:142"]
-  T7["method:UINavigationController::_jobs_popToViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:142"]
+  S7["function:geometric_tables_escape_html_and_keep_header_rows<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:69"]
+  T7["function:table_html<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:415"]
   S7 -->|calls| T7
-  S8["method:UINavigationController::_jobs_popToRootViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:162"]
-  T8["method:UINavigationController::_jobs_popToRootViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:162"]
+  S8["function:empty_and_invalid_pages_are_explicit<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:82"]
+  T8["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
   S8 -->|calls| T8
-  S9["method:UINavigationController::_jobs_popToRootViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:162"]
-  T9["method:CATransition::byType<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CATransition.swift:21"]
+  S9["function:empty_and_invalid_pages_are_explicit<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:82"]
+  T9["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
   S9 -->|calls| T9
-  S10["method:UINavigationController::_jobs_popToRootViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:162"]
-  T10["method:String::add<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+通用工具.swift:21"]
+  S10["function:empty_and_invalid_pages_are_explicit<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:82"]
+  T10["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
   S10 -->|calls| T10
-  S11["method:UINavigationController::_jobs_popToRootViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:162"]
-  T11["method:UINavigationController::_jobs_popToRootViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:162"]
+  S11["function:large_pages_keep_every_line_without_quadratic_model_input<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:90"]
+  T11["function:arrange<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:596"]
   S11 -->|calls| T11
-  S12["method:UINavigationController::_jobs_popToRootViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:162"]
-  T12["method:UINavigationController::_jobs_popToRootViewController_swizzled<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:162"]
+  S12["function:upstream_python_reference_matches_features_order_and_clustering<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:108"]
+  T12["function:line_features<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:51"]
   S12 -->|calls| T12
-  S13["property:UIViewController::_jobs_entryDirection<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:71"]
-  T13["enum:JobsPushDirection<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsBaseEnumDefs.swift:403"]
+  S13["function:upstream_python_reference_matches_features_order_and_clustering<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:108"]
+  T13["function:order_xycut<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:203"]
   S13 -->|calls| T13
-  S14["method:UIViewController::_consumeDirection<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:108"]
-  T14["method:UIViewController::byDirectionReset<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:102"]
+  S14["function:upstream_python_reference_matches_features_order_and_clustering<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:108"]
+  T14["function:decode_order<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:107"]
   S14 -->|calls| T14
-  S15["method:UIViewController::_consumeDirection<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:108"]
-  T15["enum:JobsPushDirection<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsBaseEnumDefs.swift:403"]
+  S15["function:upstream_python_reference_matches_features_order_and_clustering<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/layout_contract.rs:108"]
+  T15["function:cluster<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/src/layout.rs:208"]
   S15 -->|calls| T15
-  S16["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:118"]
-  T16["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
+  S16["function:key_array<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:32"]
+  T16["function:npy<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:18"]
   S16 -->|calls| T16
-  S17["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:124"]
-  T17["method:UIViewController::byDirection<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:96"]
+  S17["function:values_array<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:40"]
+  T17["function:npy<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:18"]
   S17 -->|calls| T17
-  S18["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
-  T18["method:UIViewController::_consumeDirection<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:108"]
+  S18["function:fixture<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:54"]
+  T18["function:npy<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:18"]
   S18 -->|calls| T18
-  S19["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
-  T19["method:UIResponder::jobsNearestVC<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIResponder.swift:30"]
+  S19["function:fixture<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:54"]
+  T19["function:npy<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:18"]
   S19 -->|calls| T19
-  S20["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
-  T20["method:UIViewController::jobs_findMainNavFromAncestors<br/>JobsByPods/JobsViewPush@Pods/Core/JobsSideDrawer/JobsSideDrawer.swift:647"]
+  S20["function:fixture<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:54"]
+  T20["function:npy<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:18"]
   S20 -->|calls| T20
-  S21["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
-  T21["method:UINavigationController::_jobs_lockPushing<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:236"]
+  S21["function:fixture<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:54"]
+  T21["function:key_array<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:32"]
   S21 -->|calls| T21
-  S22["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
-  T22["method:CATransition::bySubtype<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CATransition.swift:27"]
+  S22["function:fixture<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:54"]
+  T22["function:values_array<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:40"]
   S22 -->|calls| T22
-  S23["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
-  T23["method:CATransition::byType<br/>JobsByPods/JobsSwiftDSL@Pods/QuartzCore/CATransition.swift:21"]
+  S23["function:fixture<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:54"]
+  T23["function:key_array<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:32"]
   S23 -->|calls| T23
-  S24["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
-  T24["method:String::add<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+通用工具.swift:21"]
+  S24["function:fixture<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:54"]
+  T24["function:values_array<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:40"]
   S24 -->|calls| T24
-  S25["method:UIViewController::byPush<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+自定义进入方向.swift:134"]
-  T25["method:UINavigationController::_jobs_installPopSwizzlesIfNeeded<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIViewController/UIViewController+系统导航栏设置.swift:104"]
+  S25["function:fixture<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:54"]
+  T25["function:key_array<br/>JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/tests/lm_contract.rs:32"]
   S25 -->|calls| T25
 ```
 

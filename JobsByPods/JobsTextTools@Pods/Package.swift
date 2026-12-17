@@ -22,8 +22,7 @@ let package = Package(
             ],
             sources: [
                 "JobsRichText.swift",
-                "JobsText.swift",
-                "Package.swift"
+                "JobsText.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit")

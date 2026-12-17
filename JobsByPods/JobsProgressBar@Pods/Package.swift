@@ -34,8 +34,7 @@ let package = Package(
             ],
             sources: [
                 "JobsProgressBar.swift",
-                "JobsProgressBarByUIKit.swift",
-                "Package.swift"
+                "JobsProgressBarByUIKit.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit")

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Jobs 自维护适配器：仅在已审发布版本的 Git 连接失败后尝试 GitHub 官方归档。
+# Jobs 自维护适配器：Cache 保留 Git 检出，只有已审发布版本可尝试 GitHub 官方归档。
 require 'fileutils'
 require 'pathname'
 require 'tmpdir'
@@ -16,6 +16,8 @@ module JobsCocoaPodsDownloadFallback
     }.freeze
   }.freeze
   CONTEXT_KEY = :jobs_cocoapods_archive_request
+  CACHE_URL = 'https://github.com/hyperoslo/Cache.git'.freeze
+  CACHE_PROBE_TIMEOUT = 12
   CONNECT_TIMEOUT = 5
   DOWNLOAD_TIMEOUT = 60
 
@@ -32,11 +34,20 @@ module JobsCocoaPodsDownloadFallback
 
   # 只接管 clone 阶段的网络错误，checkout、校验和准备命令仍按原流程失败。
   module GitArchiveFallback
+    # CocoaPods 1.17 的 Executable 可直接抛出 Pod::Informative，未必包装成 DownloaderError。
     def clone(force_head = false, shallow_clone = true)
       super
-    rescue Pod::Downloader::DownloaderError => original_error
+    rescue Pod::Downloader::DownloaderError, Pod::Informative => original_error
+      raise if force_head || !JobsCocoaPodsDownloadFallback.network_error?(original_error)
+
+      if JobsCocoaPodsDownloadFallback.cache_request?(self)
+        return if JobsCocoaPodsDownloadFallback.retry_cache_clone(self, clone_arguments(false, shallow_clone))
+
+        raise
+      end
+
       release = JobsCocoaPodsDownloadFallback.allowed_release(self)
-      raise if force_head || !release || !JobsCocoaPodsDownloadFallback.network_error?(original_error)
+      raise unless release
 
       JobsCocoaPodsDownloadFallback.archive_after_failure(self, release, original_error)
     end
@@ -61,12 +72,12 @@ module JobsCocoaPodsDownloadFallback
   class << self
     # Podfile 仅在 install/update 阶段挂载；未知 downloader API 保留官方行为。
     def install!
-      return false unless enabled?
+      return false unless enabled? || cache_git_enabled?
       return true if @installed
 
       require 'cocoapods/downloader'
       unless compatible_api?
-        warning('当前 CocoaPods 下载 API 未验证，跳过官方归档回退。')
+        warning('当前 CocoaPods 下载 API 未验证，跳过 Git 换路与官方归档回退。')
         return false
       end
 
@@ -75,13 +86,79 @@ module JobsCocoaPodsDownloadFallback
       Pod::Downloader::Git.prepend(GitArchiveFallback)
       @installed = true
     rescue LoadError, StandardError
-      warning('归档适配器无法加载，继续使用原 CocoaPods 下载流程。')
+      warning('下载适配器无法加载，继续使用原 CocoaPods 下载流程。')
       false
     end
 
     # 环境开关在每次失败处重新读取，当前进程也能立即关闭回退。
     def enabled?
       ENV['JOBS_POD_GITHUB_ARCHIVE_FALLBACK'] != '0'
+    end
+
+    def cache_git_enabled?
+      defined?(JobsCocoaPodsNetwork) && JobsCocoaPodsNetwork.respond_to?(:alternate_git_routes) &&
+        ENV['JOBS_POD_NETWORK_ADAPT'] != '0'
+    end
+
+    # 只匹配本工程外部 Cache 声明和锁文件的完整 commit，拒绝其它仓库、分支及子模块。
+    def cache_request?(downloader)
+      request = Thread.current[CONTEXT_KEY]
+      return false unless cache_git_enabled? && request && !request.released_pod? && !request.spec
+      return false unless request.name == 'Cache' && downloader.url == CACHE_URL
+
+      options = downloader.options
+      return false unless options.empty? || (options.keys == [:commit] && options[:commit].to_s.match?(/\A[0-9a-f]{40}\z/))
+
+      symbolize(request.params) == options.merge(git: CACHE_URL)
+    end
+
+    # 并发核验目标仓库 HEAD。仅向 Git 子进程传入候选环境，避免影响并行下载。
+    def cache_route(routes)
+      network = JobsCocoaPodsNetwork
+      # 首次克隆已失败，给仍可达的慢速代理更长的握手时间。
+      timeout = network.probe_timeout(default: CACHE_PROBE_TIMEOUT)
+      routes.map do |route|
+        Thread.new do
+          environment = route[:environment].merge('GIT_TERMINAL_PROMPT' => '0', 'GIT_ASKPASS' => '/usr/bin/false',
+                                                   'GCM_INTERACTIVE' => 'never')
+          started = network.monotonic_time
+          output, ok, = network.run_bounded(environment, ['git', 'ls-remote', '--exit-code', CACHE_URL, 'HEAD'], nil, timeout)
+          head = output.b[/\A([0-9a-f]{40})\tHEAD\n?\z/, 1] if ok
+          [network.monotonic_time - started, environment, head] if head
+        end
+      end.map(&:value).compact.min_by(&:first)
+    end
+
+    # 保留原 clone 参数及后续 CocoaPods checkout。失败时保留原错误和原暂存目录。
+    def retry_cache_clone(downloader, arguments)
+      target = downloader.target_path
+      return false if target.symlink? || arguments.take(3) != ['clone', CACHE_URL, target]
+
+      network = JobsCocoaPodsNetwork
+      routes = network.alternate_git_routes(CACHE_URL)
+      return false if routes.empty?
+
+      warning('Cache 克隆连接失败，检测原仓库的备用链路。仅本次 Git 子进程可能经过系统代理，退出自动恢复。')
+      _, environment, head = cache_route(routes)
+      return false unless head
+
+      temporary = Dir.mktmpdir('jobs-pod-cache-', target.parent.to_s)
+      payload = Pathname(temporary).join('payload')
+      arguments[2] = payload.to_s
+      warning('Cache 原仓库探测通过，换路重试一次 Git 克隆。')
+      _, cloned, = network.run_bounded(environment, ['git', *arguments], nil, DOWNLOAD_TIMEOUT)
+      return false unless cloned && payload.join('.git').directory?
+
+      revision, ok, = network.run_bounded(environment, %w[git rev-parse --verify HEAD], payload.to_s, CONNECT_TIMEOUT)
+      return false unless ok && revision.strip == head
+
+      replace_target!(payload, target, Pathname(temporary).join('original-git-attempt'))
+      warning("Cache 原仓库 HEAD 已核验（#{head[0, 12]}），继续由 CocoaPods 处理版本和锁文件。")
+      true
+    rescue StandardError
+      false
+    ensure
+      cleanup_temporary(temporary)
     end
 
     # 同时验证版本与方法签名，不把未来内部实现误认为兼容。
@@ -91,6 +168,7 @@ module JobsCocoaPodsDownloadFallback
       Pod::Downloader::VERSION.to_s == '2.1' &&
         Pod::Downloader.method(:download_request).arity == 2 &&
         git.instance_method(:clone).arity == -1 &&
+        git.instance_method(:clone_arguments).arity == 2 &&
         git.instance_method(:checkout_commit).arity == 0 &&
         git.instance_method(:checkout_options).arity == 0 &&
         git.instance_method(:clone).owner == git &&
@@ -152,7 +230,7 @@ module JobsCocoaPodsDownloadFallback
       denied = /authentication|could not read username|repository not found|remote branch .*not found|couldn't find remote ref|not our ref|reference is not a tree|unknown revision|pathspec .*did not match|requested url returned error:\s*(?:401|403|404)|http\s+(?:401|403|404)|checksum|certificate (?:verify failed|has expired)|ssl certificate problem|invalid object|index-pack|unpack-objects/i
       return false if message.match?(denied)
 
-      message.match?(/failed to connect to .+ port \d+|could not resolve (?:host|proxy)|connection (?:timed out|refused|reset)|operation timed out|ssl_connect|tls connect error|gnutls_handshake|ssl_error_(?:syscall|zero_return)|tls connection was non-properly terminated|http\/2 stream .*(?:not closed cleanly|cancel)|empty reply from server/i)
+      message.match?(/failed to connect to .+ port \d+|could not resolve (?:host|proxy)|connection (?:timed out|refused|reset)|operation timed out|operation too slow|ssl_connect|tls connect error|gnutls_handshake|ssl_error_(?:syscall|zero_return)|tls connection was non-properly terminated|http\/2 stream .*(?:not closed cleanly|cancel)|empty reply from server/i)
     end
 
     # 先在独立临时目录下载和验证；失败时保留原 Git 目标与原错误对象。
@@ -231,6 +309,7 @@ module JobsCocoaPodsDownloadFallback
           curl! ['--disable', '--fail', '--location', '--max-redirs', '0',
                  '--output', full_filename, url, '--create-dirs',
                  '--connect-timeout', CONNECT_TIMEOUT.to_s, '--max-time', DOWNLOAD_TIMEOUT.to_s,
+                 '--speed-limit', '16384', '--speed-time', '12',
                  '--retry', '0', '--proto', '=https', '--proto-redir', '=https',
                  '--user-agent', Pod::Downloader::Http.user_agent_string]
         end

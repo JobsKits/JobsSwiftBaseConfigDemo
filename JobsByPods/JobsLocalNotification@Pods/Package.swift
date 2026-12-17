@@ -29,8 +29,7 @@ let package = Package(
             sources: [
                 "JobsLocalNotificationError.swift",
                 "JobsLocalNotificationModel.swift",
-                "JobsMakeLocalNotification.swift",
-                "Package.swift"
+                "JobsMakeLocalNotification.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit"),

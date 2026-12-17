@@ -23,8 +23,7 @@ let package = Package(
             ],
             sources: [
                 "JobsSwiftTimerMgr.swift",
-                "JobsSwiftTimerMgrDefs.swift",
-                "Package.swift"
+                "JobsSwiftTimerMgrDefs.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit")

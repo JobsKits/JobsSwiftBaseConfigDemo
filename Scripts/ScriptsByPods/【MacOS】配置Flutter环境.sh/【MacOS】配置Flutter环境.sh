@@ -2,8 +2,211 @@
 # shell: zsh
 # 脚本自述：
 # - 检查 FVM、Flutter stable 与 iOS 缓存；Homebrew 安装失败时回退 FVM 官方安装器。
+# - 已有 Flutter stable 时，在更新提示处直接回车升级并设为 FVM 全局版本，输入任意字符后回车跳过。
 # - 会安装工具、更新 Flutter 缓存及 my_flutter 生成文件；官方安装器可能迁移旧 FVM。
 # - 每次交互运行先回车确认；check-only / skip 不执行，显式自动配置保留原有范围。
+
+# >>> Jobs Homebrew regional downloads >>>
+# 仅在已决定下载时查出口。响应只取地区码，不记录 IP。
+jobs_brew_region() {
+  local region="" trace=""
+  trace="$(/usr/bin/curl -q -fsS --proto '=https' --connect-timeout 2 --max-time 3 --max-filesize 4096 \
+    https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null)" || trace=""
+  region="$(printf '%s\n' "$trace" | LC_ALL=C /usr/bin/awk '/^loc=/{n++; if ($0 ~ /^loc=[A-Z][A-Z]$/) code=substr($0,5)} END{if (n==1) print code}')"
+  case "$region" in XX|T1|'') printf '%s\n' unknown ;; *) printf '%s\n' "$region" ;; esac
+}
+
+# 保留用户环境和 brew.env 中的源、认证、代理与空值，不转发凭据。
+jobs_brew_pinned() {
+  local prefix="$1" cfg base="${XDG_CONFIG_HOME:-${HOMEBREW_XDG_CONFIG_HOME:-}}"
+  local keys='HOMEBREW_(API_DOMAIN|BOTTLE_DOMAIN|ARTIFACT_DOMAIN(_NO_FALLBACK)?|BREW_GIT_REMOTE|CORE_GIT_REMOTE|NO_INSTALL_FROM_API|CURLRC|CURL_PATH|CURL_SPEED_(TIME|LIMIT)|DOCKER_REGISTRY_(BASIC_AUTH_)?TOKEN|GITHUB_PACKAGES_AUTH)'
+  [ -z "${HOMEBREW_API_DOMAIN+x}\
+${HOMEBREW_BOTTLE_DOMAIN+x}\
+${HOMEBREW_ARTIFACT_DOMAIN+x}\
+${HOMEBREW_ARTIFACT_DOMAIN_NO_FALLBACK+x}\
+${HOMEBREW_CURLRC+x}\
+${HOMEBREW_CURL_PATH+x}\
+${HOMEBREW_DOCKER_REGISTRY_TOKEN+x}\
+${HOMEBREW_DOCKER_REGISTRY_BASIC_AUTH_TOKEN+x}\
+${HOMEBREW_GITHUB_PACKAGES_AUTH+x}\
+${HOMEBREW_BREW_GIT_REMOTE+x}\
+${HOMEBREW_CORE_GIT_REMOTE+x}\
+${HOMEBREW_NO_INSTALL_FROM_API+x}\
+${HOMEBREW_CURL_SPEED_TIME+x}\
+${HOMEBREW_CURL_SPEED_LIMIT+x}" ] || return 0
+  if [ -n "$base" ]; then base="$base/homebrew"; else base="$HOME/.homebrew"; fi
+  for cfg in /etc/homebrew/brew.env "$prefix/etc/homebrew/brew.env" "$base/brew.env"; do
+    [ -e "$cfg" ] || continue
+    [ -r "$cfg" ] || return 0
+    /usr/bin/grep -Eiq "^[[:space:]]*(export[[:space:]]+)?($keys|(http|https|all|no)_proxy)[[:space:]]*(=|$)" "$cfg" && return 0
+  done
+  return 1
+}
+
+# 只采信完整的首段与文件类型。探测样本不写入 Homebrew 缓存。
+jobs_brew_sample() {
+  local url="$1" family="$2" sample="$3" stats magic
+  shift 3
+  case "$url" in
+    https://ghcr.io/v2/homebrew/core/*) set -- -H 'Authorization: Bearer QQ==' ;;
+    *) set -- ;;
+  esac
+  stats="$(/usr/bin/curl -q -fsSL --proto '=https' --proto-redir '=https' "--$family" "$@" \
+    --connect-timeout 2 --max-time 4 --range 0-65535 --max-filesize 65536 \
+    -D "$sample.headers" -o "$sample" -w '%{http_code} %{size_download} %{speed_download}' "$url" 2>/dev/null)" || return 1
+  case "$stats" in '206 65536 '*) ;; *) return 1 ;; esac
+  LC_ALL=C /usr/bin/grep -Eiq '^content-range:[[:space:]]*bytes 0-65535/[0-9]+[[:space:]]*$' "$sample.headers" || return 1
+  magic="$(/usr/bin/od -An -tx1 -N2 "$sample" | /usr/bin/tr -d '[:space:]')"
+  case "$url/$magic" in *.json/7b*|*.json/5b*|*.tar.gz/1f8b|*/blobs/sha256:*/1f8b) ;; *) return 1 ;; esac
+  stats="${stats##* }"
+  printf '%s\n' "${stats%%.*}"
+}
+
+# 从当前 brew 解析的实际包名和摘要构造等价探测。未识别时仅验证 API。
+jobs_brew_object() {
+  local binary="$1" action="$2" item="" filename="" tag="" blob="" cached
+  local cache="${HOMEBREW_CACHE:-$HOME/Library/Caches/Homebrew}"
+  shift 2
+  for cached in "$cache"/api/internal/packages.*.jws.json; do
+    [ -f "$cached" ] || continue
+    cached="${cached##*/}"
+    case "$cached" in *[!a-zA-Z0-9._-]*) continue ;; esac
+    mirror_path="api/internal/$cached"
+    direct="https://formulae.brew.sh/$mirror_path"
+    break
+  done
+  case "$action" in install|upgrade|reinstall|fetch) ;; *) return 0 ;; esac
+  for item in "$@"; do
+    case "$item" in --cask|--build-from-source|-s) return 0 ;; -*) item=""; continue ;; *) break ;; esac
+  done
+  if [ -z "$item" ] && [ "$action" = upgrade ]; then
+    item="$("$binary" outdated --formula --quiet 2>/dev/null | /usr/bin/sed -n '1p')" || return 0
+  fi
+  item="${item#homebrew/core/}"
+  case "$item" in ''|-*|*[!a-zA-Z0-9_.@-]*) return 0 ;; esac
+  filename="$("$binary" --cache --formula "$item" 2>/dev/null)" || return 0
+  filename="${filename##*/}"
+  case "$filename" in *[!a-zA-Z0-9_.@-]*) return 0 ;; *--"$item"--*.bottle*.tar.gz) ;; *) return 0 ;; esac
+  filename="${filename#*--}"
+  tag="${filename%.bottle*}"
+  tag="${tag##*.}"
+  [ -x /usr/bin/jq ] || return 0
+  blob="$("$binary" info --formula --json=v2 "$item" 2>/dev/null | /usr/bin/jq -er --arg tag "$tag" --arg name "$item" '
+    .formulae[0] | select(.tap=="homebrew/core" and .name==$name) | .bottle.stable.files[$tag] |
+    select(.sha256 | test("^[a-f0-9]{64}$")) | select(.url==("https://ghcr.io/v2/homebrew/core/"+($name | gsub("@";"/"))+"/blobs/sha256:"+ .sha256)) | .url' 2>/dev/null)" || return 0
+  direct="$blob"
+  mirror_path="${item//@/%40}-${filename#*--}"
+}
+
+# 同一组 IPv4/IPv6 并行试取。仅明确大陆出口时探测境内镜像，重试也遵守地区限制。
+jobs_brew_routes() (
+  [ -z "${ZSH_VERSION:-}" ] || setopt LOCAL_OPTIONS NO_NOMATCH
+  local IFS=" " url=""
+  local binary="$1" prefix region group groups root family work speed best=0 pid pids="" n=0
+  local mirror_path=api/formula.jws.json direct=https://formulae.brew.sh/api/formula.jws.json
+  local tuna=https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles ustc=https://mirrors.ustc.edu.cn/homebrew-bottles
+  export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_API_AUTO_UPDATE_SECS=86400
+  prefix="$("$binary" --prefix 2>/dev/null)" || return 1
+  case "$prefix" in /*) ;; *) return 1 ;; esac
+  if jobs_brew_pinned "$prefix"; then printf '%s\n' pinned; return 0; fi
+  for url in "$@"; do
+    case "$url" in
+      "$binary"|homebrew/core/*|homebrew/cask/*) ;;
+      */*|--dry-run|--help) printf '%s\n' pinned; return 0 ;;
+    esac
+  done
+  region="${JOBS_DOWNLOAD_REGION:-$(jobs_brew_region)}"
+  groups=direct
+  case "$region" in
+    CN|cn)
+      groups="mirror direct"
+      [ -z "${JOBS_BREW_AVOID:-}" ] && [ "${JOBS_BREW_RETRY_ROUND:-1}" = 1 ] || groups=all ;;
+  esac
+  jobs_brew_object "$@" || return 1
+  work="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/jobs-brew-probe.XXXXXXXX")" || return 1
+  trap '/bin/rm -f -- "$work"/probe*; /bin/rmdir "$work" 2>/dev/null || :' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  printf 'Homebrew 出口 %s，探测 %s\n' "$region" "$mirror_path" >&2
+  : > "$work/probe0.ok" || return 1
+  for group in $(printf '%s\n' "$groups"); do
+    pids=""
+    for root in official "$tuna" "$ustc"; do
+      case "$group/$root" in direct/https:*|mirror/official) continue ;; esac
+      [ "$groups" = direct ] || [ "$root" != "${JOBS_BREW_AVOID:-}" ] || continue
+      url="$root/$mirror_path"
+      [ "$root" != official ] || url="$direct"
+      for family in ipv4 ipv6; do
+        n=$((n+1))
+        (
+          speed="$(jobs_brew_sample "$url" "$family" "$work/probe$n")" || exit 0
+          case "$speed" in ''|*[!0-9]*|0) exit 0 ;; esac
+          printf '%s %s %s\n' "$speed" "$root" "$family" > "$work/probe$n.ok"
+        ) &
+        pids="$pids $!"
+      done
+    done
+    for pid in $(printf '%s\n' "$pids"); do wait "$pid" || :; done
+    best="$(/usr/bin/awk '($1>m){m=$1} END{printf "%.0f",m+0}' "$work"/probe*.ok 2>/dev/null)" || best=0
+    [ "$best" -lt 131072 ] || break
+    [ "$group" != mirror ] || printf 'Homebrew 首选线路不可用或低于 128 KiB/s，检测备用源。\n' >&2
+  done
+  [ "$best" -gt 0 ] || return 1
+  LC_ALL=C /usr/bin/sort -nr "$work"/probe*.ok
+)
+# 下载配置仅在这次调用有效。原执行器留在当前 Shell，保留停止标记和安装归属。
+jobs_brew_via_route() {
+  local jobs_routes="" jobs_family="" jobs_source="" jobs_bps="" jobs_rc="" jobs_result=0
+  local jobs_round="${JOBS_BREW_RETRY_ROUND:-1}" jobs_limit=32768 jobs_seconds=25
+  local -a jobs_invocation
+  jobs_invocation=("$@")
+  while [ "$#" -gt 0 ]; do
+    case "${1##*/}" in brew) break ;; esac
+    shift
+  done
+  case "${2:-}" in
+    update|upgrade|install|fetch|reinstall)
+      jobs_routes="$(jobs_brew_routes "$@")" || {
+        jobs_result=$?
+        case "$jobs_result" in 129|130|143) return "$jobs_result" ;; esac
+        printf '%s\n' 'Homebrew 未取得有效样本，沿用原下载配置。' >&2
+      }
+      ;;
+  esac
+  if [ -z "$jobs_routes" ] || [ "$jobs_routes" = pinned ]; then
+    "${jobs_invocation[@]}"
+    return $?
+  fi
+  case "$jobs_round" in ''|*[!0-9]*) jobs_round=1 ;; esac
+  if [ "$jobs_round" -ge 3 ] && [ "$((jobs_round%3))" -eq 0 ]; then
+    printf '%s\n' 'Homebrew 本轮使用原下载路径和默认速度限制。' >&2
+    "${jobs_invocation[@]}"
+    return $?
+  fi
+  if [ "$jobs_round" -gt 1 ]; then
+    jobs_limit=8192
+    jobs_seconds=45
+    case "$jobs_routes" in *$'\n'*) jobs_routes="${jobs_routes#*$'\n'}" ;; esac
+  fi
+  IFS=' ' read -r jobs_bps jobs_source jobs_family <<< "${jobs_routes%%$'\n'*}"
+  case "$jobs_source" in
+    https://mirrors.*)
+      local -x HOMEBREW_API_DOMAIN="$jobs_source/api"
+      case " $* " in *' --cask '*|*' update '*) ;; *) local -x HOMEBREW_BOTTLE_DOMAIN="$jobs_source" ;; esac
+      ;;
+  esac
+  printf 'Homebrew %s → %s (%s, %s KiB/s)\n' "$2" "$jobs_source" "$jobs_family" "$((jobs_bps/1024))" >&2
+  jobs_rc="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/jobs-brew-curl.XXXXXXXX")" || return 1
+  if ! printf '%s\n' "--$jobs_family" '--connect-timeout 10' "--speed-time $jobs_seconds" "--speed-limit $jobs_limit" > "$jobs_rc"; then
+    /bin/rm -f -- "$jobs_rc"
+    return 1
+  fi
+  local -x HOMEBREW_CURLRC="$jobs_rc"
+  "${jobs_invocation[@]}" || jobs_result=$?
+  /bin/rm -f -- "$jobs_rc"
+  return "$jobs_result"
+}
+# <<< Jobs Homebrew regional downloads <<<
 
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
@@ -348,8 +551,21 @@ jobs_prompt_color_ready() {
 # 去掉原有 SGR，提示整段着色并在换行前复位。
 jobs_prompt_format() {
   /usr/bin/awk -v mode="$1" '
+    function withExitColor(value, result, at, size, code, prefix, style) {
+      result = ""
+      while (match(value, /(退出码|退出状态码|[Ee]xit [Cc]ode|命令返回)[[:space:]:=：为]*-?[0-9]+/)) {
+        at = RSTART; size = RLENGTH; code = substr(value, at, size)
+        match(code, /-?[0-9]+$/); code = substr(code, RSTART)
+        prefix = substr(value, 1, at + size - length(code) - 1)
+        style = ""
+        if (match(prefix, esc "\\[[0-9;:]*m")) style = substr(prefix, RSTART, RLENGTH)
+        result = result prefix esc (code + 0 == 0 ? "[1;32m" : "[1;31m") code esc "[0m" style
+        value = substr(value, at + size)
+      }
+      return result value
+    }
     function render(value) {
-      if (mode == "display") return value
+      if (mode == "display") return withExitColor(value)
       gsub(esc "\\[[0-9;]*m", "", value)
       if (mode == "prompt" && value != "") return esc "[1;31m" value esc "[0m"
       return value
@@ -498,6 +714,7 @@ FVM_HOME="${FVM_HOME:-}"
 OFFICIAL_FVM_DIR=""
 FLUTTER_BIN=""
 JOBS_SWIFT_FLUTTER_NETWORK_MODULE="${${(%):-%x}:A:h}/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh"
+JOBS_SWIFT_FLUTTER_RENDERER="${${(%):-%x}:A:h:h}/jobs_pod_output.rb/jobs_pod_output.rb"
 
 # 惰性加载随包模块；check-only和取消入口不触发网络检测。
 jobs_swift_flutter_network_load() {
@@ -515,15 +732,25 @@ jobs_swift_flutter_fvm_install() {
   jobs_swift_flutter_network_load || return $?
   JOBS_SDK_LOG_REPLACED=0 jobs_flutter_fvm_install "$@"
 }
-# SDK原生命令保持真实输出并追加本任务日志。
+# 独立运行时复用 Pod 的实时渲染器，管道输出由外层着色，日志只收纯文本。
+jobs_swift_flutter_stream() {
+  if [[ -r "$JOBS_SWIFT_FLUTTER_RENDERER" && -x /usr/bin/ruby ]]; then
+    /usr/bin/ruby "$JOBS_SWIFT_FLUTTER_RENDERER" --log "$LOG_FILE"
+  else
+    jobs_prompt_tee "$LOG_FILE"
+  fi
+}
+# 保留 SDK 的退出码，避免显示管道掩盖失败。
 jobs_swift_flutter_command() {
-  "$@" 2>&1 | tee -a "$LOG_FILE"
+  "$@" 2>&1 | jobs_swift_flutter_stream
   return "${pipestatus[1]}"
 }
 
 # 同步终端与文件日志，非彩色环境剥离展示用 ANSI 控制码。
 log() {
-  if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
+  if [[ "$1" == *://* ]]; then
+    printf '%b\n' "$1" | jobs_swift_flutter_stream
+  elif [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
     printf '%b\n' "$1" | jobs_prompt_tee "$LOG_FILE"
   else
     printf '%b\n' "$1" | /usr/bin/sed $'s/\033\\[[0-9;]*m//g' | jobs_prompt_tee "$LOG_FILE"
@@ -576,8 +803,9 @@ show_script_intro_and_wait() {
   fi
   printf '%s配置 Flutter 环境%s\n' "$title_style" "$reset_style"
   printf '%s%s%s\n' "$body_style" '1、复用可用 FVM；缺失时尝试 Homebrew，失败后自动使用 FVM 官方安装器。' "$reset_style"
-  printf '%s%s%s\n' "$body_style" '2、按需准备 Flutter stable、iOS 引擎及 my_flutter 依赖；官方安装器可能迁移旧 FVM。' "$reset_style"
+  printf '%s%s%s\n' "$body_style" '2、优先复用 FVM 缓存中的 Flutter stable，按需准备 iOS 引擎及 my_flutter 依赖；官方安装器可能迁移旧 FVM。' "$reset_style"
   printf '%s%s%s\n' "$body_style" '3、SDK获取前检测网络并自动选路；流量可能经过已配置代理，仅影响本任务子进程，退出后恢复原环境；Ctrl+C可取消。' "$reset_style"
+  printf '%s%s%s\n' "$body_style" '4、已有 Flutter stable 时，更新提示处直接回车使用最新 stable 并设为 FVM 全局版本，输入任意字符后回车跳过。' "$reset_style"
   printf '%s日志：%s；按 Ctrl+C 可取消。%s\n' "$body_style" "$LOG_FILE" "$reset_style"
   case "${JOBS_POD_INSTALL_INTERACTION:-interactive}" in
     check-only|skip)
@@ -596,7 +824,7 @@ show_script_intro_and_wait() {
     exit 1
   fi
   if [[ "${JOBS_POD_CONFIG_PARENT:-}" == 1 ]]; then
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：'
+    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
     local intro_result=0
     read_config_line || intro_result=$?
     if (( intro_result == 10 )); then
@@ -605,7 +833,7 @@ show_script_intro_and_wait() {
     fi
     (( intro_result == 0 )) || exit 1
   else
-    print -u2 -n -r -- "$(jobs_prompt_render '👉 已了解用途与影响，按回车继续；按 Ctrl+C 取消：')"
+    jobs_prompt_output print -r -- '👉 已了解用途与影响，按回车继续；按 Ctrl+C 取消：' >&2
     read_config_line --stay || exit 1
   fi
 }
@@ -614,7 +842,7 @@ initialize_runtime() {
   setopt NO_NOMATCH
   : > "$LOG_FILE" || exit 1
 }
-# 安装与升级默认跳过；非交互必要安装由显式自动配置开关决定。
+# FVM 安装、升级和 pub get 仍默认跳过。
 ask_any_to_run() {
   local message="$1"
   local noninteractive_default="${2:-skip}"
@@ -630,7 +858,7 @@ ask_any_to_run() {
   fi
 
   if [[ "$allow_back" == --allow-back ]]; then
-    jobs_prompt_output printf '%s（直接回车跳过；输入任意字符后回车执行；← 返回上一页配置）：' "$message"
+    jobs_prompt_output printf '%s（直接回车跳过；输入任意字符后回车执行；← 返回上一页配置）：\n' "$message"
     read_config_line || return $?
     answer="$REPLY"
   else
@@ -693,7 +921,11 @@ resolve_official_fvm_dir() {
 }
 # 只复用已有且健康的 Homebrew；FVM 官方安装不依赖 Homebrew。
 find_brew_bin() {
-  local candidate=""
+  local candidate="${JOBS_POD_CHECKED_BREW:-}"
+  if [[ "${JOBS_POD_INSTALL_HOOK:-}" == 1 && "$candidate" == /*/bin/brew && -f "$candidate" && -x "$candidate" ]]; then
+    print -r -- "$candidate"
+    return 0
+  fi
   for candidate in "$(command -v brew 2>/dev/null)" /opt/homebrew/bin/brew /usr/local/bin/brew; do
     [[ -n "$candidate" && -x "$candidate" ]] || continue
     "$candidate" --version >/dev/null 2>&1 || continue
@@ -743,7 +975,7 @@ install_fvm_with_brew() {
   shellenv_output="$("$BREW_BIN" shellenv 2>/dev/null)" || return 1
   eval "$shellenv_output" || return 1
   info_echo "执行：${BREW_BIN} ${action} fvm"
-  HOMEBREW_NO_AUTO_UPDATE=1 "$BREW_BIN" "$action" fvm 2>&1 | tee -a "$LOG_FILE"
+  HOMEBREW_NO_AUTO_UPDATE=1 jobs_brew_via_route "$BREW_BIN" "$action" fvm 2>&1 | jobs_swift_flutter_stream
   rc=${pipestatus[1]}
   case "$rc" in 129|130|137|143) return "$rc" ;; esac
   if (( rc != 0 )); then
@@ -853,12 +1085,14 @@ ensure_fvm() {
 }
 # 定位 Flutter SDK 缓存，保留与 FVM 二进制安装目录的独立性。
 detect_fvm_home_and_flutter_bin() {
-  local fields="" effective_source="" versions_path="" metadata_result=0
+  local fields="" effective_source="" versions_path="" provenance="" metadata_result=0
   jobs_swift_flutter_network_load || return $?
   fields="$(jfs_fvm_timed jfs_fvm_context_fields "$FVM_BIN" stable)" || metadata_result=$?
   case "$metadata_result" in 129|130|137|143) return "$metadata_result" ;; esac
   if [[ -n "$fields" ]]; then
-    IFS=$'\t' read -r effective_source versions_path <<< "$fields"
+    # 第三列为来源标识，不能让 read 把它并入缓存路径。
+    IFS=$'\t' read -r effective_source versions_path provenance <<< "$fields"
+    versions_path="${versions_path%/}"
     FVM_HOME="${versions_path:h}"
   elif [[ -n "${FVM_CACHE_PATH:-}" ]]; then
     versions_path="${FVM_CACHE_PATH%/}/versions"
@@ -877,14 +1111,37 @@ detect_fvm_home_and_flutter_bin() {
   info_echo "Flutter Bin：${FLUTTER_BIN}"
 }
 
+# 只有终端里实际读到的空行才授权更新已有 SDK。
+confirm_flutter_stable_update() {
+  local answer=""
+  [[ -t 0 ]] || return 1
+  jobs_prompt_output printf '%s' '是否更新并绑定 Flutter stable（直接回车使用最新 stable 并设为 FVM 全局版本，输入任意字符后回车跳过）：'
+  IFS= read -r answer || return 1
+  [[ -z "$answer" ]]
+}
+
+# fvm install 命中缓存不会升级。只升级跟踪 stable 的 SDK，避免连带更新当前项目的 pub 依赖。
+upgrade_flutter_stable() (
+  local sdk="${FLUTTER_BIN:A:h:h}"
+  unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_COMMON_DIR
+  if [[ "$(/usr/bin/git -C "$sdk" symbolic-ref --quiet --short HEAD)" != stable ||
+        "$(/usr/bin/git -C "$sdk" config --get branch.stable.merge)" != refs/heads/stable ]]; then
+    error_echo '当前 SDK 未跟踪 stable 分支，已停止升级和全局绑定。'
+    return 1
+  fi
+  cd / || return 1
+  JOBS_FLUTTER_ROUTE_ONCE=1 jobs_flutter_upgrade 'Flutter stable 更新' "$LOG_FILE" "$sdk" stable \
+    jobs_swift_flutter_command "$FLUTTER_BIN" upgrade
+)
+
 # 按需准备 Flutter stable，失败时停止下游操作。
 ensure_flutter_stable() {
-  local bind_stable=0
+  local bind_stable=0 update_stable=0
   detect_fvm_home_and_flutter_bin || return $?
   if [[ -x "$FLUTTER_BIN" ]]; then
     info_echo "Flutter stable入口：${FLUTTER_BIN}；实际版本由SDK上下文核对。"
-    if ask_any_to_run "是否更新并绑定 Flutter stable：fvm install stable && fvm global stable"; then
-      jobs_swift_flutter_fvm_install 'Flutter stable 获取' "$LOG_FILE" "$FVM_BIN" stable || return $?
+    if confirm_flutter_stable_update; then
+      update_stable=1
       bind_stable=1
     else
       note_echo '已跳过 Flutter stable 更新。'
@@ -892,13 +1149,24 @@ ensure_flutter_stable() {
   else
     note_echo '必需 Flutter stable 将自动获取；先检测当前网络，失败持续重测/重试，Ctrl+C取消。'
     jobs_swift_flutter_fvm_install 'Flutter stable 获取' "$LOG_FILE" "$FVM_BIN" stable || return $?
+    detect_fvm_home_and_flutter_bin || return $?
     bind_stable=1
   fi
-  detect_fvm_home_and_flutter_bin || return $?
   [[ -x "$FLUTTER_BIN" ]] || { error_echo "未找到已获取的Flutter入口：${FLUTTER_BIN}"; return 1; }
   jobs_swift_flutter_sdk_run 'Flutter stable / Dart 初始化' "$LOG_FILE" "${FLUTTER_BIN:A:h:h}" stable jobs_swift_flutter_command "$FLUTTER_BIN" --version || return $?
+  if (( update_stable )); then
+    upgrade_flutter_stable || return $?
+  fi
   if (( bind_stable )); then
+    # FVM 在绑定时核对的是 default/bin。保留软链接路径，避免命中安装 FVM 的 Homebrew 目录。
+    local default_bin="${FVM_HOME%/}/default/bin"
+    export PATH="$default_bin:$PATH"
     "$FVM_BIN" global stable || return $?
+    rehash
+    if [[ "$(command -v flutter)" != "$default_bin/flutter" || ! "$default_bin/flutter" -ef "$FLUTTER_BIN" ]]; then
+      error_echo "FVM 绑定后 Flutter 入口与 stable 不一致：$default_bin/flutter"
+      return 1
+    fi
   fi
   success_echo "Flutter stable 已就绪：${FLUTTER_BIN}"
 }

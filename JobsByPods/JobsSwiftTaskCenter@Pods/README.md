@@ -1,9 +1,8 @@
 # <span id="前言">`JobsSwiftTaskCenter`</span>
 
-![Jobs出品，必属精品](https://picsum.photos/1500/400)
-> 一个管理计划、执行与等待生命周期的 **Swift** 任务调度框架，专为 **Apple** 平台设计。内部状态受锁保护，业务 action 遵守调用方自己的并发合同。
+![Language Swift](https://img.shields.io/badge/language-Swift-0f766e) ![Type Task Scheduler](https://img.shields.io/badge/type-Task%20Scheduler-475569)
 
-![Jobs倾情奉献](https://picsum.photos/1500/400 "Jobs出品，必属精品")
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
@@ -27,6 +26,8 @@
 
 </details>
 <!-- jobs-toc:end -->
+
+> 一个管理计划、执行与等待生命周期的 **Swift** 任务调度框架，专为 **Apple** 平台设计。内部状态受锁保护，业务 action 遵守调用方自己的并发合同。
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

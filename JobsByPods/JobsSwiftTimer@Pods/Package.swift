@@ -24,8 +24,7 @@ let package = Package(
                 "JobsSwiftTimerConfig.swift",
                 "JobsSwiftTimerCountdown.swift",
                 "JobsSwiftTimerDefs.swift",
-                "JobsSwiftTimerProtocol.swift",
-                "Package.swift"
+                "JobsSwiftTimerProtocol.swift"
             ],
             resources: [
                 .process("Resource/PrivacyInfo.xcprivacy")

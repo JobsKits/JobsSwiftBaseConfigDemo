@@ -33,8 +33,7 @@ let package = Package(
                 "【MacOS】🫘JobsPublishPods.command"
             ],
             sources: [
-                "JobsEmptyView.swift",
-                "Package.swift"
+                "JobsEmptyView.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit"),

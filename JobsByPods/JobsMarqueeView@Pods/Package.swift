@@ -35,8 +35,7 @@ let package = Package(
                 "【MacOS】🫘JobsPublishPods.command"
             ],
             sources: [
-                "JobsMarqueeView.swift",
-                "Package.swift"
+                "JobsMarqueeView.swift"
             ],
             linkerSettings: [
                 .linkedFramework("UIKit"),

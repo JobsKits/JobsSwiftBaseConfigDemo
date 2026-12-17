@@ -21,7 +21,7 @@
 
 运行各本地 Pod 的 `Stability` [**CocoaPods**](https://cocoapods.org/) 测试规格。使用 [**Ruby**](https://www.ruby-lang.org/) 标准库读取安装后的真实 target UUID 和测试产品，在输出目录生成临时 workspace / Scheme，再用 [**Xcode**](https://developer.apple.com/xcode) 先构建测试包、后运行测试。根目录及生成的 Pods 工程不写入额外 Scheme；不启动主 App，不请求硬件权限或远端服务。
 
-73 个源码 Pod 各自提供 `Tests/**/*Tests.swift`。构建并安装本地 `JobsRustOCR` 后增加第 74 个独立测试 target。构建工具 `JobsAppIconRibbon` 继续使用既有生成器验证。测试规格最低 iOS 15.6，生产 Pod 沿用原有最低版本。测试使用 Debug，其中内部状态与调试组件通过 `@testable` 或 Debug 接口验证。主工程宿主测试及命令行回归继续从各自入口运行。
+76 个自建 Pod 各自提供 `Tests/**/*Tests.swift`。构建并安装本地 `JobsRustOCR` 后增加第 77 个独立测试 target。构建工具 `JobsAppIconRibbon` 继续使用既有生成器验证。测试规格最低 iOS 15.6，生产 Pod 沿用原有最低版本。测试使用 Debug，其中内部状态与调试组件通过 `@testable` 或 Debug 接口验证。主工程宿主测试及命令行回归继续从各自入口运行。
 
 `JobsSwiftTools`、`JobsSwiftAppTools`、`JobsBy3rdTools` 和 `JobsLocalNotification` 会传递链接 [**Flutter**](https://flutter.dev/)。Flutter 的占位 Pod 只负责依赖声明，独立测试没有主 App 的引擎嵌入阶段；这四个测试规格仅为模拟器继承当前 Flutter helper 的 framework 搜索路径作为运行时搜索路径。SDK 路径在安装时按本机环境解析，不在源码中写入用户目录。运行前须已有健康的 Flutter iOS 缓存；真机测试的引擎打包与签名不在此入口的验收范围。
 

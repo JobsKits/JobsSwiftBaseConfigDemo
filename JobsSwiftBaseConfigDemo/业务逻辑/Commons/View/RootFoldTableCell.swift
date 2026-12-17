@@ -350,7 +350,9 @@ extension RootFoldTableCell {
             innerSections = [(nil, items.indices)]
             return
         }
-        let nativeCount = items.prefix { $0.vcType == JobsCoreDataDemoVC.self }.count
+        let nativeCount = items.prefix {
+            RootListVC.isNativeDatabase($0.vcType)
+        }.count
         innerSections = [
             (RootListVC.nativeDatabaseSectionTitle.tr, 0..<nativeCount),
             (RootListVC.thirdPartyDatabaseSectionTitle.tr, nativeCount..<items.count)
@@ -725,6 +727,7 @@ extension RootFoldTableCell {
             "GKPhotoBrowserByTextureSwiftSupportDemoVC": "photo.stack", "ComponentKitLikeKitchenSinkVC": "square.3.layers.3d",
             "JobsAsyncUIKitDemoVC": "cpu",
             "LunarDemoVC": "calendar", "XLSXDemoVC": "tablecells", "JobsSwiftExcelDemoVC": "tablecells.fill",
+            "JobsMobileDBDemoVC": "externaldrive.badge.checkmark",
             "ObjectBoxDemoVC": "shippingbox",
             "PDFDemoVC": "doc.richtext", "PromiseKitDemoVC": "link", "LottieDemoVC": "sparkles",
             "SkeletonViewDemoVC": "rectangle.dashed", "SwiftEntryKitDemoVC": "rectangle.portrait.and.arrow.forward",

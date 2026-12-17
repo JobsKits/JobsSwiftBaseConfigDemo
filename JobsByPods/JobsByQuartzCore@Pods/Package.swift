@@ -29,8 +29,7 @@ let package = Package(
                 "【MacOS】🫘JobsPublishPods.command"
             ],
             sources: [
-                "JobsByQuartzCore.swift",
-                "Package.swift"
+                "JobsByQuartzCore.swift"
             ],
             linkerSettings: [
                 .linkedFramework("CoreGraphics"),

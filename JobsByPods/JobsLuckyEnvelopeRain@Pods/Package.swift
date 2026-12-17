@@ -32,7 +32,6 @@ let package = Package(
                 "【MacOS】🫘JobsPublishPods.command"
             ],
             sources: [
-                "Package.swift",
                 "红包雨视图.swift",
                 "红包雨配置.swift"
             ],

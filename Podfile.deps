@@ -97,6 +97,7 @@ def byJobs
     pod 'JobsByUIKit',                        :path => 'JobsByPods/JobsByUIKit@Pods',               :testspecs => ['Stability']
     pod 'JobsAsyncUIKit',                     :path => 'JobsByPods/JobsAsyncUIKit@Pods',            :testspecs => ['Stability']
     pod 'JobsMediaGrid',                      :path => 'JobsByPods/JobsMediaGrid@Pods',             :testspecs => ['Stability']
+    pod 'JobsMobileDB',                       :path => 'JobsByPods/JobsMobileDB@Pods',              :testspecs => ['Stability']
     pod 'JobsAsyncMediaGrid',                 :path => 'JobsByPods/JobsAsyncMediaGrid@Pods',        :testspecs => ['Stability']
     jobs_rust_ocr_dir = File.join(__dir__, 'JobsByPods', 'JobsRustOCR@Pods')
     if File.file?(File.join(jobs_rust_ocr_dir, 'JobsRustOCR.podspec')) &&
@@ -144,7 +145,7 @@ def byJobs
     pod 'JobsCountdownButton',                :path => 'JobsByPods/JobsCountdownButton@Pods',       :testspecs => ['Stability']
     pod 'JobsMarqueeView',                    :path => 'JobsByPods/JobsMarqueeView@Pods',           :testspecs => ['Stability']
     pod 'JobsAdvancedMessageList',            :path => 'JobsByPods/JobsAdvancedMessageList@Pods',   :testspecs => ['Stability']
-    pod 'JobsListCellSwipeActions',            :path => 'JobsByPods/JobsListCellSwipeActions@Pods',  :testspecs => ['Stability']
+    pod 'JobsListCellSwipeActions',           :path => 'JobsByPods/JobsListCellSwipeActions@Pods',  :testspecs => ['Stability']
     pod 'JobsListCellContextMenu',            :path => 'JobsByPods/JobsListCellContextMenu@Pods',   :testspecs => ['Stability']
     pod 'JobsAvatarHistory',                  :path => 'JobsByPods/JobsAvatarHistory@Pods',         :testspecs => ['Stability']
     pod 'JobsPhotoSourceSheet',               :path => 'JobsByPods/JobsPhotoSourceSheet@Pods',      :testspecs => ['Stability']
@@ -168,36 +169,4 @@ def byJobs
     pod 'JobsSwiftBlock',                     :path => 'JobsByPods/JobsSwiftBlock@Pods',            :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBlock
     pod 'JobsSwiftBaseDefines',               :path => 'JobsByPods/JobsSwiftBaseDefines@Pods',      :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBaseDefines
     pod 'JobsSwiftBaseTools',                 :path => 'JobsByPods/JobsSwiftBaseTools@Pods',        :testspecs => ['Stability'] # https://github.com/JobsKits/JobsSwiftBaseTools
-end
-# ============================== 目标工程（新工程记得改名） ==============================
-# ❤️ 新工程需要修改这里：把目标名替换为实际 target 名字
-target 'JobsSwiftBaseConfigDemo' do
-    inhibit_all_warnings!
-    use_frameworks! :linkage => :static
-#    use_frameworks! :linkage => :dynamic
-
-    flutter_application_path = File.join(__dir__, 'my_flutter')
-    flutter_podhelper = File.join(flutter_application_path, '.ios', 'Flutter', 'podhelper.rb')
-    if defined?(jobs_load_flutter_podhelper) && jobs_load_flutter_podhelper(flutter_application_path)
-        install_all_flutter_pods(flutter_application_path) if defined?(install_all_flutter_pods)
-    elsif File.exist?(flutter_podhelper)
-        load flutter_podhelper
-        install_all_flutter_pods(flutter_application_path) if defined?(install_all_flutter_pods)
-    else
-        puts "⚠️  [Podfile.deps] 找不到 #{flutter_podhelper}，已跳过 Flutter Pods 集成"
-    end
-
-    debugPods
-    testPods
-    swiftAppCommon
-    byJobs
-
-    # YTKNetwork Demo 使用的旧版网络依赖
-    pod 'YTKNetwork'
-    pod 'AFNetworking'
-
-    target 'JobsSwiftBaseConfigDemoTests' do
-        inherit! :search_paths
-    end
-#    cocoPodsConfig
 end

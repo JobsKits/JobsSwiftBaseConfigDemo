@@ -454,8 +454,10 @@ class PodInstallGuardInteractionTest < Minitest::Test
   RUBY_ENTRY = <<~RUBY.freeze
     require ENV.fetch('FIXTURE_GUARD')
     $PROGRAM_NAME = 'pod'
-    ARGV.replace(['install'])
+    ARGV.replace([ENV.fetch('FIXTURE_COMMAND', 'install')])
     JobsPodInstallOfflineGuard.guard!(ENV.fetch('FIXTURE_PROJECT'))
+    3.times { JobsPodInstallOfflineGuard.prepare_update_homebrew! }
+    puts 'fixture-reused:' + ENV['JOBS_POD_CHECKED_BREW'] if ENV['JOBS_POD_CHECKED_BREW']
     puts 'fixture-parent-finished'
   RUBY
 
@@ -476,6 +478,9 @@ class PodInstallGuardInteractionTest < Minitest::Test
       print -r -- 'fixture-guard-confirm'
       answer=''
       IFS= read -r answer || exit 61
+      if [[ -n "$FIXTURE_BREW" && "$JOBS_POD_BREW_RECEIPT_FD" == 8 ]]; then
+        print -ru8 -- "$FIXTURE_BREW"
+      fi
       print -r -- "guard-finish:${answer}" >> "$FIXTURE_TRACE"
     ZSH
     @environment = {
@@ -495,11 +500,54 @@ class PodInstallGuardInteractionTest < Minitest::Test
     FileUtils.remove_entry(@temporary) if @temporary && File.directory?(@temporary)
   end
 
+  def test_update_reuses_one_read_only_probe_without_install_preflight
+    prefix = File.join(@temporary, '测试 brew')
+    brew = File.join(prefix, 'bin', 'brew')
+    FileUtils.mkdir_p(File.dirname(brew))
+    File.write(brew, <<~'SH')
+      #!/bin/sh
+      echo "brew:$*" >> "$FIXTURE_TRACE"
+      [ "$HOMEBREW_NO_AUTO_UPDATE" = 1 ] && [ "$*" = --prefix ] || exit 31
+      echo "$FIXTURE_PREFIX"
+    SH
+    File.chmod(0700, brew)
+    @environment.merge!('FIXTURE_COMMAND' => 'update', 'FIXTURE_PREFIX' => prefix,
+                        'JOBS_HOMEBREW_BIN' => brew, 'JOBS_POD_CHECKED_BREW' => '/stale/bin/brew')
+    output, error, status = capture
+    assert status.success?, error
+    refute_includes output, 'fixture-reused:'
+    %w[JOBS_POD_INSTALL_OFFLINE JOBS_POD_INSTALL_PURE JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY].each do |flag|
+      @environment[flag] = '1'
+      refute_includes guard_terminal[:output], 'fixture-reused:'
+      @environment.delete(flag)
+    end
+    assert_empty events
+    result = guard_terminal
+    assert result[:status].success?, result[:output]
+    assert_includes result[:output], "fixture-reused:#{brew}"
+    assert_equal ['brew:--prefix'], events
+  end
+
   def test_guard_waits_and_preserves_terminal_input
     result = guard_terminal
     assert result[:status].success?, result[:output]
     assert_equal ['guard-start', 'guard-finish:guard-answer'], events
     assert_includes result[:output], 'fixture-parent-finished'
+  end
+
+  # 用临时 brew 模拟前置回传，未确认、路径不可执行和上次运行的环境值均不能复用。
+  def test_checked_brew_is_scoped_to_one_preflight
+    brew = File.join(@temporary, '带空格 prefix', 'bin', 'brew')
+    FileUtils.mkdir_p(File.dirname(brew))
+    File.write(brew, "#!/bin/sh\nexit 99\n")
+    File.chmod(0700, brew)
+    @environment['JOBS_POD_CHECKED_BREW'] = brew
+    refute_includes guard_terminal[:output], 'fixture-reused:'
+    @environment['FIXTURE_BREW'] = brew
+    assert_includes guard_terminal[:output], "fixture-reused:#{brew}"
+    refute_includes guard_terminal(eof: true)[:output], 'fixture-reused:'
+    File.chmod(0600, brew)
+    refute_includes guard_terminal[:output], 'fixture-reused:'
   end
 
   def test_guard_eof_does_not_authorize_child_writes

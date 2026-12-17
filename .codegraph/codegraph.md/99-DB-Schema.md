@@ -13,10 +13,12 @@
 ## 一、数据表
 
 ```text
-edges               nodes_fts           nodes_fts_idx       unresolved_refs   
-files               nodes_fts_config    project_metadata  
-name_segment_vocab  nodes_fts_data      schema_versions   
-nodes               nodes_fts_docsize   synthesis_inputs  
+edges                  nodes_fts_data                object_members_fts_data
+files                  nodes_fts_docsize             object_members_fts_idx
+name_segment_vocab     nodes_fts_idx                 project_metadata
+nodes                  object_members                schema_versions
+nodes_fts              object_members_fts            synthesis_inputs
+nodes_fts_config       object_members_fts_config     unresolved_refs
 ```
 
 ## 二、Schema
@@ -40,6 +42,10 @@ CREATE INDEX idx_nodes_language ON nodes(language)
 CREATE INDEX idx_nodes_lower_name ON nodes(lower(name))
 CREATE INDEX idx_nodes_name ON nodes(name)
 CREATE INDEX idx_nodes_qualified_name ON nodes(qualified_name)
+CREATE INDEX idx_unresolved_failed_import_name ON unresolved_refs(reference_kind, reference_name) WHERE status = 'failed' AND reference_kind = 'imports'
+CREATE INDEX idx_unresolved_failed_import_tail ON unresolved_refs(reference_kind, name_tail) WHERE status = 'failed' AND reference_kind = 'imports'
+CREATE INDEX idx_unresolved_failed_module_member ON unresolved_refs(status, substr(reference_name, length(rtrim(reference_name, replace(reference_name, '.', ''))) + 1)) WHERE status = 'failed' AND name_tail GLOB 'module:*'
+CREATE INDEX idx_unresolved_failed_module_name ON unresolved_refs(status, reference_name) WHERE status = 'failed' AND name_tail GLOB 'module:*'
 CREATE INDEX idx_unresolved_failed_tail ON unresolved_refs(name_tail) WHERE status = 'failed'
 CREATE INDEX idx_unresolved_file_path ON unresolved_refs(file_path)
 CREATE INDEX idx_unresolved_from_name ON unresolved_refs(from_node_id, reference_name)
@@ -110,6 +116,23 @@ CREATE TABLE 'nodes_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID
 CREATE TABLE 'nodes_fts_data'(id INTEGER PRIMARY KEY, block BLOB)
 CREATE TABLE 'nodes_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
 CREATE TABLE 'nodes_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+CREATE TABLE object_members (
+          id INTEGER PRIMARY KEY,
+          owner TEXT NOT NULL UNIQUE,
+          lines TEXT NOT NULL,
+          names TEXT NOT NULL,
+          FOREIGN KEY (owner) REFERENCES nodes(id) ON DELETE CASCADE
+        )
+CREATE VIRTUAL TABLE object_members_fts USING fts5(
+            names,
+            content='object_members',
+            content_rowid='id',
+            detail=none,
+            columnsize=0
+          )
+CREATE TABLE 'object_members_fts_config'(k PRIMARY KEY, v) WITHOUT ROWID
+CREATE TABLE 'object_members_fts_data'(id INTEGER PRIMARY KEY, block BLOB)
+CREATE TABLE 'object_members_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
 CREATE TABLE project_metadata (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL,
@@ -153,6 +176,12 @@ CREATE TRIGGER nodes_au AFTER UPDATE ON nodes BEGIN
     INSERT INTO nodes_fts(rowid, id, name, qualified_name, docstring, signature)
     VALUES (NEW.rowid, NEW.id, NEW.name, NEW.qualified_name, NEW.docstring, NEW.signature);
 END
+CREATE TRIGGER object_members_ad AFTER DELETE ON object_members BEGIN
+            INSERT INTO object_members_fts(object_members_fts, rowid, names) VALUES ('delete', OLD.id, OLD.names);
+          END
+CREATE TRIGGER object_members_ai AFTER INSERT ON object_members BEGIN
+            INSERT INTO object_members_fts(rowid, names) VALUES (NEW.id, NEW.names);
+          END
 ```
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -30,8 +30,7 @@ let package = Package(
                 "Tests"
             ],
             sources: [
-                "JobsSwiftCountryCodeCtrl.swift",
-                "Package.swift"
+                "JobsSwiftCountryCodeCtrl.swift"
             ],
             resources: [
                 .process("Resource/JobsSwiftCountryCodeCtrl@plist/sortedNameCH.plist"),

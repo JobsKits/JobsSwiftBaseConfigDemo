@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsLottieRefreshView::jobs_setupLottieRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsLottieRefreshView/JobsLottieRefreshView.swift:155"]
-  T1["method:UIView::byUserInteractionEnabled<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:223"]
+  S1["method:JobsWorker::setDisposer<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:36"]
+  T1["field:JobsWorker::disposer<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:18"]
   S1 -->|calls| T1
-  S2["method:JobsLottieRefreshView::jobs_setupLottieRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsLottieRefreshView/JobsLottieRefreshView.swift:155"]
-  T2["method:UIView::byAddTo<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+SnapKit.swift:61"]
+  S2["method:JobsWorker::dispose<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:50"]
+  T2["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S2 -->|calls| T2
-  S3["method:JobsLottieRefreshView::jobs_setupLottieRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsLottieRefreshView/JobsLottieRefreshView.swift:155"]
-  T3["method:UIView::byUserInteractionEnabled<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:223"]
+  S3["method:JobsWorker::dispose<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:50"]
+  T3["method:_ASDisplayView::actionForLayer:forKey:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/_ASDisplayView.mm:83"]
   S3 -->|calls| T3
-  S4["method:JobsLottieRefreshView::jobs_setupLottieRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsLottieRefreshView/JobsLottieRefreshView.swift:155"]
-  T4["method:UIView::byContentMode<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:211"]
+  S4["class:JobsWorker<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:10"]
+  T4["method:JobsWorker::dispose<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:50"]
   S4 -->|calls| T4
-  S5["method:JobsLottieRefreshView::jobs_setupLottieRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsLottieRefreshView/JobsLottieRefreshView.swift:155"]
-  T5["method:LottieAnimationView::byBackgroundBehavior<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+Lottie.swift:153"]
+  S5["property:JobsWorkerBag::count<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:76"]
+  T5["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S5 -->|calls| T5
-  S6["class:JobsSystemRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:18"]
-  T6["method:UIActivityIndicatorView::byHidesWhenStopped<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIActivityIndicatorView/UIActivityIndicatorView+DSL.swift:28"]
+  S6["method:JobsWorkerBag::insert<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:84"]
+  T6["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S6 -->|calls| T6
-  S7["class:JobsSystemRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:18"]
-  T7["method:UIView::byUserInteractionEnabled<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:223"]
+  S7["method:JobsWorkerBag::removeAll<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:90"]
+  T7["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S7 -->|calls| T7
-  S8["class:JobsSystemRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:18"]
-  T8["method:UIView::byAddTo<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+SnapKit.swift:61"]
+  S8["method:JobsWorkerBag::removeAll<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:90"]
+  T8["method:JobsTaskExecutionSequence::forEach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:113"]
   S8 -->|calls| T8
-  S9["class:JobsSystemRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:18"]
-  T9["method:UIView::byUserInteractionEnabled<br/>JobsByPods/JobsSwiftDSL@Pods/UIKit/iOS.SDK/UIView/UIView+DSL.swift:223"]
+  S9["class:JobsWorkerBag<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:69"]
+  T9["method:JobsWorkerBag::removeAll<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:90"]
   S9 -->|calls| T9
-  S10["class:JobsSystemRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:18"]
-  T10["method:UIView::byAddTo<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIView/UIView+SnapKit.swift:61"]
+  S10["method:JobsWorkerCenter::bag<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:19"]
+  T10["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S10 -->|calls| T10
-  S11["method:JobsSystemRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:69"]
-  T11["method:UIListContentConfiguration::byAlpha<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIListContentConfiguration.swift:169"]
+  S11["method:JobsWorkerCenter::bag<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:19"]
+  T11["field:JobsWorkerCenter::buckets<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:15"]
   S11 -->|calls| T11
-  S12["method:JobsSystemRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:69"]
-  T12["method:UIView::byHidden<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:48"]
+  S12["method:JobsWorkerCenter::bag<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:19"]
+  T12["field:JobsWorkerCenter::buckets<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:15"]
   S12 -->|calls| T12
-  S13["method:JobsSystemRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:69"]
-  T13["method:UIBarButtonItem::byHidden<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIBarButtonItem/UIBarButtonItem.swift:117"]
+  S13["method:JobsWorkerCenter::dispose<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:33"]
+  T13["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S13 -->|calls| T13
-  S14["method:JobsSystemRefreshView::refreshAnimatorApply<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsSystemRefreshView/JobsSystemRefreshView.swift:69"]
-  T14["method:UIView::byAlpha<br/>JobsByPods/JobsNavBar@Pods/JobsNavBarByUIKit.swift:54"]
+  S14["method:JobsWorkerCenter::dispose<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:33"]
+  T14["method:OrderedDictionary::removeValue<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/examples_extra/ASDKgram-Swift/ASDKgram-Swift/OrderedDictionary/OrderedDictionary.swift:193"]
   S14 -->|calls| T14
-  S15["class:JobsTodayNewsRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:19"]
-  T15["method:JobsTodayNewsRefreshView::jobs_setupTodayNewsRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:167"]
+  S15["method:JobsWorkerCenter::dispose<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:33"]
+  T15["method:JobsWorkerBag::removeAll<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorker.swift:90"]
   S15 -->|calls| T15
-  S16["class:JobsTodayNewsRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:19"]
-  T16["method:JobsTodayNewsRefreshView::byConfig<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:70"]
+  S16["method:JobsWorkerCenter::disposeAll<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:41"]
+  T16["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
   S16 -->|calls| T16
-  S17["class:JobsTodayNewsRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:19"]
-  T17["method:JobsTodayNewsRefreshView::jobs_setupTodayNewsRefreshView<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:167"]
+  S17["method:JobsWorkerCenter::disposeAll<br/>JobsByPods/JobsSwiftWorker@Pods/JobsWorkerCenter.swift:41"]
+  T17["method:JobsTaskExecutionSequence::forEach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:113"]
   S17 -->|calls| T17
-  S18["method:JobsTodayNewsRefreshView::layoutSubviews<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:54"]
-  T18["method:JobsTodayNewsRefreshView::jobs_layoutMark<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:225"]
+  S18["method:JobsText::applying<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:124"]
+  T18["method:JobsTaskExecutionSequence::forEach<br/>JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskExecutionSequence.swift:113"]
   S18 -->|calls| T18
-  S19["method:JobsTodayNewsRefreshView::layoutSubviews<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:54"]
-  T19["method:JobsTodayNewsRefreshView::jobs_installAnimations<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:269"]
+  S19["method:JobsText::mapAttributed<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:151"]
+  T19["method:_ASDisplayLayer::setTransform:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/_ASDisplayLayer.mm:52"]
   S19 -->|calls| T19
-  S20["method:JobsTodayNewsRefreshView::didMoveToWindow<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:64"]
-  T20["method:JobsTodayNewsRefreshView::jobs_syncAnimationState<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:204"]
+  S20["method:JobsText::mapAttributed<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:151"]
+  T20["method:_ASDisplayLayer::setTransform:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/_ASDisplayLayer.mm:52"]
   S20 -->|calls| T20
-  S21["method:JobsTodayNewsRefreshView::byConfig<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:70"]
-  T21["method:JobsTodayNewsRefreshView::jobs_removeAnimations<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:386"]
+  S21["method:JobsText::+<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:162"]
+  T21["method:JobsText::asAttributedString<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:101"]
   S21 -->|calls| T21
-  S22["method:JobsTodayNewsRefreshView::byConfig<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:70"]
-  T22["method:JobsTodayNewsRefreshView::jobs_syncAnimationState<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:204"]
+  S22["method:JobsText::+<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:162"]
+  T22["method:JobsText::asAttributedString<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:101"]
   S22 -->|calls| T22
-  S23["method:JobsTodayNewsRefreshView::byStart<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:92"]
-  T23["method:JobsTodayNewsRefreshView::jobs_syncAnimationState<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:204"]
+  S23["method:JobsText::==<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:179"]
+  T23["method:NSObject::isEqual<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/examples_extra/RepoSearcher/RepoSearcher/NSObject+IGListDiffable.swift:15"]
   S23 -->|calls| T23
-  S24["method:JobsTodayNewsRefreshView::byPause<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:100"]
-  T24["method:JobsTodayNewsRefreshView::jobs_pauseAnimations<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:367"]
+  S24["method:JobsText::==<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:179"]
+  T24["method:JobsText::asAttributedString<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:101"]
   S24 -->|calls| T24
-  S25["method:JobsTodayNewsRefreshView::byResume<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:108"]
-  T25["method:JobsTodayNewsRefreshView::jobs_syncAnimationState<br/>JobsByPods/JobsFuseAnimation@Pods/Core/JobsTodayNewsRefreshView/JobsTodayNewsRefreshView.swift:204"]
+  S25["method:JobsText::==<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:179"]
+  T25["method:JobsText::asAttributedString<br/>JobsByPods/JobsTextTools@Pods/JobsText.swift:101"]
   S25 -->|calls| T25
 ```
 

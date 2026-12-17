@@ -349,8 +349,21 @@ jobs_prompt_color_ready() {
 # 去掉原有 SGR，提示整段着色并在换行前复位。
 jobs_prompt_format() {
   /usr/bin/awk -v mode="$1" '
+    function withExitColor(value, result, at, size, code, prefix, style) {
+      result = ""
+      while (match(value, /(退出码|退出状态码|[Ee]xit [Cc]ode|命令返回)[[:space:]:=：为]*-?[0-9]+/)) {
+        at = RSTART; size = RLENGTH; code = substr(value, at, size)
+        match(code, /-?[0-9]+$/); code = substr(code, RSTART)
+        prefix = substr(value, 1, at + size - length(code) - 1)
+        style = ""
+        if (match(prefix, esc "\\[[0-9;:]*m")) style = substr(prefix, RSTART, RLENGTH)
+        result = result prefix esc (code + 0 == 0 ? "[1;32m" : "[1;31m") code esc "[0m" style
+        value = substr(value, at + size)
+      }
+      return result value
+    }
     function render(value) {
-      if (mode == "display") return value
+      if (mode == "display") return withExitColor(value)
       gsub(esc "\\[[0-9;]*m", "", value)
       if (mode == "prompt" && value != "") return esc "[1;31m" value esc "[0m"
       return value
@@ -496,6 +509,7 @@ DEFAULT_FLUTTER_DIR=""
 DEFAULT_PODHELPER=""
 FLUTTER_CMD=()
 FLUTTER_HEALTH_REASON=""
+FLUTTER_VALIDATED_ROOT=""
 JOBS_RESOURCE_SDK_ADAPTER="${${(%):-%x}:A:h}/Scripts/【MacOS】FlutterSDK命令适配.sh/【MacOS】FlutterSDK命令适配.sh"
 
 # 独立复制仍带完整SDK准备；仅获取子进程选路，原配置修复策略保留。
@@ -538,8 +552,8 @@ gray_echo()      { log "\033[0;90m$1\033[0m"; }
 bold_echo()      { log "\033[1m$1\033[0m"; }
 # 输出下划线日志。
 underline_echo() { log "\033[4m$1\033[0m"; }
-# 展示固定内置自述并确认执行；钩子标记不代替用户确认。
-show_script_intro_and_wait() {
+# 展示常规依赖准备的范围与风险。
+show_resource_intro() {
   print -r -- "======================= 拉取 Flutter 侧三方资源 ======================="
   print -r -- "核心用途：查找可用 Flutter / FVM，为工程内 Flutter module 拉取依赖并修复跨电脑残留路径。"
   print -r -- "影响范围：仅完整健康的 iOS 配置直接跳过；必要时备份两份过期配置后重试官方 pub get。"
@@ -549,7 +563,14 @@ show_script_intro_and_wait() {
   print -r -- "取消方式：按 Ctrl+C 终止；独立运行需按回车继续。"
   print -r -- "日志文件：/tmp/拉取Flutter侧三方资源.log"
   print -r -- "========================================================================"
-
+}
+# 构建期只允许离线补齐包索引，仍沿用只读模式与非交互保护。
+show_script_intro_and_wait() {
+  if [[ "${1:-}" == --xcode-offline ]]; then
+    print -r -- "Xcode 离线准备 my_flutter 包索引，沿用 pubspec.lock 和本机缓存。"
+  else
+    show_resource_intro
+  fi
   case "${JOBS_POD_INSTALL_INTERACTION:-interactive}" in
     check-only|skip)
       print -r -- "模式：${JOBS_POD_INSTALL_INTERACTION}，跳过 Flutter 资源拉取和配置修复。"
@@ -563,7 +584,9 @@ show_script_intro_and_wait() {
   esac
   if [[ ! -t 0 ]]; then
     if [[ "${JOBS_FLUTTER_AUTO_SETUP:-}" == 1 ]]; then
-      print -r -- "已显式允许非交互准备 Flutter module；仅复用现有工具、拉取依赖并按需恢复配置。"
+      if [[ "${1:-}" != --xcode-offline ]]; then
+        print -r -- "已显式允许非交互准备 Flutter module；仅复用现有工具、拉取依赖并按需恢复配置。"
+      fi
       return 0
     fi
     print -u2 -r -- "✖ 当前没有可交互输入；请在终端运行，或显式设置 JOBS_FLUTTER_AUTO_SETUP=1；check-only / skip 仅跳过。"
@@ -571,7 +594,7 @@ show_script_intro_and_wait() {
   fi
 
   if [[ "${JOBS_POD_CONFIG_PARENT:-}" == 1 ]]; then
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：'
+    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
     local intro_result=0
     read_config_line || intro_result=$?
     if (( intro_result == 10 )); then
@@ -587,8 +610,8 @@ show_script_intro_and_wait() {
     fi
   fi
 }
-# 确认后初始化路径、Shell 选项和日志。
-initialize_runtime() {
+# 从脚本位置定位宿主和默认模块，Xcode 构建日志由当前构建收集。
+initialize_project_paths() {
   setopt NO_NOMATCH
   SCRIPT_PATH="${${(%):-%x}:A}"
   SCRIPT_DIR="${SCRIPT_PATH:h}"
@@ -596,6 +619,10 @@ initialize_runtime() {
   ROOT_DIR="$(resolve_project_root)" || exit 1
   DEFAULT_FLUTTER_DIR="${ROOT_DIR}/my_flutter"
   DEFAULT_PODHELPER="${DEFAULT_FLUTTER_DIR}/.ios/Flutter/podhelper.rb"
+}
+# 只有常规资源准备才初始化独立日志。
+initialize_runtime() {
+  initialize_project_paths
   if ! : > "$LOG_FILE"; then
     print -u2 -r -- "✖ 无法初始化日志：${LOG_FILE}"
     exit 1
@@ -831,6 +858,7 @@ flutter_module_is_ready() {
   local export_script="${flutter_dir}/flutter_export_environment.sh"
   local sdk_root="" application_path="" export_root="" export_application=""
   FLUTTER_HEALTH_REASON=""
+  FLUTTER_VALIDATED_ROOT=""
   if [[ ! -f "${flutter_dir}/podhelper.rb" || ! -r "${flutter_dir}/podhelper.rb" ]]; then
     FLUTTER_HEALTH_REASON="module podhelper 缺失或不可读：${flutter_dir}/podhelper.rb"
     return 1
@@ -867,7 +895,29 @@ flutter_module_is_ready() {
     FLUTTER_HEALTH_REASON="export 环境脚本的 FLUTTER_APPLICATION_PATH 不是当前 module：${export_application}"
     return 1
   fi
+  FLUTTER_VALIDATED_ROOT="$sdk_root"
   return 0
+}
+# 在 Flutter assemble 之前恢复被清理的 Dart 包索引，避免触发 SDK 更新或重写 iOS 工程。
+prepare_xcode_package_config() {
+  local module="$DEFAULT_FLUTTER_DIR"
+  local config="$module/.dart_tool/package_config.json"
+  [[ -s "$config" && -r "$config" ]] && return 0
+  if ! flutter_module_is_ready "$module"; then
+    print -u2 -r -- "error: $FLUTTER_HEALTH_REASON 请先修复 my_flutter 的 iOS 配置。"
+    return 1
+  fi
+  local dart="$FLUTTER_VALIDATED_ROOT/bin/cache/dart-sdk/bin/dart"
+  if [[ ! -x "$dart" || ! -s "$module/pubspec.lock" || ! -f "$module/pubspec.yaml" ]]; then
+    print -u2 -r -- "error: 请核对 $dart 和 my_flutter 的 pubspec.yaml、pubspec.lock 后再构建。"
+    return 1
+  fi
+  if ! (cd "$module" && FLUTTER_ROOT="$FLUTTER_VALIDATED_ROOT" "$dart" pub get --offline --enforce-lockfile) ||
+     [[ ! -s "$config" || ! -r "$config" ]]; then
+    print -u2 -r -- "error: 无法离线恢复 $config。请在 my_flutter 使用当前 Flutter SDK 执行 flutter pub get --enforce-lockfile，核对依赖与缓存后重试。"
+    return 1
+  fi
+  print -r -- "已离线恢复 my_flutter/.dart_tool/package_config.json"
 }
 # 恢复已移出的原配置，并把失败生成的新文件保留在备份目录供排查。
 restore_flutter_generated_configs() {
@@ -1046,7 +1096,12 @@ run_flutter_resource_pull() {
 }
 # 编排自述确认、运行时初始化和依赖拉取。
 main() {
-  show_script_intro_and_wait # 先说明用途与影响，并完成独立运行的回车确认。
+  show_script_intro_and_wait "$@"
+  if [[ "${1:-}" == --xcode-offline ]]; then
+    initialize_project_paths
+    prepare_xcode_package_config
+    return $?
+  fi
   initialize_runtime # 确认后初始化路径、Shell 选项和固定日志。
   run_flutter_resource_pull # 拉取并复检真实配置，失败交由 Podfile 辅助任务告警。
 }

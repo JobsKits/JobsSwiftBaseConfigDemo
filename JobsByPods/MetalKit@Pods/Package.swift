@@ -25,8 +25,7 @@ let package = Package(
                 "【MacOS】🫘JobsPublishPods.command"
             ],
             sources: [
-                "JobsSwiftMetalKit.swift",
-                "Package.swift"
+                "JobsSwiftMetalKit.swift"
             ]
         )
     ]

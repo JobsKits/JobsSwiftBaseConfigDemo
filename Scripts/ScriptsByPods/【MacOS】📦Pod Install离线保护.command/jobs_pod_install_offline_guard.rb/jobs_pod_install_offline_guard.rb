@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'digest'
+require 'open3'
 require 'tmpdir'
 
 # 在依赖解析前同步执行辅助任务，保留终端输入及 CocoaPods 原始结果。
@@ -75,22 +76,53 @@ module JobsPodInstallOfflineGuard
       arguments << '--check-only'
     end
 
-    succeeded = system(
-      {
-        'JOBS_POD_INSTALL_HOOK' => '1',
-        'JOBS_POD_INSTALL_INTERACTION' => interaction_mode
-      },
-      '/bin/zsh',
-      *arguments,
-      chdir: project_root
-    )
+    env = { 'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_POD_INSTALL_INTERACTION' => interaction_mode }
+    succeeded = IO.pipe do |reader, writer|
+      env['JOBS_POD_BREW_RECEIPT_FD'] = '8'
+      status = system(env, '/bin/zsh', *arguments, 8 => writer, chdir: project_root)
+      writer.close
+      # 只取本次前置检查传回的一行路径，不等待可能仍持有管道的孙进程。
+      result = reader.read_nonblock(4096, exception: false)
+      if result.is_a?(String) && result.match?(%r{\A/[^\r\n\0]+/bin/brew\n\z})
+        brew = result.chomp
+        ENV['JOBS_POD_CHECKED_BREW'] = brew if File.file?(brew) && File.executable?(brew)
+      end
+      status
+    end
     log('[PodInstallOfflineGuard] ⚠️ 前置辅助任务失败，继续 CocoaPods 原流程。') unless succeeded
   rescue StandardError => error
     log("[PodInstallOfflineGuard] ⚠️ 本地任务启动失败，继续 pod install：#{error.message}")
   end
 
+  # update 没有安装前置报告。仅在用户确认辅助流程后解析一次可用的 brew，供后续任务共用。
+  def prepare_update_homebrew!
+    return unless File.basename($PROGRAM_NAME) == 'pod' && ARGV.find { |arg| !arg.start_with?('-') } == 'update'
+    return if @brew_probed || skip_scripts? || interaction_mode != 'interactive' || !STDIN.tty?
+    return if TRUTHY_VALUES.include?(ENV.fetch('JOBS_POD_INSTALL_OFFLINE', '').strip.downcase)
+
+    @brew_probed = true
+    candidates = ENV.fetch('PATH', '').split(File::PATH_SEPARATOR).map { |dir| File.join(dir, 'brew') }
+    candidates.unshift(ENV['JOBS_HOMEBREW_BIN'])
+    candidates.push('/opt/homebrew/bin/brew', '/usr/local/bin/brew', File.join(Dir.home, '.local/homebrew/bin/brew'))
+    candidates.compact.uniq.each do |brew|
+      next unless brew.start_with?('/') && brew.end_with?('/bin/brew') && File.file?(brew) && File.executable?(brew)
+
+      # 一次只读查询同时验证命令能启动、前缀与入口匹配，避免二次 doctor 或维护询问。
+      prefix, status = Open3.capture2({ 'HOMEBREW_NO_AUTO_UPDATE' => '1' }, brew, '--prefix', err: File::NULL)
+      next unless status.success? && prefix.start_with?('/') && File.identical?(File.join(prefix.chomp, 'bin/brew'), brew)
+
+      ENV['JOBS_POD_CHECKED_BREW'] = brew
+      log("✔ 本次更新已确认 Homebrew 可用：#{brew}")
+      break
+    rescue SystemCallError
+      next
+    end
+  end
+
   # Podfile 顶部调用入口。
   def guard!(project_root)
+    @brew_probed = false
+    ENV.delete('JOBS_POD_CHECKED_BREW')
     return unless pod_install_command?
 
     start_preflight!(File.expand_path(project_root))

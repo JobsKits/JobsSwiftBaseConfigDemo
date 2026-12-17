@@ -31,7 +31,6 @@ let package = Package(
                 "JobsSwiftFoundationDSLBridge.swift",
                 "LosslessStringConvertible.swift",
                 "NSAttributedString.swift",
-                "Package.swift",
                 "UserDefaults.swift"
             ],
             resources: [

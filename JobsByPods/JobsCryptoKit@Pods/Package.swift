@@ -29,8 +29,7 @@ let package = Package(
                 "JobsCryptoKit@摘要/MD5.swift",
                 "JobsCryptoKit@摘要/SHA.swift",
                 "JobsCryptoKit@非对称加解密/RSA.swift",
-                "PBKDF2.swift",
-                "Package.swift"
+                "PBKDF2.swift"
             ],
             linkerSettings: [
                 .linkedFramework("CryptoKit"),

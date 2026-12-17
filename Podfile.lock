@@ -488,6 +488,8 @@ PODS:
     - JobsPhotoSourceSheet
     - JobsSwiftDSL
     - SDWebImage
+  - JobsMobileDB (0.1.0-dev)
+  - JobsMobileDB/Stability (0.1.0-dev)
   - JobsNavBar (0.1.14):
     - JobsSwiftBaseDefines
     - JobsSwiftBlock
@@ -1149,6 +1151,8 @@ DEPENDENCIES:
   - "JobsMarqueeView/Stability (from `JobsByPods/JobsMarqueeView@Pods`)"
   - "JobsMediaGrid (from `JobsByPods/JobsMediaGrid@Pods`)"
   - "JobsMediaGrid/Stability (from `JobsByPods/JobsMediaGrid@Pods`)"
+  - "JobsMobileDB (from `JobsByPods/JobsMobileDB@Pods`)"
+  - "JobsMobileDB/Stability (from `JobsByPods/JobsMobileDB@Pods`)"
   - "JobsNavBar (from `JobsByPods/JobsNavBar@Pods`)"
   - "JobsNavBar/Stability (from `JobsByPods/JobsNavBar@Pods`)"
   - "JobsNetworking (from `JobsByPods/JobsNetworking@Pods`)"
@@ -1277,7 +1281,7 @@ DEPENDENCIES:
   - YTKNetwork
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
+  trunk:
     - AFNetworking
     - Alamofire
     - AMPopTip
@@ -1427,6 +1431,8 @@ EXTERNAL SOURCES:
     :path: "JobsByPods/JobsMarqueeView@Pods"
   JobsMediaGrid:
     :path: "JobsByPods/JobsMediaGrid@Pods"
+  JobsMobileDB:
+    :path: "JobsByPods/JobsMobileDB@Pods"
   JobsNavBar:
     :path: "JobsByPods/JobsNavBar@Pods"
   JobsNetworking:
@@ -1588,6 +1594,7 @@ SPEC CHECKSUMS:
   JobsLuckyEnvelopeRain: 54d24afb25e4693c7a8edd8c4ddcbbd5cc05f14a
   JobsMarqueeView: eed525de43fbf1918ddf1cb14f07729b90a1e63a
   JobsMediaGrid: f90687a52572e20398b0dc0b103fb576cc5fedad
+  JobsMobileDB: 4f54554f415412e78131cd5b906772b554030ef3
   JobsNavBar: 861b1018460a8fd3138cb28c39ab5ff1888a85fd
   JobsNetworking: 55b64fa4aabce03f99d08332233d46caee324751
   JobsPhotoSourceSheet: 46efd74afbeecef8cb0e9f00870fe87fc02ef7e3
@@ -1676,6 +1683,6 @@ SPEC CHECKSUMS:
   YTKNetwork: c16be90b06be003de9e9cd0d3b187cc8eaf35c04
   ZIPFoundation: 615b6d5e72037b6d5d83eb77efcb8b55f0eca272
 
-PODFILE CHECKSUM: 54b43547e25da1e84952e29c5027e9d804e2921c
+PODFILE CHECKSUM: 9d4a902704b8fdf96a978f79c4ff12a279560020
 
 COCOAPODS: 1.17.0

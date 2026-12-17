@@ -3,7 +3,7 @@
 # 脚本自述：
 # - 脚本名称：清理 Unity 缓存。
 # - 核心用途：收集 Unity Library 缓存，确认后删除，并可选执行 brew cleanup。
-# - 影响范围：当前工程 Unity 缓存和用户选择的 Homebrew 缓存；删除仍需精确 YES。
+# - 影响范围：Unity 构建缓存和 Homebrew 旧版本包及缓存分别询问，直接回车清理，输入任意字符后回车跳过。
 # - 运行提示：先展示内置说明并回车确认；check-only / skip 不执行写入任务。
 
 # >>> Jobs terminal style protection v1 >>>
@@ -349,8 +349,21 @@ jobs_prompt_color_ready() {
 # 去掉原有 SGR，提示整段着色并在换行前复位。
 jobs_prompt_format() {
   /usr/bin/awk -v mode="$1" '
+    function withExitColor(value, result, at, size, code, prefix, style) {
+      result = ""
+      while (match(value, /(退出码|退出状态码|[Ee]xit [Cc]ode|命令返回)[[:space:]:=：为]*-?[0-9]+/)) {
+        at = RSTART; size = RLENGTH; code = substr(value, at, size)
+        match(code, /-?[0-9]+$/); code = substr(code, RSTART)
+        prefix = substr(value, 1, at + size - length(code) - 1)
+        style = ""
+        if (match(prefix, esc "\\[[0-9;:]*m")) style = substr(prefix, RSTART, RLENGTH)
+        result = result prefix esc (code + 0 == 0 ? "[1;32m" : "[1;31m") code esc "[0m" style
+        value = substr(value, at + size)
+      }
+      return result value
+    }
     function render(value) {
-      if (mode == "display") return value
+      if (mode == "display") return withExitColor(value)
       gsub(esc "\\[[0-9;]*m", "", value)
       if (mode == "prompt" && value != "") return esc "[1;31m" value esc "[0m"
       return value
@@ -494,6 +507,7 @@ LOG_FILE=""
 ROOT_DIR=""
 UNITY_DIR=""
 TARGETS=()
+typeset -ar UNITY_CACHE_NAMES=(Il2cppBuildCache Bee BuildCache ScriptAssemblies Tundra)
 
 # 同步输出终端与业务日志。
 log()            { echo -e "$1" | jobs_prompt_tee "$LOG_FILE"; }
@@ -539,8 +553,8 @@ prepare_script_context() {
 show_readme_and_wait() {
   prepare_script_context
   printf '%s\n' '======================= 清理 Unity 缓存 ======================='
-  printf '%s\n' '用途：收集当前工程 Unity Library 构建缓存，删除前需再输入精确 YES。'
-  printf '%s\n' '影响范围：选定 Unity 缓存；brew cleanup 独立询问，回车跳过。'
+  printf '%s\n' '用途：列出当前工程的 Unity Library 构建缓存，清理后下次构建会重新生成。'
+  printf '%s\n' '影响范围：Unity 缓存和本机 Homebrew 旧版本包及缓存（brew cleanup）分别询问，直接回车清理，输入任意字符后回车跳过。'
   printf '工程根目录：%s\n日志文件：%s\n' "$ROOT_DIR" "$LOG_FILE"
   printf '%s\n' '取消方式：按 Ctrl+C 取消；check-only / skip 不执行写入任务。'
   case "${JOBS_POD_INSTALL_INTERACTION:-interactive}" in
@@ -559,7 +573,7 @@ show_readme_and_wait() {
     exit 1
   fi
   if [[ "${JOBS_POD_CONFIG_PARENT:-}" == 1 ]]; then
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：'
+    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
     local intro_result=0
     read_config_line || intro_result=$?
     if (( intro_result == 10 )); then
@@ -568,7 +582,7 @@ show_readme_and_wait() {
     fi
     (( intro_result == 0 )) || exit 1
   else
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；按 Ctrl+C 取消：'
+    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；按 Ctrl+C 取消：\n'
     read_config_line --stay || exit 1
   fi
 }
@@ -578,36 +592,21 @@ initialize_runtime() {
   : > "$LOG_FILE" || exit 1
 }
 
-# 普通可选操作回车跳过，输入任意字符才执行。
-ask_any_to_run() {
-  local message="$1"
+# 只接受终端实际读到的空行，保留空格并区分 EOF。
+confirm_brew_cleanup() {
   local answer=""
-
-  if [[ ! -t 0 ]]; then
-    note_echo "非交互环境：${message} -> 默认跳过。"
-    return 1
-  fi
-
-  jobs_prompt_output printf "%s（直接回车跳过；输入任意字符后回车执行）：" "$message"
+  [[ -t 0 ]] || return 1
+  jobs_prompt_output printf '%s' '是否顺手执行 brew cleanup 清理 Homebrew 旧版本包和缓存（直接回车清理，输入任意字符后回车跳过）：'
   IFS= read -r answer || return 1
-  [[ -n "$answer" ]]
+  [[ -z "$answer" ]]
 }
 
-# 删除等危险操作必须输入精确 YES。
-confirm_yes() {
-  local message="$1"
-
-  if [[ ! -t 0 ]]; then
-    warn_echo "非交互环境无法输入 YES：${message} -> 默认取消。"
-    return 1
-  fi
-
-  echo ""
-  warn_echo "⚠ ${message}"
-  jobs_prompt_output gray_echo "危险操作必须输入 YES 后回车；其它输入一律取消。"
-  jobs_prompt_output printf '➤ 输入 YES 后回车；← 返回上一页配置：'
+# 返回上一页时重新盘点目标，读取失败不能当作空行。
+confirm_unity_cache_cleanup() {
+  [[ -t 0 ]] || return 1
+  jobs_prompt_output printf '➤ 直接回车清理以上 Unity 缓存，输入任意字符后回车跳过，← 返回上一页配置：\n'
   read_config_line || return $?
-  [[ "$REPLY" == YES ]]
+  [[ -z "$REPLY" ]]
 }
 
 # 去掉拖入路径的外层引号。
@@ -629,7 +628,10 @@ get_cpu_arch() {
 
 # 复用已有 Homebrew，不触发安装。
 find_brew_bin() {
-  if command -v brew >/dev/null 2>&1; then
+  local checked="${JOBS_POD_CHECKED_BREW:-}"
+  if [[ "${JOBS_POD_INSTALL_HOOK:-}" == 1 && "$checked" == /*/bin/brew && -f "$checked" && -x "$checked" ]]; then
+    print -r -- "$checked"
+  elif command -v brew >/dev/null 2>&1; then
     command -v brew
   elif [[ -x "/opt/homebrew/bin/brew" ]]; then
     echo "/opt/homebrew/bin/brew"
@@ -640,53 +642,38 @@ find_brew_bin() {
   fi
 }
 
-# 只收集存在且位于 Unity Library 范围内的缓存路径。
-append_target_if_exists() {
+# 脚本根目录已解析为真实路径，拒绝经软链接转到其它位置的缓存。
+is_unity_cache_target() {
   local target_path="$1"
-  local existing=""
-
-  [[ -e "$target_path" ]] || return 0
-
-  case "$target_path" in
-    "${UNITY_DIR}/Library/"*|"${UNITY_DIR}/"*/Library/*)
-      ;;
-    *)
-      warn_echo "跳过非 Unity Library 缓存路径：${target_path}"
-      return 0
-      ;;
-  esac
-
-  for existing in "${TARGETS[@]}"; do
-    [[ "$existing" == "$target_path" ]] && return 0
-  done
-
-  TARGETS+=("$target_path")
+  local cache_name="${target_path:t}"
+  [[ -n "$UNITY_DIR" && "$target_path" == "$UNITY_DIR"/* && "${target_path:h:t}" == Library ]] || return 1
+  (( ${UNITY_CACHE_NAMES[(Ie)$cache_name]} )) || return 1
+  [[ -d "$target_path" && "${target_path:A}" == "$target_path" ]]
 }
 
 # 收集默认与子工程的常见 Unity 缓存。
 collect_unity_cache_targets() {
-  local version_file=""
-  local project_settings_dir=""
-  local project_root=""
-
-  append_target_if_exists "${UNITY_DIR}/Library/Il2cppBuildCache"
-  append_target_if_exists "${UNITY_DIR}/Library/Bee"
-  append_target_if_exists "${UNITY_DIR}/Library/BuildCache"
-  append_target_if_exists "${UNITY_DIR}/Library/ScriptAssemblies"
-  append_target_if_exists "${UNITY_DIR}/Library/Tundra"
+  local version_file project_root cache_name target_path
+  local -a project_roots=("$UNITY_DIR")
 
   while IFS= read -r -d '' version_file; do
-    project_settings_dir="$(dirname "$version_file")"
-    project_root="$(dirname "$project_settings_dir")"
-    append_target_if_exists "${project_root}/Library/Il2cppBuildCache"
-    append_target_if_exists "${project_root}/Library/Bee"
-    append_target_if_exists "${project_root}/Library/BuildCache"
-    append_target_if_exists "${project_root}/Library/ScriptAssemblies"
-    append_target_if_exists "${project_root}/Library/Tundra"
+    project_roots+=("${version_file:h:h}")
   done < <(find "${UNITY_DIR}" -maxdepth 5 -type f -path "*/ProjectSettings/ProjectVersion.txt" -print0 2>/dev/null)
+
+  for project_root in "${(u)project_roots[@]}"; do
+    for cache_name in "${UNITY_CACHE_NAMES[@]}"; do
+      target_path="$project_root/Library/$cache_name"
+      [[ -e "$target_path" || -L "$target_path" ]] || continue
+      if is_unity_cache_target "$target_path"; then
+        TARGETS+=("$target_path")
+      else
+        warn_echo "跳过非目录或含符号链接的 Unity 缓存路径：$target_path"
+      fi
+    done
+  done
 }
 
-# 展示目标并在精确 YES 后逐项删除缓存。
+# 展示目标，确认后逐项复核再清理。
 delete_unity_cache_targets() {
   local target_path=""
   local deleted=0
@@ -697,30 +684,31 @@ delete_unity_cache_targets() {
     return 0
   fi
 
-  warn_echo "即将处理以下 Unity 缓存目录："
+  info_echo "以下 Unity 构建缓存可重新生成："
   for target_path in "${TARGETS[@]}"; do
     gray_echo "  - ${target_path}"
   done
 
   local confirm_result=0
-  confirm_yes "确认删除以上 Unity 缓存目录。" || confirm_result=$?
+  confirm_unity_cache_cleanup || confirm_result=$?
   (( confirm_result != 10 )) || return 10
   if (( confirm_result != 0 )); then
-    note_echo "未输入 YES，已取消 Unity 缓存清理。"
+    note_echo "已跳过 Unity 缓存清理。"
     return 0
   fi
 
   for target_path in "${TARGETS[@]}"; do
-    if [[ -e "$target_path" ]]; then
-      info_echo "删除：${target_path}"
-      rm -rf "$target_path"
+    if ! is_unity_cache_target "$target_path"; then
+      warn_echo "缓存路径已变化，跳过：$target_path"
+      continue
+    fi
+    if rm -rf -- "$target_path"; then
+      deleted=$((deleted + 1))
+      info_echo "已清理：$target_path"
+    else
       local rc=$?
-      if [[ $rc -eq 0 ]]; then
-        deleted=$((deleted + 1))
-      else
-        failed=$((failed + 1))
-        warn_echo "删除失败：${target_path}，退出码：${rc}。"
-      fi
+      failed=$((failed + 1))
+      warn_echo "删除失败：${target_path}，退出码：${rc}。"
     fi
   done
 
@@ -736,7 +724,7 @@ run_brew_cleanup_if_available() {
     return 0
   fi
 
-  if ! ask_any_to_run "是否顺手执行 brew cleanup 清理 Homebrew 旧版本包和缓存"; then
+  if ! confirm_brew_cleanup; then
     note_echo "已跳过 brew cleanup。"
     return 0
   fi
@@ -773,7 +761,7 @@ run_unity_cache_cleanup() {
 main() {
   show_readme_and_wait # 展示内置说明，确认前不写入日志或执行清理。
   initialize_runtime # 用户确认后初始化 Shell 和日志。
-  run_unity_cache_cleanup # 保留删除 YES 与可选 brew cleanup 的业务确认。
+  run_unity_cache_cleanup # Unity 与 Homebrew 分别确认。
 }
 
 main "$@"

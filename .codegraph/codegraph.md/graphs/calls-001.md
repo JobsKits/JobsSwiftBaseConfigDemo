@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["property:JobsTimer::isRunning<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:18"]
-  T1["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S1["function:scan<br/>.jobs-markdown-toc/MarkdownToc.mjs:25"]
+  T1["function:linesOf<br/>.jobs-markdown-toc/MarkdownToc.mjs:17"]
   S1 -->|calls| T1
-  S2["method:JobsTimer::start<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:27"]
-  T2["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S2["function:sourceForm<br/>.jobs-markdown-toc/MarkdownToc.mjs:110"]
+  T2["function:scan<br/>.jobs-markdown-toc/MarkdownToc.mjs:25"]
   S2 -->|calls| T2
-  S3["method:JobsTimer::start<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:27"]
-  T3["method:UnityWebRequestUploadStream::scheduleInRunLoop:forMode:<br/>Unity/xcode_effectTest/Classes/Unity/UnityWebRequest.mm:345"]
+  S3["function:sourceForm<br/>.jobs-markdown-toc/MarkdownToc.mjs:110"]
+  T3["function:applyEdits<br/>.jobs-markdown-toc/MarkdownToc.mjs:146"]
   S3 -->|calls| T3
-  S4["method:JobsTimer::start<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:27"]
-  T4["method:JobsTimer::fire<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:42"]
+  S4["function:stripLinks<br/>.jobs-markdown-toc/MarkdownToc.mjs:151"]
+  T4["function:stripLinks<br/>.jobs-markdown-toc/MarkdownToc.mjs:151"]
   S4 -->|calls| T4
-  S5["method:JobsTimer::start<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:27"]
-  T5["method:JobsTimer::resume<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:57"]
+  S5["function:inlineText<br/>.jobs-markdown-toc/MarkdownToc.mjs:191"]
+  T5["function:decodeEntities<br/>.jobs-markdown-toc/MarkdownToc.mjs:182"]
   S5 -->|calls| T5
-  S6["method:JobsTimer::fire<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:42"]
-  T6["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S6["function:inlineText<br/>.jobs-markdown-toc/MarkdownToc.mjs:191"]
+  T6["function:stripLinks<br/>.jobs-markdown-toc/MarkdownToc.mjs:151"]
   S6 -->|calls| T6
-  S7["method:JobsTimer::fire<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:42"]
-  T7["method:JobsTimer::stop<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:59"]
+  S7["function:inlineText<br/>.jobs-markdown-toc/MarkdownToc.mjs:191"]
+  T7["function:inlineText::protect<br/>.jobs-markdown-toc/MarkdownToc.mjs:193"]
   S7 -->|calls| T7
-  S8["method:JobsTimer::fire<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:42"]
-  T8["method:_ASDisplayView::actionForLayer:forKey:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/Details/_ASDisplayView.mm:83"]
+  S8["function:inlineText<br/>.jobs-markdown-toc/MarkdownToc.mjs:191"]
+  T8["function:inlineText::protect<br/>.jobs-markdown-toc/MarkdownToc.mjs:193"]
   S8 -->|calls| T8
-  S9["method:JobsTimer::pause<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:55"]
-  T9["method:JobsTimer::stop<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:59"]
+  S9["function:headingEntries<br/>.jobs-markdown-toc/MarkdownToc.mjs:204"]
+  T9["function:scan<br/>.jobs-markdown-toc/MarkdownToc.mjs:25"]
   S9 -->|calls| T9
-  S10["method:JobsTimer::resume<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:57"]
-  T10["method:JobsTimer::start<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:27"]
+  S10["function:headingEntries<br/>.jobs-markdown-toc/MarkdownToc.mjs:204"]
+  T10["function:inlineText<br/>.jobs-markdown-toc/MarkdownToc.mjs:191"]
   S10 -->|calls| T10
-  S11["method:JobsTimer::stop<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:59"]
-  T11["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S11["function:headingEntries<br/>.jobs-markdown-toc/MarkdownToc.mjs:204"]
+  T11["function:decodeEntities<br/>.jobs-markdown-toc/MarkdownToc.mjs:182"]
   S11 -->|calls| T11
-  S12["method:JobsTimer::stop<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:59"]
-  T12["method:JobsSwiftTimerCountdown::cancel<br/>JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimerCountdown.swift:201"]
+  S12["function:headingEntries<br/>.jobs-markdown-toc/MarkdownToc.mjs:204"]
+  T12["function:decodeEntities<br/>.jobs-markdown-toc/MarkdownToc.mjs:182"]
   S12 -->|calls| T12
-  S13["method:JobsTimer::fireOnce<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:68"]
-  T13["method:JobsTimer::fire<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:42"]
+  S13["function:headingEntries<br/>.jobs-markdown-toc/MarkdownToc.mjs:204"]
+  T13["function:inlineText<br/>.jobs-markdown-toc/MarkdownToc.mjs:191"]
   S13 -->|calls| T13
-  S14["method:JobsTimer::onTick<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:73"]
-  T14["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S14["function:smudgeMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:232"]
+  T14["function:sourceForm<br/>.jobs-markdown-toc/MarkdownToc.mjs:110"]
   S14 -->|calls| T14
-  S15["method:JobsTimer::onFinish<br/>.github/tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift:80"]
-  T15["method:ASDisplayNode::lockToRootIfNeededForLayout<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASDisplayNode+Yoga.mm:443"]
+  S15["function:cleanMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:236"]
+  T15["function:sourceForm<br/>.jobs-markdown-toc/MarkdownToc.mjs:110"]
   S15 -->|calls| T15
-  S16["class:CallbackCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:19"]
-  T16["method:JobsCallbackable::jobs_callback<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:61"]
+  S16["function:cleanMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:236"]
+  T16["function:scan<br/>.jobs-markdown-toc/MarkdownToc.mjs:25"]
   S16 -->|calls| T16
-  S17["class:CallbackCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:19"]
-  T17["field:CallbackCapture::replacement<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:34"]
+  S17["function:cleanMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:236"]
+  T17["function:headingEntries<br/>.jobs-markdown-toc/MarkdownToc.mjs:204"]
   S17 -->|calls| T17
-  S18["class:CallbackCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:19"]
-  T18["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S18["function:cleanMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:236"]
+  T18["function:applyEdits<br/>.jobs-markdown-toc/MarkdownToc.mjs:146"]
   S18 -->|calls| T18
-  S19["class:CallbackCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:19"]
-  T19["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S19["function:inspectMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:259"]
+  T19["function:scan<br/>.jobs-markdown-toc/MarkdownToc.mjs:25"]
   S19 -->|calls| T19
-  S20["method:JobsBlockStorageRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:53"]
-  T20["method:JobsBlockStorageRegression::verifyRelease<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:69"]
+  S20["function:inspectMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:259"]
+  T20["function:sourceForm<br/>.jobs-markdown-toc/MarkdownToc.mjs:110"]
   S20 -->|calls| T20
-  S21["method:JobsBlockStorageRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:53"]
-  T21["method:JobsBlockStorageRegression::verifyRelease<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:69"]
+  S21["function:checkMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:264"]
+  T21["function:scan<br/>.jobs-markdown-toc/MarkdownToc.mjs:25"]
   S21 -->|calls| T21
-  S22["method:JobsBlockStorageRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:53"]
-  T22["method:JobsBlockStorageRegression::verifyRelease<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:69"]
+  S22["function:checkMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:264"]
+  T22["function:cleanMarkdown<br/>.jobs-markdown-toc/MarkdownToc.mjs:236"]
   S22 -->|calls| T22
-  S23["method:JobsBlockStorageRegression::main<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:53"]
-  T23["method:JobsBlockStorageRegression::verifyRelease<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:69"]
+  S23["function:requireRepository<br/>.jobs-markdown-toc/MarkdownToc.mjs:328"]
+  T23["function:git<br/>.jobs-markdown-toc/MarkdownToc.mjs:268"]
   S23 -->|calls| T23
-  S24["method:JobsBlockStorageRegression::installCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:61"]
-  T24["method:JobsCallbackable::jobsBy<br/>JobsByPods/JobsSwiftBlock@Pods/JobsCallbackable.swift:55"]
+  S24["function:replaceLocal<br/>.jobs-markdown-toc/MarkdownToc.mjs:344"]
+  T24["function:git<br/>.jobs-markdown-toc/MarkdownToc.mjs:268"]
   S24 -->|calls| T24
-  S25["method:JobsBlockStorageRegression::verifyRelease<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:69"]
-  T25["method:JobsBlockStorageRegression::installCapture<br/>.github/tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift:61"]
+  S25["function:expectedConfiguration<br/>.jobs-markdown-toc/MarkdownToc.mjs:354"]
+  T25["function:shellQuote<br/>.jobs-markdown-toc/MarkdownToc.mjs:350"]
   S25 -->|calls| T25
 ```
 

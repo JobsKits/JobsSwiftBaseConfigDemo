@@ -1,26 +1,8 @@
 # <span id="前言">`JobsSwiftRefresher`</span>
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">JobsFuseAnimation 插件热插拔 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+![Language Swift](https://img.shields.io/badge/language-Swift-0f766e) ![Type Pull to Refresh](https://img.shields.io/badge/type-Pull%20to%20Refresh-475569)
 
-`JobsSwiftRefresher` 只持有状态机和动画槽位；具体表现由 `JobsFuseAnimation` 的 `JobsRefreshAnimatorProtocol` 提供。系统菊花、单图、多图定时轮播、GIF、Lottie、今日头条和抖音都是同级插件。配置阶段可以直接注入，挂载后也可以原位替换，不会重建或打断当前刷新状态。
-
-```swift
-scrollView.byRefreshHeader(
-    animator: JobsTodayNewsRefreshView(config: JobsTodayNewsRefreshConfig()),
-    container: self,
-    height: 72,
-    trigger: 64
-) {
-    // 刷新任务
-}
-
-scrollView.byReplaceRefreshAnimator(
-    JobsDouyinRefreshView(config: JobsDouyinRefreshConfig()),
-    at: .header
-)
-```
-
-![Jobs倾情奉献](https://picsum.photos/1500/400 "Jobs出品，必属精品")
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
@@ -46,6 +28,26 @@ scrollView.byReplaceRefreshAnimator(
 
 </details>
 <!-- jobs-toc:end -->
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">JobsFuseAnimation 插件热插拔 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+`JobsSwiftRefresher` 只持有状态机和动画槽位；具体表现由 `JobsFuseAnimation` 的 `JobsRefreshAnimatorProtocol` 提供。系统菊花、单图、多图定时轮播、GIF、Lottie、今日头条和抖音都是同级插件。配置阶段可以直接注入，挂载后也可以原位替换，不会重建或打断当前刷新状态。
+
+```swift
+scrollView.byRefreshHeader(
+    animator: JobsTodayNewsRefreshView(config: JobsTodayNewsRefreshConfig()),
+    container: self,
+    height: 72,
+    trigger: 64
+) {
+    // 刷新任务
+}
+
+scrollView.byReplaceRefreshAnimator(
+    JobsDouyinRefreshView(config: JobsDouyinRefreshConfig()),
+    at: .header
+)
+```
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

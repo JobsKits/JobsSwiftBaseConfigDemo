@@ -43,7 +43,6 @@ let package = Package(
                 "JobsSwiftTools.swift",
                 "MediaPickerService.swift",
                 "ModelDefaultValue.swift",
-                "Package.swift",
                 "PermissionCenter.swift"
             ],
             resources: [

@@ -282,8 +282,13 @@ final class RootListVC: BaseVC {
     private typealias DemoGroup = (title: String, items: [DemoItem])
     static let nativeDatabaseSectionTitle = "原生数据库"
     static let thirdPartyDatabaseSectionTitle = "第三方数据库"
+    static func isNativeDatabase(_ type: UIViewController.Type) -> Bool {
+        return type == JobsCoreDataDemoVC.self || type == JobsMobileDBDemoVC.self
+    }
+
     private static let databaseDemos: [DemoItem] = [
         ("Core Data本地数据库示例", JobsCoreDataDemoVC.self),
+        ("JobsMobileDB", JobsMobileDBDemoVC.self),
         ("FMDB示例", FMDBDemoVC.self),
         ("Realm示例", JobsRealmDemoVC.self),
         ("WCDB 示例", WCDBDemoVC.self),
@@ -1714,7 +1719,7 @@ extension RootListVC {
             let isDatabaseGroup = group.title == "数据库".tr
             let matchedItems = group.items.filter { item in
                 if isDatabaseGroup {
-                    let section = item.vcType == JobsCoreDataDemoVC.self
+                    let section = Self.isNativeDatabase(item.vcType)
                         ? Self.nativeDatabaseSectionTitle
                         : Self.thirdPartyDatabaseSectionTitle
                     if demoSearchKeyword.inStr(section.tr) {

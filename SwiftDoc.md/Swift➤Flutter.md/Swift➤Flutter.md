@@ -25,7 +25,7 @@
 
 * [**Flutter**](https://flutter.dev/)官方文档 ➤ [**将 Flutter module 集成到 iOS 项目**](https://docs.flutter.cn/add-to-app/ios/project-setup/)
 * 集成[**Flutter**](https://flutter.dev/)页面，绝对不是只引入单个的`*.dart`文件，而是需要将整个[**Flutter**](https://flutter.dev/)工程文件全部集成（[**Flutter**](https://flutter.dev/) 里面还包含各种依赖）
-* iOS主工程项目里面的`Podfile`里面，[**仅仅是做钩子**](#Podfile)，勾住[**Flutter**](https://flutter.dev/)项目里面的配置。<font color=red>而此文件并不直接写pod Flutter</font>
+* [宿主 Podfile](../../Podfile) 在[主 target](#Podfile) 内加载 Flutter 的 `podhelper.rb` 并调用 `install_all_flutter_pods`，无需手写 `pod 'Flutter'`。[`Podfile.deps`](../../Podfile.deps) 只定义依赖分组。
 * 需要安装[**Flutter**](https://flutter.dev/)环境
 * 必须进入[**Flutter**](https://flutter.dev/)目录中执行`flutter pub get`生成中间产物`podhelper.rb`才能跑通`pod install`
 * 关于iOS程序的入口配置，会因为[**Flutter**](https://flutter.dev/)的出现，有一点小变化，这里总结出一个[**通例**](iOS侧的入口配置)
@@ -67,13 +67,8 @@ inhibit_all_warnings!
 
 # Flutter module
 FLUTTER_APPLICATION_PATH = File.expand_path('./my_flutter', __dir__)
-flutter_podhelper = File.join(FLUTTER_APPLICATION_PATH, '.ios', 'Flutter', 'podhelper.rb')
-unless File.exist?(flutter_podhelper)
-  raise "[Podfile] ❌ 找不到 #{flutter_podhelper}，请确认 Flutter module 路径正确：#{FLUTTER_APPLICATION_PATH}"
-end
-load flutter_podhelper
 
-# 预留钩子，给 Podfile.deps 调用
+# 预留钩子，供主 target 按需调用
 def cocoPodsConfig
   # 按需扩展
 end
@@ -126,11 +121,24 @@ end
 target 'JobsSwiftBaseConfigDemo' do
   use_frameworks! :linkage => :static
 
-  flutter_application_path = File.join(__dir__, 'my_flutter')
-  load File.join(flutter_application_path, '.ios', 'Flutter', 'podhelper.rb')
-  install_all_flutter_pods(flutter_application_path)
+  flutter_podhelper = File.join(FLUTTER_APPLICATION_PATH, '.ios', 'Flutter', 'podhelper.rb')
+  if defined?(jobs_load_flutter_podhelper) && jobs_load_flutter_podhelper(FLUTTER_APPLICATION_PATH)
+    install_all_flutter_pods(FLUTTER_APPLICATION_PATH) if defined?(install_all_flutter_pods)
+  elsif File.file?(flutter_podhelper)
+    load flutter_podhelper
+    install_all_flutter_pods(FLUTTER_APPLICATION_PATH) if defined?(install_all_flutter_pods)
+  else
+    warn "[Podfile] 找不到 #{flutter_podhelper}，已跳过 Flutter Pods 集成"
+  end
 
-	/// TODO
+  debugPods
+  testPods
+  swiftAppCommon
+  byJobs
+
+  target 'JobsSwiftBaseConfigDemoTests' do
+    inherit! :search_paths
+  end
 end
 ```
 

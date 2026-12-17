@@ -35,8 +35,7 @@ let package = Package(
             sources: [
                 "JobsImageCacheCleaner.swift",
                 "JobsImageCacheCleanerByUIKit.swift",
-                "JobsSimpleImageLoader.swift",
-                "Package.swift"
+                "JobsSimpleImageLoader.swift"
             ],
             linkerSettings: [
                 .linkedFramework("AVFoundation"),

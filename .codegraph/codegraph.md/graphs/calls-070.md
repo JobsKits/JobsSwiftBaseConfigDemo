@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:MJRefreshAutoNormalFooter::customFooter<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshAutoNormalFooter.swift:19"]
-  T1["method:JobsFont::systemFont<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsBaseFont.swift:16"]
+  S1["method:Ort::detail::SessionOptionsImpl::DisableProfiling<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1250"]
+  T1["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S1 -->|calls| T1
-  S2["method:MJRefreshAutoNormalFooter::customFooter<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshAutoNormalFooter.swift:19"]
-  T2["method:UIListContentConfiguration::byTextColor<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIListContentConfiguration.swift:180"]
+  S2["method:Ort::detail::SessionOptionsImpl::EnableOrtCustomOps<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1256"]
+  T2["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S2 -->|calls| T2
-  S3["method:MJRefreshAutoNormalFooter::customFooter<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshAutoNormalFooter.swift:19"]
-  T3["method:UIListContentConfiguration::byTextAlignment<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIListContentConfiguration.swift:190"]
+  S3["method:Ort::detail::SessionOptionsImpl::EnableOrtCustomOps<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1256"]
+  T3["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S3 -->|calls| T3
-  S4["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T4["method:ASButtonNode::setTitle:withFont:withColor:forState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASButtonNode.mm:319"]
+  S4["method:Ort::detail::SessionOptionsImpl::EnableMemPattern<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1262"]
+  T4["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S4 -->|calls| T4
-  S5["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T5["method:ASButtonNode::setTitle:withFont:withColor:forState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASButtonNode.mm:319"]
+  S5["method:Ort::detail::SessionOptionsImpl::EnableMemPattern<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1262"]
+  T5["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S5 -->|calls| T5
-  S6["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T6["method:ASButtonNode::setTitle:withFont:withColor:forState:<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Source/ASButtonNode.mm:319"]
+  S6["method:Ort::detail::SessionOptionsImpl::DisableMemPattern<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1268"]
+  T6["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S6 -->|calls| T6
-  S7["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T7["method:DateFormatter::make<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/DateFormatter/DateFormatter+预置.swift:35"]
+  S7["method:Ort::detail::SessionOptionsImpl::DisableMemPattern<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1268"]
+  T7["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S7 -->|calls| T7
-  S8["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T8["method:UserDefaults::string<br/>JobsByPods/JobsSwiftFoundation@Pods/UserDefaults.swift:48"]
+  S8["method:Ort::detail::SessionOptionsImpl::EnableCpuMemArena<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1274"]
+  T8["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S8 -->|calls| T8
-  S9["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T9["method:AttributeContainer::byFont<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIKitAttributes.swift:17"]
+  S9["method:Ort::detail::SessionOptionsImpl::EnableCpuMemArena<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1274"]
+  T9["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S9 -->|calls| T9
-  S10["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T10["method:JobsFont::systemFont<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsBaseFont.swift:16"]
+  S10["method:Ort::detail::SessionOptionsImpl::DisableCpuMemArena<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1280"]
+  T10["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S10 -->|calls| T10
-  S11["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T11["method:UIListContentConfiguration::byTextColor<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIListContentConfiguration.swift:180"]
+  S11["method:Ort::detail::SessionOptionsImpl::DisableCpuMemArena<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1280"]
+  T11["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S11 -->|calls| T11
-  S12["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T12["method:AttributeContainer::byFont<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIKitAttributes.swift:17"]
+  S12["method:Ort::detail::SessionOptionsImpl::SetExecutionMode<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1286"]
+  T12["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S12 -->|calls| T12
-  S13["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T13["method:JobsFont::systemFont<br/>JobsByPods/JobsSwiftBaseDefines@Pods/JobsBaseFont.swift:16"]
+  S13["method:Ort::detail::SessionOptionsImpl::SetExecutionMode<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1286"]
+  T13["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S13 -->|calls| T13
-  S14["method:MJRefreshNormalHeader::customHeader<br/>JobsByPods/JobsBy3rdTools@Pods/MJRefresh/MJRefreshNormalHeader.swift:19"]
-  T14["method:UIListContentConfiguration::byTextColor<br/>JobsByPods/JobsByUIKit@Pods/iOS.SDK/Others@SDK/UIListContentConfiguration.swift:180"]
+  S14["method:Ort::detail::SessionOptionsImpl::SetLoadCancellationFlag<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1292"]
+  T14["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S14 -->|calls| T14
-  S15["class:MetalRenderer<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:24"]
-  T15["method:MetalRenderer::setupMetal<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:64"]
+  S15["method:Ort::detail::SessionOptionsImpl::SetLoadCancellationFlag<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1292"]
+  T15["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S15 -->|calls| T15
-  S16["class:MetalRenderer<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:24"]
-  T16["method:MetalRenderer::setupBuffers<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:149"]
+  S16["method:Ort::detail::SessionOptionsImpl::SetLogId<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1298"]
+  T16["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S16 -->|calls| T16
-  S17["method:MetalRenderer::attach<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:50"]
-  T17["method:MetalRenderer::setupMetal<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:64"]
+  S17["method:Ort::detail::SessionOptionsImpl::SetLogId<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1298"]
+  T17["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S17 -->|calls| T17
-  S18["method:MetalRenderer::attach<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:50"]
-  T18["method:MetalRenderer::setupBuffers<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:149"]
+  S18["method:Ort::detail::SessionOptionsImpl::SetLogSeverityLevel<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1304"]
+  T18["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S18 -->|calls| T18
-  S19["method:MetalRenderer::byAttach<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:59"]
-  T19["method:MetalRenderer::attach<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:50"]
+  S19["method:Ort::detail::SessionOptionsImpl::SetLogSeverityLevel<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1304"]
+  T19["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S19 -->|calls| T19
-  S20["method:MetalRenderer::setupMetal<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:64"]
-  T20["method:MetalRenderer::reportRenderingFailure<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:157"]
+  S20["method:Ort::detail::SessionOptionsImpl::Add<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1310"]
+  T20["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S20 -->|calls| T20
-  S21["method:MetalRenderer::setupMetal<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:64"]
-  T21["type_alias:NSError<br/>Unity/xcode_effectTest/Classes/Unity/UnityForwardDecls.h:34"]
+  S21["method:Ort::detail::SessionOptionsImpl::Add<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1310"]
+  T21["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S21 -->|calls| T21
-  S22["method:MetalRenderer::setupMetal<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:64"]
-  T22["method:ASPhotosFrameworkImageRequestTests::urlForExampleImageRequest<br/>JobsByPods/ManualBySwiftPods@Pods/Texture/Tests/ASPhotosFrameworkImageRequestTests.mm:37"]
+  S22["method:Ort::detail::SessionOptionsImpl::AddConfigEntry<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1316"]
+  T22["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S22 -->|calls| T22
-  S23["method:MetalRenderer::setupMetal<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:64"]
-  T23["method:MetalRenderer::reportRenderingFailure<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:157"]
+  S23["method:Ort::detail::SessionOptionsImpl::AddConfigEntry<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1316"]
+  T23["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S23 -->|calls| T23
-  S24["method:MetalRenderer::setupMetal<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:64"]
-  T24["type_alias:NSError<br/>Unity/xcode_effectTest/Classes/Unity/UnityForwardDecls.h:34"]
+  S24["method:Ort::detail::SessionOptionsImpl::AddInitializer<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1322"]
+  T24["function:Ort::ThrowOnError<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:44"]
   S24 -->|calls| T24
-  S25["method:MetalRenderer::setupMetal<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:64"]
-  T25["method:MetalRenderer::reportRenderingFailure<br/>JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift:157"]
+  S25["method:Ort::detail::SessionOptionsImpl::AddInitializer<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_inline.h:1322"]
+  T25["function:Ort::GetApi<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64_x86_64-simulator/Headers/onnxruntime_cxx_api.h:189"]
   S25 -->|calls| T25
 ```
 

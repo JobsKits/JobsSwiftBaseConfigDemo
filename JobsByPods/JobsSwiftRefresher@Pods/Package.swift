@@ -44,7 +44,6 @@ let package = Package(
                 "JobsRefreshDefaultSkins.swift",
                 "JobsRefreshEnums.swift",
                 "JobsRefreshProxy.swift",
-                "Package.swift",
                 "UIScrollView+JobsSwiftRefresher.swift"
             ],
             swiftSettings: [

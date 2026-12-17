@@ -22,7 +22,7 @@
 
 ---
 
-由 Podfile 首次进入 Flutter / Unity 辅助流程时，自述页的 `←` 返回总确认。
+由 Podfile 首次进入 Flutter / Unity 辅助流程时，自述页的回车提示单独占一行。在下一行按回车继续，按 `←` 返回总确认。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
@@ -39,6 +39,16 @@
 - 希望依赖拉取失败时只提示、不阻断外层流程时。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+**<span id="xcode-offline">Xcode 编译前恢复包索引</span>**
+
+[主 App 的构建阶段](../../../JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj)在 `Run Flutter Build my_flutter Script` 前同步执行 `Prepare Flutter Package Config`。首次检出或清理缓存后，即使 `.ios/Flutter` 仍在，未纳入 Git 的 `.dart_tool/package_config.json` 也可能丢失，导致 `gen_dart_plugin_registrant` 和 `build_hooks` 失败。
+
+- 存在 Flutter Pod 支持目录且索引缺失、为空或不可读时，构建阶段才为本次调用设置 `JOBS_FLUTTER_AUTO_SETUP=1`，传入 `--xcode-offline`。已有可读且非空的索引时直接跳过。`check-only` 和 `skip` 仍禁止写入。
+- 脚本核对 SDK 和模块路径，在 `my_flutter` 使用该 SDK 自带的 Dart 执行 `dart pub get --offline --enforce-lockfile`，恢复包索引与依赖图。只用本地缓存，保留 `pubspec.lock` 和 iOS 配置。输出进入 Xcode 构建日志。
+- 如果缓存不足或锁文件与当前 SDK 不兼容，构建会停止。先核对 SDK 版本，再在 `my_flutter` 使用同一 SDK 执行 `flutter pub get --enforce-lockfile`。若报旧工程路径，按[换电脑排查](#machine-migration)处理。
+
+**终端与 Podfile 入口**
 
 - 在当前目录执行：
 
@@ -136,7 +146,7 @@
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">六、日志文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 日志同步写入系统临时目录中的 `拉取Flutter侧三方资源.log`；每次确认运行后覆盖上次日志。
+- 常规资源准备同步写入系统临时目录中的 `拉取Flutter侧三方资源.log`，每次确认运行后覆盖上次日志。Xcode 离线恢复只写构建日志。
 - 需要重生成时，独立备份目录位于系统临时目录的 `jobs-flutter-config-backup.<随机后缀>`；目录位置与恢复结果写在同一日志中。成功和失败均保留原配置备份，失败尝试产物使用 `attempted.<原文件名>` 留存，不静默丢弃原配置。
 
 ## <span id="jobs-toc-heading-8" data-jobs-toc="v2">七、验证与限制 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

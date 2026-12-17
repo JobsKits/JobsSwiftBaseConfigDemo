@@ -46,7 +46,6 @@ let package = Package(
                 "JobsSafeTransitions.swift",
                 "JobsStructTools.swift",
                 "KeyboardObserver.swift",
-                "Package.swift",
                 "SafeCodable.swift",
                 "SnowflakeSwift.swift",
                 "TextInputStrategies.swift",

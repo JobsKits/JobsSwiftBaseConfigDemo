@@ -14,6 +14,18 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+**2026-12-15 · [内嵌 Flutter 编译](../Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/README.md#xcode-offline)**　主 App 在 Flutter Build 前检查包索引。缺失或为空时按锁文件离线重建，已有可读的非空索引时跳过。仅影响构建缓存，App 入口、运行时行为及用户数据不变。已在原工作区临时移走索引验证自动恢复，iPhoneOS arm64 Debug 构建与签名通过。未安装到设备。
+
+**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
+
+**2026-12-17 · [Pod 源码下载](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>)**　安装和更新采用同一份网络适配。原链路下载 Cache 发生网络错误时，默认只对该 Git 请求尝试一条通过原仓库 HEAD 核验的备用链路，退出即撤回。锁定提交仍由 CocoaPods 检出。临时工程在首轮模拟空响应后真实下载 Cache 7.4.0，生成锁文件中的提交与本工程一致。未更新主工程依赖。
+
+**[Flutter stable 更新](../Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/README.md)**　完整模式进入配置脚本后，已有 stable 的更新提示默认回车升级，成功后设为 FVM 全局版本。非空输入、EOF 或非交互运行保留已有 SDK 和绑定。FVM 的版本目录与来源标记分列读取，健康缓存跳过安装和选路。已只读核验本机 Flutter 3.50.3、Dart 3.14.3、插件注册文件与 iOS 引擎，升级及绑定仅用替身验证。
+
+**[Unity 构建缓存](../Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/README.md)**　完整模式下，[Podfile](../Podfile) 在 `pre_install` 询问是否清理编译中间目录，脚本另行列出可重建的 `Library` 缓存。各自回车清理，非空输入、EOF、无终端、总确认跳过或路径含符号链接时不清理。选择不持久化。已隔离验证安装、更新及返回重选，未运行真实构建。
+
+**[Homebrew 清理](../Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/README.md)**　完整模式进入 Unity 缓存脚本后，检测到 Homebrew 才单独询问。直接回车执行一次 `brew cleanup`，非空输入、EOF 或无终端均跳过。选择仅本次有效，与 Unity 缓存确认相互独立。已用命令替身验证，未清理本机缓存。
+
 核查日期：2026-11-15，抽屉设置路由更新于 2026-11-30。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**不统计 Demo 子页面内的业务功能**；菜单目的页只核对是否真正路由进入。实际验证范围见第三节，实体交互尚待验收。
 
 ## 一、<span id="matrix">资产矩阵</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -410,16 +422,33 @@ iOS 27.2 模拟器使用同一 XCTest 复现旧包点「显示」未打开。旧
 
 | 资产 | 查找方式与生命周期 | 验证 |
 | --- | --- | --- |
+| CocoaPods 宿主与测试目标 | [Podfile](../Podfile) 在解析时加载 [依赖分组](../Podfile.deps)。主 target 默认静态链接，加载一次 Flutter helper，保留旧版网络 Demo 依赖。测试 target 仅继承搜索路径。无新增运行时状态或持久化。 | 2026-12-17 隔离解析确认迁移前后目标与依赖一致，缺少 Flutter 配置时可跳过集成。未重新安装或构建。 |
 | 认证门、调试面板、图标字体、国家区号选择器、Markdown、开屏文案 | SwiftPM 构建使用各自的模块资源包。CocoaPods 构建继续查找原资源包，国家区号资源仍保留宿主回退。资源随安装包提供，加载不新增用户偏好。 [认证门](<../JobsByPods/JobsAppDoor@Pods/Core/登录注册模块公共件/Resource/JobsAppDoorResource/JobsAppDoorResource.swift>) · [调试面板](../JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanelResource/JobsDebugPanelResource.swift) · [字体](../JobsByPods/JobsIconfont@Pods/Core/JobsIconfont.swift) · [国家区号](../JobsByPods/JobsSwiftCountryCodeCtrl@Pods/JobsSwiftCountryCodeCtrl.swift) · [Markdown](../JobsByPods/JobsSwiftMarkdown@Pods/Support/Native/JobsMarkdownResourceLocator.swift) · [开屏文案](../JobsByPods/JobsSwiftSplash@Pods/Core/JobsSplashLocalization.swift) | 使用实际 Markdown 和开屏查找器的隔离 SwiftPM 程序已读取 HTML、配套脚本及字体，开屏文案简体、繁体和英文回退通过。其余四项已接入源码，需在 SwiftPM 宿主中验证。 |
 | Swift ➤ Flutter | 需要 Flutter、App 二进制及项目生成的插件注册代码。通过本地准备脚本生成 SwiftPM 依赖，再刷新清单。缓存可重建。 [准备脚本](../Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_spm_flutter.rb) · [桥接源码](../JobsByPods/JobsSwiftTools@Pods/FlutterBridge.swift) | 隔离目录按同一项目锁文件生成 Debug 和 Release XCFramework，锁文件逐字节一致。本地缓存采用 Debug，含 arm64／x86_64 模拟器切片。Flutter 3.50 的 Release 输出含 arm64 真机 AOT 和 Debug 模拟器回退切片。Release 的隔离宿主已成功链接并嵌入 App、Flutter 框架，SwiftPM 宿主的 Dart 回传和实体设备运行需单独验收。 |
 | PNPlayer Metal 渲染 | SwiftPM 编译包内的 Metal 着色器，渲染器从模块资源包加载预编译库。CocoaPods 路径仍使用原 Framework 与宿主 Bundle。资源加载不新增持久化。 [渲染器](../JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift) · [着色器](<../JobsByPods/JobsBy3rdTools@Pods/PNPlayer/（此文件需要放进主工程里面进行编译）Shaders.metal>) | 原着色器的隔离构建通过，完整汇总宿主也携带 `JobsBy3rdTools` 模块包中的 `default.metallib`。播放器的实际视图渲染需宿主验收。 |
-| SwiftPM 宿主链接 | Xcode 本地包可从项目根目录引入 `JobsAllPods`。包内每个自研库保留单独的产品入口。 [生成清单](<./本地 Swift Package 生成清单.md>) | 含 76 个库产品的隔离汇总 App 已通过 arm64 模拟器编译和链接。入口引用异步渲染视图与姓名首字 API，链接产物含这两个符号及联系人索引类。Debug 动态库实际链接 Flutter 与 App 两个框架，App 内的 Dart kernel 与按锁构建的产物逐字节一致。 |
+| [**Swift Package Manager**](https://www.swift.org/package-manager/) 宿主链接 | [**Xcode**](https://developer.apple.com/xcode) 本地包可从项目根目录引入 `JobsAllPods`。支持包管理器的自研库保留单独的产品入口。数据库 `JobsMobileDB` 仅通过本地 Pod 接入。 [生成清单](<./本地 Swift Package 生成清单.md>) | 含 76 个库产品的隔离汇总 App 已通过 arm64 模拟器编译和链接。入口引用异步渲染视图与姓名首字 API，链接产物含这两个符号及联系人索引类。Debug 动态库实际链接 Flutter 与 App 两个框架，App 内的 Dart kernel 与按锁构建的产物逐字节一致。 |
 
 包含 76 个自研库产品的 `JobsAllPods` 在 Xcode 27.2 通过 arm64 iOS 模拟器完整包构建。验收副本通过相同版本的本地源码镜像解析 RxSwift 6.9.0 与 PromiseKit 8.2.0，工程保留原有精确版本远端地址。Flutter 使用与项目 Dart 锁文件一致的 Debug 二进制。独立图标工具由命令产品接入。
 
 **2026-12-12 Demo 源码归档。** 首页 19 个分组有对应的源码目录说明。已迁移 100 项自维护示例或配套源码，导航注册、条目顺序、默认值、持久化键和页面生命周期沿用原实现。[Section 源码目录](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/README.md>)。
 
 验证通过的检查包括 Xcode 工程文件解析、Section README 内的本地链接和文件路径。已核对 366 个归档源码 target 成员和桥接头路径，365 个移动后的 Swift 文件通过语法检查。 此次验证范围为迁移后的源码与工程引用。
+
+## <span id="jobs-mobile-db">离线消息恢复与确认去重</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+2026-12-15，[**JobsMobileDB**](<../JobsByPods/JobsMobileDB@Pods/README.md>) 0.1.0-dev，由 [**CocoaPods**](https://cocoapods.org/) 根据[依赖声明](../Podfile.deps)安装[本地模块](<../JobsByPods/JobsMobileDB@Pods/JobsMobileDB.podspec>)。宿主只导入 `JobsMobileDBKit`，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0。仅限明文样例。
+
+| 资产 | 入口与行为 | 源码或证据 |
+| --- | --- | --- |
+| 入口与显示 | 首页 → 数据库 → 原生数据库 → [**JobsMobileDB**](<../JobsByPods/JobsMobileDB@Pods/README.md>)。原生控制器嵌入声明式列表，用分段选择器切换账号。沿用宿主语言、语义色和动态字号 | [注册](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>) · [页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@JobsMobileDB/JobsMobileDBDemoVC.swift>) · [十语资源](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@JobsMobileDB/JobsMobileDBDemo.json>) |
+| 默认与持久化 | 进入时读取账号 A，首次为空。A、B 各自在应用私有目录 `Application Support/JobsMobileDBDemo` 持有独立文件。每页 50 条，按编号倒序。重置需确认，只清空当前账号的样例和待发队列 | [调用与释放](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@JobsMobileDB/JobsMobileDBDemoStore.swift>) |
+| 线程与生命周期 | 独立执行器调用，页面退出时取消消费结果。操作期间冻结重复触发，释放每次响应缓冲区。每次写入后关库重开核对。应用终止后再进页面仍能读到待发 1 条 | [冷启动](./JobsMobileDB/cold.png) |
+| 预期与实测 | 生成 1,000 条并离线发一条。重启后总数 1,001，待发 1，已发送 0。重复确认后待发 0、已发送 1，总数不变。回滚、翻页、切 B 为 0、切回 A 为 1,001、确认重置清零和返回均通过 | [双确认](./JobsMobileDB/ack.png) · [实测记录](./JobsMobileDB/实测记录.tsv) |
+| 独立压测 | 同一设备在独立库生成 10,000 条、关库重开并核对，核心返回 62.17 ms。页面仍显示账号 A 的 1,001 条。耗时包含数据库操作和核对，不含界面绘制，单次样本不代表真机性能 | [压测结果](./JobsMobileDB/bench.png) |
+
+表中保留首次接入的完整实测。2026-12-15 改用 [**CocoaPods**](https://cocoapods.org/) 后，[本地模块复验](./JobsMobileDB/CocoaPods.json)通过。锁定依赖安装和模拟器测试包构建成功，组件测试 2 项通过。宿主测试 49 项通过、2 项仅适用于阻断专用构建而跳过。以注册路由从冷启动直达页面，核对生成样例、离线发送、强退后恢复、手动重开和重复确认。最后总数为 1,001，待发 0，已发送 1。
+
+此前在隔离副本中使用 [**Xcode**](https://developer.apple.com/xcode/) 27.2（27B52），调试构建，iPhone 17 模拟器，[**iOS**](https://developer.apple.com/ios/) 27.2（24B8117），arm64。使用临时 [**XCUITest**](https://developer.apple.com/documentation/xcuiautomation) 从首页点击，逐步记录界面与耗时。主应用和宿主单测包使用工作流的 `build-for-testing` 构建通过。按工作流运行 `test-without-building`，51 项中 49 项通过，2 项需要 `JOBS_DEVICE_GUARD_FORCE_BLOCK_TESTING` 专用阻断构建而按设计跳过，0 项失败。工作流文件已通过 [**actionlint**](https://github.com/rhysd/actionlint) 1.7.12。远端同一提交运行、真机、十种语言与全部主题的逐组合检查待验。
 
 <a id="🔚" href="#前言">返回首页</a>
 

@@ -12,80 +12,80 @@
 
 ```mermaid
 flowchart LR
-  S1["method:JobsAudioRecordButton::touchDown<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:68"]
-  T1["field:JobsAudioRecordButton::onBegin<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:20"]
+  S1["method:Ort::Custom::Tensor::Data<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:127"]
+  T1["method:Ort::detail::ConstValueImpl::GetTensorRawData<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2285"]
   S1 -->|calls| T1
-  S2["method:JobsAudioRecordButton::touchDown<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:68"]
-  T2["method:UIView::byFusePressStart<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:513"]
+  S2["method:Ort::Custom::Tensor::Allocate<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:130"]
+  T2["method:Ort::KernelContext::GetOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2658"]
   S2 -->|calls| T2
-  S3["method:JobsAudioRecordButton::touchDown<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:68"]
-  T3["method:JobsAudioRecordButton::finish<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:124"]
+  S3["method:Ort::Custom::Tensor::AsSpan<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:139"]
+  T3["method:Ort::Custom::Span::Assign<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:102"]
   S3 -->|calls| T3
-  S4["method:JobsAudioRecordButton::touchDown<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:68"]
-  T4["method:JobsSwiftTimerCountdown::start<br/>JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimerCountdown.swift:142"]
+  S4["method:Ort::Custom::Tensor::AsSpan<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:139"]
+  T4["method:Ort::Custom::Tensor::Data<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:127"]
   S4 -->|calls| T4
-  S5["method:JobsAudioRecordButton::touchUpInside<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:105"]
-  T5["method:JobsAudioRecordButton::finish<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:124"]
+  S5["method:Ort::Custom::Tensor::AsScalar<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:147"]
+  T5["method:Ort::Custom::Tensor::Data<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:127"]
   S5 -->|calls| T5
-  S6["method:JobsAudioRecordButton::didMoveToWindow<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:107"]
-  T6["method:JobsAudioRecordButton::cancelRecording<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:113"]
+  S6["method:Ort::Custom::Tensor::DataRaw<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:154"]
+  T6["method:Ort::Custom::Tensor::Data<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:127"]
   S6 -->|calls| T6
-  S7["method:JobsAudioRecordButton::cancelRecording<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:113"]
-  T7["method:JobsAudioRecordButton::touchCancelled<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:117"]
+  S7["method:Ort::Custom::Tensor::SizeInBytes<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:158"]
+  T7["method:Ort::Custom::TensorBase::NumberOfElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:64"]
   S7 -->|calls| T7
-  S8["method:JobsAudioRecordButton::touchCancelled<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:117"]
-  T8["method:JobsAudioRecordButton::resetVisuals<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:142"]
+  S8["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:173"]
+  T8["method:Ort::KernelContext::GetInputCount<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2634"]
   S8 -->|calls| T8
-  S9["method:JobsAudioRecordButton::touchCancelled<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:117"]
-  T9["field:JobsAudioRecordButton::onCancel<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:22"]
+  S9["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:173"]
+  T9["method:Ort::KernelContext::GetInput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2646"]
   S9 -->|calls| T9
-  S10["method:JobsAudioRecordButton::finish<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:124"]
-  T10["method:JobsAudioRecordButton::resetVisuals<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:142"]
+  S10["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:173"]
+  T10["method:Ort::detail::ConstValueImpl::GetTensorTypeAndShapeInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2299"]
   S10 -->|calls| T10
-  S11["method:JobsAudioRecordButton::finish<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:124"]
-  T11["field:JobsAudioRecordButton::onCancel<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:22"]
+  S11["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:173"]
+  T11["method:Ort::detail::TensorTypeAndShapeInfoImpl::GetShape<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2148"]
   S11 -->|calls| T11
-  S12["method:JobsAudioRecordButton::finish<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:124"]
-  T12["field:JobsAudioRecordButton::onTooShort<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:23"]
+  S12["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:173"]
+  T12["method:Ort::detail::ConstValueImpl::GetStringTensorDataLength<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2256"]
   S12 -->|calls| T12
-  S13["method:JobsAudioRecordButton::finish<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:124"]
-  T13["field:JobsAudioRecordButton::onFinish<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:21"]
+  S13["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:173"]
+  T13["method:Ort::Custom::TensorBase::NumberOfElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:64"]
   S13 -->|calls| T13
-  S14["class:JobsAudioRecordButton<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:17"]
-  T14["method:JobsSwiftTimerCountdown::cancel<br/>JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimerCountdown.swift:201"]
+  S14["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:173"]
+  T14["method:Ort::detail::ConstValueImpl::GetStringTensorContent<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2329"]
   S14 -->|calls| T14
-  S15["method:JobsAudioRecordButton::resetVisuals<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:142"]
-  T15["method:JobsSwiftTimerCountdown::cancel<br/>JobsByPods/JobsSwiftTimer@Pods/JobsSwiftTimerCountdown.swift:201"]
+  S15["method:Ort::Custom::<anonymous>::SetStringOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:217"]
+  T15["method:Ort::KernelContext::GetOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2652"]
   S15 -->|calls| T15
-  S16["method:JobsAudioRecordButton::resetVisuals<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecordButton.swift:142"]
-  T16["method:UIView::byFusePressStop<br/>JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.swift:524"]
+  S16["method:Ort::Custom::<anonymous>::SetStringOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:217"]
+  T16["method:Ort::detail::ValueImpl::FillStringTensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2388"]
   S16 -->|calls| T16
-  S17["property:JobsAudioRecorderEngine::delegate<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:19"]
-  T17["function:jobsAudioOnMain<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioSessionCoordinator.swift:11"]
+  S17["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:248"]
+  T17["method:Ort::KernelContext::GetInputCount<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2634"]
   S17 -->|calls| T17
-  S18["property:JobsAudioRecorderEngine::delegate<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:19"]
-  T18["function:jobsAudioOnMain<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioSessionCoordinator.swift:11"]
+  S18["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:248"]
+  T18["method:Ort::KernelContext::GetInput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2646"]
   S18 -->|calls| T18
-  S19["property:JobsAudioRecorderEngine::mode<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:25"]
-  T19["function:jobsAudioOnMain<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioSessionCoordinator.swift:11"]
+  S19["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:248"]
+  T19["method:Ort::detail::ConstValueImpl::GetTensorTypeAndShapeInfo<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2299"]
   S19 -->|calls| T19
-  S20["property:JobsAudioRecorderEngine::currentURL<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:26"]
-  T20["function:jobsAudioOnMain<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioSessionCoordinator.swift:11"]
+  S20["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:248"]
+  T20["method:Ort::detail::TensorTypeAndShapeInfoImpl::GetShape<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2148"]
   S20 -->|calls| T20
-  S21["property:JobsAudioRecorderEngine::isRecording<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:27"]
-  T21["function:jobsAudioOnMain<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioSessionCoordinator.swift:11"]
+  S21["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:248"]
+  T21["method:Ort::detail::ConstValueImpl::GetStringTensorDataLength<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2256"]
   S21 -->|calls| T21
-  S22["property:JobsAudioRecorderEngine::currentTime<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:28"]
-  T22["function:jobsAudioOnMain<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioSessionCoordinator.swift:11"]
+  S22["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:248"]
+  T22["method:Ort::Custom::TensorBase::NumberOfElement<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:64"]
   S22 -->|calls| T22
-  S23["class:JobsAudioRecorderEngine<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:16"]
-  T23["method:JobsAudioRecorderEngine::finish<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:123"]
+  S23["method:Ort::Custom::<anonymous>::Tensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:248"]
+  T23["method:Ort::detail::ConstValueImpl::GetStringTensorContent<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2329"]
   S23 -->|calls| T23
-  S24["class:JobsAudioRecorderEngine<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:16"]
-  T24["method:JobsAudioRecorderEngine::failure<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:119"]
+  S24["method:Ort::Custom::<anonymous>::SetStringOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:284"]
+  T24["method:Ort::KernelContext::GetOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2652"]
   S24 -->|calls| T24
-  S25["method:JobsAudioRecorderEngine::start<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioRecorderEngine.swift:57"]
-  T25["function:jobsAudioOnMain<br/>JobsByPods/JobsAudioRecorder@Pods/Core/JobsAudioSessionCoordinator.swift:11"]
+  S25["method:Ort::Custom::<anonymous>::SetStringOutput<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_lite_custom_op.h:284"]
+  T25["method:Ort::detail::ValueImpl::FillStringTensor<br/>JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework/ios-arm64/Headers/onnxruntime_cxx_inline.h:2388"]
   S25 -->|calls| T25
 ```
 

@@ -34,7 +34,6 @@ let package = Package(
             ],
             sources: [
                 "Apple滑动开锁🔒.swift",
-                "Package.swift",
                 "高仿Android手势开锁🔒/GestureNodeView.swift",
                 "高仿Android手势开锁🔒/GesturePattern.swift",
                 "高仿Android手势开锁🔒/GestureUnlockConfiguration.swift",

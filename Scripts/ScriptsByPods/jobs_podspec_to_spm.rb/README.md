@@ -8,7 +8,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-本脚本从 `JobsByPods/` 的自维护 `.podspec` 生成本地清单，供工程使用 Swift Package Manager（SPM）。[SwiftPM 本地依赖文档](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/addingdependencies/)
+本脚本从 `JobsByPods/` 的自维护 `.podspec` 生成本地清单，供工程使用 [**Swift Package Manager**](https://www.swift.org/package-manager/)。[本地依赖文档](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/addingdependencies/)
 
 ## 一、<span id="run-generator">运行方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -21,7 +21,8 @@
 
 ## 二、<span id="generated-packages">生成结果</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 单库清单与各自 `.podspec` 同级。工程根目录的 `Package.swift` 提供 `JobsAllPods` 汇总库产品，并通过相对路径引用符合生成规则的本地库。Xcode 添加本地包时选择对应清单所在的目录，再为 App target 选择库产品。同一 App target 对同一模块只采用一种依赖入口，避免重复链接。
+- [JobsMobileDB](<../../../JobsByPods/JobsMobileDB@Pods/README.md>) 只由 [**CocoaPods**](https://cocoapods.org/) 接入。`JobsByPods/JobsMobileDB@Pods` 目录不生成单库清单，也不进入 `JobsAllPods`。
+- 单库清单与各自 `.podspec` 同级。再次生成时，即使 Pod 的通配符匹配了根目录的 `Package.swift`，生成器也会将它从目标的 `sources` 中排除。工程根目录的 `Package.swift` 提供 `JobsAllPods` 汇总库产品，并通过相对路径引用符合生成规则的本地库。Xcode 添加本地包时选择对应清单所在的目录，再为 App target 选择库产品。同一 App target 对同一模块只采用一种依赖入口，避免重复链接。
 - 生成器从 `Pods/Manifest.lock` 和对应 Podspec 读取实际安装版本，将第三方包的源码、必要资源和许可证暂存到 `SPMSupport/Dependencies/` 下。缓存由 Git 忽略，换机可用 `pod install` 重建。供应商源码与手写清单保留原状。
 - [依赖映射](./jobs_spm_dependencies.json) 可用 `path`、`product` 引用指定本地包。无法从沙盒生成的依赖可回退到指定的 `url`、`version`、`product`。上游包首次由 Xcode 解析时需要网络。诊断清单记录缺失库产品和跳过的可选功能。
 - 运行摘要输出到终端。每个 Pod 的处理状态与待适配原因见[本地 Swift Package 生成清单](<../../../项目相关报告.md/本地 Swift Package 生成清单.md>)。生成结果和实际 Xcode 编译验收分别核对。
