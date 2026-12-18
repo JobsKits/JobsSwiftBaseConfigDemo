@@ -336,15 +336,28 @@ SOURCE_SCRIPT=""
 TEST_COUNT=0
 
 # 先说明隔离验证范围，再按入口完成确认。
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
+  else
+    printf '%s\n' "$@"
+  fi
+}
 show_script_intro_and_wait() {
-  print -r -- 'Flutter 资源拉取脚本隔离回归：仅在临时目录运行假命令，不执行真实安装。'
-  print -r -- '独立终端按回车继续，Ctrl+C 取消；--run 可供自动隔离验证。'
+  jobs_intro_text 'Flutter 资源拉取脚本隔离回归：仅在临时目录运行假命令，不执行真实安装。'
+  jobs_intro_text '独立终端按回车继续，Ctrl+C 取消；--run 可供自动隔离验证。'
   [[ "$#" == 1 && "$1" == --run ]] && return 0
   if [[ ! -t 0 ]]; then
     print -u2 -r -- '✖ 当前没有可交互输入，请在终端运行或显式传 --run。'
     exit 1
   fi
-  IFS= read -r _ || exit 1
+  local intro_input
+  while true; do
+    printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 仅清理本次创建的夹具，也允许保留以便复核。
 cleanup_test_runtime() {

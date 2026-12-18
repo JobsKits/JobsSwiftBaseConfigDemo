@@ -553,21 +553,23 @@ bold_echo()      { log "\033[1m$1\033[0m"; }
 # 输出下划线日志。
 underline_echo() { log "\033[4m$1\033[0m"; }
 # 展示常规依赖准备的范围与风险。
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
+  else
+    printf '%s\n' "$@"
+  fi
+}
 show_resource_intro() {
-  print -r -- "======================= 拉取 Flutter 侧三方资源 ======================="
-  print -r -- "核心用途：查找可用 Flutter / FVM，为工程内 Flutter module 拉取依赖并修复跨电脑残留路径。"
-  print -r -- "影响范围：仅完整健康的 iOS 配置直接跳过；必要时备份两份过期配置后重试官方 pub get。"
-  print -r -- "修复边界：不手改生成源码，不手动删除 .ios、Pods 或锁文件；重生成失败恢复原配置，不声称已修复。"
-  print -r -- "运行策略：交互运行均需确认；非交互须显式 JOBS_FLUTTER_AUTO_SETUP=1，check-only / skip 优先跳过。"
-  print -r -- "SDK策略：下载前检测本次网络，失败持续重试至就绪或 Ctrl+C；仅子进程选路，不改系统网络。"
-  print -r -- "取消方式：按 Ctrl+C 终止；独立运行需按回车继续。"
-  print -r -- "日志文件：/tmp/拉取Flutter侧三方资源.log"
-  print -r -- "========================================================================"
+  jobs_intro_text '拉取 Flutter 模块依赖并修复失效路径，必要时备份配置后重试 pub get。'
+  jobs_intro_text '不删除 .ios、Pods 或锁文件。下载失败持续重试，仅在子进程选路，Ctrl+C 停止。'
+  jobs_intro_text '日志在 /tmp/拉取Flutter侧三方资源.log。'
 }
 # 构建期只允许离线补齐包索引，仍沿用只读模式与非交互保护。
 show_script_intro_and_wait() {
   if [[ "${1:-}" == --xcode-offline ]]; then
-    print -r -- "Xcode 离线准备 my_flutter 包索引，沿用 pubspec.lock 和本机缓存。"
+    jobs_intro_text "Xcode 离线准备 my_flutter 包索引，沿用 pubspec.lock 和本机缓存。"
   else
     show_resource_intro
   fi
@@ -594,20 +596,25 @@ show_script_intro_and_wait() {
   fi
 
   if [[ "${JOBS_POD_CONFIG_PARENT:-}" == 1 ]]; then
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
-    local intro_result=0
-    read_config_line || intro_result=$?
-    if (( intro_result == 10 )); then
-      printf 'B' >&9 || exit 1
-      exit 75
-    fi
-    (( intro_result == 0 )) || exit 1
+    local intro_result
+    while true; do
+      jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
+      intro_result=0
+      read_config_line || intro_result=$?
+      if (( intro_result == 10 )); then
+        printf 'B' >&9 || exit 1
+        exit 75
+      fi
+      (( intro_result == 0 )) || exit 1
+      [[ -z "$REPLY" ]] && break
+    done
   else
-    jobs_prompt_output printf "👉 已了解用途与影响，按回车继续执行；按 Ctrl+C 取消："
-    if ! IFS= read -r _; then
-      print -u2 -r -- "✖ 未收到确认，停止执行。"
-      exit 1
-    fi
+    local intro_input
+    while true; do
+      jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+      IFS= read -r intro_input || exit 130
+      [[ -z "$intro_input" ]] && break
+    done
   fi
 }
 # 从脚本位置定位宿主和默认模块，Xcode 构建日志由当前构建收集。

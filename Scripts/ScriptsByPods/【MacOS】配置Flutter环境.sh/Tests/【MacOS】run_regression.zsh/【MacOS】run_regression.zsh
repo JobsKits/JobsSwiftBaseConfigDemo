@@ -337,10 +337,18 @@ TEST_TOTAL=0
 TEST_FAILED=0
 
 # 先说明隔离范围，显式 --run 可用于自动回归。
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
+  else
+    printf '%s\n' "$@"
+  fi
+}
 show_test_intro_and_wait() {
-  print -r -- 'FVM 安装回退隔离回归'
-  print -r -- '1、所有 curl、Homebrew 和安装器均使用本地假命令，无真实网络或安装。'
-  print -r -- '2、仅在临时目录运行；成功后清理，失败时保留日志；按 Ctrl+C 取消。'
+  jobs_intro_text 'FVM 安装回退隔离回归'
+  jobs_intro_text '1、所有 curl、Homebrew 和安装器均使用本地假命令，无真实网络或安装。'
+  jobs_intro_text '2、仅在临时目录运行；成功后清理，失败时保留日志；按 Ctrl+C 取消。'
   if [[ "$#" == 1 && "$1" == --run ]]; then
     return 0
   fi
@@ -348,7 +356,12 @@ show_test_intro_and_wait() {
     print -u2 -r -- '请在终端运行后回车确认，或显式传入 --run 执行隔离回归。'
     exit 1
   fi
-  read -r '?👉 已了解隔离范围，按回车继续：' _ || exit 1
+  local intro_input
+  while true; do
+    printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 成功时只清理本次创建的临时目录；失败时保留排查证据。
 cleanup_test_root() {

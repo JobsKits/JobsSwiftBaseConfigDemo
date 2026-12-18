@@ -797,8 +797,8 @@ show_script_intro_and_wait() {
   prepare_script_context
   local title_style="" body_style="" reset_style=""
   if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
-    title_style=$'\033[1;31m'
-    body_style=$'\033[0;34m'
+    title_style=$'\033[1;32m'
+    body_style=$'\033[0;32m'
     reset_style=$'\033[0m'
   fi
   printf '%s配置 Flutter 环境%s\n' "$title_style" "$reset_style"
@@ -824,17 +824,25 @@ show_script_intro_and_wait() {
     exit 1
   fi
   if [[ "${JOBS_POD_CONFIG_PARENT:-}" == 1 ]]; then
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
-    local intro_result=0
-    read_config_line || intro_result=$?
-    if (( intro_result == 10 )); then
-      printf 'B' >&9 || exit 1
-      exit 75
-    fi
-    (( intro_result == 0 )) || exit 1
+    local intro_result
+    while true; do
+      jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
+      intro_result=0
+      read_config_line || intro_result=$?
+      if (( intro_result == 10 )); then
+        printf 'B' >&9 || exit 1
+        exit 75
+      fi
+      (( intro_result == 0 )) || exit 1
+      [[ -z "$REPLY" ]] && break
+    done
   else
     jobs_prompt_output print -r -- '👉 已了解用途与影响，按回车继续；按 Ctrl+C 取消：' >&2
-    read_config_line --stay || exit 1
+    while true; do
+      read_config_line --stay || exit 1
+      [[ -z "$REPLY" ]] && break
+      jobs_prompt_output printf '%s' '按回车继续。'
+    done
   fi
 }
 # 确认后初始化 Shell 与日志，保持 Podfile 公布的日志路径。

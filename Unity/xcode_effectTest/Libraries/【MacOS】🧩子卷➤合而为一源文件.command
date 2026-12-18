@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 控制码只发送到支持样式的终端。
 # >>> Jobs Homebrew regional downloads >>>
@@ -372,7 +372,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -515,15 +515,13 @@ NON_INTERACTIVE="${JOBS_AUTO_MERGE:-${JOBS_SKIP_README:-0}}"
 
 print_intro() {
   bold_echo "======== 子卷合并脚本（${SCRIPT_BASENAME}）========" | jobs_intro_style title
-  note_echo "功能概要：" | jobs_intro_style title
-  echo "  1. 选择一个“目标目录”；" | jobs_intro_style body
-  echo "  2. 扫描其一级子目录，识别其中的子卷目录（包含类似 原文件@1of4 的文件）；" | jobs_intro_style body
-  echo "  3. 使用 fzf 选择需要合并的子卷目录（或对全部目录执行）；" | jobs_intro_style body
-  echo "  4. 按顺序合并子卷为一个完整文件输出到目标目录；" | jobs_intro_style body
-  echo "  5. 合并成功后，询问是否删除对应的子卷目录。" | jobs_intro_style body
-  echo "" | jobs_intro_style body
-  note_echo "按 [Enter] 继续，或 Ctrl+C 退出..." | jobs_intro_style body | jobs_prompt_filter
-  IFS= read -r _
+  echo "选择子卷目录，按顺序合并文件到目标目录，成功后询问是否删除子卷目录。" | jobs_intro_style body
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 
 run_self_check_interactive() {

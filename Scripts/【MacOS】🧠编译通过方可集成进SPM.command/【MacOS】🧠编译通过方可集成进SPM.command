@@ -338,7 +338,7 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 判定当前环境是否允许终端着色。
 jobs_prompt_color_ready() {
@@ -506,7 +506,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -558,17 +558,25 @@ show_script_intro_and_wait() {
     exit 1
   fi
   if [[ "${JOBS_POD_CONFIG_PARENT:-}" == 1 ]]; then
-    jobs_prompt_output printf '👉 已了解执行内容，按回车继续；← 返回上一页配置；Ctrl+C 取消：'
-    local intro_result=0
-    read_config_line || intro_result=$?
-    if (( intro_result == 10 )); then
-      printf 'B' >&9 || exit 1
-      exit 75
-    fi
-    (( intro_result == 0 )) || exit 1
+    local intro_result
+    while true; do
+      jobs_prompt_output printf '👉 已了解执行内容，按回车继续；← 返回上一页配置；Ctrl+C 取消：'
+      intro_result=0
+      read_config_line || intro_result=$?
+      if (( intro_result == 10 )); then
+        printf 'B' >&9 || exit 1
+        exit 75
+      fi
+      (( intro_result == 0 )) || exit 1
+      [[ -z "$REPLY" ]] && break
+    done
   else
     print -u2 -n -r -- "$(jobs_prompt_render "👉 已了解执行内容，按回车继续；按 Ctrl+C 取消：")"
-    read_config_line --stay || exit 1
+    while true; do
+      read_config_line --stay || exit 1
+      [[ -z "$REPLY" ]] && break
+      jobs_prompt_output printf '%s' '按回车继续。'
+    done
   fi
 }
 # 只有确认后才初始化 Shell 与日志。

@@ -551,13 +551,23 @@ prepare_script_context() {
   TARGET_PATH="${UNITY_ROOT}/${TARGET_REL}"
 }
 # 先展示固定内置自述，钩子和跳过 README 标记不代替回车确认。
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
+  else
+    printf '%s\n' "$@"
+  fi
+}
 show_readme_and_wait() {
   prepare_script_context
-  printf '%s\n' '======================= 解压 Unity 大资源 ======================='
-  printf '%s\n' '用途：定位并执行 Unity 导出资源的分卷合并脚本，保留目标脚本自身交互。'
-  printf '%s\n' '影响范围：Unity 导出资源；目标脚本失败仅告警，不阻断外层流程。'
-  printf '目标脚本：%s\n日志文件：%s\n' "$TARGET_PATH" "$LOG_FILE"
-  printf '%s\n' '取消方式：按 Ctrl+C 取消；check-only / skip 不执行写入任务。'
+  {
+    printf '%s\n' '======================= 解压 Unity 大资源 ======================='
+    printf '%s\n' '用途：定位并执行 Unity 导出资源的分卷合并脚本，保留目标脚本自身交互。'
+    printf '%s\n' '影响范围：Unity 导出资源；目标脚本失败仅告警，不阻断外层流程。'
+    printf '目标脚本：%s\n日志文件：%s\n' "$TARGET_PATH" "$LOG_FILE"
+    printf '%s\n' '取消方式：按 Ctrl+C 取消；check-only / skip 不执行写入任务。'
+  } | while IFS= read -r line; do jobs_intro_text "$line"; done
   case "${JOBS_POD_INSTALL_INTERACTION:-interactive}" in
     check-only|skip)
       printf '模式：%s，跳过 Unity 资源合并。\n' "$JOBS_POD_INSTALL_INTERACTION"
@@ -574,17 +584,25 @@ show_readme_and_wait() {
     exit 1
   fi
   if [[ "${JOBS_POD_CONFIG_PARENT:-}" == 1 ]]; then
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
-    local intro_result=0
-    read_config_line || intro_result=$?
-    if (( intro_result == 10 )); then
-      printf 'B' >&9 || exit 1
-      exit 75
-    fi
-    (( intro_result == 0 )) || exit 1
+    local intro_result
+    while true; do
+      jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；← 返回上一页配置；Ctrl+C 取消：\n'
+      intro_result=0
+      read_config_line || intro_result=$?
+      if (( intro_result == 10 )); then
+        printf 'B' >&9 || exit 1
+        exit 75
+      fi
+      (( intro_result == 0 )) || exit 1
+      [[ -z "$REPLY" ]] && break
+    done
   else
-    jobs_prompt_output printf '👉 已了解用途与影响，按回车继续；按 Ctrl+C 取消：'
-    IFS= read -r _ || exit 1
+    local intro_input
+    while true; do
+      jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+      IFS= read -r intro_input || exit 130
+      [[ -z "$intro_input" ]] && break
+    done
   fi
 }
 # 回车确认后才配置 Shell 和写入日志。

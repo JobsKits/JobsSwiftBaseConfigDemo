@@ -587,7 +587,7 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 # 不开 set -u，避免 .command 场景因为未定义变量直接挂掉
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 判定当前环境是否允许终端着色。
 jobs_prompt_color_ready() {
@@ -723,7 +723,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -762,7 +762,12 @@ print_intro() {
     echo "3️⃣ 检查是否已有 node server.js 在运行，有就先安全杀掉" | jobs_intro_style body
     echo "4️⃣ 使用 node server.js 启动本地推流服务器（日志同步写入 ${LOG_FILE})" | jobs_intro_style body
     echo "=======================================" | jobs_intro_style title
-    read -r -p "$(jobs_prompt_render "📎 确认在『local-live-server』目录中运行，按回车继续...")" _
+    local intro_input
+    while true; do
+      jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+      IFS= read -r intro_input || exit 130
+      [[ -z "$intro_input" ]] && break
+    done
 }
 
 # ================================== Homebrew 相关 ==================================
