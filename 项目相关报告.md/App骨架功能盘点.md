@@ -2,7 +2,44 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、资产矩阵](#matrix)
+- [二、已知缺口与比对口径](#gaps)
+- [三、验证边界与复测清单](#verification)
+- [四、Core Data 专项接入资产](#coredata-assets)
+- [五、报告目录](#reports)
+- [六、世界时钟追加需求（2026-11-16）](#world-clock-assets)
+- [当前时区卡片与制式标题合同（2026-11-16）](#jobs-toc-heading-8)
+- [首页返回、侧栏与开屏浮控增量](#home-return-sidebar-20261116)
+- [Rust OCR 独立 Demo 接线（2026-11-16）](#jobs-toc-heading-10)
+- [七、中英混排核心与源码状态](#mixed-script-source-20261117)
+- [应用间跳转、功能实验室图标与 Widget 命名](#app-jump-20261123)
+- [八、搜索关键词高亮](#search-highlight)
+- [2026-11-24 原生 Demo 修复与数据库目录](#native-demo-fixes-20261124)
+- [WebSocket 双向通信](#websocket-lan)
+- [Core Text、ARKit 与四项交互 Demo](#six-demo-interactions-20261124)
+- [2026-11-25 下拉列表、JX 与导航 Demo](#native-jx-navigation-20261125)
+- [2026-11-26 搜索历史与首页抽屉](#ios-search-drawer-20261126)
+- [2026-11-26 首页圆圈编号与数据库直达](#database-home-20261126)
+- [2026-11-26 Demo 首页菜单与 UIKit 外观修复](#demo-menu-theme-20261126)
+- [九、下拉头像历史](#pull-avatar-history-20261126)
+- [十、语音消息播放](#voice-playback-20261127)
+- [十一、联系人字母索引](#contact-index-20261128)
+- [十二、认证门](#app-door-20261128)
+- [十三、Swift ➤ Flutter](#embedded-flutter-20261129)
+- [消息、按钮、刷新及头像实机巡检补充](#hands-on-20261129-followup)
+- [十四、本地 Pod 稳定性回归](#pod-stability-20261129)
+- [JobsAsyncUIKit Demo](#jobsasyncuikit-assets)
+- [本地 SwiftPM 资源与 Flutter 构建资产](#swiftpm-resource-lookup)
+- [离线消息恢复与确认去重](#jobs-mobile-db)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -128,7 +165,7 @@
 最终限定验收：11项真实iOS XCTest零失败；完整世界时钟实体链1项、46.677秒零失败（中下部及导航区长按／不误push、导航区短tap、世界标题、12↔24全部行与离屏回看、Back保浮钟落点、再次进入与冷启偏好）；最后首页纯色／右上菜单实体链1项、11.374秒零失败。合计13项非零通过，两个UI结果独立保留；最终纯色版相对完整链仅首页背景色一处变化，有源码反向hash证明，未重跑无关gesture。首页初始钟、深蓝裁图、菜单展开及world完整IANA／日期星期／AMPM截图已导出；初始钟像素确认(21,101,192)和(255,255,255)，对比5.746，world次字／组头主笔画(71,71,71)对白底约9.29。UI限定iPhone18Pro／iOS27.2、当前简中浅色；大字和十语格式由真实字体／formatter小测覆盖，不扩写为十语三主题画面或真机穷举。后台停表为源码门禁与复用计时器边界，本批未做独立后台观测。console导出接口返回No console log available，不据此宣称运行时约束日志全无。共享Final2按用户要求保留，未关停／删除。
 
 
-## 当前时区卡片与制式标题合同（2026-11-16）
+## <span id="jobs-toc-heading-8" data-jobs-toc="v2">当前时区卡片与制式标题合同（2026-11-16）</span><!-- jobs-toc:heading-end -->
 
 用户明确要求原生世界页向Flutter学习：开关下方独立圆角当前时区卡片，以适配白天／黑夜的柔和强调底色、清晰主副文字和大号当前时间形成层级；卡内保留城市／IANA／UTC偏移、日期及星期，支持大字换行。全球列表仍在卡片之后。开关左侧标题反映已持久化的实际制式：ON为12小时制，OFF为24小时制，即时切换且十语完整。仅表现层增量，不改变偏好键、AM／PM、时区模型、生命周期、Demo注册或最近记录。
 
@@ -163,7 +200,7 @@
 
 
 
-## Rust OCR 独立 Demo 接线（2026-11-16）
+## <span id="jobs-toc-heading-10" data-jobs-toc="v2">Rust OCR 独立 Demo 接线（2026-11-16）</span><!-- jobs-toc:heading-end -->
 
 入口为“系统能力与硬件通信 → Rust OCR 离线识别”，页面位于 `JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@RustOCR/JobsRustOCRDemoVC.swift`，核心本地 Pod 归 `JobsByPods/JobsRustOCR@Pods`。内置真实样例／选照片、识别／取消、结果与空态重试均已接线；图片和结果仅页面内存，离开取消并忽略过期回调，十语与宿主三主题同步。缺模块明确错误，不冒充识别成功。规范 SDK 已完整装配且纯 pod install 成功；原 workspace Debug arm64 模拟器构建通过。专用 iPhone 17 Pro／iOS 27.2 真实样例已识别 35 行、1326 字符，约 711 ms，JSON 和实看页面截图已保存；截图有宿主既有首启通知弹窗，不冒称无遮挡全交互。真机与完整十语三主题矩阵仍待验。详细入口、行为、默认、生命周期和验证状态见[OCR 接入盘点](./RustOCR接入盘点.md)。
 

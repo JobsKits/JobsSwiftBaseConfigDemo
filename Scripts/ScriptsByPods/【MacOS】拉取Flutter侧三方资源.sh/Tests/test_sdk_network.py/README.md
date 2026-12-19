@@ -2,7 +2,16 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、运行](#jobs-toc-heading-2)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -10,7 +19,7 @@
 
 用 Python 标准库运行真实脚本定义和随包适配器，只替换网络探测及 SDK 执行文件。不下载真实 SDK、不运行 CocoaPods，不修改系统环境。
 
-## 一、运行
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行</span><!-- jobs-toc:heading-end -->
 
 `python3 -B <本目录>/test_sdk_network.py`。临时中文空格目录覆盖首次 SDK 失败重试、健康探测取消不进其它候选、pub 准备取消原码、原 pub 业务失败只执行一次，以及健康 module 零探测跳过。配置备份及显式重生成流程沿用原逻辑。
 

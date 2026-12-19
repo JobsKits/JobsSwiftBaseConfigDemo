@@ -2,7 +2,18 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、运行方式](#run-generator)
+- [二、生成结果](#generated-packages)
+- [三、Flutter 本地产物](#jobs-toc-heading-4)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -28,7 +39,7 @@
 - 运行摘要输出到终端。每个 Pod 的处理状态与待适配原因见[本地 Swift Package 生成清单](<../../../项目相关报告.md/本地 Swift Package 生成清单.md>)。生成结果和实际 Xcode 编译验收分别核对。
 - 汇总入口与本地缓存的目录用途见 [SPMSupport 说明](../../../SPMSupport/README.md)。
 
-## 三、Flutter 本地产物
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、Flutter 本地产物</span><!-- jobs-toc:heading-end -->
 
 当需要在 Swift Package 中继续使用 `JobsSwiftTools` 的 Flutter 桥接能力时，将当前 `my_flutter` 模块构建出的 `App.xcframework`、`Flutter.xcframework` 及插件产物所在的配置目录交给 [Flutter 适配器](./jobs_spm_flutter.rb)。插件注册源码默认取自该模块生成的 iOS 工程，也可以作为第二个参数传入。
 

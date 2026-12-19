@@ -2,7 +2,22 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、入口与行为](#entry)
+- [二、SDK 装配合同](#sdk)
+- [三、验证状态](#verification)
+- [四、源码交付与本地编译](#source-delivery)
+- [五、拍照输入与整页操作](#capture-page-20261116)
+- [六、中英混排核心与源码状态](#mixed-script-source-20261117)
+- [七、同提交远端与实屏验收](#ci-app-ui-95cd)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
