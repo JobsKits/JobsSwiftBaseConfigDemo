@@ -54,7 +54,7 @@ ruby ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb \
   --destination 'platform=iOS Simulator,id=设备UUID'
 ```
 
-从 `JobsSwiftBaseConfigDemo` Scheme 执行宿主用例 `JobsAsyncUIKitTests` 和页面交互用例 `JobsAsyncUIKitUITests`。 [Demo](<../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsAsyncUIKit/>) · [资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)
+从 `JobsSwiftBaseConfigDemo` Scheme 执行宿主用例 `JobsAsyncUIKitTests` 和页面交互用例 `JobsAsyncUIKitUITests`。 [Demo](<../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsAsyncUIKit/>) · [资产盘点](../../.项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)
 
 入口文件位于 `Demo@JobsAsyncUIKit`，其下是「控件全配置」「朋友圈」。列表配置和异步绘制内容随 App 主题重新取色。两种独立的网格示例位于首页「基础功能与导航容器 → 九宫格」。
 

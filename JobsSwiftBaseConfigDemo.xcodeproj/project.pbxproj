@@ -11,7 +11,7 @@
 		76EC06E82C92C5E0BAB51BD6 /* Pods_JobsSwiftBaseConfigDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 847A218358097FE8D1EB9932 /* Pods_JobsSwiftBaseConfigDemo.framework */; };
 		9D5E6CAF8403FCF2B26E7397 /* EntityInfo-JobsSwiftBaseConfigDemo.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34998114A0CA715D378B5528 /* EntityInfo-JobsSwiftBaseConfigDemo.generated.swift */; };
 		A10C00012F20000100C0DE01 /* JobsSPMDemoKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10C00042F20000100C0DE01 /* JobsSPMDemoKit */; };
-		A20C00012F21000100C0DE01 /* UnityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20C00022F21000100C0DE01 /* UnityManager.swift */; };
+		A20C00012F21000100C0DE01 /* JobsByPods/JobsSwiftTools@Pods/UnityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20C00022F21000100C0DE01 /* JobsByPods/JobsSwiftTools@Pods/UnityManager.swift */; };
 		CA1AB66293B2D0C38DCC3324 /* Pods_JobsSwiftBaseConfigDemoTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 140B3E01398C641BD81B6112 /* Pods_JobsSwiftBaseConfigDemoTests.framework */; };
 		F10000012F22000100C0DE01 /* JobsSwiftWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F10000042F22000100C0DE01 /* JobsSwiftWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F10000122F22000100C0DE01 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000142F22000100C0DE01 /* SwiftUI.framework */; };
@@ -110,7 +110,7 @@
 		93CD0CD2170B13EADF5E4973 /* interaction_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = interaction_test.rb; path = interaction_test.rb/interaction_test.rb; sourceTree = "<group>"; };
 		974C946127E0CE9B45504B1E /* 【MacOS@Xcode】🫘当前工程Pod Update.command */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "【MacOS@Xcode】🫘当前工程Pod Update.command"; sourceTree = "<group>"; };
 		A16DCABE801373C5D17084C9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = podfile_integration_test.rb/README.md; sourceTree = "<group>"; };
-		A20C00022F21000100C0DE01 /* UnityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JobsByPods/JobsSwiftTools@Pods/UnityManager.swift"; sourceTree = SOURCE_ROOT; };
+		A20C00022F21000100C0DE01 /* JobsByPods/JobsSwiftTools@Pods/UnityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JobsByPods/JobsSwiftTools@Pods/UnityManager.swift"; sourceTree = SOURCE_ROOT; };
 		AB72A8CB716FDFF7AE82AFC8 /* NativeDSLFactoryFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeDSLFactoryFixture.swift; sourceTree = "<group>"; };
 		AD63C294F64E822D656202F9 /* NetworkRegression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkRegression.swift; sourceTree = "<group>"; };
 		B08AF47F6F7FDC98A150F076 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
@@ -123,7 +123,7 @@
 		D366928565BC1831AE8811F1 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		DE3D64F65113914D85311661 /* podfile_readiness.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = podfile_readiness.rb; path = podfile_readiness.rb/podfile_readiness.rb; sourceTree = "<group>"; };
 		E4C27DCC8BA50F3AC5B5F458 /* interaction_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; name = interaction_test.rb; path = interaction_test.rb/interaction_test.rb; sourceTree = "<group>"; };
-		F09D19105A925ED1F132E7C3 /* jobs_cocoapods_source.rb */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; path = jobs_cocoapods_source.rb/jobs_cocoapods_source.rb; sourceTree = "<group>"; };
+		F09D19105A925ED1F132E7C3 /* jobs_cocoapods_source.rb/jobs_cocoapods_source.rb */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; path = jobs_cocoapods_source.rb/jobs_cocoapods_source.rb; sourceTree = "<group>"; };
 		F10000042F22000100C0DE01 /* JobsSwiftWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = JobsSwiftWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F10000142F22000100C0DE01 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		F10000152F22000100C0DE01 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
@@ -200,8 +200,6 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C51D9D1330124DD800ACBEEE /* JobsSwiftWidgetShared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = JobsSwiftWidgetShared;
 			sourceTree = "<group>";
 		};
@@ -215,15 +213,11 @@
 		};
 		C59C65482F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = JobsSwiftBaseConfigDemoTests;
 			sourceTree = "<group>";
 		};
 		C59C65522F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemoUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = JobsSwiftBaseConfigDemoUITests;
 			sourceTree = "<group>";
 		};
@@ -235,11 +229,9 @@
 			path = JobsSwiftWidgetExtension;
 			sourceTree = "<group>";
 		};
-		F71515152026111500000001 /* 项目相关报告.md */ = {
+		F71515152026111500000001 /* .项目相关报告 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			path = "项目相关报告.md";
+			path = ".项目相关报告";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -457,7 +449,7 @@
 		A20C00032F21000100C0DE01 /* Unity Host Support */ = {
 			isa = PBXGroup;
 			children = (
-				A20C00022F21000100C0DE01 /* UnityManager.swift */,
+				A20C00022F21000100C0DE01 /* JobsByPods/JobsSwiftTools@Pods/UnityManager.swift */,
 			);
 			name = "Unity Host Support";
 			sourceTree = "<group>";
@@ -489,7 +481,7 @@
 		C59C652D2F1BFB190060EEAD = {
 			isa = PBXGroup;
 			children = (
-				F71515152026111500000001 /* 项目相关报告.md */,
+				F71515152026111500000001 /* .项目相关报告 */,
 				C59C65382F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */,
 				F10000082F22000100C0DE01 /* JobsSwiftWidgetExtension */,
 				C51D9D1330124DD800ACBEEE /* JobsSwiftWidgetShared */,
@@ -530,7 +522,7 @@
 			isa = PBXGroup;
 			children = (
 				04F18521264F05298682B3DA /* 【MacOS】🌐CocoaPods源自动选择.command */,
-				F09D19105A925ED1F132E7C3 /* jobs_cocoapods_source.rb */,
+				F09D19105A925ED1F132E7C3 /* jobs_cocoapods_source.rb/jobs_cocoapods_source.rb */,
 				D366928565BC1831AE8811F1 /* README.md */,
 			);
 			path = "【MacOS】🌐CocoaPods源自动选择.command";
@@ -750,7 +742,7 @@
 			mainGroup = C59C652D2F1BFB190060EEAD;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				A10C00032F20000100C0DE01 /* XCLocalSwiftPackageReference "JobsSPMDemoPackage" */,
+				A10C00032F20000100C0DE01 /* XCLocalSwiftPackageReference "JobsBySwiftPackageManager/JobsSPMDemoPackage" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C59C65372F1BFB1A0060EEAD /* Products */;
@@ -823,7 +815,11 @@
 			buildActionMask = 2147483647;
 			files = (
 			);
+			inputPaths = (
+			);
 			name = "[CP-User] Run Flutter Build my_flutter Script";
+			outputPaths = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "set -e\nset -u\nsource \"${SRCROOT}/my_flutter/.ios/Flutter/flutter_export_environment.sh\"\nexport VERBOSE_SCRIPT_LOGGING=1 && \"$FLUTTER_ROOT\"/packages/flutter_tools/bin/xcode_backend.sh build";
@@ -857,8 +853,12 @@
 			);
 			inputFileListPaths = (
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -870,7 +870,11 @@
 			buildActionMask = 2147483647;
 			files = (
 			);
+			inputPaths = (
+			);
 			name = "[CP-User] Embed Flutter Build my_flutter Script";
+			outputPaths = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "set -e\nset -u\nsource \"${SRCROOT}/my_flutter/.ios/Flutter/flutter_export_environment.sh\"\nexport VERBOSE_SCRIPT_LOGGING=1 && \"$FLUTTER_ROOT\"/packages/flutter_tools/bin/xcode_backend.sh embed_and_thin";
@@ -992,7 +996,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\n";
+			shellScript = "
+";
 		};
 		C7D030072026073000000001 /* Package Markdown Documents */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1022,8 +1027,12 @@
 			);
 			inputFileListPaths = (
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1058,7 +1067,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9D5E6CAF8403FCF2B26E7397 /* EntityInfo-JobsSwiftBaseConfigDemo.generated.swift in Sources */,
-				A20C00012F21000100C0DE01 /* UnityManager.swift in Sources */,
+				A20C00012F21000100C0DE01 /* JobsByPods/JobsSwiftTools@Pods/UnityManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1527,7 +1536,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		A10C00032F20000100C0DE01 /* XCLocalSwiftPackageReference "JobsSPMDemoPackage" */ = {
+		A10C00032F20000100C0DE01 /* XCLocalSwiftPackageReference "JobsBySwiftPackageManager/JobsSPMDemoPackage" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = JobsBySwiftPackageManager/JobsSPMDemoPackage;
 		};
@@ -1536,7 +1545,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		A10C00042F20000100C0DE01 /* JobsSPMDemoKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A10C00032F20000100C0DE01 /* XCLocalSwiftPackageReference "JobsSPMDemoPackage" */;
+			package = A10C00032F20000100C0DE01 /* XCLocalSwiftPackageReference "JobsBySwiftPackageManager/JobsSPMDemoPackage" */;
 			productName = JobsSPMDemoKit;
 		};
 /* End XCSwiftPackageProductDependency section */

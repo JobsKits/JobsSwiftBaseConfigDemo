@@ -38,7 +38,7 @@
 - 单库清单与各自 `.podspec` 同级。再次生成时，即使 Pod 的通配符匹配了根目录的 `Package.swift`，生成器也会将它从目标的 `sources` 中排除。工程根目录的 `Package.swift` 提供 `JobsAllPods` 汇总库产品，并通过相对路径引用符合生成规则的本地库。Xcode 添加本地包时选择对应清单所在的目录，再为 App target 选择库产品。同一 App target 对同一模块只采用一种依赖入口，避免重复链接。
 - 生成器从 `Pods/Manifest.lock` 和对应 Podspec 读取实际安装版本，将第三方包的源码、必要资源和许可证暂存到 `SPMSupport/Dependencies/` 下。缓存由 Git 忽略，换机可用 `pod install` 重建。供应商源码与手写清单保留原状。
 - [依赖映射](./jobs_spm_dependencies.json) 可用 `path`、`product` 引用指定本地包。无法从沙盒生成的依赖可回退到指定的 `url`、`version`、`product`。上游包首次由 Xcode 解析时需要网络。诊断清单记录缺失库产品和跳过的可选功能。
-- 运行摘要输出到终端。每个 Pod 的处理状态与待适配原因见[本地 Swift Package 生成清单](<../../../项目相关报告.md/本地 Swift Package 生成清单.md>)。生成结果和实际 Xcode 编译验收分别核对。
+- 运行摘要输出到终端。每个 Pod 的处理状态与待适配原因见[本地 Swift Package 生成清单](<../../../.项目相关报告/本地 Swift Package 生成清单.md>)。生成结果和实际 Xcode 编译验收分别核对。
 - 汇总入口与本地缓存的目录用途见 [SPMSupport 说明](../../../SPMSupport/README.md)。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、Flutter 本地产物</span><!-- jobs-toc:heading-end -->
@@ -52,6 +52,6 @@ ruby Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb
 
 适配包放在 Git 忽略的 `SPMSupport/Flutter/`。构建模拟器时使用支持模拟器的 Debug 产物。构建发布包前，先用该工程对应的 Release 产物重新准备本地适配包。未准备 Flutter 产物时，生成清单会标明可选功能的省略。
 
-当前工程用锁定的 Dart 依赖生成了 Debug 和 Release 产物。arm64 模拟器 App 已链接完整的 `JobsAllPods` 与 Debug 产物。另用原始 Release 产物完成了隔离真机 App 的编译和链接。验收范围见[资产盘点](<../../../项目相关报告.md/App骨架功能盘点.md>)。
+当前工程用锁定的 Dart 依赖生成了 Debug 和 Release 产物。arm64 模拟器 App 已链接完整的 `JobsAllPods` 与 Debug 产物。另用原始 Release 产物完成了隔离真机 App 的编译和链接。验收范围见[资产盘点](<../../../.项目相关报告/App骨架功能盘点.md>)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

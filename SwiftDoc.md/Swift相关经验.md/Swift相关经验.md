@@ -29,7 +29,7 @@
   - [2、尾随闭包：把末尾闭包放到括号外](#jobs-toc-heading-20)
   - [3、逃逸与捕获](#jobs-toc-heading-21)
   - [4、autoclosure：把表达式延后求值](#jobs-toc-heading-22)
-  - [5、mutating 改自身，inout 改传入变量](#jobs-toc-heading-23)
+  - [5、mutating （作用于struct）改自身;inout （作用于函数/方法/闭包）改传入变量](#jobs-toc-heading-23)
 - [五、集合：变换、筛选与展开](#jobs-toc-heading-24)
   - [1、数组、集合与字符串](#jobs-toc-heading-25)
   - [2、map：逐个转换，保留数量](#jobs-toc-heading-26)
@@ -141,7 +141,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id="前言">前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：1286（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：1287（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 以生产开发为主：先掌握概念、选型和边界，再复制示例验证。面试问答集中在末尾 <a href="#FAQ" style="color:red;font-weight:bold;">FAQ</a>。
 
@@ -532,7 +532,7 @@ log(false, message: "结果：\(Array(1...3))") // 不生成 message 字符串�
 
 用于短路、断言、轻量日志；不隐藏网络和磁盘副作用。<font color="red"><b><code>@autoclosure</code></b></font> 与 <font color="red"><b><code>@escaping</code></b></font> 是不同维度。
 
-### <span id="jobs-toc-heading-23" data-jobs-toc="v2">5、<font id="mutating-inout"><font color="red"><b>mutating</b></font> 改自身，<font color="red"><b>inout</b></font> 改传入变量</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-23" data-jobs-toc="v2">5、<font id="mutating-inout"><font color="red"><b>mutating</b></font> （作用于<font color=red>struct</font>）改自身;<font color="red"><b>inout</b></font> （作用于函数/方法/闭包）改传入变量</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 struct Counter {
@@ -542,7 +542,7 @@ struct Counter {
         value += 1 // 修改值类型自身，需要 mutating。
     }
 }
-
+// inout 允许函数/方法/闭包内部修改外部变量的值，并在函数返回时写回原变量。
 func increment(_ value: inout Int) {
     value += 1     // 修改调用方交来的变量。
 }
@@ -1154,7 +1154,7 @@ func loadWithAsync() async throws -> String {
 
 ### <span id="jobs-toc-heading-51" data-jobs-toc="v2">1、<font id="Actor入门">声明、访问与返回快照</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-**Actor＝自带隔离边界的引用类型。** 多个任务可以持有同一个 Actor；同一实例的隔离代码不会同时读写其状态。它有属性、方法、初始化器、协议和 ARC 生命周期，但不参与普通类继承。
+**Actor＝自带隔离边界的引用类型。** 多个任务可以持有同一个 Actor；同一实例的隔离代码不会同时读写其状态。它有属性、方法、初始化器、协议和 ARC 生命周期，**但不参与普通类继承**。
 
 ```swift
 struct DownloadSnapshot: Sendable {
@@ -1897,7 +1897,7 @@ xcrun swiftc -swift-version 6 -default-isolation nonisolated -strict-concurrency
 
 ### <span id="jobs-toc-heading-85" data-jobs-toc="v2">1、<font id="FAQ-泛型">泛型解决什么问题？</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-**面试时可以直接说：**泛型就是先把“具体类型”留个空，调用时再填进去。这样同一套逻辑能处理多种类型，又不用像 <font color="red"><b>Any</b></font> 那样丢掉类型检查。
+**面试时可以直接说：**泛型就是先把“具体类型”留个空，调用时再填进去。这样同一套逻辑能处理多种类型，又不用像 <font color="red"><b>Any</b></font> 那样丢掉类型检查。（**协议参数化**）
 
 **说人话：**比如交换两个值，不管是 `Int` 还是 `String`，动作都一样。泛型相当于先写一个“类型占位符”，编译器在使用时知道它最终是什么，所以输入、输出之间的类型关系还在。泛型约束则是在说：“这个类型虽然没定，但它至少得会比较、会打印，或者遵守某个协议。”
 

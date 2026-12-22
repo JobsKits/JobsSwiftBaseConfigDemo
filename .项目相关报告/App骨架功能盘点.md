@@ -91,7 +91,7 @@ Xcode 27.3 Debug 构建通过。[布局测试](../JobsSwiftBaseConfigDemoTests/R
 | SKEL-24 | 前后台／离屏计时 | Root销毁stop并移除Timer；Scene记录前后台；首页viewWillDisappear只显式pause进度图标Timer | 时间／旋转Timer后台及离屏策略需结合公共Timer实测 | `TimerID，无新偏好` | 部分核查，不能宣称已全停 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`override func viewWillDisappear`） |
 | SKEL-25 | 全局通知／日志／Flutter | App启用崩溃监控、主题资源、本地通知、语言、日志、Debug工具；Flutter条件导入创建引擎与桥 | 风险门禁放行后初始化；权限和服务单独验收 | `进程资源／本地通知与崩溃状态` | 宿主接线已核，实体未验 | [AppDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/AppDelegate.swift>) 第 250 行（`func SA()`） |
 | SKEL-26 | 最近使用 | 侧栏真实独立列表；普通组／置顶／搜索与最近列表打开真实Demo时记录；去重前插最多30个稳定类标识，按当前注册表过滤已移除项，重启恢复 | 默认空；重载动作与JobsEmptyAuto完整空态，返回列表保留视图与当前位置；全局主题／十语和原tl响应，目的页标题按当前语言解析 | `com.BSports.JobsSwiftRecentDemoUserDefaultsKey` | 存储隔离7项、11套文案解析与隔离副本arm64完整构建通过；实触待验 | [RootRecentDemoStore.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootRecentDemoStore.swift>)、[RootRecentDemosVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootRecentDemosVC.swift>) |
-| SKEL-27 | `项目相关报告.md/` 的 [**Xcode**](https://developer.apple.com/xcode/) 物理目录入口 | 根导航使用蓝色 `PBXFileSystemSynchronizedRootGroup`，按磁盘自动发现文件与子目录，增删报告不需逐个维护引用 | 仅导航，不属于任何 target，不进入 Sources／Resources／Copy Files | `磁盘文件；无App偏好或运行时生命周期` | 同步组与无target归属已只读核对；实际Xcode已实看蓝色目录展开并显示5份物理报告；文件增删跟随未实测，不扩写为其它三工程界面已验 | [project.pbxproj](<../JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj>) 的 `项目相关报告` 同步组与根导航 |
+| SKEL-27 | `.项目相关报告/` 的 [**Xcode**](https://developer.apple.com/xcode/) 物理目录入口 | 根导航使用蓝色 `PBXFileSystemSynchronizedRootGroup`，按磁盘自动发现文件与子目录，增删报告不需逐个维护引用 | 仅导航，不属于任何 target，不进入 Sources／Resources／Copy Files | `磁盘文件；无App偏好或运行时生命周期` | 同步组与无target归属已只读核对；迁移前在 Xcode 已实看蓝色目录展开并显示 5 份物理报告。迁移后目录展开及文件增删跟随待实测 | [project.pbxproj](<../JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj>) 的 `.项目相关报告` 同步组与根导航 |
 
 ### 1.1、<span id="build-tools">构建依赖与缓存管理</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -131,7 +131,7 @@ Xcode 27.3 Debug 构建通过。[布局测试](../JobsSwiftBaseConfigDemoTests/R
 - 文档普通Git差异检查当前受本机Node动态库缺失影响，目录过滤器无法执行；原生源码差异检查与本轮所改文档段落的原文空白检查单独执行，未因此修改Node、Homebrew或过滤器配置。
 - 菜单表面明色`#E8EFEB`、暗色`#232C28`；外壳黑色柔影透明度0.18／0.42、偏移`(0, 4)`、半径8，0.5pt白色边线透明度0.6／0.1。文字沿用全局主文字角色；长翻译按16pt字体实际测量拓宽，按钮下4pt，safeArea内另留8pt边距。以上为源码参数，主题／横竖屏／长翻译及触点表现尚待模拟器实测。
 
-文档迁移的巡检边界：Swift原有 `Coverage/routes.json`／`Flows.json` 仍冻结旧 `未尽事宜.md` 文档路径与ID；这些是生成输入，本次未手改或重生成，后续应通过相同Markdown打包规则更新文档路由，再执行计划验证。根Xcode工程中的文件引用已指向 `项目相关报告.md/未尽事宜.md`，报告与普通Markdown入链也已修正。后续逐项验证开屏移除和返回、搜索取消恢复、侧栏跟随与固定及手势取消、组拖动重启恢复、置顶归属、浮控长按／拖动／隐藏恢复、Bug摇动、多Scene、后台计时、空态和大字体。所有涉及系统权限、媒体下载、通知与外部服务的结果单列，不能由代码接线替代。
+文档迁移的巡检边界：Swift原有 `Coverage/routes.json`／`Flows.json` 仍冻结旧 `未尽事宜.md` 文档路径与ID；这些是生成输入，本次未手改或重生成，后续应通过相同Markdown打包规则更新文档路由，再执行计划验证。根Xcode工程中的文件引用已指向 `.项目相关报告/未尽事宜.md`，报告与普通Markdown入链也已修正。后续逐项验证开屏移除和返回、搜索取消恢复、侧栏跟随与固定及手势取消、组拖动重启恢复、置顶归属、浮控长按／拖动／隐藏恢复、Bug摇动、多Scene、后台计时、空态和大字体。所有涉及系统权限、媒体下载、通知与外部服务的结果单列，不能由代码接线替代。
 
 - 2026-11-15 菜单视觉与锚定需求：用户确认以 [**Flutter**](https://flutter.dev/) 首页菜单为参考，将三原生首页菜单整理为紧凑圆角卡片、柔和投影与可辨识的表面层次；保留唯一圆圈省略号触发、搜索／批量展开收缩／设置三项动作及外点关闭。菜单必须将真实按钮坐标转换到承载浮层后定位，核对右侧对齐、按钮下方间距、安全区与屏幕边界；明暗主题、长翻译及布局变化下避免偏位或裁切。本项为用户已确认合同；当前源码参数与实际验证边界已在上文回填，主App构建和模拟器表现继续据实更新。
 

@@ -182,11 +182,11 @@
     "Scripts/【MacOS】⚙️双击运行本地直播服务器.command/README.md",
     "Scripts/【MacOS】📦生成JobsTextTools.xcframework.command/README.md",
     "Scripts/【MacOS】🧠编译通过方可集成进SPM.command/README.md",
-    "项目相关报告.md/App骨架功能盘点.md",
-    "项目相关报告.md/JobsByPods升级与编译验收报告.md",
-    "项目相关报告.md/JobsByPods自建Pod审阅与升级建议报告.md",
-    "项目相关报告.md/OC新工程与Swift空壳排查报告.md",
-    "项目相关报告.md/RustOCR接入盘点/RustOCR接入盘点.md"
+    ".项目相关报告/App骨架功能盘点.md",
+    ".项目相关报告/JobsByPods升级与编译验收报告.md",
+    ".项目相关报告/JobsByPods自建Pod审阅与升级建议报告.md",
+    ".项目相关报告/OC新工程与Swift空壳排查报告.md",
+    ".项目相关报告/RustOCR接入盘点/RustOCR接入盘点.md"
   ],
   "countOnly": [
     "JobsByPods/JobsAsyncMediaGrid@Pods/README.md",
@@ -209,6 +209,6 @@
     "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】SDK获取重试.zsh/README.md",
     "Scripts/Tests/README.md",
     "my_flutter/README.md",
-    "项目相关报告.md/未尽事宜.md"
+    ".项目相关报告/未尽事宜.md"
   ]
 }

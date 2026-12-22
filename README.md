@@ -457,7 +457,7 @@ Demo首页右上圆圈省略号打开带柔和投影的紧凑圆角菜单，提�
 
 OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsByPods/JobsRustOCR@Pods/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库。
 
-[**JobsRemoteKits**](<./项目相关报告.md/App骨架功能盘点.md#jobs-remote-kits>)　首页「系统能力与硬件通信」打开离线练习。开始共享后点画布验证拦截，申请控制并允许 30 秒，再次点击查看坐标。收回后仍可观看，停止共享清空画布。只操作练习画面。
+[**JobsRemoteKits**](<./.项目相关报告/App骨架功能盘点.md#jobs-remote-kits>)　首页「系统能力与硬件通信」打开离线练习。开始共享后点画布验证拦截，申请控制并允许 30 秒，再次点击查看坐标。收回后仍可观看，停止共享清空画布。只操作练习画面。
 
 [ARKit 空间实验室](./JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@ARKit/README.md)提供苹果官方增强现实框架介绍、世界追踪、水平面检测与锚点放置，支持机器人等三维模型的缩放 / 旋转、十语言和三主题；模拟器可使用明确标注的离线预览，真实 AR 需要受支持的实体设备。
 
@@ -2244,7 +2244,7 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 | 时机 | 挂载脚本 / 入口 | 实际行为、交互与产物 |
 | --- | --- | --- |
-| `pod install` 启动及成功退出 | [本地包清单生成](./Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/README.md) | 基础、完整和无交互安装均同步运行。启动读取现有沙盒，成功退出后根据本次锁文件刷新本地适配包、单库清单和根汇总包。`JobsMobileDB` 仅通过本地 Pod 接入，不参与清单生成。摘要写入安装终端，生成失败仅告警 |
+| `pod install` 启动及成功退出 | [本地包清单生成](./Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/README.md) | 基础、完整和无交互安装均同步运行。启动读取现有沙盒，成功退出后根据本次锁文件刷新本地适配包、单库清单和根汇总包。[生成清单](<./.项目相关报告/本地 Swift Package 生成清单.md>)记录各库的适配状态。`JobsMobileDB` 仅通过本地 Pod 接入，不参与清单生成。摘要写入安装终端，生成失败仅告警 |
 | `pod install` / `pod update` 读取 Podfile 时，公共 Specs 选源前 | [CocoaPods 网络适配](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>)同步探测并注册归档回退 | 验证当前链路与已有代理，供本次下载继承。Cache 可对原仓库换路克隆一次，只有已审发布请求可回退官方归档。退出后不保留代理配置 |
 | `pod install` / `pod update` 读取 Podfile 时，`source` 声明前 | [CocoaPods 源自动选择](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md>)同步测速 | 测试当前网络并决定本次公共 Specs 源；结果与理由写入系统临时日志 |
 | `pod install` 读取 Podfile 时，依赖解析前 | `--preflight` → [查询工程依赖关系](<./Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>) | 回车确认后用 `dot` 试绘 PNG。在线且 [**Homebrew**](https://brew.sh/) 可用时，自动补装或修复 [**Graphviz**](https://graphviz.org/)。扫描本地 podspec，更新 `./PodspecDependencyReport/` 中的报告与关系图，可选择打开产物 |
@@ -2486,7 +2486,7 @@ CocoaPods 生成的 `[CP] Check Pods Manifest.lock`、`[CP] Embed Pods Framework
 
 验证记录（2026-10-23）：变更清单中的 59 份 Swift 文件通过 `swiftc -frontend -parse`，`git diff --check` 通过。`JobsGetWindow` 真源码模块、`JobsScale` 与键盘几何方法通过 iOS 27.1 模拟器 SDK、iOS 15.6 目标的隔离类型检查；图像加载、Iconfont 和 AppDoor 配置的隔离检查使用依赖签名替身，通过不代表完整依赖图编译通过。未运行 `pod install`、`xcodebuild` 或完整 App。
 
-2026-12-22 使用 iOS 27.3 Duo 模拟器验证首页展开、闭合、半折、转向、再展开和带键盘搜索时折叠。7 项布局测试和 1 项折展界面测试通过，交互及边界见[首页资产盘点](./项目相关报告.md/App骨架功能盘点.md#matrix)。左右分屏、注册全部字段、图片倍率切换、多窗口、投屏和真机仍待验证。
+2026-12-22 使用 iOS 27.3 Duo 模拟器验证首页展开、闭合、半折、转向、再展开和带键盘搜索时折叠。7 项布局测试和 1 项折展界面测试通过，交互及边界见[首页资产盘点](./.项目相关报告/App骨架功能盘点.md#matrix)。左右分屏、注册全部字段、图片倍率切换、多窗口、投屏和真机仍待验证。
 
 ## <span id="jobs-toc-heading-41" data-jobs-toc="v2">三、💻代码讲解 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -13317,7 +13317,7 @@ ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --host-only --configuratio
 
 核心数值、任务、Worker、Patch、加密回归与 UIKit / WebView / Picker 的 XCTest 位于 [Scripts/Tests/JobsPodsUpgrade](<./Scripts/Tests/JobsPodsUpgrade/>)（从工程根目录定位）。Timer fixture 仅验证上层状态机，实际 Timer 仍由 iOS 模块编译与宿主 XCTest 检查。单元编译、App 编译、模拟器测试与真机行为分别记录，不互相代替。
 
-升级与编译的历史证据见项目相关报告目录《JobsByPods升级与编译验收报告.md》。当前自建模块的空壳排查与清理范围见[双端空壳排查报告](./项目相关报告.md/OC新工程与Swift空壳排查报告.md)；历史验收数量不代表当前模块数量。
+升级与编译的历史证据见项目相关报告目录《JobsByPods升级与编译验收报告.md》。当前自建模块的空壳排查与清理范围见[双端空壳排查报告](./.项目相关报告/OC新工程与Swift空壳排查报告.md)；历史验收数量不代表当前模块数量。
 
 ## 八、<span id="project-statistics">项目统计与接手指南</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

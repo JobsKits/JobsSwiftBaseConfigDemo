@@ -3775,7 +3775,7 @@ private lazy var collectionView: UICollectionView = { [unowned self] in
   - 宿主部署目标为 iOS 15，使用 Swift 5 和 CocoaPods 静态 framework 链接。
   - 自建 Pod 可以按自身能力保留更低部署目标；新旧系统兼容必须在封装层消化，不能把 `#available` 和已废弃系统 API 泄漏到业务调用方。
 
-- **JobsAsyncUIKit** 通过 Swift 本地 Pod 接入。`JobsAsyncUIKitControls` 创建原生交互控件，SnapKit 管理宿主约束。文本、图片和图形在后台准备，主线程校验任务后提交。控件目录按 UIKit 类型组织，朋友圈独立归档。模块与测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)。
+- **JobsAsyncUIKit** 通过 Swift 本地 Pod 接入。`JobsAsyncUIKitControls` 创建原生交互控件，SnapKit 管理宿主约束。文本、图片和图形在后台准备，主线程校验任务后提交。控件目录按 UIKit 类型组织，朋友圈独立归档。模块与测试入口见 [JobsAsyncUIKit 资产盘点](../../.项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)。
 
 ### <span id="jobs-toc-heading-76" data-jobs-toc="v2">6.1、工程基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -4223,7 +4223,7 @@ ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --host-only --configuratio
 
 核心数值、任务、Worker、Patch、加密回归与 UIKit / WebView / Picker 的 XCTest 位于 [Scripts/Tests/JobsPodsUpgrade](<../../Scripts/Tests/JobsPodsUpgrade/>)（从工程根目录定位）。Timer fixture 仅验证上层状态机，实际 Timer 仍由 iOS 模块编译与宿主 XCTest 检查。单元编译、App 编译、模拟器测试与真机行为分别记录，不互相代替。
 
-升级与编译的历史证据见项目相关报告目录《JobsByPods升级与编译验收报告.md》。当前自建模块的空壳排查与清理范围见[双端空壳排查报告](../../项目相关报告.md/OC新工程与Swift空壳排查报告.md)；历史验收数量不代表当前模块数量。
+升级与编译的历史证据见项目相关报告目录《JobsByPods升级与编译验收报告.md》。当前自建模块的空壳排查与清理范围见[双端空壳排查报告](../../.项目相关报告/OC新工程与Swift空壳排查报告.md)；历史验收数量不代表当前模块数量。
 
 [JobsAvatarHistory](../../JobsByPods/JobsAvatarHistory@Pods/README.md) 将头像的下拉放大、轮播和长按动作封装为 UIKit 列表头。宿主提供带稳定标识的媒体 View 和操作回调；计时、布局及手势由组件管理。视频页可复用 `JobsAvatarHistoryVideoView`，宿主提供本地文件或可取消的下载函数，并回报真实字节进度。当前视频页下载完成即播放，默认静音，有音轨时才提供声音开关。
 

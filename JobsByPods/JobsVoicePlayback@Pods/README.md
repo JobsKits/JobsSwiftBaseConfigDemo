@@ -37,7 +37,7 @@
 
 ## 二、<span id="verification">验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-2026-11-27 完整工作区通过 Xcode 27.2 的签名真机目标构建。iOS 27.2 模拟器运行 Demo，验证示例音频播放、暂停和恢复、2×／3×／5× 倍速切换及关闭。实机交互待验。[App 骨架功能盘点](../../项目相关报告.md/App骨架功能盘点.md#voice-playback-20261127)
+2026-11-27 完整工作区通过 Xcode 27.2 的签名真机目标构建。iOS 27.2 模拟器运行 Demo，验证示例音频播放、暂停和恢复、2×／3×／5× 倍速切换及关闭。实机交互待验。[App 骨架功能盘点](../../.项目相关报告/App骨架功能盘点.md#voice-playback-20261127)
 
 本次波形与采样改动通过同一工作区 iOS 27.2 模拟器构建。两项 UI 回归实测速率回环、暂停定位、麦克风录音、播放新录音与左滑删除，Xcode 运行时诊断无 `AVAudioSession Hang Risk`。
 
