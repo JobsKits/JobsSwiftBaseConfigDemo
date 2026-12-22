@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：25（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 基于 [**CommonCrypto**](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CCCrypt.3cc.html) 与 [**CryptoKit**](https://developer.apple.com/documentation/cryptokit) 提供编码、摘要、认证加密、密钥派生与 RSA。同步接口会抛出错误；密钥管理由宿主负责。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、认证加密与兼容格式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

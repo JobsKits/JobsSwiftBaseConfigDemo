@@ -22,6 +22,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：59（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 <u>[**Swift**](https://www.swift.org/)</u> 调试工具：屏幕前方的圆形按钮 push 出功能列表，再次点击退出本次调试页面并返回打开前的宿主页面，默认功能为 App 网络环境切换。启动默认隐藏圆形按钮，摇动手机后显示；长按隐藏，不弹出 deinit 提示，再次摇动可恢复，重启后仍等待摇动。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、接入与配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

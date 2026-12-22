@@ -1,2 +1,4 @@
+# SPMSupport 的 Flutter 目录忽略本机准备的依赖文件。
 *
+# 保留本规则文件，确保新检出时目录和忽略规则仍在。
 !.gitignore

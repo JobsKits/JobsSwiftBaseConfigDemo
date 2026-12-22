@@ -2,6 +2,10 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：6（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ## 一、回归入口
 
 - [模拟器选择验证](./SimulatorRuntime/selection_regression.rb)用 Ruby 夹具检查目标 runtime、设备选取与 WebKit 探针调用边界。

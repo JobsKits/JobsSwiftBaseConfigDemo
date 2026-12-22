@@ -22,9 +22,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 用 <u>[**Swift**](https://www.swift.org/)</u> 编写的独立 [**CocoaPods**](https://cocoapods.org/) 本地组件，在 [**iOS**](https://developer.apple.com/ios/) App 运行时收集设备风险信号。它不能阻止安装，也不能保证识别所有越狱。检测结果与业务策略分开，不上传数据、不弹窗、不退出进程。
+> 当前总行数：70（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-检测 Pod 核心只输出报告及 `shouldRestrict` 建议，不接管页面。宿主已经接入启动门禁：首次业务初始化前同步检测，默认仅 `report.isJailbroken` 为真时跳过后续启动流程，由 Scene 创建全屏原生拦截页。登录、支付或每次请求没有单独的拦截器；若需限制这些操作，仍须在对应业务入口接入实时判断。
+> 用 <u>[**Swift**](https://www.swift.org/)</u> 编写的独立 [**CocoaPods**](https://cocoapods.org/) 本地组件，在 [**iOS**](https://developer.apple.com/ios/) App 运行时收集设备风险信号。它不能阻止安装，也不能保证识别所有越狱。检测结果与业务策略分开，不上传数据、不弹窗、不退出进程。
 
 ## 一、<span id="integration">接入与调用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -83,6 +83,8 @@ if decision.isDeviceBlocked {
 - 当前宿主 Demo 入口位于“系统能力与硬件通信 → 设备越狱风险检测与业务门禁”，提供只读复检、显式沙盒写探测、先复检再演示门禁与完整报告。门禁演示按钮仅将“允许 / 限制”的判定文字显示在报告区域，没有执行真实业务或业务拦截。入口使用主工程打包的 `JobsDeviceGuardShield` 图标，来源和许可见[主工程 README](../../README.md)的“项目配置支持”。
 
 ## 二、<span id="signals-and-verdicts">检测范围与判定</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+检测 Pod 核心只输出报告及 `shouldRestrict` 建议，不接管页面。宿主已经接入启动门禁：首次业务初始化前同步检测，默认仅 `report.isJailbroken` 为真时跳过后续启动流程，由 Scene 创建全屏原生拦截页。登录、支付或每次请求没有单独的拦截器；若需限制这些操作，仍须在对应业务入口接入实时判断。
 
 | 独立类别 | 当前检查 | 默认状态 |
 | --- | --- | --- |

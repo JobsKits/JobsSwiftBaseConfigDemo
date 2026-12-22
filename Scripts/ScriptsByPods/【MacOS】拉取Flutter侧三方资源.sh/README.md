@@ -26,11 +26,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-- 本目录包含同名脚本 `【MacOS】拉取Flutter侧三方资源.sh` 和当前 `README.md`。
+> 当前总行数：100（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 - 用途：当 Flutter iOS 生成配置缺失、路径已迁移或 SDK 根 helper 不可用时，复用健康 [**Flutter**](https://flutter.dev/) 或 [**fvm**](https://fvm.app)，扫描工程并执行 `flutter pub get`，复检后按需重建过期的本机路径配置。
-- 本脚本只发现并复用工具；FVM 的安装及 Homebrew 到官方来源的回退由[配置 Flutter 环境脚本](../【MacOS】配置Flutter环境.sh/README.md)负责。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- 本目录包含同名脚本 `【MacOS】拉取Flutter侧三方资源.sh` 和当前 `README.md`。
+
+- 本脚本只发现并复用工具；FVM 的安装及 Homebrew 到官方来源的回退由[配置 Flutter 环境脚本](../【MacOS】配置Flutter环境.sh/README.md)负责。
 
 - Flutter module 的 `.ios/Flutter/podhelper.rb`、`Generated.xcconfig` 或 `flutter_export_environment.sh` 缺失时。
 - 从其它电脑复制工程后，生成配置仍指向原电脑的 Flutter SDK 或 module 路径时。

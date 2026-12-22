@@ -520,7 +520,7 @@ final class RootListSettingsVC: BaseVC {
             .bySectionHeaderTopPadding(0)
             .byBackgroundColor(JobsCor.clear)
             .byAddTo(view) { [unowned self] make in
-                make.left.right.bottom.equalToSuperview()
+                make.left.right.bottom.equalTo(self.view.safeAreaLayoutGuide)
                 make.top.equalTo(self.gk_navigationBar.snp.bottom)
             }
     }()

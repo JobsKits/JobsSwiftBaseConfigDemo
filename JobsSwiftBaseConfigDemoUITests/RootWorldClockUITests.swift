@@ -10,6 +10,51 @@ import XCTest
 final class RootWorldClockUITests: XCTestCase {
 
     @MainActor
+    func testHomeControlsFollowWindow() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo")
+        app.launchArguments = ["--jobs-coverage-route", "RootListVC"]
+        app.launch()
+        dismissSystemAlerts()
+        let clock = app.buttons["jobs.root.time"]
+        let menu = app.buttons["jobs.root.navigationMenu"]
+        let spin = app.buttons["jobs.root.spin"]
+        let fuse = app.buttons["RootListVC.suspendFuseBtn"]
+        let table = app.tables["jobs.root.demoTable"]
+        XCTAssertTrue(clock.waitForExistence(timeout: 20))
+
+        // 折展时 App 外框与内容可能处在不同坐标系，以同一窗口内的列表为准。
+        func verifyControls() {
+            let content = table.frame
+            XCTAssertTrue(menu.isHittable)
+            XCTAssertGreaterThanOrEqual(clock.frame.minY, menu.frame.maxY)
+            XCTAssertEqual(clock.frame.minX, content.minX + 15, accuracy: 2)
+            XCTAssertEqual(spin.frame.midX, content.maxX - 40, accuracy: 2)
+            XCTAssertEqual(fuse.frame.midX, content.minX + 40, accuracy: 2)
+            XCTAssertEqual(spin.frame.midY, content.maxY - 45, accuracy: 2)
+            XCTAssertEqual(fuse.frame.midY, spin.frame.midY, accuracy: 2)
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+        }
+        verifyControls()
+        #if targetEnvironment(simulator) && compiler(>=6.4)
+        if #available(iOS 27.1, *), let hinge = XCUIDevice.shared.hinge {
+            let originalAngle = hinge.angle
+            defer {
+                hinge.angle = originalAngle
+            }
+            for angle in [CGFloat.zero, .pi / 2, .pi] {
+                hinge.angle = angle
+                XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+                XCTAssertTrue(menu.wait(for: \.isHittable, toEqual: true, timeout: 10))
+                verifyControls()
+            }
+        }
+        #endif
+    }
+
+    @MainActor
     func testHomeClockFinalColorSnapshot() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo")

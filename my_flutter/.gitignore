@@ -1,4 +1,6 @@
+# Swift 工程内嵌的 Flutter 工程忽略本机工具状态、依赖缓存与构建结果。
 # Miscellaneous
+# 编译缓存、日志、编辑器历史和迁移临时目录。
 *.class
 *.log
 *.pyc
@@ -13,6 +15,7 @@
 migrate_working_dir/
 
 # IntelliJ related
+# IntelliJ 个人工程配置。
 *.iml
 *.ipr
 *.iws
@@ -24,6 +27,7 @@ migrate_working_dir/
 #.vscode/
 
 # Flutter/Dart/Pub related
+# 自动生成的 API 文档、插件清单、Pub 依赖与测试报告。
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
@@ -34,15 +38,18 @@ migrate_working_dir/
 /coverage/
 
 # Symbolication related
+# 编译及混淆产生的符号文件与映射表。
 app.*.symbols
 
 # Obfuscation related
 app.*.map.json
 
 # Android Studio will place build artifacts here
+# Android 各构建模式的输出目录。
 /android/app/debug
 /android/app/profile
 /android/app/release
 
 # FVM Version Cache
+# FVM 管理的本机 Flutter SDK 缓存。
 .fvm/

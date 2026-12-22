@@ -63,15 +63,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：291（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 本报告保留升级前审阅快照，原行号对应当时源码。后续实际实施和构建结论见[升级与编译验收报告](./JobsByPods升级与编译验收报告.md)。2026-10-16 的模块清理和当前空壳情况见[双端空壳排查报告](./OC新工程与Swift空壳排查报告.md)。
 
-审阅日期：**2026-10-05，Asia/Shanghai**。对象为本工程 `JobsByPods/` 下除 `ManualBySwiftPods@Pods/` 外的自建目录，以审阅时的**当前工作区源码，包括已有未提交修改**为基准。
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、先做什么与保留什么 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 结论：**有必要继续升级，但主要收益来自修复边界行为、闭合异步生命周期、建立针对性回归和缩小模块依赖。现有分层与大量成熟封装值得保留。** 功能已经能演示，不等于取消、失败、重入、复用、多窗口和异常数据路径已经可靠。
-
-本报告由 [**Codex**](https://openai.com/codex) 对实际实现、依赖定义、宿主测试和使用入口进行审阅，结合独立探针复核部分问题。语言与构建基础涉及 <u>[**Swift**](https://www.swift.org/)</u>、[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)、[**CocoaPods**](https://cocoapods.org/) 和 [**Xcode**](https://developer.apple.com/xcode/)。报告中的建议尚未应用到 Pod 源码。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、先做什么与保留什么 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 安排 | 重点对象 | 目标 |
 | --- | --- | --- |
@@ -93,6 +91,10 @@
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、范围、方法和验证结果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2.1、覆盖口径 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+审阅日期：**2026-10-05，Asia/Shanghai**。对象为本工程 `JobsByPods/` 下除 `ManualBySwiftPods@Pods/` 外的自建目录，以审阅时的**当前工作区源码，包括已有未提交修改**为基准。
+
+本报告由 [**Codex**](https://openai.com/codex) 对实际实现、依赖定义、宿主测试和使用入口进行审阅，结合独立探针复核部分问题。语言与构建基础涉及 <u>[**Swift**](https://www.swift.org/)</u>、[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)、[**CocoaPods**](https://cocoapods.org/) 和 [**Xcode**](https://developer.apple.com/xcode/)。报告中的建议尚未应用到 Pod 源码。
 
 | 项目 | 结果 |
 | --- | --- |

@@ -141,7 +141,11 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id="前言">前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：1286（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 以生产开发为主：先掌握概念、选型和边界，再复制示例验证。面试问答集中在末尾 <a href="#FAQ" style="color:red;font-weight:bold;">FAQ</a>。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、<font id="语法">语法：先读懂声明</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 本文使用 Swift 6 语言模式；示例默认未标注声明的隔离为 <font color="red"><b><code>nonisolated</code></b></font>。<font color="red"><b><code>Task.sleep(for:)</code></b></font> 等示例按 iOS 16+ 使用，低版本需替换对应 API。Swift 6.2+ 的隔离选项单独说明，避免把项目配置当成语言恒定规则。
 
@@ -155,8 +159,6 @@
 | 处理集合与接口 | <a href="#集合" style="color:red;font-weight:bold;">集合</a>、<a href="#泛型" style="color:red;font-weight:bold;">泛型与协议</a> |
 | 处理异步与共享状态 | <a href="#Task" style="color:red;font-weight:bold;"><font color="red"><b>Task</b></font></a>、<a href="#Actor" style="color:red;font-weight:bold;">Actor</a>、<a href="#Combine" style="color:red;font-weight:bold;"><font color="red"><b>Combine</b></font></a> |
 | 排查生产问题 | <a href="#内存" style="color:red;font-weight:bold;">内存</a>、<a href="#网络请求" style="color:red;font-weight:bold;">网络与 JSON</a>、<a href="#计时" style="color:red;font-weight:bold;">计时</a> |
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、<font id="语法">语法：先读懂声明</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1、<font id="关键字">关键字与符号速查</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

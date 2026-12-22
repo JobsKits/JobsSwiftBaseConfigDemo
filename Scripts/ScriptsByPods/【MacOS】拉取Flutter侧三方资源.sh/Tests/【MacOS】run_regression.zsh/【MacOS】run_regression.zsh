@@ -500,7 +500,14 @@ assert_probe() {
     "$@" /bin/zsh -f "$TEST_ROOT/probe.zsh" "$TEST_ROOT/library.zsh" "$probe_mode" 2>&1)"
   probe_rc=$?
   if [[ "$probe_rc" != "$expected_rc" || "$probe_output" != *"$expected_text"* || "$probe_output" == *$'\033'* ]]; then
-    print -u2 -r -- "✖ ${case_name}：退出码 ${probe_rc}，预期 ${expected_rc}；夹具 ${case_root}"
+    local display_rc="$probe_rc" tone=31
+    if [[ -t 2 && -z "${NO_COLOR+x}" && "${TERM:-dumb}" != dumb &&
+          "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+        ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null; then
+      [[ "$probe_rc" == 0 ]] && tone=32
+      printf -v display_rc '\033[1;%sm%s\033[0m' "$tone" "$probe_rc"
+    fi
+    print -u2 -r -- "✖ ${case_name}：退出码 ${display_rc}，预期 ${expected_rc}；夹具 ${case_root}"
     print -u2 -r -- "$probe_output"
     exit 1
   fi

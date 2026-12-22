@@ -7,15 +7,20 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、运行](#jobs-toc-heading-1)
-- [二、验证范围](#jobs-toc-heading-2)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、运行](#jobs-toc-heading-2)
+- [二、验证范围](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、运行 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 在项目根目录运行，使用 [**Ruby**](https://www.ruby-lang.org/) 标准库及随系统提供的 Minitest：
 
@@ -25,7 +30,7 @@ ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/Tests/run_regression.rb/run_
 
 入口以脚本自身位置加载[被测模块](../../jobs_swift_pods_tests.rb)，不依赖启动工作目录。夹具只创建系统临时目录和属于自身的 Ruby 进程组；结束后清理，不安装依赖、不调用真实 [**Xcode**](https://developer.apple.com/xcode) 构建或测试。
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、验证范围 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、验证范围 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 | 夹具 | 检查内容 |
 | --- | --- |

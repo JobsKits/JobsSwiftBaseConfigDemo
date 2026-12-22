@@ -7,20 +7,25 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [能力](#jobs-toc-heading-1)
-- [选择结果](#jobs-toc-heading-2)
-- [验证](#jobs-toc-heading-3)
-- [Jobs DSL 调用约定](#jobs-toc-heading-4)
-- [一、架构脉络与关键设计](#jobs-toc-heading-5)
-  - [1.1、设计目的与职责划分](#jobs-toc-heading-6)
-  - [1.2、运行脉络](#jobs-toc-heading-7)
-  - [1.3、关键设计与边界](#jobs-toc-heading-8)
-  - [1.4、阅读与重建顺序](#jobs-toc-heading-9)
-- [二、运行合同与边界](#jobs-toc-heading-10)
-- [三、生产交付与全量门禁](#jobs-toc-heading-11)
+- [🔥 前言](#jobs-toc-heading-1)
+- [能力](#jobs-toc-heading-2)
+- [选择结果](#jobs-toc-heading-3)
+- [验证](#jobs-toc-heading-4)
+- [Jobs DSL 调用约定](#jobs-toc-heading-5)
+- [一、架构脉络与关键设计](#jobs-toc-heading-6)
+  - [1.1、设计目的与职责划分](#jobs-toc-heading-7)
+  - [1.2、运行脉络](#jobs-toc-heading-8)
+  - [1.3、关键设计与边界](#jobs-toc-heading-9)
+  - [1.4、阅读与重建顺序](#jobs-toc-heading-10)
+- [二、运行合同与边界](#jobs-toc-heading-11)
+- [三、生产交付与全量门禁](#jobs-toc-heading-12)
 
 </details>
 <!-- jobs-toc:end -->
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：41（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 # <span id="前言">`JobsSwiftCountryCodeCtrl`</span>
 
@@ -28,7 +33,7 @@
 
 `JobsSwiftCountryCodeCtrl` 是 Swift 侧国家 / 地区代码选择器本地 Pod，对齐 OC 侧 `JobsOCCountryCodeCtrl` 的功能边界。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 二级页面展示国家 / 地区代码列表。
 - 根据 `Jobsl10n` 当前语言选择 Pod 内中文或英文索引数据；中文使用中文表，其它语言使用英文表并由 Pod 按当前区域语言生成国家名，不读取宿主 App 的国家词条。
@@ -38,7 +43,7 @@
 - 默认使用动态系统色。宿主可通过 `appearance` 提供成对的动态主题颜色，覆盖页面、行、分组、文字、分割线和索引条。
 - 依赖 `JobsSwiftBaseDefines`、`JobsSwiftDSL`、`JobsByUIKit`、`Jobsl10n`、`SnapKit`；动态系统色统一从 `JobsCor` 获取。
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">选择结果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">选择结果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 let controller = JobsSwiftCountryCodeCtrl()
@@ -51,39 +56,39 @@ if let country = JobsSwiftCountryCodeCtrl.selectedCountry {
 }
 ```
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```shell
 ruby -c JobsSwiftCountryCodeCtrl.podspec
 pod install --no-repo-update
 ```
 
-## <span id="jobs-toc-heading-4" data-jobs-toc="v2">Jobs DSL 调用约定 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-5" data-jobs-toc="v2">Jobs DSL 调用约定 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Pod 内 Jobs 自维护代码统一采用“一镜到底”：同一配置语义的主对象只作为链起点出现一次；子对象通过宿主级 `byXxx` 或配置闭包继续收口。缺少链式入口时，先在低层补齐返回 `Self` 的 DSL，再改调用端。
 
 <a id="jobs-architecture"></a>
 
-## <span id="jobs-toc-heading-5" data-jobs-toc="v2">一、架构脉络与关键设计 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-6" data-jobs-toc="v2">一、架构脉络与关键设计 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 本节用于用中文快速理解组件，并为按框架重建提供入口；关注职责、运行关系和关键边界，不要求逐行复刻。
 
-### <span id="jobs-toc-heading-6" data-jobs-toc="v2">1.1、设计目的与职责划分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-7" data-jobs-toc="v2">1.1、设计目的与职责划分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 从资源读取国家区号，组织分组列表与索引，将国家显示名称和拨号区号通过代理或闭包交回，同时记录当前选择供再次进入使用。
 
-### <span id="jobs-toc-heading-7" data-jobs-toc="v2">1.2、运行脉络 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-8" data-jobs-toc="v2">1.2、运行脉络 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 读取国家区号资源 → 按语言组织显示 → 浏览分组或使用索引 → 选择国家 → 保存选择并回调
 
-### <span id="jobs-toc-heading-8" data-jobs-toc="v2">1.3、关键设计与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-9" data-jobs-toc="v2">1.3、关键设计与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 本地化显示名、地区编码和电话区号不是同一字段，不能用显示文字当稳定地区标识。
 - 同一区号可对应多个地区，不能仅按区号反推唯一国家。
 - 资源加载需通过正确 Bundle 定位，复制控制器而缺少国家数据会导致功能不完整。
 - 代理与闭包的配置及关闭页面行为应按实际入口协调，业务仍负责电话号码校验。
 
-### <span id="jobs-toc-heading-9" data-jobs-toc="v2">1.4、阅读与重建顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-10" data-jobs-toc="v2">1.4、阅读与重建顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 先读 Country 与资源读取，再看国家名归一化和 selectCountry，最后看选择持久化。
 
@@ -93,12 +98,12 @@ Pod 内 Jobs 自维护代码统一采用“一镜到底”：同一配置语义�
 
 依赖与编译入口：[JobsSwiftCountryCodeCtrl.podspec](<./JobsSwiftCountryCodeCtrl.podspec>)。其中显式依赖声明包括 `JobsSwiftBaseDefines`、`JobsSwiftDSL`、`JobsByUIKit`、`Jobsl10n`、`SnapKit`。源码范围、资源及可选 subspec 以这里的声明为准；辅助脚本动态补充的依赖不在上述摘录中展开。
 
-## <span id="jobs-toc-heading-10" data-jobs-toc="v2">二、运行合同与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-11" data-jobs-toc="v2">二、运行合同与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 国家 plist 从模块/主 Bundle 按资源名读取，目录组织由 Resource 和 Podspec 管理，调用方不拼绝对路径。展示名、regionCode、flag 和电话区号保持独立含义。回归语言切换、空数据、选择回传和返回导航；正式电话号码有效性由业务服务校验。
 
 
-## <span id="jobs-toc-heading-11" data-jobs-toc="v2">三、生产交付与全量门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-12" data-jobs-toc="v2">三、生产交付与全量门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 `Scripts/Tests/JobsPodsUpgrade`，不被 Pod 生产 target 编入。
 

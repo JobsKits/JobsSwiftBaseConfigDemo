@@ -133,9 +133,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 本文以 `JobsSwiftBaseConfigDemo` 当前可运行工程为样板，说明一个 Jobs [**Swift**](https://www.swift.org/) 项目从宿主、启动、基础 Pod、功能 Pod、资源、扩展到验证工具的完整配置方案。文中的代码不是脱离工程的 API 摘抄，凡与当前源码冲突时，以自建 Pod 实现、`*.podspec`、`Podfile.deps`、`Podfile` 和 Xcode target 配置为准。
+> 当前总行数：3225（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-- **JobsAsyncUIKit** 通过 Swift 本地 Pod 接入。`JobsAsyncUIKitControls` 创建原生交互控件，SnapKit 管理宿主约束。文本、图片和图形在后台准备，主线程校验任务后提交。控件目录按 UIKit 类型组织，朋友圈独立归档。模块与测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)。
+> 本文以 `JobsSwiftBaseConfigDemo` 当前可运行工程为样板，说明一个 Jobs [**Swift**](https://www.swift.org/) 项目从宿主、启动、基础 Pod、功能 Pod、资源、扩展到验证工具的完整配置方案。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、<font id=一些基本的原则>一些基本的原则</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+文中的代码不是脱离工程的 API 摘抄，凡与当前源码冲突时，以自建 Pod 实现、`*.podspec`、`Podfile.deps`、`Podfile` 和 Xcode target 配置为准。
 
 - 权威源优先级：
 
@@ -148,14 +152,6 @@
   - 可以维护：`JobsSwiftBaseConfigDemo/` 与 `JobsByPods/` 下 Jobs 自建、已明确接管的源码和文档。
   - 默认排除：根目录 `Pods/`、`JobsByPods/ManualBySwiftPods@Pods/`、`Generated/`、Flutter 生成目录、Unity 导出产物、构建缓存和所有权不明源码。
   - 生成物只由对应流程刷新，不手工改 `Podfile.lock`、Pods 工程、依赖报告或最终构建产物。
-
-- 当前宿主基线：
-
-  - App、Unit Tests、UI Tests、Widget Extension 共同组成工程 target。
-  - 宿主部署目标为 iOS 15，使用 Swift 5 和 CocoaPods 静态 framework 链接。
-  - 自建 Pod 可以按自身能力保留更低部署目标；新旧系统兼容必须在封装层消化，不能把 `#available` 和已废弃系统 API 泄漏到业务调用方。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、<font id=一些基本的原则>一些基本的原则</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、Swift 优先，但不把语言纯度当成架构目标 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -3772,6 +3768,14 @@ private lazy var collectionView: UICollectionView = { [unowned self] in
 ```
 
 ## <span id="jobs-toc-heading-75" data-jobs-toc="v2">六、成熟工程总览 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- 当前宿主基线：
+
+  - App、Unit Tests、UI Tests、Widget Extension 共同组成工程 target。
+  - 宿主部署目标为 iOS 15，使用 Swift 5 和 CocoaPods 静态 framework 链接。
+  - 自建 Pod 可以按自身能力保留更低部署目标；新旧系统兼容必须在封装层消化，不能把 `#available` 和已废弃系统 API 泄漏到业务调用方。
+
+- **JobsAsyncUIKit** 通过 Swift 本地 Pod 接入。`JobsAsyncUIKitControls` 创建原生交互控件，SnapKit 管理宿主约束。文本、图片和图形在后台准备，主线程校验任务后提交。控件目录按 UIKit 类型组织，朋友圈独立归档。模块与测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)。
 
 ### <span id="jobs-toc-heading-76" data-jobs-toc="v2">6.1、工程基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

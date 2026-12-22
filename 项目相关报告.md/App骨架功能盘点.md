@@ -9,14 +9,15 @@
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
 - [一、资产矩阵](#matrix)
+  - [1.1、构建依赖与缓存管理](#build-tools)
 - [二、已知缺口与比对口径](#gaps)
 - [三、验证边界与复测清单](#verification)
 - [四、Core Data 专项接入资产](#coredata-assets)
 - [五、报告目录](#reports)
 - [六、世界时钟追加需求（2026-11-16）](#world-clock-assets)
-- [当前时区卡片与制式标题合同（2026-11-16）](#jobs-toc-heading-8)
+- [当前时区卡片与制式标题合同（2026-11-16）](#jobs-toc-heading-9)
 - [首页返回、侧栏与开屏浮控增量](#home-return-sidebar-20261116)
-- [Rust OCR 独立 Demo 接线（2026-11-16）](#jobs-toc-heading-10)
+- [Rust OCR 独立 Demo 接线（2026-11-16）](#jobs-toc-heading-11)
 - [七、中英混排核心与源码状态](#mixed-script-source-20261117)
 - [应用间跳转、功能实验室图标与 Widget 命名](#app-jump-20261123)
 - [八、搜索关键词高亮](#search-highlight)
@@ -37,6 +38,7 @@
 - [JobsAsyncUIKit Demo](#jobsasyncuikit-assets)
 - [本地 SwiftPM 资源与 Flutter 构建资产](#swiftpm-resource-lookup)
 - [离线消息恢复与确认去重](#jobs-mobile-db)
+- [JobsRemoteKits 离线授权练习](#jobs-remote-kits)
 
 </details>
 <!-- jobs-toc:end -->
@@ -51,21 +53,15 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-**2026-12-15 · [内嵌 Flutter 编译](../Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/README.md#xcode-offline)**　主 App 在 Flutter Build 前检查包索引。缺失或为空时按锁文件离线重建，已有可读的非空索引时跳过。仅影响构建缓存，App 入口、运行时行为及用户数据不变。已在原工作区临时移走索引验证自动恢复，iPhoneOS arm64 Debug 构建与签名通过。未安装到设备。
-
-**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
-
-**2026-12-17 · [Pod 源码下载](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>)**　安装和更新采用同一份网络适配。原链路下载 Cache 发生网络错误时，默认只对该 Git 请求尝试一条通过原仓库 HEAD 核验的备用链路，退出即撤回。锁定提交仍由 CocoaPods 检出。临时工程在首轮模拟空响应后真实下载 Cache 7.4.0，生成锁文件中的提交与本工程一致。未更新主工程依赖。
-
-**[Flutter stable 更新](../Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/README.md)**　完整模式进入配置脚本后，已有 stable 的更新提示默认回车升级，成功后设为 FVM 全局版本。非空输入、EOF 或非交互运行保留已有 SDK 和绑定。FVM 的版本目录与来源标记分列读取，健康缓存跳过安装和选路。已只读核验本机 Flutter 3.50.3、Dart 3.14.3、插件注册文件与 iOS 引擎，升级及绑定仅用替身验证。
-
-**[Unity 构建缓存](../Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/README.md)**　完整模式下，[Podfile](../Podfile) 在 `pre_install` 询问是否清理编译中间目录，脚本另行列出可重建的 `Library` 缓存。各自回车清理，非空输入、EOF、无终端、总确认跳过或路径含符号链接时不清理。选择不持久化。已隔离验证安装、更新及返回重选，未运行真实构建。
-
-**[Homebrew 清理](../Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/README.md)**　完整模式进入 Unity 缓存脚本后，检测到 Homebrew 才单独询问。直接回车执行一次 `brew cleanup`，非空输入、EOF 或无终端均跳过。选择仅本次有效，与 Unity 缓存确认相互独立。已用命令替身验证，未清理本机缓存。
+> 当前总行数：278（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 核查日期：2026-11-15，抽屉设置路由更新于 2026-11-30。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**不统计 Demo 子页面内的业务功能**；菜单目的页只核对是否真正路由进入。实际验证范围见第三节，实体交互尚待验收。
 
 ## 一、<span id="matrix">资产矩阵</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**iPhone Duo 首页复核（2026-12-22，SKEL-07／14／16／17／20）**。iOS 27.3 模拟器展开横屏复现旋转计时停在中间、浮钟遮住左侧导航。原实现只在创建时取窗口尺寸、首次定位时避开导航。现在 `RootListVC.layoutSuspendActions` 以当前安全区重排底部按钮，默认侧边距 15 pt、底边距 20 pt。`layoutSuspendTimeButton` 将导航边界转换到首页坐标系，默认距导航底边 8 pt。手动拖动后保留全屏吸边，位置仅存于本页内存，计时与显隐偏好沿用下表。首页列表、取消搜索后重新挂载的列表、搜索页与 `RootListSettingsVC` 都使用安全区约束。
+
+Xcode 27.3 Debug 构建通过。[布局测试](../JobsSwiftBaseConfigDemoTests/RootFloatingClockLayoutTests.swift) 7 项和[界面测试](../JobsSwiftBaseConfigDemoUITests/RootWorldClockUITests.swift) 的 `testHomeControlsFollowWindow` 通过。用同一窗口的列表和菜单核对按钮位置，在模拟器上依次切换 0°、90°、180°。另从正常入口实测展开、闭合、半折、旋转、再展开，逐图核对导航、浮钟和左右按钮。菜单搜索中闭合、取消恢复、计时启停、浮钟进入世界时钟和返回、打开左侧菜单均通过。浮钟仍悬在滚动内容上，默认位置可能挡住首行左端，可拖动。真机及左右分屏待验。
 
 | 编号 | 入口／资产 | 当前行为 | 默认／边界 | 持久化／状态键 | 状态 | 实际源码证据 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -96,6 +92,20 @@
 | SKEL-25 | 全局通知／日志／Flutter | App启用崩溃监控、主题资源、本地通知、语言、日志、Debug工具；Flutter条件导入创建引擎与桥 | 风险门禁放行后初始化；权限和服务单独验收 | `进程资源／本地通知与崩溃状态` | 宿主接线已核，实体未验 | [AppDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/AppDelegate.swift>) 第 250 行（`func SA()`） |
 | SKEL-26 | 最近使用 | 侧栏真实独立列表；普通组／置顶／搜索与最近列表打开真实Demo时记录；去重前插最多30个稳定类标识，按当前注册表过滤已移除项，重启恢复 | 默认空；重载动作与JobsEmptyAuto完整空态，返回列表保留视图与当前位置；全局主题／十语和原tl响应，目的页标题按当前语言解析 | `com.BSports.JobsSwiftRecentDemoUserDefaultsKey` | 存储隔离7项、11套文案解析与隔离副本arm64完整构建通过；实触待验 | [RootRecentDemoStore.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootRecentDemoStore.swift>)、[RootRecentDemosVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootRecentDemosVC.swift>) |
 | SKEL-27 | `项目相关报告.md/` 的 [**Xcode**](https://developer.apple.com/xcode/) 物理目录入口 | 根导航使用蓝色 `PBXFileSystemSynchronizedRootGroup`，按磁盘自动发现文件与子目录，增删报告不需逐个维护引用 | 仅导航，不属于任何 target，不进入 Sources／Resources／Copy Files | `磁盘文件；无App偏好或运行时生命周期` | 同步组与无target归属已只读核对；实际Xcode已实看蓝色目录展开并显示5份物理报告；文件增删跟随未实测，不扩写为其它三工程界面已验 | [project.pbxproj](<../JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj>) 的 `项目相关报告` 同步组与根导航 |
+
+### 1.1、<span id="build-tools">构建依赖与缓存管理</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**2026-12-15 · [内嵌 Flutter 编译](../Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/README.md#xcode-offline)**　主 App 在 Flutter Build 前检查包索引。缺失或为空时按锁文件离线重建，已有可读的非空索引时跳过。仅影响构建缓存，App 入口、运行时行为及用户数据不变。已在原工作区临时移走索引验证自动恢复，iPhoneOS arm64 Debug 构建与签名通过。未安装到设备。
+
+**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
+
+**2026-12-17 · [Pod 源码下载](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>)**　安装和更新采用同一份网络适配。原链路下载 Cache 发生网络错误时，默认只对该 Git 请求尝试一条通过原仓库 HEAD 核验的备用链路，退出即撤回。锁定提交仍由 CocoaPods 检出。临时工程在首轮模拟空响应后真实下载 Cache 7.4.0，生成锁文件中的提交与本工程一致。未更新主工程依赖。
+
+**[Flutter stable 更新](../Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/README.md)**　完整模式进入配置脚本后，已有 stable 的更新提示默认回车升级，成功后设为 FVM 全局版本。非空输入、EOF 或非交互运行保留已有 SDK 和绑定。FVM 的版本目录与来源标记分列读取，健康缓存跳过安装和选路。已只读核验本机 Flutter 3.50.3、Dart 3.14.3、插件注册文件与 iOS 引擎，升级及绑定仅用替身验证。
+
+**[Unity 构建缓存](../Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/README.md)**　完整模式下，[Podfile](../Podfile) 在 `pre_install` 询问是否清理编译中间目录，脚本另行列出可重建的 `Library` 缓存。各自回车清理，非空输入、EOF、无终端、总确认跳过或路径含符号链接时不清理。选择不持久化。已隔离验证安装、更新及返回重选，未运行真实构建。
+
+**[Homebrew 清理](../Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/README.md)**　完整模式进入 Unity 缓存脚本后，检测到 Homebrew 才单独询问。直接回车执行一次 `brew cleanup`，非空输入、EOF 或无终端均跳过。选择仅本次有效，与 Unity 缓存确认相互独立。已用命令替身验证，未清理本机缓存。
 
 ## 二、<span id="gaps">已知缺口与比对口径</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -165,7 +175,7 @@
 最终限定验收：11项真实iOS XCTest零失败；完整世界时钟实体链1项、46.677秒零失败（中下部及导航区长按／不误push、导航区短tap、世界标题、12↔24全部行与离屏回看、Back保浮钟落点、再次进入与冷启偏好）；最后首页纯色／右上菜单实体链1项、11.374秒零失败。合计13项非零通过，两个UI结果独立保留；最终纯色版相对完整链仅首页背景色一处变化，有源码反向hash证明，未重跑无关gesture。首页初始钟、深蓝裁图、菜单展开及world完整IANA／日期星期／AMPM截图已导出；初始钟像素确认(21,101,192)和(255,255,255)，对比5.746，world次字／组头主笔画(71,71,71)对白底约9.29。UI限定iPhone18Pro／iOS27.2、当前简中浅色；大字和十语格式由真实字体／formatter小测覆盖，不扩写为十语三主题画面或真机穷举。后台停表为源码门禁与复用计时器边界，本批未做独立后台观测。console导出接口返回No console log available，不据此宣称运行时约束日志全无。共享Final2按用户要求保留，未关停／删除。
 
 
-## <span id="jobs-toc-heading-8" data-jobs-toc="v2">当前时区卡片与制式标题合同（2026-11-16）</span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-9" data-jobs-toc="v2">当前时区卡片与制式标题合同（2026-11-16）</span><!-- jobs-toc:heading-end -->
 
 用户明确要求原生世界页向Flutter学习：开关下方独立圆角当前时区卡片，以适配白天／黑夜的柔和强调底色、清晰主副文字和大号当前时间形成层级；卡内保留城市／IANA／UTC偏移、日期及星期，支持大字换行。全球列表仍在卡片之后。开关左侧标题反映已持久化的实际制式：ON为12小时制，OFF为24小时制，即时切换且十语完整。仅表现层增量，不改变偏好键、AM／PM、时区模型、生命周期、Demo注册或最近记录。
 
@@ -200,13 +210,13 @@
 
 
 
-## <span id="jobs-toc-heading-10" data-jobs-toc="v2">Rust OCR 独立 Demo 接线（2026-11-16）</span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-11" data-jobs-toc="v2">Rust OCR 独立 Demo 接线（2026-11-16）</span><!-- jobs-toc:heading-end -->
 
 入口为“系统能力与硬件通信 → Rust OCR 离线识别”，页面位于 `JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@RustOCR/JobsRustOCRDemoVC.swift`，核心本地 Pod 归 `JobsByPods/JobsRustOCR@Pods`。内置真实样例／选照片、识别／取消、结果与空态重试均已接线；图片和结果仅页面内存，离开取消并忽略过期回调，十语与宿主三主题同步。缺模块明确错误，不冒充识别成功。规范 SDK 已完整装配且纯 pod install 成功；原 workspace Debug arm64 模拟器构建通过。专用 iPhone 17 Pro／iOS 27.2 真实样例已识别 35 行、1326 字符，约 711 ms，JSON 和实看页面截图已保存；截图有宿主既有首启通知弹窗，不冒称无遮挡全交互。真机与完整十语三主题矩阵仍待验。详细入口、行为、默认、生命周期和验证状态见[OCR 接入盘点](./RustOCR接入盘点.md)。
 
 ## 七、<span id="mixed-script-source-20261117">中英混排核心与源码状态</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-当前[随仓源码](<../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../OCR/项目相关报告/混排回归/README.md>)。
+当前[随仓源码](<../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../JobsProds/JobsOCR/.项目相关报告/混排回归/README.md>)。
 
 本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
 
@@ -313,7 +323,7 @@ Swift UIKit 在隔离的现有 Flutter 构建副本中完成 Debug arm64 模拟�
 | 侧边抽屉 → 崩溃日志 | 连续列表先显示三条内置测试数据，再按次显示真实日志。两组均可点行查看详情及复制，启用仅图标的左滑删除，保持长按关闭。每组删空即隐藏。两组为空时隐藏编辑和删除工具栏，只显示一处「暂无数据」。删除 ID 按安装持久化。导航菜单「清空」会删除原始日志，并隐藏内置数据。 | iOS 27.2 直接打开并截图核对三条样本、真实归档分组和工具栏。共享列表通过空组及空栏的 Pod 测试。完整 App 删除 XCUITest 受同一测试运行器问题阻断。实机异常采集待验。 | [列表接线](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@补充资料与示例/读取真机崩溃日志/Demo@CrashLogVC.swift>) · [记录存储](../JobsByPods/JobsSwiftTools@Pods/CrashLogCenter.swift) |
 | DRAWER-1126 首页抽屉开启范围 | 仅在功能实验室首页可见且可交互时允许边缘滑动打开。进入子页、弹出模态页、独占搜索或切到其他 Tab 时停用抽屉的开启手势。子页沿用该页可用的导航返回手势，已打开的抽屉可通过遮罩或反向拖动关闭。 `RootList.sideDrawerContentMode` 保存抽屉模式，缺省使用内容跟随。抽屉显隐属于当前首页容器。 | 使用 iPhone 13／iOS 27.2 通过首页左缘开抽屉、蒙层关闭、真实 PWA Demo 左缘返回以及回到首页后再开。 | [RootListSettingsVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift>) · [JobsSideDrawer.swift](<../JobsByPods/JobsViewPush@Pods/Core/JobsSideDrawer/JobsSideDrawer.swift>) |
 
-同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
+同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../.项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
 
 ## <span id="database-home-20261126">2026-11-26 首页圆圈编号与数据库直达</span>
 
@@ -486,6 +496,16 @@ iOS 27.2 模拟器使用同一 XCTest 复现旧包点「显示」未打开。旧
 表中保留首次接入的完整实测。2026-12-15 改用 [**CocoaPods**](https://cocoapods.org/) 后，[本地模块复验](./JobsMobileDB/CocoaPods.json)通过。锁定依赖安装和模拟器测试包构建成功，组件测试 2 项通过。宿主测试 49 项通过、2 项仅适用于阻断专用构建而跳过。以注册路由从冷启动直达页面，核对生成样例、离线发送、强退后恢复、手动重开和重复确认。最后总数为 1,001，待发 0，已发送 1。
 
 此前在隔离副本中使用 [**Xcode**](https://developer.apple.com/xcode/) 27.2（27B52），调试构建，iPhone 17 模拟器，[**iOS**](https://developer.apple.com/ios/) 27.2（24B8117），arm64。使用临时 [**XCUITest**](https://developer.apple.com/documentation/xcuiautomation) 从首页点击，逐步记录界面与耗时。主应用和宿主单测包使用工作流的 `build-for-testing` 构建通过。按工作流运行 `test-without-building`，51 项中 49 项通过，2 项需要 `JOBS_DEVICE_GUARD_FORCE_BLOCK_TESTING` 专用阻断构建而按设计跳过，0 项失败。工作流文件已通过 [**actionlint**](https://github.com/rhysd/actionlint) 1.7.12。远端同一提交运行、真机、十种语言与全部主题的逐组合检查待验。
+
+## <span id="jobs-remote-kits">JobsRemoteKits 离线授权练习</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 项目 | 资产与核对方式 |
+| --- | --- |
+| 入口 | [首页「系统能力与硬件通信」](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>) → JobsRemoteKits → [练习页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsRemoteKits/JobsRemoteDemoVC.swift>)。复用 JobsSwiftDSL、JobsByUIKit 和 SnapKit。 |
+| 默认与操作 | 初始未共享。开始后只看，点击画布应被拦截。申请后可拒绝或允许 30 秒，获准点击显示坐标。收回或过期后点击重新拦截。 |
+| 数据与退出 | 仅用[本地页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html>)中的 [**WebAssembly**](https://webassembly.org/) 核心。状态不落库，停止或离开页面后清除练习画面。无需账号、网络、录屏、相机或麦克风权限。 |
+| 差异 | 练习桌面在 [**WebKit**](https://developer.apple.com/documentation/webkit) 内执行。没有系统输入、跨设备传输或原生采集。页面内容为简体中文，支持明暗主题。 |
+| 验证 | Xcode 27.3 隔离副本编译通过。iPhone 17 Pro 模拟器 iOS 27.3 用调试路由 `JobsRemoteDemoVC` 直达页面，自动点击通过未授权拦截、拒绝、允许、坐标反馈、收回再拦截和停止。30 秒自然到期待验。首页手点和真机待验。 |
 
 <a id="🔚" href="#前言">返回首页</a>
 

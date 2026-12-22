@@ -25,29 +25,27 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-- 本目录包含同名入口 `【MacOS】配置Flutter环境.sh`、随包[SDK 网络模块](./【MacOS】FlutterSDK网络选路.zsh/README.md)、隔离测试和当前 `README.md`。
+> 当前总行数：75（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 - 用途：检查 [**fvm**](https://fvm.app) 与 [**Flutter**](https://flutter.dev/) `stable`，按需补齐 SDK、iOS 引擎缓存和模块依赖。
-- 优先复用健康 FVM；需要安装时先尝试已有的 [**Homebrew**](https://brew.sh/)，不可用、安装失败或安装后复检失败时，自动回退 [FVM 官方安装器](https://fvm.app/install.sh)。不为安装 FVM 强制安装或更新 Homebrew。
-
-**SDK 网络准备：** 实际获取前检测当前网络，再选择可用且更优的原始源／可信镜像／现有代理路线；不把某一次本机镜像更快固化为默认。显式 SDK 源、包源和代理（包括空值）优先保留；仅本任务子进程接收选择结果，不写系统代理、Shell 或全局 Git 配置。日志标明目标版本、实际 SDK 与选路理由，探测使用小 Range 样本；候选失效后重测，全部网络失败持续退避重试，Ctrl+C 结束并清理自有子树。健康本地 SDK 可离线复用。
-
-脚本优先读取 `fvm api context` 中的 `versionsCachePath`，在该目录下查找 `stable/bin/flutter`。Git 源标识 `default` 和 `configured` 单独处理，缓存路径可含中文和空格。缺少 stable 时自动安装，重新读取缓存位置并初始化 SDK，成功后执行 `fvm global stable`。已有 stable 时，在更新提示处选择是否升级。跳过升级后仍执行 `flutter --version` 并检查 iOS 引擎，缓存就绪时直接复用。
-
-| 交互提示 | 直接回车 | 输入任意字符后回车（含空格） |
-| --- | --- | --- |
-| 安装或升级 FVM 管理器 | 跳过 | 执行 |
-| 更新并绑定 Flutter stable | 升级到最新 stable，并设为 FVM 全局版本 | 继续用现有 SDK，不修改全局绑定 |
-| 在 `my_flutter` 执行 `flutter pub get` | 跳过 | 执行 |
-
-已有缓存时，[FVM 的安装流程](https://github.com/btwld/fvm/blob/4.3.2/lib/src/workflows/ensure_cache.workflow.dart#L149-L181)可能直接返回已安装版本。确认更新后，脚本先检查当前 SDK，再通过随包网络模块执行该 SDK 的 [`flutter upgrade`](https://docs.flutter.dev/install/upgrade)。只有 SDK 跟踪 stable 分支且升级成功，才执行 `fvm global stable`。升级在工程外运行，避免连带更新模块依赖。输入结束或非交互运行不会触发已有 SDK 的升级。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- 本目录包含同名入口 `【MacOS】配置Flutter环境.sh`、随包[SDK 网络模块](./【MacOS】FlutterSDK网络选路.zsh/README.md)、隔离测试和当前 `README.md`。
+
+- 优先复用健康 FVM；需要安装时先尝试已有的 [**Homebrew**](https://brew.sh/)，不可用、安装失败或安装后复检失败时，自动回退 [FVM 官方安装器](https://fvm.app/install.sh)。不为安装 FVM 强制安装或更新 Homebrew。
 
 - 新机器首次准备 [**Flutter**](https://flutter.dev/) iOS 构建环境时。
 - 需要通过 [**fvm**](https://fvm.app) 管理 `stable` 版本时。
 - 需要执行 `flutter precache --ios` 和 `flutter pub get` 时。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+| 交互提示 | 直接回车 | 输入任意字符后回车（含空格） |
+| --- | --- | --- |
+| 安装或升级 FVM 管理器 | 跳过 | 执行 |
+| 更新并绑定 Flutter stable | 升级到最新 stable，并设为 FVM 全局版本 | 继续用现有 SDK，不修改全局绑定 |
+| 在 `my_flutter` 执行 `flutter pub get` | 跳过 | 执行 |
 
 - 在当前目录执行：
 
@@ -61,6 +59,12 @@
 - `JOBS_POD_INSTALL_INTERACTION=check-only` 或 `skip` 只展示说明并跳过本脚本，不初始化日志、不探测安装工具、不下载或改动配置；优先级高于 `JOBS_FLUTTER_AUTO_SETUP=1`。其它模式值报错退出。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、执行前检查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+**SDK 网络准备：** 实际获取前检测当前网络，再选择可用且更优的原始源／可信镜像／现有代理路线；不把某一次本机镜像更快固化为默认。显式 SDK 源、包源和代理（包括空值）优先保留；仅本任务子进程接收选择结果，不写系统代理、Shell 或全局 Git 配置。日志标明目标版本、实际 SDK 与选路理由，探测使用小 Range 样本；候选失效后重测，全部网络失败持续退避重试，Ctrl+C 结束并清理自有子树。健康本地 SDK 可离线复用。
+
+脚本优先读取 `fvm api context` 中的 `versionsCachePath`，在该目录下查找 `stable/bin/flutter`。Git 源标识 `default` 和 `configured` 单独处理，缓存路径可含中文和空格。缺少 stable 时自动安装，重新读取缓存位置并初始化 SDK，成功后执行 `fvm global stable`。已有 stable 时，在更新提示处选择是否升级。跳过升级后仍执行 `flutter --version` 并检查 iOS 引擎，缓存就绪时直接复用。
+
+已有缓存时，[FVM 的安装流程](https://github.com/btwld/fvm/blob/4.3.2/lib/src/workflows/ensure_cache.workflow.dart#L149-L181)可能直接返回已安装版本。确认更新后，脚本先检查当前 SDK，再通过随包网络模块执行该 SDK 的 [`flutter upgrade`](https://docs.flutter.dev/install/upgrade)。只有 SDK 跟踪 stable 分支且升级成功，才执行 `fvm global stable`。升级在工程外运行，避免连带更新模块依赖。输入结束或非交互运行不会触发已有 SDK 的升级。
 
 - 确认脚本目录位于工程的 `Scripts/ScriptsByPods/` 下：
 

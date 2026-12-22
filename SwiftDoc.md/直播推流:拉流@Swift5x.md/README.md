@@ -14,12 +14,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-暂无章节。
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、采集端与服务器](#setup)
+- [二、推流日志](#logs)
+- [三、浏览器拉流](#playback)
 
 </details>
 <!-- jobs-toc:end -->
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [启动随仓直播示例](<../../Scripts/【MacOS】⚙️双击运行本地直播服务器.command/README.md>)。服务器仍在示例的 `local-live-server/` 运行。
+
+## 一、<span id="setup">采集端与服务器</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 服务器（本地）：以**MacOS**和本地局域网为基础，辅以[**Homebrew**](https://brew.sh/) ➤ [**node**](https://nodejs.org/en) ➤ [**node-media-server@2.3.8**](https://github.com/codivoire/node-media-server)
 
@@ -28,6 +37,9 @@
 - 服务器端（本地）：利用**Apple主导的HLS技术**切片成<font size=5>`*.ts`</font>格式，➤ 进行推流
   * 因为是直播，所以<font size=5>`*.ts`</font>文件，<font color=red>**滚动生成，阅后即焚**</font>
   
+
+## 二、<span id="logs">推流日志</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 - 推流的效果（日志）
   
   * 建立推流成功输出
@@ -62,6 +74,9 @@
     12/9/2025 11:09:01 74341 [INFO] [Transmuxing end] /live/jobs_test
     ```
   
+
+## 三、<span id="playback">浏览器拉流</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 - 拉流的效果
   
   * [**Google@Chrome浏览器**](https://www.google.com/intl/zh-CN/chrome/)不支持**HLS**，[**需要做特殊处理**](#对Chrome的特殊处理)
@@ -71,3 +86,5 @@
   * Apple自带的Safari浏览器天生支持**HLS**
   
     ![image-20251209102646523](./assets/image-20251209102646523.png)
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

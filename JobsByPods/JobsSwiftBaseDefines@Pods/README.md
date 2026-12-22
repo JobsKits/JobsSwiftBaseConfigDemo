@@ -1,6 +1,18 @@
+## 🔥 前言
+
+> 当前总行数：37（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+<a id="jobs-architecture"></a>
+
+## <span id="前言">一、架构脉络与关键设计 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span>
+
+本节用于用中文快速理解组件，并为按框架重建提供入口；关注职责、运行关系和关键边界，不要求逐行复刻。
+
+### 1.1、设计目的与职责划分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 JobsFont 提供系统字体静态工厂的 Jobs 等价入口；上层代码使用 JobsFont.systemFont(...)、JobsFont.boldSystemFont(...)、JobsFont.monospacedDigitSystemFont(...) 和 JobsFont.preferredFont(...)，底层统一承接 UIKit。
 
@@ -11,14 +23,6 @@ JobsCor 提供 UIKit 基础色、系统色和动态语义色的 Jobs 等价入�
 `JobsThemeCenter` 提供主题数据包解析、状态持久化、弱引用资源绑定和 `JobsThemeDidChange` 通知。App 在主工程资源目录维护 `JobsThemeResources.json`，框架只消费 `background.*`、`text.*` 等 Key，不包含具体业务色值。切换主题只重放已登记的背景色、文字色以及显式声明的主题图片，不遍历 Scene、Window 或控制器树，也不写入 `overrideUserInterfaceStyle`。
 
 `currentMode`／`setMode` 表达白天、黑夜、跟随系统三种内建选择，并用 `custom(JobsThemeStyle)` 保留既有自定义主题。`JobsTheme.selectionKind` 明确保存 style／system 种类，`JobsTheme.currentStyle` 原样保存具体主题 raw，`JobsTheme.currentMode` 保留可读的选择标识；不靠名称或保留前缀猜测种类。旧 `setStyle` 始终选择具体主题，即使主题原名为 `system`；只有 `setMode(.system)` 跟随系统。`currentStyle`／`isDarkMode`、旧 `toggle` 继续兼容。首次加载无损迁移旧 style 键和首个三态版本的 mode 键，新安装默认跟随系统。宿主在 Scene 连接、trait 变化及回前台时把真实 `UIWindowScene.traitCollection.userInterfaceStyle` 传给 `updateSystemAppearance`；仅 system 模式随其变化，有效 style 写回不会覆盖选择种类。后台调用维持异步投递并返回当前快照。
-
-<a id="jobs-architecture"></a>
-
-## <span id="前言">一、架构脉络与关键设计 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span>
-
-本节用于用中文快速理解组件，并为按框架重建提供入口；关注职责、运行关系和关键边界，不要求逐行复刻。
-
-### 1.1、设计目的与职责划分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 集中维护基础常量、枚举、协议、结构、颜色字体入口和主题机制，给上层组件提供一致表达。主题系统消费宿主资源中的语义 Key，并通知已登记的 UI 赋值重新应用。
 

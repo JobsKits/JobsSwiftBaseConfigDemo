@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：9（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 用 Python 标准库运行真实脚本定义和随包适配器，只替换网络探测及 SDK 执行文件。不下载真实 SDK、不运行 CocoaPods，不修改系统环境。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行</span><!-- jobs-toc:heading-end -->

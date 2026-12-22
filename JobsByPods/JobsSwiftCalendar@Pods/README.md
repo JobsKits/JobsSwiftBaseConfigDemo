@@ -34,6 +34,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：67（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `JobsSwiftCalendar` 是 Swift 侧对齐 `JobsOCCalendar` 的独立日历控件。它不包裹第三方日历视图，内部负责年月标题、星期栏、日期格、选中态、翻页、日期范围、节假日副标题和安全刷新。
 
 本 Pod 直接依赖 `JobsSwiftBaseDefines` 和 `JobsSwiftDSL`；系统字体统一走 `JobsFont`，Jobs 自维护的 UIKit 属性和装配统一走 `byXxx` 链式入口。

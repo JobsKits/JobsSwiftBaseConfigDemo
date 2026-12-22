@@ -187,5 +187,28 @@
     "项目相关报告.md/JobsByPods自建Pod审阅与升级建议报告.md",
     "项目相关报告.md/OC新工程与Swift空壳排查报告.md",
     "项目相关报告.md/RustOCR接入盘点/RustOCR接入盘点.md"
+  ],
+  "countOnly": [
+    "JobsByPods/JobsAsyncMediaGrid@Pods/README.md",
+    "JobsByPods/JobsAsyncUIKit@Pods/README.md",
+    "JobsByPods/JobsByUIKit@Pods/iOS.SDK/README.md",
+    "JobsByPods/JobsContactIndex@Pods/README.md",
+    "JobsByPods/JobsListCellContextMenu@Pods/README.md",
+    "JobsByPods/JobsListCellSwipeActions@Pods/README.md",
+    "JobsByPods/JobsMediaGrid@Pods/README.md",
+    "JobsByPods/JobsMobileDB@Pods/README.md",
+    "JobsByPods/JobsNetworking@Pods/Docs/MIGRATION.md",
+    "JobsByPods/JobsPhotoSourceSheet@Pods/README.md",
+    "JobsByPods/JobsSwiftBaseDefines@Pods/README.md",
+    "JobsByPods/JobsSwiftFoundation@Pods/README.md",
+    "JobsByPods/JobsSwiftWorker@Pods/README.md",
+    "JobsByPods/Jobsl10n@Pods/x.strings/README.md",
+    "JobsSwiftBaseConfigDemo/其他/Sys.lib/iOS模拟器.md",
+    "JobsSwiftBaseConfigDemo/其他/Sys.lib/libstdc++/libstdc++.md/README.md",
+    "SPMSupport/README.md",
+    "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】SDK获取重试.zsh/README.md",
+    "Scripts/Tests/README.md",
+    "my_flutter/README.md",
+    "项目相关报告.md/未尽事宜.md"
   ]
 }

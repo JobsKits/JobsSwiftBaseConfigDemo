@@ -45,13 +45,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 本文回答“iOS 的 Framework 包怎么打”，并直接使用 `JobsSwiftBaseConfigDemo` 中 Jobs 自建本地 Pod `JobsTextTools` 做最小可运行示范。目标产物不是只支持真机的一份 `.framework`，而是同时包含 iOS 真机与 iOS Simulator 变体的 `.xcframework`。
+> 当前总行数：179（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+> 本文回答“iOS 的 Framework 包怎么打”，并直接使用 `JobsSwiftBaseConfigDemo` 中 Jobs 自建本地 Pod `JobsTextTools` 做最小可运行示范。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、先把几个概念说清楚 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+目标产物不是只支持真机的一份 `.framework`，而是同时包含 iOS 真机与 iOS Simulator 变体的 `.xcframework`。
 
 - 当前示范不修改 `JobsTextTools` 的源码、公开 API、`Podfile` 或 Pods 工程，只消费 [**CocoaPods**](https://cocoapods.org/) 已生成的 `JobsTextTools` Scheme。
 - `JobsTextTools` 只有 `JobsText.swift`、`JobsRichText.swift` 两个源码文件，没有其它 Pod 依赖，适合先把“源码 Pod → 二进制 Framework”的主流程跑通。
 - Apple 推荐用 [**XCFramework**](https://developer.apple.com/documentation/xcode/creating-a-multi-platform-binary-framework-bundle) 保存不同平台与架构的 Framework 变体，不要使用 `lipo` 把真机和模拟器二进制强行合并为一份旧式胖 Framework。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、先把几个概念说清楚 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、`.framework` 是一个平台变体 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

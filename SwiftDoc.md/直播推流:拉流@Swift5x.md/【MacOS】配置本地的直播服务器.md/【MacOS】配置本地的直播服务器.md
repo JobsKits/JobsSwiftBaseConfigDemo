@@ -14,23 +14,28 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、实践目的](#jobs-toc-heading-1)
-- [二、相关环境配置](#jobs-toc-heading-2)
-  - [1、安装node-media-server](#jobs-toc-heading-3)
-  - [2、安装ffmpeg➤用于HLS技术将视频流切片成\*.ts](#jobs-toc-heading-4)
-- [三、新建一个本地直播服务器项目](#jobs-toc-heading-5)
-- [四、查询本地局域网IP（非公网IP）](#jobs-toc-heading-6)
-- [五、双端代码配置](#jobs-toc-heading-7)
-  - [1、直播推流端（iOS@Swift5.x）](#jobs-toc-heading-8)
-  - [2、直播拉流端（只简单的面对一个URL）](#jobs-toc-heading-9)
-- [六、启动Node-Media-Server](#jobs-toc-heading-10)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、实践目的](#jobs-toc-heading-2)
+- [二、相关环境配置](#jobs-toc-heading-3)
+  - [1、安装node-media-server](#jobs-toc-heading-4)
+  - [2、安装ffmpeg➤用于HLS技术将视频流切片成\*.ts](#jobs-toc-heading-5)
+- [三、新建一个本地直播服务器项目](#jobs-toc-heading-6)
+- [四、查询本地局域网IP（非公网IP）](#jobs-toc-heading-7)
+- [五、双端代码配置](#jobs-toc-heading-8)
+  - [1、直播推流端（iOS@Swift5.x）](#jobs-toc-heading-9)
+  - [2、直播拉流端（只简单的面对一个URL）](#jobs-toc-heading-10)
+- [六、启动Node-Media-Server](#jobs-toc-heading-11)
 
 </details>
 <!-- jobs-toc:end -->
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：491（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [启动随仓直播示例](<../../../Scripts/【MacOS】⚙️双击运行本地直播服务器.command/README.md>)。服务器仍在示例的 `local-live-server/` 运行。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、实践目的 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、实践目的 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 服务器（本地）：以**MacOS**和本地局域网为基础，辅以[**Homebrew**](https://brew.sh/) ➤ [**node**](https://nodejs.org/en) ➤ [**node-media-server@2.3.8**](https://github.com/codivoire/node-media-server)
 
@@ -87,9 +92,9 @@
   
     ![image-20251209102646523](./assets/image-20251209102646523.png)
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、相关环境配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、相关环境配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1、安装[**node-media-server**](https://github.com/codivoire/node-media-server) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">1、安装[**node-media-server**](https://github.com/codivoire/node-media-server) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**Homebrew**](https://brew.sh/) ➤ [**node**](https://nodejs.org/en) ➤ [**node-media-server@2.3.8**](https://github.com/codivoire/node-media-server)
 
@@ -113,13 +118,13 @@
   node server.js
   ```
 
-### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2、安装[`ffmpeg`](https://www.ffmpeg.org/)➤用于HLS技术将视频流切片成`*.ts` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-5" data-jobs-toc="v2">2、安装[`ffmpeg`](https://www.ffmpeg.org/)➤用于HLS技术将视频流切片成`*.ts` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```shell
 brew install ffmpeg
 ```
 
-## <span id="jobs-toc-heading-5" data-jobs-toc="v2">三、新建一个本地直播服务器项目 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-6" data-jobs-toc="v2">三、新建一个本地直播服务器项目 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 这个包就是一个用 **Node.js** 写的 **RTMP**/**HLS**/**HTTP-FLV** 服务器
 
@@ -188,7 +193,7 @@ brew install ffmpeg
   console.log('✅ Node-Media-Server 启动完成');
   ```
 
-## <span id="jobs-toc-heading-6" data-jobs-toc="v2">四、查询本地局域网IP（非公网IP） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-7" data-jobs-toc="v2">四、查询本地局域网IP（非公网IP） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 最常用（Wi-Fi）
 
@@ -208,9 +213,9 @@ brew install ffmpeg
   ifconfig | grep "inet " | grep -v 127.0.0.1   # 排除 127.0.0.1
   ```
 
-## <span id="jobs-toc-heading-7" data-jobs-toc="v2">五、双端代码配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-8" data-jobs-toc="v2">五、双端代码配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-8" data-jobs-toc="v2">1、直播推流端（iOS@Swift5.x） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-9" data-jobs-toc="v2">1、直播推流端（iOS@Swift5.x） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 💥重点💥`Node-Media-Server`默认的 **RTMP** 路径形式是➤ <font size=5>`rtmp://服务器IP:1935/live/<streamName>`</font>
 
@@ -489,7 +494,7 @@ brew install ffmpeg
   ```
   
 
-### <span id="jobs-toc-heading-9" data-jobs-toc="v2">2、直播拉流端（只简单的面对一个URL） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-10" data-jobs-toc="v2">2、直播拉流端（只简单的面对一个URL） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 重点
 
@@ -579,7 +584,7 @@ brew install ffmpeg
   }
   ```
 
-## <span id="jobs-toc-heading-10" data-jobs-toc="v2">六、启动<font size=5>`Node-Media-Server`</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-11" data-jobs-toc="v2">六、启动<font size=5>`Node-Media-Server`</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**启动**](#杀进程和启动)以后<font size=5>`Node-Media-Server`</font>会维持一个长链接服务（此运行窗口不能关闭）
 

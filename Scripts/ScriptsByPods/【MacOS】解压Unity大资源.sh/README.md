@@ -25,6 +25,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 - 本目录包含同名脚本 `【MacOS】解压Unity大资源.sh` 和当前 `README.md`。
 - 使用 `zsh` 入口、运行时内置说明、回车确认和日志落盘。
 - 用途：在工程内查找 [**Unity**](https://unity.com) 导出资源合并脚本，并按 non-blocking 方式尝试执行。

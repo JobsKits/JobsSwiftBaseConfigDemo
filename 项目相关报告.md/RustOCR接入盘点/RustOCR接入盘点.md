@@ -23,6 +23,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：82（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 核查日期：2026-11-16。本页登记共享 Rust OCR SDK 的宿主接线与验收状态。原有其它 Demo、首页交互和未提交修改继续保留。
 
 ## 一、<span id="entry">入口与行为</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -67,7 +69,7 @@
 
 实际证据位于 OCR 仓库 `测试/报告与证据/iOS/SwiftUIKit`；App 冻结在 `交付/iOS/SwiftUIKit`。页面截图已实看，原图、完成状态、核心版本和下方韩文结果可见；既有宿主首次通知授权框覆盖中部，CUA 未能绑定 Simulator，因此未把无遮挡全交互、通知选择或完整主题语言矩阵标记为通过。该弹窗不影响已经完成的真实 OCR。
 
-构建曾因磁盘门禁主动中断；保留原 DD 增量后恢复。现有 `my_flutter` 的旧生成配置与当前已安装 SDK 不匹配，已用官方 `flutter pub get --offline` 重建必要配置（依赖锁文件调整、业务源码与第三方 SDK 源码未改），修复证据在 OCR `项目相关报告/UIKit内置Flutter依赖修复`。最终构建与真实识别通过后，临时 DD 已回收。
+构建曾因磁盘门禁主动中断；保留原 DD 增量后恢复。现有 `my_flutter` 的旧生成配置与当前已安装 SDK 不匹配，已用官方 `flutter pub get --offline` 重建必要配置（依赖锁文件调整、业务源码与第三方 SDK 源码未改），修复证据在 OCR `.项目相关报告/UIKit内置Flutter依赖修复`。最终构建与真实识别通过后，临时 DD 已回收。
 
 ## 四、<span id="source-delivery">源码交付与本地编译</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -111,7 +113,7 @@ UIKit：真实 iOS 27.2 Simulator SDK、真实 SnapKit 源码及生产 NSObject 
 
 ## 六、<span id="mixed-script-source-20261117">中英混排核心与源码状态</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-当前[随仓源码](<../../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../../OCR/项目相关报告/混排回归/README.md>)。
+当前[随仓源码](<../../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../../JobsProds/JobsOCR/.项目相关报告/混排回归/README.md>)。
 
 本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../../JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
 

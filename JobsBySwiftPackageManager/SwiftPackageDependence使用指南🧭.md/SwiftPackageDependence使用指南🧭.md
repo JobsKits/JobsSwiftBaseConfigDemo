@@ -22,6 +22,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：60（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本文以 `JobsBySwiftPackageManager/JobsSPMDemoPackage` 为样例，展示 [**Swift Package Manager**](https://www.swift.org/package-manager/) 的本地包、资源、宏、并发、命令行程序与测试。App 只链接没有远程依赖的基础 Library Package；Macro、Client 和宏测试收口到嵌套的独立 Package。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Demo 能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

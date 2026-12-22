@@ -361,6 +361,7 @@ final class RootListVC: BaseVC {
             (title: "系统能力与硬件通信".tr, items: [
                     ("应用间跳转".tr, JobsAppJumpDemoVC.self),
                     ("Rust OCR 离线识别", JobsRustOCRDemoVC.self),
+                    ("JobsRemoteKits", JobsRemoteDemoVC.self),
                     ("ARKit · 空间实验室", JobsARKitDemoVC.self),
                     ("Core Text 排版实验", CoreTextLearningDemoVC.self),
                     ("设备越狱风险检测与业务门禁", JobsDeviceGuardDemoVC.self),
@@ -513,7 +514,8 @@ final class RootListVC: BaseVC {
     private var suspendTimeDragOffset: CGPoint?
     private var suspendTimePressStart = CGPoint.zero
     private var suspendTimeDidMove = false
-    private var didPlaceSuspendTimeButton = false
+    private var suspendTimeWasDragged = false
+    private var suspendActionArea: CGRect?
 
     private var suspendTimeFontSize: CGFloat {
         18 * JobsFont.preferredFont(forTextStyle: .body,
@@ -618,8 +620,8 @@ final class RootListVC: BaseVC {
             .bySuspend { cfg in
                 cfg
                     .byContainer(view)
-                    .byStart(.point(CGPoint(x: view.bounds.width - 60,
-                                            y: view.bounds.height - 100)))
+                    .byStart(.bottomRight)
+                    .byDocking(.nearestEdge)
                     .byFallbackSize(CGSize(width: 50, height: 50))
                     .byHapticOnDock(true)
             }
@@ -708,12 +710,10 @@ final class RootListVC: BaseVC {
                     break
                 }
             }
-        // ✅ 悬浮：复用 RootListVC 这套 bySuspend 写法
-        .bySuspend { cfg in
+            .bySuspend { cfg in
                 cfg
                     .byContainer(view)
-                    .byStart(.point(CGPoint(x: 15,
-                                            y: view.bounds.height - 100)))
+                    .byStart(.bottomLeft)
                     .byFallbackSize(CGSize(width: 50, height: 50))
                     .byDocking(.nearestEdge)
                     .byHapticOnDock(true)
@@ -881,8 +881,7 @@ final class RootListVC: BaseVC {
             .byActionColor(demoSearchActionColor)
             .byVisible(false)
             .byAddTo(view) { [unowned self] make in
-                make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
-                make.left.right.bottom.equalToSuperview()
+                make.edges.equalTo(view.safeAreaLayoutGuide)
             }
     }()
 
@@ -910,7 +909,7 @@ final class RootListVC: BaseVC {
                                          bottom: 0,
                                          right: 0))
             .byAddTo(view) { [unowned self] make in
-                make.left.bottom.right.equalToSuperview()
+                make.left.bottom.right.equalTo(view.safeAreaLayoutGuide)
                 if view.jobs_hasVisibleTopBar() {
                     make.top.equalTo(gk_navigationBar.snp.bottom)
                 } else {
@@ -1018,6 +1017,8 @@ final class RootListVC: BaseVC {
         updateFooterAvailability()
         suspendSpinBtn.bySpinStart()
         suspendFuseBtn.byVisible(YES)
+        suspendActionArea = .zero
+        layoutSuspendActions()
         setupJobsTimers()
         refreshSuspendTimeButtonVisibility()
     }
@@ -1072,6 +1073,7 @@ final class RootListVC: BaseVC {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        layoutSuspendActions()
         layoutFunctionMenuIfVisible()
         layoutSuspendTimeButton()
     }
@@ -1193,6 +1195,7 @@ extension RootListVC {
             guard suspendTimeDidMove, let offset = suspendTimeDragOffset else {
                 return
             }
+            suspendTimeWasDragged = true
             let proposed = CGRect(origin: CGPoint(x: point.x - offset.x,
                                                    y: point.y - offset.y),
                                   size: suspendBtn.bounds.size)
@@ -1217,6 +1220,7 @@ extension RootListVC {
             }
             let target = RootFloatingClockLayout.dockedFrame(suspendBtn.frame,
                                                              availableArea: area)
+            suspendTimeWasDragged = true
             UIView.jobsAnimateWithOptions(0.25,
                                            options: [.curveEaseOut, .beginFromCurrentState],
                                            animations: { [weak self] in
@@ -1247,7 +1251,7 @@ extension RootListVC {
             return
         }
         tableView.snp.remakeConstraints { [unowned self] make in
-            make.left.bottom.right.equalToSuperview()
+            make.left.bottom.right.equalTo(view.safeAreaLayoutGuide)
             if view.jobs_hasVisibleTopBar() {
                 make.top.equalTo(gk_navigationBar.snp.bottom)
             } else {
@@ -1284,6 +1288,26 @@ extension RootListVC {
         }
     }
 
+    private func layoutSuspendActions() {
+        // bySuspend 安装时会触发布局，等两枚按钮都挂载后再参与重排。
+        let area = view.bounds.inset(by: view.safeAreaInsets)
+        guard let previousArea = suspendActionArea,
+              area != previousArea,
+              area.width > 0,
+              area.height > 0 else {
+            return
+        }
+        for (button, right) in [(suspendSpinBtn, true), (suspendFuseBtn, false)] {
+            let center = RootFloatingClockLayout.actionCenter(size: button.bounds.size,
+                                                              currentCenter: button.center,
+                                                              previousArea: previousArea,
+                                                              availableArea: area,
+                                                              right: right)
+            button.byCenter(center)
+        }
+        suspendActionArea = area
+    }
+
     private func layoutSuspendTimeButton() {
         guard isViewLoaded,
               view.window != nil,
@@ -1304,8 +1328,9 @@ extension RootListVC {
         let title = "当前时间".tr
         let titleFont = suspendTimeTitleFont
         let timeFont = suspendTimeValueFont
-        let signature = "\(title)|\(titleFont.pointSize)|\(area)"
-        guard !didPlaceSuspendTimeButton || suspendTimeLayoutSignature != signature else {
+        let navigationBottom = gk_navigationBar.convert(gk_navigationBar.bounds, to: view).maxY
+        let signature = "\(title)|\(titleFont.pointSize)|\(area)|\(navigationBottom)"
+        guard suspendTimeLayoutSignature != signature else {
             return
         }
         let size = RootFloatingClockLayout.size(title: title,
@@ -1313,20 +1338,19 @@ extension RootListVC {
                                                 timeFont: timeFont,
                                                 availableSize: area.size)
         let frame: CGRect
-        if didPlaceSuspendTimeButton {
+        if suspendTimeWasDragged {
             frame = RootFloatingClockLayout.frame(size: size,
                                                    currentFrame: suspendBtn.frame,
                                                    previousArea: suspendTimeAvailableArea,
                                                    availableArea: area)
         } else {
             guard gk_navigationBar.bounds.height > 0,
-                  gk_navigationBar.frame.maxY > area.minY else {
+                  navigationBottom > area.minY else {
                 return
             }
             frame = RootFloatingClockLayout.initialFrame(size: size,
-                                                          navigationBottom: gk_navigationBar.frame.maxY,
+                                                          navigationBottom: navigationBottom,
                                                           availableArea: area)
-            didPlaceSuspendTimeButton = true
         }
         suspendTimeLayoutSignature = signature
         suspendTimeAvailableArea = area

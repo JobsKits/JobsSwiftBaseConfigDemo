@@ -61,7 +61,40 @@ enum RootFloatingClockLayout {
                       size: size)
     }
 
-    /// 只在首次真实导航布局完成后使用；以后绝不以初始位置覆盖用户落点。
+    /// 旋转和按压会改变可见外框，用中心与原始尺寸判断是否仍停在默认角落。
+    static func actionCenter(
+        size: CGSize,
+        currentCenter: CGPoint,
+        previousArea: CGRect?,
+        availableArea: CGRect,
+        right: Bool
+    ) -> CGPoint {
+        func defaultFrame(in area: CGRect) -> CGRect {
+            let x = right ? area.maxX - size.width - 15 : area.minX + 15
+            let origin = CGPoint(x: x,
+                                 y: area.maxY - size.height - 20)
+            return frame(size: size,
+                         currentFrame: CGRect(origin: origin, size: size),
+                         previousArea: nil,
+                         availableArea: area)
+        }
+        if let previousArea, !previousArea.isEmpty {
+            let old = defaultFrame(in: previousArea)
+            if abs(old.midX - currentCenter.x) > 1 || abs(old.midY - currentCenter.y) > 1 {
+                let moved = old.offsetBy(dx: currentCenter.x - old.midX,
+                                         dy: currentCenter.y - old.midY)
+                let docked = frame(size: size,
+                                   currentFrame: moved,
+                                   previousArea: previousArea,
+                                   availableArea: availableArea)
+                return CGPoint(x: docked.midX, y: docked.midY)
+            }
+        }
+        let target = defaultFrame(in: availableArea)
+        return CGPoint(x: target.midX, y: target.midY)
+    }
+
+    /// 用户主动拖动之前，始终跟随当前导航栏。
     static func initialFrame(size: CGSize,
                              navigationBottom: CGFloat,
                              availableArea: CGRect) -> CGRect {

@@ -25,15 +25,17 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：162（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 历史快照：以下数量、源码路径和编译结果对应 2026-10-05。2026-10-16 已移除 Swift 侧未集成、无分类实现的 `JobsOCDSL` 兼容入口；原验收 JSON 与散列保留，不代表删除后的重新构建。当前状态见[双端空壳排查报告](./OC新工程与Swift空壳排查报告.md)。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、验收结论与环境 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 实施日期：**2026-10-05，Asia/Shanghai**。本报告承接 [审阅与升级建议报告](./JobsByPods自建Pod审阅与升级建议报告.md)，记录本次实际落地、兼容变化和构建证据。当前验收状态：**已通过：65 个 Pod 单元、完整 Debug / 原生 Release 模拟器工程和全部 27 个 hosted 测试**。
 
 范围是 `JobsByPods/` 中 Jobs 维护的 **65 个实际 Pod**，另有 **2 个空目录**。`ManualBySwiftPods@Pods`、供应商、生成代码和他人作者源码保持维护边界；CocoaPods 工程通过正常安装重新生成。工作区原有修改保留，没有创建提交或推送。
 
 每个实际 Pod 都同步了 README 和生产交付规则。有确认缺陷的模块修复行为；成熟组件保留设计并补充使用合同。构建顺序是 **真实 Pod target → 宿主完整工程 → 宿主 XCTest**，语法检查和 Mock 不替代工程编译。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、验收结论与环境 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 <!-- ACCEPTANCE_START -->
 | 门禁 | 当前实际结果 | 证据 |

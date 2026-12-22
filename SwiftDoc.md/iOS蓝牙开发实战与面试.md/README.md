@@ -8,11 +8,11 @@
 <summary>📚 目录（点击展开 / 收起）</summary>
 
 - [🔥 前言](#jobs-toc-heading-1)
-  - [阅读路线](#jobs-toc-heading-2)
-- [一、先理解你真正要开发什么](#jobs-toc-heading-3)
-  - [1.1、不要把“蓝牙开发”理解成“写一个扫描按钮”](#jobs-toc-heading-4)
-  - [1.2、几种常见需求，其实是不同项目](#jobs-toc-heading-5)
-  - [1.3、项目分工：谁应该给你什么](#jobs-toc-heading-6)
+- [一、先理解你真正要开发什么](#jobs-toc-heading-2)
+  - [1.1、不要把“蓝牙开发”理解成“写一个扫描按钮”](#jobs-toc-heading-3)
+  - [1.2、几种常见需求，其实是不同项目](#jobs-toc-heading-4)
+  - [1.3、项目分工：谁应该给你什么](#jobs-toc-heading-5)
+  - [1.4、阅读路线](#learning-path)
 - [二、BLE、经典蓝牙与 iOS 能力边界](#jobs-toc-heading-7)
   - [2.1、BLE 与 Classic：不是“新蓝牙和旧蓝牙”](#jobs-toc-heading-8)
   - [2.2、Core Bluetooth 并非“所有蓝牙协议的万能入口”](#jobs-toc-heading-9)
@@ -165,7 +165,11 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：709（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 面向已经写过 iOS、但没有蓝牙项目经验的开发者。主线是“手机连接可穿戴设备或物联网设备”，从一次真实的数据往返理解无线通信、协议、代码与生产可靠性。先能解释，再能跑通，最后知道什么才算可以上线。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、先理解你真正要开发什么 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
 本文参照 Jobs 现有《Swift 相关经验》《Objective-C 相关经验》的中文编号、概念对比、原理拆解、代码与边界说明方式；面试部分采用“问题 → 可直接说出口的核心回答 → 干货拆解 → 追问与答案”。原有两份文档与业务工程保持不变。
 
@@ -175,19 +179,7 @@
 - 附带代码是独立教学材料，不是已经交付认证的设备 SDK。原生 Apple API 保留在教学 Transport 内核中，用于看清系统回调；接入 Jobs 业务工程仍通过真实已有的 Jobs 封装，不借此绕开 DSL。
 - 未提供设备型号、固件或厂商协议。因此文中自定义 UUID、LED 命令、帧格式均为教学协议，不能直接发给未知设备；不包含真实设备的开锁、擦除、复位或升级操作。
 
-### <span id="jobs-toc-heading-2" data-jobs-toc="v2">阅读路线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-| 当前目标 | 建议顺序 | 完成标志 |
-| --- | --- | --- |
-| 今天先听懂需求 | 第一至五章 | 能说清 BLE、GATT、业务协议分别是什么 |
-| 尽快跑通 | 第六至十章 | 两台真机完成订阅、写入、业务 ACK |
-| 能接生产任务 | 第十一至十七章 | 能拿出协议清单、状态机、错误处理与测试计划 |
-| 准备面试 | 第十八、十九章 | 能解释方案与限制，而不是背方法名 |
-| 学习计划与索引 | 第二十至二十二章 | 知道练习顺序、验证状态与权威资料 |
-
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">一、先理解你真正要开发什么 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
-
-### <span id="jobs-toc-heading-4" data-jobs-toc="v2">1.1、不要把“蓝牙开发”理解成“写一个扫描按钮” <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、不要把“蓝牙开发”理解成“写一个扫描按钮” <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 以运动手环为例：传感器测得心率，固件把结果编码成字节，蓝牙把字节交给 iPhone，App 解析、存储并展示；需要时再同步云端。反方向，App 发送“修改采样周期”，固件校验权限、执行设置，再返回结果。
 
@@ -199,7 +191,7 @@
 
 你通常不用自己写无线驱动。你的核心工作是“把不稳定的设备连接，变成有清晰状态、有明确结果的业务接口”。
 
-### <span id="jobs-toc-heading-5" data-jobs-toc="v2">1.2、几种常见需求，其实是不同项目 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">1.2、几种常见需求，其实是不同项目 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 场景 | 常见技术路线 | 开始前最该问什么 |
 | --- | --- | --- |
@@ -210,7 +202,7 @@
 | 智能灯组、多跳组网 | Bluetooth Mesh 或 Matter/Thread 等 | 到底选择哪个生态，手机扮演什么角色 |
 | 工业设备“蓝牙串口” | 可能是 BLE 私有服务，也可能是 Classic SPP | “串口”说的是模块内 UART 还是空口 SPP |
 
-### <span id="jobs-toc-heading-6" data-jobs-toc="v2">1.3、项目分工：谁应该给你什么 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-5" data-jobs-toc="v2">1.3、项目分工：谁应该给你什么 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 角色 | 主要交付 |
 | --- | --- |
@@ -221,6 +213,16 @@
 | 测试 | 真机/固件矩阵、异常场景、长稳、功耗、升级恢复 |
 
 这些是常见分工，不是语言的硬边界。固件可以用 C++；纯 Swift 也能完成 App 的业务编解码。选择共享 C/C++，应该因为跨端复用或已有算法，而不是“蓝牙必须用 C”。
+
+### 1.4、<span id="learning-path">阅读路线</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 当前目标 | 建议顺序 | 完成标志 |
+| --- | --- | --- |
+| 今天先听懂需求 | 第一至五章 | 能说清 BLE、GATT、业务协议分别是什么 |
+| 尽快跑通 | 第六至十章 | 两台真机完成订阅、写入、业务 ACK |
+| 能接生产任务 | 第十一至十七章 | 能拿出协议清单、状态机、错误处理与测试计划 |
+| 准备面试 | 第十八、十九章 | 能解释方案与限制，而不是背方法名 |
+| 学习计划与索引 | 第二十至二十二章 | 知道练习顺序、验证状态与权威资料 |
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">二、BLE、经典蓝牙与 iOS 能力边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

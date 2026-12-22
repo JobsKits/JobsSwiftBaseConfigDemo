@@ -300,6 +300,8 @@ Dir.mktmpdir('jobs-pod-script-interaction-') do |fixture_root|
     require ENV.fetch('TEST_RENDERER')
     JobsPodOutput.attach!
     puts '[2026-12-16 08:46:45] ✔ 本次 source：测试源'
+    puts '退出码：0；退出码：37。'
+    puts "\e[33m⚠ 警告退出码：17。\e[0m"
     puts '⚠ 候选：https://example.test/sdk.git；网络：proxy socks5h://127.0.0.1:7990。'
     print '👉 按回车继续：'
     abort '缺少输入' unless STDIN.gets
@@ -330,6 +332,10 @@ Dir.mktmpdir('jobs-pod-script-interaction-') do |fixture_root|
     end
     color, code = { 'ok' => [32, 0], 'skip' => [33, 0], 'error' => [31, 37] }.fetch(mode)
     raise "退出码异常：#{status}" unless status == code
+    raise '普通行退出码漏色' unless output.include?("退出码：\e[1;32m0\e[0m；退出码：\e[1;31m37\e[0m。")
+    raise '警告行退出码或复色异常' unless output.include?("警告退出码：\e[1;31m17\e[0m\e[33m。")
+    tone = code.zero? ? 32 : 31
+    raise '最终退出码漏色' unless output.include?("退出码：\e[1;#{tone}m#{code}\e[0m")
     prefix = "\e[1;#{color}m[#{mode.upcase}] pod #{verb} "
     raise "结论重复或颜色错误：#{output}" unless output.include?(prefix) && output.scan(/\[(?:OK|SKIP|ERROR)\] pod /).length == 1
     if mode == 'ok'
@@ -384,6 +390,8 @@ Dir.mktmpdir('jobs-pod-script-interaction-') do |fixture_root|
       run_unity_resource_unpack() { print -r -- business > "$TEST_BUSINESS_MARKER"; }
       run_package_validation() { print -r -- business > "$TEST_BUSINESS_MARKER"; }
     STUBS
+    # 两个独立入口在确认处将 EOF 视作取消。其余入口将 EOF 视作输入失败。
+    eof_status = ['【MacOS】拉取Flutter侧三方资源.sh', '【MacOS】解压Unity大资源.sh'].include?(name) ? 130 : 1
     cases = [
       ['无TTY', {}, nil, 1, false],
       ['旧HOOK/SKIP标记无TTY', {'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_SKIP_README' => '1'}, nil, 1, false],
@@ -391,8 +399,8 @@ Dir.mktmpdir('jobs-pod-script-interaction-') do |fixture_root|
       ['skip', {'JOBS_POD_INSTALL_INTERACTION' => 'skip'}, nil, 0, false],
       ['无效模式', {'JOBS_POD_INSTALL_INTERACTION' => 'invalid'}, nil, 2, false],
       ['TTY回车', {}, "\n", 0, true],
-      ['TTY EOF', {}, "\x04", 1, false],
-      ['旧标记仍需TTY确认', {'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_SKIP_README' => '1'}, "\x04", 1, false]
+      ['TTY EOF', {}, "\x04", eof_status, false],
+      ['旧标记仍需TTY确认', {'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_SKIP_README' => '1'}, "\x04", eof_status, false]
     ]
     if ['【MacOS】配置Flutter环境.sh', '【MacOS】拉取Flutter侧三方资源.sh'].include?(name)
       cases += [
@@ -405,7 +413,7 @@ Dir.mktmpdir('jobs-pod-script-interaction-') do |fixture_root|
     end
     if name == '【MacOS】拉取Flutter侧三方资源.sh'
       cases += [
-        ['自动配置仍需TTY确认', {'JOBS_FLUTTER_AUTO_SETUP' => '1'}, "\x04", 1, false],
+        ['自动配置仍需TTY确认', {'JOBS_FLUTTER_AUTO_SETUP' => '1'}, "\x04", eof_status, false],
         ['自动配置TTY回车', {'JOBS_FLUTTER_AUTO_SETUP' => '1'}, "\n", 0, true]
       ]
     end

@@ -18,9 +18,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-提取 Jobs 辅助脚本真实入口，使用伪终端、本地临时 Git 仓库和命令替身。通过管道读取 Podfile 的 Flutter / Unity 总确认、Unity 中间缓存清理和 SPM 验证提示，收到问题才发送按键。验证 Flutter stable 直接回车升级并绑定，非空输入、EOF 或无终端不更新已有 SDK，升级失败不绑定。针对 Podfile 的 Unity 中间缓存、脚本的 `Library` 缓存和 `brew cleanup`，验证只有终端直接回车才执行清理，字符、`YES`、空格、EOF 和管道空行均跳过。临时工程同时覆盖子工程和符号链接。测试不安装工具、不切换实际 SDK、不执行真实清理或 SwiftPM 编译。
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+提取 Jobs 辅助脚本真实入口，使用伪终端、本地临时 Git 仓库和命令替身。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+通过管道读取 Podfile 的 Flutter / Unity 总确认、Unity 中间缓存清理和 SPM 验证提示，收到问题才发送按键。验证 Flutter stable 直接回车升级并绑定，非空输入、EOF 或无终端不更新已有 SDK，升级失败不绑定。针对 Podfile 的 Unity 中间缓存、脚本的 `Library` 缓存和 `brew cleanup`，验证只有终端直接回车才执行清理，字符、`YES`、空格、EOF 和管道空行均跳过。临时工程同时覆盖子工程和符号链接。测试不安装工具、不切换实际 SDK、不执行真实清理或 SwiftPM 编译。
 
 - 运行时：Ruby；命名按实际解释器区分，Ruby 不加 `【MacOS】`，系统 zsh 使用 `【MacOS】`。
 - 在伪终端运行临时 Ruby 替身，验证源选择后的提示先于回车显示、克隆圆点与等待指示刷新、已安装 Skills 标绿、成功和跳过的结论色，以及先跳过后失败时仅输出红色失败结论并保留退出码。

@@ -16,6 +16,36 @@ import JobsSwiftBaseDefines               // 基础常量与系统工具
 
 final class RootFloatingClockLayoutTests: XCTestCase {
 
+    func testBottomButtonsFollowResizingAndInsetChanges() {
+        let size = CGSize(width: 50, height: 50)
+        let closed = CGRect(x: 0, y: 59, width: 390, height: 700)
+        let expanded = CGRect(x: 0, y: 0, width: 869, height: 648)
+        let reversed = CGRect(x: 82, y: 0, width: 869, height: 648)
+        for right in [true, false] {
+            var center = CGPoint.zero
+            var previous: CGRect?
+            for area in [closed, expanded, reversed, closed] {
+                center = RootFloatingClockLayout.actionCenter(size: size,
+                                                              currentCenter: center,
+                                                              previousArea: previous,
+                                                              availableArea: area,
+                                                              right: right)
+                XCTAssertEqual(center.x, right ? area.maxX - 40 : area.minX + 40)
+                XCTAssertEqual(center.y, area.maxY - 45)
+                previous = area
+            }
+        }
+    }
+
+    func testDraggedSpinButtonStaysOnChosenEdgeAfterUnfolding() {
+        let center = RootFloatingClockLayout.actionCenter(size: CGSize(width: 50, height: 50),
+                                                          currentCenter: CGPoint(x: 25, y: 200),
+                                                          previousArea: CGRect(x: 0, y: 59, width: 390, height: 700),
+                                                          availableArea: CGRect(x: 82, y: 0, width: 869, height: 648),
+                                                          right: true)
+        XCTAssertEqual(center, CGPoint(x: 107, y: 200))
+    }
+
     func testChineseClockUsesContentWidthAndStableDigitSpace() {
         let titleFont = JobsFont.systemFont(ofSize: 18,
                                            weight: .bold)

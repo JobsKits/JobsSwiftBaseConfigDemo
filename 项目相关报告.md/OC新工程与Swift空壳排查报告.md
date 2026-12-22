@@ -21,11 +21,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：69（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 日期：**2026-10-16，Asia/Shanghai**。按用户在排查后的明确授权，删除 <u>[**Swift**](https://www.swift.org/)</u> 与 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 新工程中已经确认的无效接口、空文件和空目录，并同步 OC 老工程的自维护对应代码。
 
-**已清理报告列出的空壳；完整 OC JobsOCDSL、真实功能模块、协议、重导出桥接和抽象扩展点保留。** 删除的是未交付的接口和配置，没有把这些功能替换成模拟成功实现。源代码、调用方、公共头、相关 README 与公共代码块一起同步。
-
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、范围与当前结构 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
+
+**已清理报告列出的空壳；完整 OC JobsOCDSL、真实功能模块、协议、重导出桥接和抽象扩展点保留。** 删除的是未交付的接口和配置，没有把这些功能替换成模拟成功实现。源代码、调用方、公共头、相关 README 与公共代码块一起同步。
 
 | 工程 | 清理范围 | 当前自建 Pod 数 |
 | --- | --- | --- |

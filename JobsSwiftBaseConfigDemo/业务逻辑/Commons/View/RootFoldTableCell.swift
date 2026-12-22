@@ -728,6 +728,7 @@ extension RootFoldTableCell {
             "JobsAsyncUIKitDemoVC": "cpu",
             "LunarDemoVC": "calendar", "XLSXDemoVC": "tablecells", "JobsSwiftExcelDemoVC": "tablecells.fill",
             "JobsMobileDBDemoVC": "externaldrive.badge.checkmark",
+            "JobsRemoteDemoVC": "rectangle.on.rectangle",
             "ObjectBoxDemoVC": "shippingbox",
             "PDFDemoVC": "doc.richtext", "PromiseKitDemoVC": "link", "LottieDemoVC": "sparkles",
             "SkeletonViewDemoVC": "rectangle.dashed", "SwiftEntryKitDemoVC": "rectangle.portrait.and.arrow.forward",
