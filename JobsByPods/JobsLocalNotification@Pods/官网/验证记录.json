@@ -1,0 +1,22 @@
+{
+  "package": "JobsLocalNotification@Pods",
+  "hostTests": [],
+  "digest": "71a54a003a5d4d2053f8f0098784f6e3c4483b3efe5fb13c1c2708bfaa6437ab",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "空白通知标识和无效触发间隔会在调用系统通知中心前被拒绝。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsLocalNotificationStabilityTests/testBlankIdentifierFailsBeforeContactingTheNotificationCenter()",
+        "JobsLocalNotificationStabilityTests/testInvalidIntervalsFailBeforeContactingTheNotificationCenter()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsLocalNotification --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "package": "JobsByPDFKit@Pods",
+  "hostTests": [],
+  "digest": "197cc5510dc296adade90918a22a25ba7bbf3f52d2730f8e7203d894d9a1dc80",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "未载入文档时，PDF 视图也能通过链式配置启用单页横向显示并隐藏分页间隔。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsByPDFKitStabilityTests/testBridgeExportsPDFDisplayDSLWithoutLoadingADocument()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsByPDFKit --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

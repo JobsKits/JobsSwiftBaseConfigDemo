@@ -1,0 +1,93 @@
+//
+//  PickerHost.swift
+//  PickerHost
+//
+//  Created by Jobs on 2026年12月26日，星期六.
+//
+
+import UIKit
+import BRPickerViewSwift // 验证真实选择面板的同步与异步回调
+
+@main
+final class PickerHost: UIResponder,
+                        UIApplicationDelegate {
+    func application(
+        _ application: UIApplication,
+        configurationForConnecting session: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        let configuration = UISceneConfiguration(name: nil,
+                                                 sessionRole: session.role)
+        configuration.delegateClass = PickerScene.self
+        return configuration
+    }
+}
+
+final class PickerScene: UIResponder,
+                         UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions
+    ) {
+        guard let scene = scene as? UIWindowScene else {
+            return
+        }
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = PickerController()
+        window.makeKeyAndVisible()
+        self.window = window
+    }
+}
+
+final class PickerController: UIViewController {
+
+    private let result = UILabel()
+    private let completion = UILabel()
+    private var events: [String] = []
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        result.accessibilityIdentifier = "byResult"
+        result.text = "0"
+        completion.accessibilityIdentifier = "awaitResult"
+        completion.text = "pending"
+        let stack = UIStackView(arrangedSubviews: [result, completion])
+        stack.axis = .vertical
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor,
+                                       constant: 20)
+        ])
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let picker = BRStringPicker().byDataSource(["上海", "杭州", "苏州"])
+            .byCancelText("取消")
+            .byConfirmText("确认")
+            .byResult { [weak self] value in
+                guard let self else {
+                    return
+                }
+                self.events.append(value)
+                self.result.text = "\(self.events.count) \(self.events.joined())"
+            }
+            .byPresent(in: view)
+        Task { [weak self] in
+            do {
+                let value = try await picker.awaitResult()
+                self?.completion.text = value
+            } catch BRPickerAwaitError.cancelled {
+                self?.completion.text = "cancelled"
+            } catch {
+                self?.completion.text = "unexpected: \(error)"
+            }
+        }
+    }
+}

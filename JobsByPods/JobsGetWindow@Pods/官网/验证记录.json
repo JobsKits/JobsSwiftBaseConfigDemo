@@ -1,0 +1,22 @@
+{
+  "package": "JobsGetWindow@Pods",
+  "hostTests": [],
+  "digest": "3d49add727cb16f897b86da4e2e0a68a38d53e5b20d52099820b53c7297e312c",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "可从指定导航控制器找到最上层页面，视图安全区取自当前视图。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsGetWindowStabilityTests/testTopMostControllerTraversesAnExplicitNavigationRoot()",
+        "JobsGetWindowStabilityTests/testViewScopedSafeAreaDoesNotConsultTheGlobalWindow()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsGetWindow --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

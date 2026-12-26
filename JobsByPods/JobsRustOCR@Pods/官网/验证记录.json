@@ -1,0 +1,23 @@
+{
+  "package": "JobsRustOCR@Pods",
+  "hostTests": [],
+  "digest": "fdb995775b2ea4920e93312a861bb8aa5714e3d0239dc884d69031d9fdf2dfed",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "可读取识别核心版本并解码正向样图，损坏的输入会在主线程返回错误。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsRustOCRStabilityTests/testBundledSampleDecodesAsAnUprightImage()",
+        "JobsRustOCRStabilityTests/testCorruptInputReturnsPublicErrorOnMainThread()",
+        "JobsRustOCRStabilityTests/testLinkedCoreReportsVersion()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsRustOCR --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

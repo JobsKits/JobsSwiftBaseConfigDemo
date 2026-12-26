@@ -1,0 +1,26 @@
+{
+  "package": "JobsAppIconRibbon@Pods",
+  "hostTests": [],
+  "digest": "7f4dfaa16cd2e2ae14de8c2955f5486c8f6c5ca0afc965bbda7ffa2dbdb31a8e",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "图标构建检查",
+      "scope": "Debug 和 Release 分别生成不同的 1024 × 1024 图标，错误前缀或色值不会覆盖已有产物。",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "Debug · 生成 1024 × 1024 派生图标并保留资源清单",
+        "Release · 生成 1024 × 1024 派生图标并保留资源清单",
+        "Debug 与 Release 派生图标内容不同",
+        "非法输出前缀被拒绝且原有 Debug 产物保持不变",
+        "非法色值被拒绝且原有 Debug 产物保持不变",
+        "原始图标、资源清单未修改"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "JOBS_APP_ICON_RIBBON_NONINTERACTIVE=1 CONFIGURATION=Debug PODS_PODFILE_DIR_PATH=\"$PWD\" zsh JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbon.sh"
+    }
+  ]
+}

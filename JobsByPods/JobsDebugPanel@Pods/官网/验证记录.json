@@ -1,0 +1,22 @@
+{
+  "package": "JobsDebugPanel@Pods",
+  "hostTests": [],
+  "digest": "86c1987a27f1489500bf5af13290af5d1cb43cbce1ec9b9f4520bc6dbf3af69d",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "环境配置会去除网址首尾的空白，并拒绝带登录凭据的网址、本地文件地址和脚本地址。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsDebugPanelStabilityTests/testEnvironmentRejectsCredentialsAndNonHTTPAddresses()",
+        "JobsDebugPanelStabilityTests/testEnvironmentTrimsURLAndPreservesChainIdentity()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsDebugPanel --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -24,7 +24,7 @@
 > 当前总行数：65（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**数组与标准库扩展**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**数组与标准库扩展**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftStandardLibrary/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 扩展数组构造、可选值处理与时长显示。
 
@@ -32,7 +32,7 @@
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　JobsSwiftBaseDefines。
+**清单依赖**　[JobsSwiftBaseDefines](../JobsSwiftBaseDefines@Pods/官网/index.html)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -71,15 +71,16 @@ flowchart LR
 
 **数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
 
-**工程评分 · 接入就绪度 85/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
 | 发布信息 | 20 / 20 | JobsSwiftStandardLibrary.podspec 标明版本和适用环境。 |
-| 入口与授权 | 15 / 15 | JobsSwiftStandardLibrary.podspec 与 LICENSE 可查。 |
+| 入口与授权 | 15 / 15 | JobsSwiftStandardLibrary.podspec 可查。LICENSE 可查。 |
 | 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftStandardLibrary@Pods 已出现在宿主依赖清单。 |
 | 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
-| 测试证据 | 15 / 30 | 在 Tests/ 识别 3 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64。XCTest 通过 3 项，失败 0，跳过 0。时长格式化能处理负值和跨小时边界，延后执行的构建闭包不会改变已返回的数组。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「依次调用 addBy → 生成有序数组」。** |
 <!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
@@ -101,7 +102,6 @@ flowchart LR
 ### <span id="jobs-toc-heading-5" data-jobs-toc="v2">1.3、关键设计与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - Array.add 返回新数组，addBy 原地修改；Builder 提供闭包内链式构建，两种 addBy 的接收类型不同。
-- Builder 持有临时数组指针，使用范围应限制在 build 闭包中，不应逃逸后继续调用。
 - Optional 的默认初始化适配不等于业务数据一定有效，空字符串、零值与缺失值仍有不同含义。
 - 整数扩展以 `BinaryInteger` 的实际实现为准，各具体整数类型共用协议能力。
 

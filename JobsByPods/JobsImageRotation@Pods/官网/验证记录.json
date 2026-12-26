@@ -1,0 +1,22 @@
+{
+  "package": "JobsImageRotation@Pods",
+  "hostTests": [],
+  "digest": "4f8a3f99858625ffae8733b5f35849a241aaee338f8d5e3f6f93f357f57dbab8",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "旋转方向对应相反的角度符号，无效间隔回退到默认值，停止后恢复原变换。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsImageRotationStabilityTests/testDirectionsUseOppositeAngularSigns()",
+        "JobsImageRotationStabilityTests/testRotatorRepairsInvalidIntervalsAndRestoresTheOriginalTransform()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsImageRotation --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "package": "JobsMarqueeView@Pods",
+  "hostTests": [],
+  "digest": "63fcc20b8c2f877887578815c7fd5451ac7e3965a145d5b7ecc19cc039fca2c5",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "数据为空时不启动自动计时器，手动铺满模式可开启和关闭分页滚动。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsMarqueeViewStabilityTests/testEmptyDataDoesNotStartAnAutomaticTimer()",
+        "JobsMarqueeViewStabilityTests/testFillBoundsManualModeEnablesPagingAndCanBeDisabled()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsMarqueeView --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

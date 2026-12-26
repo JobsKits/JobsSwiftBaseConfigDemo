@@ -267,7 +267,11 @@
     "JobsByPods/JobsWalletCard@Pods/AGENTS.md",
     "JobsByPods/Jobsl10n@Pods/AGENTS.md",
     "JobsByPods/MetalKit@Pods/AGENTS.md",
-    "官网/README.md"
+    "官网/README.md",
+    "JobsByPods/AGENTS.md",
+    "JobsByPods/README.md",
+    "Scripts/组件官网.mjs/README.md",
+    "JobsByPods/JobsCallKit@Pods/README.md"
   ],
   "countOnly": [
     "JobsByPods/JobsAsyncMediaGrid@Pods/README.md",

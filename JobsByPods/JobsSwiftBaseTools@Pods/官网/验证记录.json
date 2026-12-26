@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftBaseTools@Pods",
+  "hostTests": [],
+  "digest": "79e9e9c979b4f65c4754159fba620c69656fdede279037fd664267dea95c31c5",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "整数解码保留上下界并处理溢出，小数和布尔文本可按规则转换。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsBaseToolsStabilityTests/testSafeDecodingCoercesFractionAndBooleanText()",
+        "JobsBaseToolsStabilityTests/testSafeIntegerDecodingRejectsOverflowAndKeepsExactBounds()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftBaseTools --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

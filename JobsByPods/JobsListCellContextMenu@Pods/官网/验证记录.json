@@ -1,0 +1,22 @@
+{
+  "package": "JobsListCellContextMenu@Pods",
+  "hostTests": [],
+  "digest": "d2ea8517776a1ea4bb51ebcfe3525fdb5173fa83baa9dcf0a0eec1342ac3fd87",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "列表和网格可分别启用原生菜单，置顶项显示取消置顶图标，删除操作标为破坏性操作。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsListCellContextMenuStabilityTests/testPinnedMenuUsesDestructiveDeleteAndUnpinSymbol()",
+        "JobsListCellContextMenuStabilityTests/testTableAndCollectionIndependentlyOptIntoNativeMenus()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsListCellContextMenu --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

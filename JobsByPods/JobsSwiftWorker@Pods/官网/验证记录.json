@@ -1,0 +1,23 @@
+{
+  "package": "JobsSwiftWorker@Pods",
+  "hostTests": [],
+  "digest": "dbe6f104d2c6e32e8dbb69ac0ef242fc19279e2eb758cd466295017c1c063a53",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "映射和过滤只传递符合条件的更新，回调中再次更新数据也不会重复触发一次性订阅。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsWorkerStabilityTests/testDerivedObservableDoesNotRetainItselfThroughUpstream()",
+        "JobsWorkerStabilityTests/testMapAndFilterReceiveOnlyEligibleUpdates()",
+        "JobsWorkerStabilityTests/testOnceDisposesBeforeReentrantSourceUpdate()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftWorker --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

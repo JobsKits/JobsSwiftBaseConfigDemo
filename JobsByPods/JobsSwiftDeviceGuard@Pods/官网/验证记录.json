@@ -1,0 +1,23 @@
+{
+  "package": "JobsSwiftDeviceGuard@Pods",
+  "hostTests": [],
+  "digest": "1f74a1d113ffd6d63ea891f3c0e2a3a3765f1a728a86c7badf7d87629300beb6",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "模拟判定中，同类信号重复出现不会被计作多个类别，检查不可用时不会判定为安全。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsDeviceGuardStabilityTests/testIndependentCategoriesReachThresholdAndUnsupportedTakesPrecedence()",
+        "JobsDeviceGuardStabilityTests/testRepeatedEvidenceWithinOneCategoryRemainsSuspicious()",
+        "JobsDeviceGuardStabilityTests/testUnavailableChecksDoNotProduceCleanVerdict()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftDeviceGuard --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

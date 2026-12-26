@@ -1,0 +1,23 @@
+{
+  "package": "JobsContactIndex@Pods",
+  "hostTests": [],
+  "digest": "0394e578277b3f703a30e4afeb4f966ff3588399ed956821baf46b309157b8a7",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "中文姓名和带重音的姓名可按预期分组，无障碍导航会跳过不可用的分区。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsContactIndexStabilityTests/testAccessibilitySkipsUnavailableSectionsAndSelectionReturnsTheOriginalName()",
+        "JobsContactIndexStabilityTests/testAvatarTextKeepsACompleteCharacterAndColorUsesTheFullNormalizedName()",
+        "JobsContactIndexStabilityTests/testSectionKeysFoldAccentsAndTransliterateChineseNames()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsContactIndex --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

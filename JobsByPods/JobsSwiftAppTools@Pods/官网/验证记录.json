@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftAppTools@Pods",
+  "hostTests": [],
+  "digest": "137da4a8bb18f5670b85bcb8d9bc84034ac63aa92c61504217af919b19e5dfe5",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "惯性位移预测保留运动方向，无效减速率或非有限速度会使预测位移归零。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsAppToolsStabilityTests/testProjectionPreservesDirectionAndStationaryBoundary()",
+        "JobsAppToolsStabilityTests/testProjectionRejectsInvalidRatesAndNonfiniteVelocity()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftAppTools --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

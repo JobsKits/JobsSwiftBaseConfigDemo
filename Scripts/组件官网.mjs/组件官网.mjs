@@ -1,15 +1,17 @@
 // 将指定组件的 README 与清单转换成可双击的离线官网。
 import {existsSync, mkdirSync, readdirSync, writeFileSync, lstatSync} from 'node:fs'
 import {basename, dirname, join, resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {parseArgs} from 'node:util'
 import {component, inputs, block, lineCount, read} from './Component.mjs'
+import {checkPage} from './Check.mjs'
 import {browser, bundle, site} from './Render.mjs'
 
 const {values,positionals}=parseArgs({allowPositionals:true,options:{
   check:{type:'boolean'},all:{type:'boolean'},help:{type:'boolean'}
 }})
 if(values.help||(!values.all&&!positionals.length)){
-  console.log('node 组件官网.mjs [--check] <组件目录...> 或 --all。省略 --check 会更新速览、官网和交互脚本。')
+  console.log('node 组件官网.mjs [--check] <组件目录...> 或 --all。省略 --check 会更新速览、官网、交互脚本和对应汇总目录。')
   process.exit(values.help?0:1)
 }
 const root=resolve(import.meta.dirname,'../..')
@@ -26,6 +28,9 @@ function save(file,text) {
 }
 const js=await bundle()
 const {engine,page}=await browser()
+const preview=values.check?await engine.newPage({offline:true,reducedMotion:'reduce'}):null
+const errors=[]
+preview?.on('pageerror',e=>errors.push(e.message))
 let failures=0
 try {
   for(const dir of dirs){
@@ -46,6 +51,11 @@ try {
       save(file,md)
       save(join(out,'Site.js'),js)
       save(join(out,'index.html'),html)
+      if(preview){
+        errors.length=0
+        await checkPage(preview,join(out,'index.html'),m)
+        if(errors.length)throw Error(errors.join('、'))
+      }
     }catch(error){
       failures++
       console.error(dir,error.message)
@@ -54,3 +64,23 @@ try {
 }finally{await engine.close()}
 console.log(values.check?'检查':'生成',dirs.length,'个组件，失败',failures)
 if(failures)process.exitCode=1
+
+// 使用固定的工程入口，避免执行位置参数指向的任意脚本。
+if(!failures){
+  const catalogs=new Set()
+  if(dirs.some(dir=>dirname(dir)===base))catalogs.add(base)
+  // SwiftUI 在同一工作区复用此生成器。只有本地目录或实际共享引用发生变化时才联动。
+  const sibling=resolve(root,'../JobsBaseConfig@JobsSwiftUIBaseConfigDemo')
+  const target=join(sibling,'JobsByPods')
+  const direct=dirs.some(dir=>dirname(dir)===target)
+  const manifest=join(sibling,'Podfile.deps')
+  const shared=existsSync(manifest)&&read(manifest).split('\n').some(line=>{
+    const path=line.match(/^\s*pod\s+.*?:path\s*=>\s*['"]([^'"]+)['"]/)?.[1]
+    return path&&dirs.includes(resolve(sibling,path))
+  })
+  if(direct||(shared&&existsSync(join(target,'官网','生成目录.mjs'))))catalogs.add(target)
+  for(const path of catalogs){
+    const {buildCatalog}=await import(pathToFileURL(join(path,'官网','生成目录.mjs')).href)
+    buildCatalog(values.check)
+  }
+}

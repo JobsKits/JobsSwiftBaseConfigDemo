@@ -1,0 +1,29 @@
+{
+  "package": "JobsAsyncUIKit@Pods",
+  "hostTests": [],
+  "digest": "f1e121bf10ae8a89fb0a4352ef47268ab4d99e9698c33eadb00febc7fac16ad0",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "模拟图片请求可合并、取消和复用缓存，复用视图不会被迟到的渲染结果覆盖。",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsAsyncUIKitImageLoaderTests/testByteBudgetRejectsResponseBeforeDecode()",
+        "JobsAsyncUIKitImageLoaderTests/testCoalescedDownloadSurvivesCancellationAndCachesResult()",
+        "JobsAsyncUIKitTests/testCancellationAndZeroGeometryRejectWork()",
+        "JobsAsyncUIKitTests/testInvalidImageSurfacesFailureWithoutLeavingStalePixels()",
+        "JobsAsyncUIKitTests/testLateGenerationCannotRepaintReusedView()",
+        "JobsAsyncUIKitTests/testMeasurementFitsLineLimitsAndInsets()",
+        "JobsAsyncUIKitTests/testNativeControlFactoriesHonorStylesAndTheNavigationRoot()",
+        "JobsAsyncUIKitTests/testSystemFontSnapshotKeepsUIKitFontAndTraits()",
+        "JobsAsyncUIKitTests/testTextRasterRespectsPhysicalInsetsInBothDirections()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsAsyncUIKit --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "package": "JobsAudioRecorder@Pods",
+  "hostTests": [],
+  "digest": "3a64f38d618c46d8f5767680d1823696667355951adb626cb05a72014ef0d97b",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "录音元数据保留传入的文件标识，模式值可双向转换，未知模式会被拒绝。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsAudioRecorderStabilityTests/testRecordingMetadataKeepsTheSuppliedFileIdentity()",
+        "JobsAudioRecorderStabilityTests/testRecordingModesRoundTripAndRejectUnknownValues()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsAudioRecorder --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

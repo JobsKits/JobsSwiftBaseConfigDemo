@@ -2,16 +2,27 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、接入与权限](#integration)
+- [二、通话生命周期](#lifecycle)
+- [三、验证边界](#checks)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：53（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**系统来电与 VoIP**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**系统来电与 VoIP**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsCallKit/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 把音视频邀请交给系统来电界面，协调接听、挂断与音频会话。
 
@@ -58,15 +69,16 @@ flowchart LR
 
 **数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
 
-**工程评分 · 接入就绪度 90/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
 | 发布信息 | 20 / 20 | JobsCallKit.podspec 标明版本和适用环境。 |
-| 入口与授权 | 15 / 15 | JobsCallKit.podspec 与 LICENSE 可查。 |
+| 入口与授权 | 15 / 15 | JobsCallKit.podspec 可查。LICENSE 可查。 |
 | 宿主接入 | 20 / 20 | JobsByPods/JobsCallKit@Pods 已出现在宿主依赖清单。 |
 | 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
-| 测试证据 | 20 / 30 | 在 Tests/ 识别 8 个测试声明，每项 5 分，上限 20 分。 **缺少本次运行与设备验证记录，预留 10 分。** |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64。XCTest 通过 8 项，失败 0，跳过 0。模拟来电流程中，重复推送不会挂断已有通话，超时后的接听回调不会再次生效。 |
+| 应用联验 | 0 / 5 |  **待验证真机来电、接听与音频会话切换。** |
 <!-- /component-guide -->
 
 为 iOS 应用协调系统来电、VoIP 推送、通话操作和音频会话。

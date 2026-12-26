@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftLinkageMenuView@Pods",
+  "hostTests": [],
+  "digest": "3c30f96bf289102dac5be744dafa17af7ea25fe4dee9e5daf9c99ba9ae72ae9f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "显式高度优先于数组配置，无效高度会回退到可用值。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsLinkageMenuStabilityTests/testExplicitHeightOverridesArrayAndInvalidHeightFallsBack()",
+        "JobsLinkageMenuStabilityTests/testUnboundedAndInvalidDefaultHeightsAreNormalized()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftLinkageMenuView --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "package": "JobsProgressBar@Pods",
+  "hostTests": [],
+  "digest": "3e3e5a6f0b237eb03f7c78e3d693bbb1c433942c5cdc6630aa73aec2891b9c21",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "外部进度值被限制在 0 到 1 之间，链式配置后仍返回原进度条。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsProgressBarStabilityTests/testConfigurationChainKeepsBarIdentity()",
+        "JobsProgressBarStabilityTests/testExternalProgressClampsToClosedUnitInterval()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsProgressBar --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

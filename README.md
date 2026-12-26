@@ -409,7 +409,7 @@
 
 > 当前总行数：9038（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-<span id="component-sites"></span>**[组件官网目录](./JobsByPods/README.md)**　79 个本地组件可按名称查看环境要求、接入示例、架构图、关键流程和百分制评分。
+<span id="component-sites"></span>**[Swift/JobsByPods](./JobsByPods/官网/index.html)** · [在线组件目录](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/)　79 个本地组件和 2 个手工接入的 Pod。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。[目录与维护说明](./JobsByPods/README.md)
 
 > **项目定位：** `JobsSwiftBaseConfigDemo`，面向 iOS 开发者的 Swift UIKit 基础工程、可复用本地 Pod 与原生 / 跨端能力实验集，用于快速验证组件和工程方案。
 

@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftTaskCenter@Pods",
+  "hostTests": [],
+  "digest": "75cafd4f21cd17cde8871fd4fd880d22116fc29a44565c2f794a83dc9d43be60",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "任务计划可独立遍历并按设定次数结束，异常周期与运算下溢会被修正。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsTaskCenterStabilityTests/testPeriodsClampInvalidValuesAndArithmeticUnderflow()",
+        "JobsTaskCenterStabilityTests/testPlanHasIndependentIteratorsAndFiniteRepeatBoundary()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftTaskCenter --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

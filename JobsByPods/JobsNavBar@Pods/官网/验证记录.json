@@ -1,0 +1,22 @@
+{
+  "package": "JobsNavBar@Pods",
+  "hostTests": [],
+  "digest": "0f98dcefb42f99ee51e2c8823308758b84c39910ec489d45954086f94069508a",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "导航栏底线样式在初始化时生效，未挂载网页或导航控制器时也能更新加载标题。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsNavBarStabilityTests/testHairlineStyleAppliesAtConstruction()",
+        "JobsNavBarStabilityTests/testLoadingTitleCanRefreshWithoutWebViewOrNavigationHost()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsNavBar --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

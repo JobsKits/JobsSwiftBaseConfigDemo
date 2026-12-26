@@ -1,0 +1,22 @@
+{
+  "package": "JobsTextTools@Pods",
+  "hostTests": [],
+  "digest": "8d33b5c843dfd545ef13c9285d60ac588fcd0a9e21f2aded862ce7e626a53c67",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "混合拼接保留文本和富文本属性范围，添加属性不会改变原文。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsTextStabilityTests/testApplyingAttributesDoesNotMutateOriginalText()",
+        "JobsTextStabilityTests/testMixedConcatenationKeepsTextAndAttributedRange()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsTextTools --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

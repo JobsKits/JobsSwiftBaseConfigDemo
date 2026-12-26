@@ -1,0 +1,23 @@
+{
+  "package": "Jobsl10n@Pods",
+  "hostTests": [],
+  "digest": "e1582102acf154d06bbee275b2fd65f596640dc44217b97b17bf7a8a5bf6ac31",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "语言代码规范化后保留支持的文字和地区标识，未知或空代码回退到英语。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsL10nStabilityTests/testLanguageNormalizationPreservesSupportedScriptsAndRegions()",
+        "JobsL10nStabilityTests/testManagerReadsInjectedPreferencesWithoutWritingStandardDefaults()",
+        "JobsL10nStabilityTests/testUnknownAndEmptyLanguageCodesUseEnglishFallback()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods Jobsl10n --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

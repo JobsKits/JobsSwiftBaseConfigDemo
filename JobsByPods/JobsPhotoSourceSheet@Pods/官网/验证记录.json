@@ -1,0 +1,24 @@
+{
+  "package": "JobsPhotoSourceSheet@Pods",
+  "hostTests": [],
+  "digest": "451be9e207cb8bdbd13f4c274873b7066b57525657b6a7f1d53b1b277bf9151e",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "来源选项和取消按钮支持指定标题及无障碍标识，重复请求不会叠加弹层。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsPhotoSourceSheetStabilityTests/testDefaultIdentifiersExposeDistinctSourceControlsAndCancel()",
+        "JobsPhotoSourceSheetStabilityTests/testDetachedPresenterDoesNotStartPresentation()",
+        "JobsPhotoSourceSheetStabilityTests/testDuplicateRequestKeepsTheExistingPresentation()",
+        "JobsPhotoSourceSheetStabilityTests/testPresentationUsesSuppliedTitlesAndAccessibilityIdentifiers()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsPhotoSourceSheet --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

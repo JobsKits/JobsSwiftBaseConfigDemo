@@ -29,10 +29,10 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：146（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：147（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**按压与刷新动画**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**按压与刷新动画**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsFuseAnimation/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 把按压进度和下拉刷新动画做成可替换的视图。
 
@@ -40,7 +40,7 @@
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　SnapKit、JobsSwiftTimer、JobsByUIKit、JobsSwiftDSL、JobsSwiftBaseDefines、lottie-ios。
+**清单依赖**　[SnapKit](https://github.com/SnapKit/SnapKit)、[JobsSwiftTimer](../JobsSwiftTimer@Pods/官网/index.html)、[JobsByUIKit](../JobsByUIKit@Pods/官网/index.html)、[JobsSwiftDSL](../JobsSwiftDSL@Pods/官网/index.html)、[JobsSwiftBaseDefines](../JobsSwiftBaseDefines@Pods/官网/index.html)、[lottie-ios](https://github.com/airbnb/lottie-ios)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -80,15 +80,16 @@ flowchart LR
 
 **数据库与版本**　GIF 刷新视图可读取本地文件，帧和动画进度由运行时管理，不独立建业务库。
 
-**工程评分 · 接入就绪度 75/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
 | 发布信息 | 20 / 20 | JobsFuseAnimation.podspec 标明版本和适用环境。 |
-| 入口与授权 | 15 / 15 | JobsFuseAnimation.podspec 与 LICENSE 可查。 |
+| 入口与授权 | 15 / 15 | JobsFuseAnimation.podspec 可查。LICENSE 可查。 |
 | 宿主接入 | 20 / 20 | JobsByPods/JobsFuseAnimation@Pods 已出现在宿主依赖清单。 |
 | 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
-| 测试证据 | 5 / 30 | 在 Tests/ 识别 1 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64。XCTest 通过 1 项，失败 0，跳过 0。气泡动画会将异常的发射间隔、位移、缩放和并发数量修正到允许范围。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「绘制外圈与缩放 → byFusePressStop 复位」。** |
 <!-- /component-guide -->
 
 # <span id="前言">JobsFuseAnimation</span>

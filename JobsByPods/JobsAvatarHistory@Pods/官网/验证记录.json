@@ -1,0 +1,24 @@
+{
+  "package": "JobsAvatarHistory@Pods",
+  "hostTests": [],
+  "digest": "e9d80a69f6ccea4d69d98deab8015564d9104b47fd7c5ab4fc60f3d314cbadde",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "历史头像按内容去重，重排后保留选中项，删除后选中位置仍在有效范围内。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsAvatarHistoryStabilityTests/testDeleteMenuIsOfferedOnlyForConfiguredHistoryItem()",
+        "JobsAvatarHistoryStabilityTests/testGalleryDeduplicatesContentAndCanExcludeCurrentAvatar()",
+        "JobsAvatarHistoryStabilityTests/testPullCommitsOnlyAfterCrossingThresholdOnAttachedTable()",
+        "JobsAvatarHistoryStabilityTests/testShowHistoryKeepsSelectionAcrossReorderingAndClampsAfterDeletion()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsAvatarHistory --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "package": "JobsByWebKit@Pods",
+  "hostTests": [],
+  "digest": "058202001e6505c198bc389f20f0e90910dbda915967df1b6f98ce3ffa4cf510",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "无需创建网页视图，即可设置增量渲染开关、用户代理中的应用名和 AirPlay 开关。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsByWebKitStabilityTests/testBridgeExportsConfigurationDSLWithoutCreatingAWebView()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsByWebKit --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

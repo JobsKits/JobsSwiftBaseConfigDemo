@@ -1,0 +1,23 @@
+{
+  "package": "JobsSwiftPatch@Pods",
+  "hostTests": [],
+  "digest": "384a490bd6b9a3d6e2454f43f08b3d641894ca7e35ee75510bffea7db647708b",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "子类补丁不影响父类和同级子类，替换后旧补丁无法回滚，当前补丁可恢复原方法。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsPatchStabilityTests/testPatchSnapshotsPayloadAndKeepsInheritedMethodIsolated()",
+        "JobsPatchStabilityTests/testReplacingPatchRejectsStaleRollbackAndRestoresOriginal()",
+        "JobsPatchStabilityTests/testScalarReturnAndEmptyIdentifierAreRejected()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftPatch --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

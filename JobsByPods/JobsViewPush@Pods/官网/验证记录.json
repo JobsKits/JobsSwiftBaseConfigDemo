@@ -1,0 +1,22 @@
+{
+  "package": "JobsViewPush@Pods",
+  "hostTests": [],
+  "digest": "4af149eaa03facc217c615a0169517d206a001617e004dffc991596e6923d439",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "抽屉会修正越界的交互阈值，配置后的打开手势判定回调仍可调用。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsViewPushStabilityTests/testDrawerClampsInvalidInteractionThresholds()",
+        "JobsViewPushStabilityTests/testOpeningGesturePolicyRemainsCallable()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsViewPush --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "package": "JobsNetworking@Pods",
+  "hostTests": [],
+  "digest": "433ee3c1ab12e4de256ecdc5fe2b3303afdd9cc47d7ef53dc0c07ac718350e5e",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "缓存键能区分参数类型和请求体，非有限数值在发送前被拒绝，重复取消只生效一次。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsNetworkingStabilityTests/testCacheKeyKeepsTypesSeparatorsAndBodyIdentity()",
+        "JobsNetworkingStabilityTests/testCancelIsIdempotentAndLateHandlerRunsImmediately()",
+        "JobsNetworkingStabilityTests/testNonfiniteJSONValuesAreRejectedBeforeTransport()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsNetworking --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -288,6 +288,10 @@
 "/JobsByPods/Jobsl10n@Pods/AGENTS.md" filter=jobs-markdown-toc
 "/JobsByPods/MetalKit@Pods/AGENTS.md" filter=jobs-markdown-toc
 "/官网/README.md" filter=jobs-markdown-toc
+"/JobsByPods/AGENTS.md" filter=jobs-markdown-toc
+"/JobsByPods/README.md" filter=jobs-markdown-toc
+"/Scripts/\347\273\204\344\273\266\345\256\230\347\275\221.mjs/README.md" filter=jobs-markdown-toc
+"/JobsByPods/JobsCallKit@Pods/README.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
 
 # jobs-pages:start

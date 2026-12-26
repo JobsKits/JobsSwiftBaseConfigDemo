@@ -1,0 +1,22 @@
+{
+  "package": "JobsAppDoor@Pods",
+  "hostTests": [],
+  "digest": "719c66f776f57910d9ca1ca7c9d6d1e1714f7cb253069821126374fa5b6bfc2c",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "修改表单副本不影响原账号和验证码标识，完整注册模式会启用手机绑定和图形验证码。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsAppDoorStabilityTests/testFormValueCopiesPreserveOriginalCredentialsAndChallenge()",
+        "JobsAppDoorStabilityTests/testFullRegistrationEnablesBothAdditionalFields()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsAppDoor --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

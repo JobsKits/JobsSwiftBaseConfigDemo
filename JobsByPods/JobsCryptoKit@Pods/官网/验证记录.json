@@ -1,0 +1,23 @@
+{
+  "package": "JobsCryptoKit@Pods",
+  "hostTests": [],
+  "digest": "d5b30e825f9fe82307ddefdfccdac126c465bd6f6407d6ee9fcd9a4beadf3e5e",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "Unicode 文本可加密后还原，篡改密文会被拒绝，含空字符的口令可完整参与密钥派生。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsCryptoStabilityTests/testAuthenticatedEncryptionRoundTripsUnicodeAndRejectsTampering()",
+        "JobsCryptoStabilityTests/testInvalidDerivationAndRandomByteParametersThrow()",
+        "JobsCryptoStabilityTests/testPBKDF2UsesFullPasswordIncludingEmbeddedNull()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsCryptoKit --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

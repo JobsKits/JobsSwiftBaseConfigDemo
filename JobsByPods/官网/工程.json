@@ -1,0 +1,54 @@
+{
+  "platform": "Swift",
+  "name": "Swift UIKit",
+  "label": "Swift · UIKit",
+  "accent": "#224cc8",
+  "dark": "#a3baff",
+  "note": "本地开发的 UIKit 组件与手工接入的框架分别统计。按包名合并子规格，入口保留实际的依赖路径。",
+  "manual": {
+    "Texture": {
+      "title": "异步界面渲染",
+      "summary": "使用节点组织图片、文本与布局，让复杂列表可以异步准备内容。",
+      "usage": "依赖名为 Texture，导入模块名为 AsyncDisplayKit。用 ASTextNode 组织富文本，再通过布局规格排列子节点。",
+      "demo": {
+        "kind": "feed",
+        "topic": "异步图文加载",
+        "states": [
+          {
+            "display": "骨架占位",
+            "action": "填入图文",
+            "result": "等待加载内容"
+          },
+          {
+            "display": "图文内容",
+            "action": "重新加载",
+            "result": "占位替换为图文"
+          }
+        ]
+      }
+    },
+    "TextureSwiftSupport": {
+      "title": "Swift 节点布局",
+      "summary": "用 Swift 声明式语法组合 Texture 节点，减少嵌套布局代码。",
+      "usage": "下例在 ASDisplayNode 子类中排列已准备好的三个子节点。改用 HStackLayout 后，节点顺序不变，主轴从纵向转为横向。",
+      "demo": {
+        "kind": "stackLayout",
+        "topic": "切换节点排列方向",
+        "states": [
+          {
+            "display": "竖向排列",
+            "action": "切换为横排",
+            "result": "VStackLayout · 从上到下"
+          },
+          {
+            "display": "横向排列",
+            "action": "切换为竖排",
+            "result": "HStackLayout · 从左到右"
+          }
+        ]
+      },
+      "language": "Swift",
+      "example": "override func layoutSpecThatFits(_ constrainedSize: ASSizeRange) -> ASLayoutSpec {\n    return LayoutSpec {\n        VStackLayout(spacing: 8) {\n            self.titleNode\n            self.subtitleNode\n            self.actionNode\n        }\n    }\n}"
+    }
+  }
+}

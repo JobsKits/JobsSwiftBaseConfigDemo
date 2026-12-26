@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftBlock@Pods",
+  "hostTests": [],
+  "digest": "01642f74eb33830e334d33a0c91a3659bed8c16db317d2f0dda2248125c97490",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "带类型的回调可替换和移除，释放旧闭包捕获的对象时仍可再次访问回调存储。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsBlockStabilityTests/testReplacedCaptureCanReenterStorageDuringRelease()",
+        "JobsBlockStabilityTests/testTypedCallbackReplacementAndRemoval()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftBlock --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

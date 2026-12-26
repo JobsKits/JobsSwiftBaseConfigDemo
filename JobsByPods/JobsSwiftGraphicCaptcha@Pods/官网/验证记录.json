@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftGraphicCaptcha@Pods",
+  "hostTests": [],
+  "digest": "2c9f5855e818bde247fc75a87c1678e10ed7975e07d634ba2cf5ce9609c595c2",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "自定义字符集会过滤空项，验证码校验去除首尾空白并遵循大小写设置。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsGraphicCaptchaStabilityTests/testCustomAlphabetFiltersEmptyEntriesAndNormalizesLength()",
+        "JobsGraphicCaptchaStabilityTests/testValidationTrimsWhitespaceAndHonorsCaseSensitivity()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftGraphicCaptcha --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

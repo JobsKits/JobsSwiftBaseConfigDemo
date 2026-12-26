@@ -1,0 +1,22 @@
+{
+  "package": "JobsGestureUnlock@Pods",
+  "hostTests": [],
+  "digest": "67e9dbd4ea67df097b5fa3d91cfb832e91bee1432a4222fe06c9a08e00f452d0",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "手势图案的加盐摘要与已知结果一致，网格大小和节点尺寸超出范围时会被修正。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsGestureUnlockStabilityTests/testConfigurationBoundsGridAndRepairsInvalidGeometry()",
+        "JobsGestureUnlockStabilityTests/testPatternHashMatchesKnownSHA256VectorAndIncludesSalt()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsGestureUnlock --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

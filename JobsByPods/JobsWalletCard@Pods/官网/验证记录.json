@@ -1,0 +1,22 @@
+{
+  "package": "JobsWalletCard@Pods",
+  "hostTests": [],
+  "digest": "f5136a3d58b278cdf05e913f1b6d453094f173f7fc68b575fab20781afcfcf98",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "切换卡片展开模式会清除旧的展开状态，未关联集合视图时无法单独展开卡片。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsWalletCardStabilityTests/testChangingExpansionModeClearsThePreviousExpandedState()",
+        "JobsWalletCardStabilityTests/testIndividualModeCannotExpandWithoutACollectionView()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsWalletCard --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

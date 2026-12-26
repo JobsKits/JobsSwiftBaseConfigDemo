@@ -1,0 +1,21 @@
+{
+  "package": "JobsSwiftDebugTools@Pods",
+  "hostTests": [],
+  "digest": "bdd65800da14c331aa04a6d0741544ce638107ed9a202713554af42c02c477d4",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "临时关闭对象释放提示不会改写用户保存的提示偏好。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsDebugToolsStabilityTests/testTemporarySuppressionDoesNotOverwritePersistentPreference()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftDebugTools --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

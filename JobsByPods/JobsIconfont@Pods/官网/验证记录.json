@@ -1,0 +1,22 @@
+{
+  "package": "JobsIconfont@Pods",
+  "hostTests": [],
+  "digest": "ac9651d3c50e1faf67c7166159676893c68e862046b2f1764f0e288ece94bfd8",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "对未完成的加载任务，主动取消后再释放对象也只会触发一次取消。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsIconfontStabilityTests/testDeinitializationCancelsAnUnfinishedLoad()",
+        "JobsIconfontStabilityTests/testExplicitCancellationAndDeinitializationCancelOnlyOnce()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsIconfont --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

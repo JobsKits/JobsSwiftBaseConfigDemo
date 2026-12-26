@@ -1,0 +1,22 @@
+{
+  "package": "JobsByUIKit@Pods",
+  "hostTests": [],
+  "digest": "3aaebbf53f43a6e274eec020b1eda11e3ca5bf0e5a8160c997762023eaad0a1e",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "创建图片时拒绝零尺寸和负宽度，方形裁剪遵守指定的像素上限。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsByUIKitStabilityTests/testImageCreationRejectsEmptyDimensions()",
+        "JobsByUIKitStabilityTests/testSquareCropRespectsThePixelBudget()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsByUIKit --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

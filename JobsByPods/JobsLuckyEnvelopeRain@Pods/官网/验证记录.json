@@ -1,0 +1,22 @@
+{
+  "package": "JobsLuckyEnvelopeRain@Pods",
+  "hostTests": [],
+  "digest": "3c489e4fb26737a3e0d2e0ee56f0ae564dd9c5f15a522767b4eb08c3cacae67d",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "红包雨允许将并发数量设为零，并会限制分配数量、修正非有限数值。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsLuckyEnvelopeRainStabilityTests/testRainCanDisableAllConcurrentPackets()",
+        "JobsLuckyEnvelopeRainStabilityTests/testRainNormalizationBoundsAllocationAndRepairsNonfiniteInputs()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsLuckyEnvelopeRain --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

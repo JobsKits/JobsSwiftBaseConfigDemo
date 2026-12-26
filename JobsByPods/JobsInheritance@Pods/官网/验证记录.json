@@ -1,0 +1,22 @@
+{
+  "package": "JobsInheritance@Pods",
+  "hostTests": [],
+  "digest": "3ef671a0572396211cb637f66b5c3c28ecddb082155ff3c900c60a553b3f1346",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "混合 JSON 中的布尔值、数字和空值保留各自类型，格式错误时解码会报错。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsInheritanceStabilityTests/testHeterogeneousJSONPreservesBooleanNumberAndNull()",
+        "JobsInheritanceStabilityTests/testMalformedJSONIsNotSilentlyAccepted()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsInheritance --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

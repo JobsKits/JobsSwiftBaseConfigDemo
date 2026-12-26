@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftTools@Pods",
+  "hostTests": [],
+  "digest": "151b449e5614cfddf7d4c4a9c091a65b293d97f5a6414b8c9664613b06dc8a55",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "解码时缺失或为 null 的字段采用默认值，显式值保留，类型不匹配仍会报错。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsToolsStabilityTests/testExplicitValuesSurviveAndTypeMismatchStillThrows()",
+        "JobsToolsStabilityTests/testMissingAndNullFieldsReceiveDeclaredDefaults()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftTools --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

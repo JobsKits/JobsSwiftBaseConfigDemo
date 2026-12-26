@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftMarkdown@Pods",
+  "hostTests": [],
+  "digest": "3dc036a78af187f2f8e0c5b3f6aeabf1103a04c45c2bfa48197758c310ef2f2f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "字号缩放限制在 0.75 到 2 倍之间，离线配置保留远程内容限制和 HTML 清理选项。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsMarkdownStabilityTests/testFontScaleClampsFiniteValuesAndRejectsNonfiniteValues()",
+        "JobsMarkdownStabilityTests/testOfflineConfigurationPreservesSafetyAndRenderingChoices()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftMarkdown --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

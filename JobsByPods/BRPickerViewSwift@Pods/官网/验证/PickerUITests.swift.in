@@ -1,0 +1,60 @@
+//
+//  PickerUITests.swift
+//  PickerUITests
+//
+//  Created by Jobs on 2026年12月26日，星期六.
+//
+
+import XCTest
+
+@MainActor
+final class PickerUITests: XCTestCase {
+
+    private func exercise(
+        button: String,
+        callback: String,
+        completion: String
+    ) {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        defer {
+            app.terminate()
+        }
+        let wheel = app.pickerWheels.firstMatch
+        XCTAssertTrue(wheel.waitForExistence(timeout: 10))
+        XCTAssertTrue(String(describing: wheel.value).contains("上海"))
+        wheel.swipeUp()
+        let city = NSPredicate(format: "value CONTAINS %@",
+                               "苏州")
+        let settled = XCTNSPredicateExpectation(predicate: city,
+                                                object: wheel)
+        XCTAssertEqual(XCTWaiter.wait(for: [settled],
+                                     timeout: 5),
+                       .completed)
+        let result = app.staticTexts["byResult"]
+        let awaited = app.staticTexts["awaitResult"]
+        XCTAssertEqual(result.label,
+                       "0")
+        XCTAssertEqual(awaited.label,
+                       "pending")
+        app.buttons[button].tap()
+        XCTAssertTrue(wheel.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(result.label,
+                       callback)
+        XCTAssertEqual(awaited.label,
+                       completion)
+    }
+
+    func testScrollThenConfirm() {
+        exercise(button: "确认",
+                 callback: "1 苏州",
+                 completion: "苏州")
+    }
+
+    func testScrollThenCancel() {
+        exercise(button: "取消",
+                 callback: "0",
+                 completion: "cancelled")
+    }
+}

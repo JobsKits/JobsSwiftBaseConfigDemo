@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftRefresher@Pods",
+  "hostTests": [],
+  "digest": "6e6d633e4c43b5db9dbb5fbab7eda69d1c9a9aa48697cee03ee5db325981e8c7",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "左右刷新与加载更多的职责可互换，上下方向的行为保持不变，提示音名称会去除首尾空白。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsRefresherStabilityTests/testFeedbackTrimsSoundNamesWithoutPlayingAnything()",
+        "JobsRefresherStabilityTests/testHorizontalModeSwitchesRolesWithoutChangingVerticalRoles()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftRefresher --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

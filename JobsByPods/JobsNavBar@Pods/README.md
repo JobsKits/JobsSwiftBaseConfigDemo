@@ -22,10 +22,10 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：59（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：60（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**自定义导航栏**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**自定义导航栏**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsNavBar/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 在页面内布置带加载状态的自定义导航栏。
 
@@ -33,7 +33,7 @@
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　SnapKit、JobsSwiftBlock、JobsSwiftBaseDefines、SwiftMessages、JobsSwiftDSL。
+**清单依赖**　[SnapKit](https://github.com/SnapKit/SnapKit)、[JobsSwiftBlock](../JobsSwiftBlock@Pods/官网/index.html)、[JobsSwiftBaseDefines](../JobsSwiftBaseDefines@Pods/官网/index.html)、[SwiftMessages](https://github.com/SwiftKickMobile/SwiftMessages)、[JobsSwiftDSL](../JobsSwiftDSL@Pods/官网/index.html)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -69,15 +69,16 @@ flowchart LR
 
 **数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
 
-**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
 | 发布信息 | 20 / 20 | JobsNavBar.podspec 标明版本和适用环境。 |
-| 入口与授权 | 15 / 15 | JobsNavBar.podspec 与 LICENSE 可查。 |
+| 入口与授权 | 15 / 15 | JobsNavBar.podspec 可查。LICENSE 可查。 |
 | 宿主接入 | 20 / 20 | JobsByPods/JobsNavBar@Pods 已出现在宿主依赖清单。 |
 | 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
-| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64。XCTest 通过 2 项，失败 0，跳过 0。导航栏底线样式在初始化时生效，未挂载网页或导航控制器时也能更新加载标题。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「展示加载标题 → 刷新导航内容」。** |
 <!-- /component-guide -->
 
 # <span id="前言">JobsNavBar</span>

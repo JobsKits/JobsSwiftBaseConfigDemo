@@ -22,6 +22,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             官网
+            .github/ComponentPages
+            JobsByPods
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
@@ -44,6 +46,11 @@ jobs:
           google-chrome --version
           node Tools/verify.mjs "$RUNNER_TEMP/swift-site"
           node Tools/tour.mjs "$RUNNER_TEMP/swift-site"
+      - name: Export component sites and check links
+        shell: bash
+        run: |
+          node --check .github/ComponentPages/Export.mjs
+          node .github/ComponentPages/Build.mjs "$RUNNER_TEMP/swift-site"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/swift-site

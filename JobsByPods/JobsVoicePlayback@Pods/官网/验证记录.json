@@ -1,0 +1,25 @@
+{
+  "package": "JobsVoicePlayback@Pods",
+  "hostTests": [],
+  "digest": "34bbb7364aa2c4e8fe6d9ac6ee93682d84ab2686c9c520e20d1732b1cbcb15ba",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "本地音频可生成归一化波形，无障碍拖动不会超出播放范围，播放栏随暂停和清空状态更新。",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsVoicePlaybackStabilityTests/testCancelledPlayDoesNotPublishPlaybackState()",
+        "JobsVoicePlaybackStabilityTests/testPlaybackBarButtonsCallTheirOwnActions()",
+        "JobsVoicePlaybackStabilityTests/testPlaybackBarFollowsPlayingPausedAndClearedStates()",
+        "JobsVoicePlaybackStabilityTests/testWaveformAccessibilityScrubbingClampsToPlaybackBounds()",
+        "JobsVoicePlaybackStabilityTests/testWaveformSamplesNormalizeLocalAudioAndRecoverFromMissingFile()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsVoicePlayback --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

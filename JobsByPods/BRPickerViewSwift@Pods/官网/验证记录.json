@@ -1,0 +1,39 @@
+{
+  "package": "BRPickerViewSwift@Pods",
+  "hostTests": [
+    "JobsByPods/BRPickerViewSwift@Pods/官网/验证/PickerHost.swift.in",
+    "JobsByPods/BRPickerViewSwift@Pods/官网/验证/PickerUITests.swift.in",
+    "JobsByPods/BRPickerViewSwift@Pods/官网/验证/Verify.rb"
+  ],
+  "digest": "435ff882937eec670bce437583670a4ebb604ceca290c25a435464a56948f74b",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "层级地区数据编解码后结构完整，只选省份时市、区可留空。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "BRPickerViewSwiftStabilityTests/testNestedAreaNodesSurviveCodableRoundTrip()",
+        "BRPickerViewSwiftStabilityTests/testProvinceOnlySelectionKeepsMissingLevelsOptional()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods BRPickerViewSwift --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+    "scope": "在隔离的 UIKit 应用中用 XCUITest 将 BRStringPicker 从上海滑到苏州。确认时 byResult 仅回调一次，awaitResult 同样返回苏州。取消时 byResult 不触发，awaitResult 抛出 BRPickerAwaitError.cancelled。两次面板都已关闭。2 项通过，无失败或跳过，未覆盖真机和主应用。",
+    "passed": true,
+    "root": "Swift UIKit 基础工程 · BRPickerViewSwift@Pods",
+    "prerequisites": "使用已安装依赖的 Swift UIKit 基础工程、Xcode、Ruby xcodeproj 和 iOS 17 以上模拟器。将 SIMULATOR_UDID 设为模拟器标识符，从本组件目录执行。",
+    "command": "ruby 官网/验证/Verify.rb",
+    "cases": [
+      "PickerUITests/testScrollThenConfirm()",
+      "PickerUITests/testScrollThenCancel()"
+    ]
+  }
+}

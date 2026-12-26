@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftNumberStepper@Pods",
+  "hostTests": [],
+  "digest": "f706fea84bb2a34f9398cecb05ef1cabd8ff737aa64c1f83900d7846d3e741fd",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "数值步进控件会修正颠倒的上下限和无效步长，移除边界后允许取值超出原范围。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsNumberStepperStabilityTests/testRemovingBoundsRestoresUnboundedValues()",
+        "JobsNumberStepperStabilityTests/testReversedBoundsAndInvalidStepNormalizeBeforeClamping()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftNumberStepper --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

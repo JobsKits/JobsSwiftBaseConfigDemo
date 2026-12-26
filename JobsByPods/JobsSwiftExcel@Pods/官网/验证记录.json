@@ -1,0 +1,23 @@
+{
+  "package": "JobsSwiftExcel@Pods",
+  "hostTests": [],
+  "digest": "e2169c31bf70b6f0ce0ecc7fffdb1c596107db97810fc19e6a836ff0c9088216",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "表格行保留空单元格与 Unicode 文本的顺序，编辑副本不影响原行，冻结列紧贴滚动边界。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsExcelStabilityTests/testEditingCopiedRowDoesNotMutateOriginalRow()",
+        "JobsExcelStabilityTests/testFrozenColumnsKeepTheScrollBoundaryAttached()",
+        "JobsExcelStabilityTests/testRowsPreserveEmptyAndUnicodeCellsInOrder()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftExcel --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

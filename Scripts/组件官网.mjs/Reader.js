@@ -9,7 +9,17 @@ const nav=q('nav')
 const sections=[...document.querySelectorAll('main>section')]
 const links=[...nav.querySelectorAll('a')]
 const jump=q('.jump')
+const guides=[...document.querySelectorAll('.notes aside')].map(index=>
+  [...index.querySelectorAll('a')].map(a=>({a,article:document.getElementById(a.hash.slice(1))})))
 function track(){
+  const edge=q('header').offsetHeight+105
+  for(const items of guides){
+    const selected=items.filter(({article})=>article.getBoundingClientRect().top<=edge).at(-1)||items[0]
+    for(const item of items) {
+      if(item===selected&& !item.a.hasAttribute('aria-current'))item.a.setAttribute('aria-current','location')
+      else if(item!==selected)item.a.removeAttribute('aria-current')
+    }
+  }
   const end=document.documentElement.scrollHeight-innerHeight
   jump.hidden=end<=1
   jump.firstElementChild.disabled=scrollY<=1
@@ -30,11 +40,27 @@ document.querySelectorAll('.copy').forEach(b=>{
       await navigator.clipboard.writeText(target.textContent)
       b.textContent='已复制'
     }catch{
+      // 部分本地文件页面不开放异步剪贴板，仍允许从临时选区复制。
+      const field=document.createElement('textarea')
+      field.value=target.textContent
+      field.style.cssText='position:fixed;top:0;left:0;opacity:0'
+      document.body.append(field)
+      field.select()
+      let copied=false
+      try{copied=document.execCommand('copy')}catch{}
+      field.remove()
+      b.focus({preventScroll:true})
+      if(copied){
+        b.textContent='已复制'
+        setTimeout(()=>b.textContent='复制',2000)
+        return
+      }
+      target.closest('details').open=true
       const r=document.createRange()
       r.selectNodeContents(target)
       getSelection().removeAllRanges()
       getSelection().addRange(r)
-      b.textContent='已选中，请手动复制'
+      b.textContent='已选中'
     }
     setTimeout(()=>b.textContent='复制',2000)
   }
@@ -58,7 +84,7 @@ function chart(box) {
     render()
   }
   const actions=[()=>zoom(.8),()=>zoom(0),()=>zoom(1.25)]
-  box.querySelectorAll('button').forEach((b,i)=>b.onclick=actions[i])
+  box.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=actions[i])
   viewport.onkeydown=e=>{
     const action={'-':actions[0],'0':actions[1],'+':actions[2],'=':actions[2],ArrowUp:()=>y+=25,ArrowDown:()=>y-=25,ArrowLeft:()=>x+=25,ArrowRight:()=>x-=25}[e.key]
     if(action){e.preventDefault();action();render()}
@@ -97,7 +123,9 @@ function chart(box) {
 document.querySelectorAll('.chart').forEach(chart)
 function restore(){
   if (!location.hash)return
-  const target=document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  let id
+  try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+  const target=document.getElementById(id==='reference'?(q('.topic')?.id||'install'):id)
   if(!target)return
   const folded=target.closest('details')
   if(folded)folded.open=true

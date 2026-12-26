@@ -1,0 +1,23 @@
+{
+  "package": "JobsSwiftStandardLibrary@Pods",
+  "hostTests": [],
+  "digest": "66f6690ea729c46596abd805dce7bc88fda0589e5f1fdf1c1544c1611a8c2450",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "时长格式化能处理负值和跨小时边界，延后执行的构建闭包不会改变已返回的数组。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsStandardLibraryStabilityTests/testDurationFormattingClampsNegativeAndPreservesHourBoundary()",
+        "JobsStandardLibraryStabilityTests/testEscapedBuilderCannotMutateReturnedArray()",
+        "JobsStandardLibraryStabilityTests/testOptionalFallbackPreservesExistingValues()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftStandardLibrary --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

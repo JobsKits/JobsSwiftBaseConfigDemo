@@ -1,0 +1,23 @@
+{
+  "package": "JobsSwiftTimerMgr@Pods",
+  "hostTests": [],
+  "digest": "8f55e1aeb0ffeba9603ca3693588f4faf37256f3dea9f1176699637e7cee2361",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "缺少标识的计时器无法注册，重复注册按策略处理，清理旧计时器不会误删替代项。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsTimerManagerStabilityTests/testKeepExistingAndErrorPoliciesPreserveOriginalRegistration()",
+        "JobsTimerManagerStabilityTests/testRegistrationRejectsMissingIdentifiers()",
+        "JobsTimerManagerStabilityTests/testStaleCleanupCannotRemoveReplacementTimer()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftTimerMgr --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "package": "JobsMediaGrid@Pods",
+  "hostTests": [],
+  "digest": "43966895f0b2ee7fd29b13e5d3b898fe326e6ee58a56fcb9aa4a22b0e05b1df3",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "网格最多容纳九项，删除后剩余项目依次补位，新增项目排在末尾。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsMediaGridStabilityTests/testAutoLayoutMatchesSquareRows()",
+        "JobsMediaGridStabilityTests/testDeletionCompactsResourcesAndNewSelectionAppendsAtTheEnd()",
+        "JobsMediaGridStabilityTests/testGridExposesFirstFreeSlotAndEnforcesNineItemLimit()",
+        "JobsMediaGridStabilityTests/testStableIDsPreserveOrderAndReportOnlyUserEdits()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsMediaGrid --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

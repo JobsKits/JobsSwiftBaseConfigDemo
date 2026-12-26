@@ -21,6 +21,8 @@
 
 [打开官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/) · [体验功能实验室](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#lab) · [项目说明](../README.md) · [查看发布记录](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/actions/workflows/website-pages.yml)
 
+[Swift/JobsByPods 本地汇总官网](../JobsByPods/官网/index.html)按组件用途统计，链接到各包的独立官网或本地接入说明。它随工程目录离线使用，由[组件工具](../Scripts/组件官网.mjs/README.md)更新，同一工作流在主站检查通过后，将[在线组件目录](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/)放入 `JobsByPods/` 子路径，一并发布。
+
 这个站点展示 Swift UIKit 示例、组件接入和工程流程。首页手机可拖动旋转，按方向键调整角度，按 Home 复位。进入交互体验后，点按屏幕上的控件或通过侧边列表直达指定示例。实屏来自模拟器，网页仅实现可演示的局部操作。相机、传感器、跨端环境和联网行为使用本地样本。不要在示例中输入个人信息。
 
 首页手机和放大体验共用[抽屉与浮钟交互](./Source/home.js)。点左上角或从屏幕左缘向右滑，侧栏展开至半屏。默认主页跟随，点蒙层或左滑收回。在「设置 → 侧滑菜单」可切换内容固定。最近使用、设置链接到站内页面，用户信息、崩溃日志使用本地示例。抽屉显示[应用图标](./Media/JobsAppIcon.webp)和本浏览器首次体验时间。

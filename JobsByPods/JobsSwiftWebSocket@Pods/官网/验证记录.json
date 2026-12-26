@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftWebSocket@Pods",
+  "hostTests": [],
+  "digest": "b21f3d354292e0760ca4f7c91ac490e46639895d2f6d428277b4608e2f2bfd20",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "非 WebSocket 协议地址在联网前被拒绝，连接前发送会返回失败且不会自动建连。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsWebSocketStabilityTests/testNonWebSocketSchemeFailsValidationBeforeNetworkAccess()",
+        "JobsWebSocketStabilityTests/testSendingBeforeConnectReturnsFailureWithoutCreatingConnection()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftWebSocket --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

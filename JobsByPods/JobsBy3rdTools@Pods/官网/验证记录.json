@@ -1,0 +1,21 @@
+{
+  "package": "JobsBy3rdTools@Pods",
+  "hostTests": [],
+  "digest": "a422fff9d663d50141e020ed3be420b9a8e6b8cc33d0f244112c46729463c980",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "仪表盘进度限制在 0 到 1 之间，链式设置后仍返回原仪表盘。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsBy3rdToolsStabilityTests/testDashboardBoundsProgressAndRetainsChainIdentity()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsBy3rdTools --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

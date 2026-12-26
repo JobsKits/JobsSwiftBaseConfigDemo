@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftFoundation@Pods",
+  "hostTests": [],
+  "digest": "382d31560158a4eebfc0b403a2cca8489a2c32a7bde11fee17c7cb203eed10ab",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "小数舍入能区分四舍五入与银行家舍入，正负数均按指定方向趋近或远离零。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsFoundationStabilityTests/testDecimalRoundingDistinguishesHalfUpAndBankers()",
+        "JobsFoundationStabilityTests/testSignedRoundingHonorsTowardAndAwayFromZero()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftFoundation --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

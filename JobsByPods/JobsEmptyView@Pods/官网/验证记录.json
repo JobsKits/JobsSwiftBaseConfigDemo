@@ -1,0 +1,21 @@
+{
+  "package": "JobsEmptyView@Pods",
+  "hostTests": [],
+  "digest": "158ae47219c4dc38eb79c282202331538fa38f2e3abccd7be12dba561d308bd1",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "通过无障碍操作触发重试时，只调用一次当前绑定的回调。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsEmptyViewStabilityTests/testAccessibleRetryInvokesTheCurrentHandlerExactlyOnce()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsEmptyView --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}

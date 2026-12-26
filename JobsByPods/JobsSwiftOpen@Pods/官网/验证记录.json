@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftOpen@Pods",
+  "hostTests": [],
+  "digest": "c6ef76e0cd04fe9573f04ae66918f12c7490f55d0bbb902e192fc3c67b0ff7d3",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "kind": "XCTest",
+      "scope": "链式设置保留网址、标题和打开方式，页面展示与加载完成的回调相互独立。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsOpenStabilityTests/testConfigurationChainKeepsIdentityAndAllValues()",
+        "JobsOpenStabilityTests/testPresentationAndPageLoadCallbacksRemainIndependent()"
+      ],
+      "root": "Swift UIKit 基础工程",
+      "command": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --pods JobsSwiftOpen --destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\""
+    }
+  ]
+}
