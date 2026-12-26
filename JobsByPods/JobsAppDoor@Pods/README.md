@@ -32,7 +32,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：117（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：125（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**登录与注册**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsAppDoor/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -134,10 +134,18 @@ controller.byPush(self)
 `JobsAppDoorConfig.defaultConfig` 使用图片背景与基础注册字段；`JobsAppDoorConfig.fullConfig` 使用视频背景，并开启手机绑定与图形验证码。
 
 ```swift
-controller.submitHandler = { mode, values in }
-controller.homeHandler = { }
-controller.customerServiceHandler = { }
-controller.verificationCodeHandler = { values in }
+controller.submitHandler = { mode, values in
+    // 宿主根据 mode 选择接口，并提交表单 values。
+}
+controller.homeHandler = {
+    // 返回宿主首页。
+}
+controller.customerServiceHandler = {
+    // 打开客服入口。
+}
+controller.verificationCodeHandler = { values in
+    // 宿主使用表单中的手机号和国码请求验证码。
+}
 ```
 
 `JobsAppDoorFormValues` 一次性返回用户名、密码、手机号、国码、短信码、图形验证码和“记住我”状态。

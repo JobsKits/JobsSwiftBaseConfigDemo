@@ -32,7 +32,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：219（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：227（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**滚动视图刷新**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftRefresher/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -163,7 +163,9 @@ private lazy var tableView: UITableView = {
         .byRefreshHeader(component: JobsDefaultHeader(),
                          container: self,
                          trigger: 66) { [weak self] in
-            guard let self else { return }
+            guard let self else {
+                return
+            }
             onMainAsync(self) { vc in
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 self.rows = 20
@@ -176,7 +178,9 @@ private lazy var tableView: UITableView = {
         .byRefreshFooter(component: JobsDefaultFooter(),
                          container: self,
                          trigger: 66) { [weak self] in
-            guard let self else { return }
+            guard let self else {
+                return
+            }
             onMainAsync(self) { vc in
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 if self.rows < 60 {
@@ -219,10 +223,12 @@ private lazy var collectionView: UICollectionView = {
         .setRefreshSound("Sound.wav") 
         // 左侧拉：比如“上一页/回退”
         .bySideRefresh(with: JobsDefaultLeftRefresher(),
-                           container: self,
-                           at: .left,
-                           trigger: 70) { [weak self] in
-            guard let self else { return }
+                       container: self,
+                       at: .left,
+                       trigger: 70) { [weak self] in
+            guard let self else {
+                return
+            }
             onMainAsync(self) { vc in
                 try? await Task.sleep(nanoseconds: 900_000_000)
                 // 模拟“刷新完成”：减少一个 item 并刷新
@@ -230,20 +236,22 @@ private lazy var collectionView: UICollectionView = {
                 self.collectionView.byReloadData()
                 self.collectionView.switchSideRefresh(.left, to: .normal)
             }
-       }
-       // 右侧拉：比如“下一页/加载更多卡片”
-       .bySideRefresh(with: JobsDefaultRightRefresher(),
-                          container: self,
-                          at: .right,
-                          trigger: 70) { [weak self] in
-           guard let self else { return }
-           onMainAsync(self) { vc in
-               try? await Task.sleep(nanoseconds: 900_000_000)
-               self.hItems += 3
-               self.collectionView.byReloadData()
-               self.collectionView.switchSideRefresh(.right, to: .normal)
-           }
-       }
+        }
+        // 右侧拉：比如“下一页/加载更多卡片”
+        .bySideRefresh(with: JobsDefaultRightRefresher(),
+                       container: self,
+                       at: .right,
+                       trigger: 70) { [weak self] in
+            guard let self else {
+                return
+            }
+            onMainAsync(self) { vc in
+                try? await Task.sleep(nanoseconds: 900_000_000)
+                self.hItems += 3
+                self.collectionView.byReloadData()
+                self.collectionView.switchSideRefresh(.right, to: .normal)
+            }
+        }
 }()
 ```
 

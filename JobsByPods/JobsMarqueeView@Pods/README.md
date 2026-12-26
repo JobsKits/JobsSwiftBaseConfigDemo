@@ -32,7 +32,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：597（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：599（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**公告滚动视图**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsMarqueeView/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -174,8 +174,10 @@ public enum ItemSizeMode {
 ### <span id="jobs-toc-heading-7" data-jobs-toc="v2">4、数据源配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
-.byDataSourceButtons([ 
-  UIButton.sys()...]
+marquee.byDataSourceButtons([
+    UIButton.sys().byTitle("公告 1"),
+    UIButton.sys().byTitle("公告 2")
+])
 ```
 
 ### <span id="jobs-toc-heading-8" data-jobs-toc="v2">5、<font color=red>内容可视化区域配置</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -192,101 +194,101 @@ public enum ItemSizeMode {
   import JobsSwiftBaseDefines
 
   private lazy var upContinuousMarquee: JobsMarqueeView = { [unowned self] in
-          JobsMarqueeView()
-              .byDirection(.top)
-              .byScrollMode(.continuous(speed: 40))
-              .byItemSizeMode(.fitContent)   // 典型公告跑马灯
-              .byDataSourceButtons([
-                  UIButton.sys()
-                      .byBackgroundColor(JobsCor.systemYellow.withAlphaComponent(0.2))
-                      .byTitle("向上连续 · 公告 1")
-                      .byTitleColor(JobsCor.label)
-                      .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
-                      .bySubTitle("更多内容 1")
-                      .bySubTitleColor(JobsCor.secondaryLabel)
-                      .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
-                      .byImage("megaphone.fill".sysImg)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
-                      .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔔 向上连续 · 公告 1 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          sender.title?.toast
-                      }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byBackgroundColor(JobsCor.systemYellow.withAlphaComponent(0.2))
-                      .byTitle("向上连续 · 公告 2")
-                      .byTitleColor(JobsCor.label)
-                      .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
-                      .bySubTitle("更多内容 2")
-                      .bySubTitleColor(JobsCor.secondaryLabel)
-                      .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
-                      .byImage("megaphone.fill".sysImg)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
-                      .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔔 向上连续 · 公告 2 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          sender.title?.toast
-                      }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byBackgroundColor(JobsCor.systemYellow.withAlphaComponent(0.2))
-                      .byTitle("向上连续 · 公告 3")
-                      .byTitleColor(JobsCor.label)
-                      .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
-                      .bySubTitle("更多内容 3")
-                      .bySubTitleColor(JobsCor.secondaryLabel)
-                      .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
-                      .byImage("megaphone.fill".sysImg)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
-                      .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔔 向上连续 · 公告 3 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          sender.title?.toast
-                      }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      }
-              ])
-              .byBackgroundColor(.randomColor)
-              .byAddTo(self.scrollView) { [unowned self] make in
-                  if #available(iOS 11.0, *) {
-                      make.top.equalTo(self.scrollView.contentLayoutGuide.snp.top).offset(10)
-                      make.left.equalTo(self.scrollView.frameLayoutGuide.snp.left).offset(self.horizontalInset)
-                      make.right.equalTo(self.scrollView.frameLayoutGuide.snp.right).inset(self.horizontalInset)
-                  } else {
-                      make.top.equalTo(self.scrollView.snp.top).offset(10)
-                      make.left.equalTo(self.scrollView).offset(self.horizontalInset)
-                      make.right.equalTo(self.scrollView).inset(self.horizontalInset)
+      JobsMarqueeView()
+          .byDirection(.top)
+          .byScrollMode(.continuous(speed: 40))
+          .byItemSizeMode(.fitContent)   // 典型公告跑马灯
+          .byDataSourceButtons([
+              UIButton.sys()
+                  .byBackgroundColor(JobsCor.systemYellow.withAlphaComponent(0.2))
+                  .byTitle("向上连续 · 公告 1")
+                  .byTitleColor(JobsCor.label)
+                  .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
+                  .bySubTitle("更多内容 1")
+                  .bySubTitleColor(JobsCor.secondaryLabel)
+                  .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
+                  .byImage("megaphone.fill".sysImg)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
+                  .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔔 向上连续 · 公告 1 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      sender.title?.toast
                   }
-                  make.height.equalTo(self.marqueeHeight)
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
+                      }
+                  },
+              UIButton.sys()
+                  .byBackgroundColor(JobsCor.systemYellow.withAlphaComponent(0.2))
+                  .byTitle("向上连续 · 公告 2")
+                  .byTitleColor(JobsCor.label)
+                  .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
+                  .bySubTitle("更多内容 2")
+                  .bySubTitleColor(JobsCor.secondaryLabel)
+                  .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
+                  .byImage("megaphone.fill".sysImg)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
+                  .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔔 向上连续 · 公告 2 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      sender.title?.toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
+                      }
+                  },
+              UIButton.sys()
+                  .byBackgroundColor(JobsCor.systemYellow.withAlphaComponent(0.2))
+                  .byTitle("向上连续 · 公告 3")
+                  .byTitleColor(JobsCor.label)
+                  .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
+                  .bySubTitle("更多内容 3")
+                  .bySubTitleColor(JobsCor.secondaryLabel)
+                  .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
+                  .byImage("megaphone.fill".sysImg)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
+                  .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔔 向上连续 · 公告 3 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      sender.title?.toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
+                      }
+                  }
+          ])
+          .byBackgroundColor(.randomColor)
+          .byAddTo(self.scrollView) { [unowned self] make in
+              if #available(iOS 11.0, *) {
+                  make.top.equalTo(self.scrollView.contentLayoutGuide.snp.top).offset(10)
+                  make.left.equalTo(self.scrollView.frameLayoutGuide.snp.left).offset(self.horizontalInset)
+                  make.right.equalTo(self.scrollView.frameLayoutGuide.snp.right).inset(self.horizontalInset)
+              } else {
+                  make.top.equalTo(self.scrollView.snp.top).offset(10)
+                  make.left.equalTo(self.scrollView).offset(self.horizontalInset)
+                  make.right.equalTo(self.scrollView).inset(self.horizontalInset)
               }
-      }()
+              make.height.equalTo(self.marqueeHeight)
+          }
+  }()
   ```
 
 * 间隔滚动（**向上**）
@@ -295,93 +297,93 @@ public enum ItemSizeMode {
   import JobsSwiftBaseDefines
 
   private lazy var upFrequencyMarquee: JobsMarqueeView = { [unowned self] in
-          JobsMarqueeView()
-              .byDirection(.top)
-              .byScrollMode(.frequency(interval: 1.0))
-              .byItemSizeMode(.fillBounds)   // 每页 1 行
-              .byDataSourceButtons([
-                  UIButton.sys()
-                      .byBackgroundColor(JobsCor.systemBlue.withAlphaComponent(0.2))
-                      .byTitle("向上间隔 · 公告 1")
-                      .byTitleColor(JobsCor.label)
-                      .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
-                      .bySubTitle("每 1 秒翻页")
-                      .bySubTitleColor(JobsCor.secondaryLabel)
-                      .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
-                      .byImage("arrow.up.square.fill".sysImg)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
-                      .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔔 向上间隔 · 公告 1 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          sender.title?.toast
+      JobsMarqueeView()
+          .byDirection(.top)
+          .byScrollMode(.frequency(interval: 1.0))
+          .byItemSizeMode(.fillBounds)   // 每页 1 行
+          .byDataSourceButtons([
+              UIButton.sys()
+                  .byBackgroundColor(JobsCor.systemBlue.withAlphaComponent(0.2))
+                  .byTitle("向上间隔 · 公告 1")
+                  .byTitleColor(JobsCor.label)
+                  .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
+                  .bySubTitle("每 1 秒翻页")
+                  .bySubTitleColor(JobsCor.secondaryLabel)
+                  .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
+                  .byImage("arrow.up.square.fill".sysImg)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
+                  .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔔 向上间隔 · 公告 1 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      sender.title?.toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byBackgroundColor(JobsCor.systemBlue.withAlphaComponent(0.2))
-                      .byTitle("向上间隔 · 公告 2")
-                      .byTitleColor(JobsCor.label)
-                      .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
-                      .bySubTitle("每 1 秒翻页")
-                      .bySubTitleColor(JobsCor.secondaryLabel)
-                      .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
-                      .byImage("arrow.up.square.fill".sysImg)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
-                      .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔔 向上间隔 · 公告 2 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          sender.title?.toast
+                  },
+              UIButton.sys()
+                  .byBackgroundColor(JobsCor.systemBlue.withAlphaComponent(0.2))
+                  .byTitle("向上间隔 · 公告 2")
+                  .byTitleColor(JobsCor.label)
+                  .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
+                  .bySubTitle("每 1 秒翻页")
+                  .bySubTitleColor(JobsCor.secondaryLabel)
+                  .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
+                  .byImage("arrow.up.square.fill".sysImg)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
+                  .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔔 向上间隔 · 公告 2 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      sender.title?.toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byBackgroundColor(JobsCor.systemBlue.withAlphaComponent(0.2))
-                      .byTitle("向上间隔 · 公告 3")
-                      .byTitleColor(JobsCor.label)
-                      .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
-                      .bySubTitle("每 1 秒翻页")
-                      .bySubTitleColor(JobsCor.secondaryLabel)
-                      .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
-                      .byImage("arrow.up.square.fill".sysImg)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
-                      .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔔 向上间隔 · 公告 3 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          sender.title?.toast
+                  },
+              UIButton.sys()
+                  .byBackgroundColor(JobsCor.systemBlue.withAlphaComponent(0.2))
+                  .byTitle("向上间隔 · 公告 3")
+                  .byTitleColor(JobsCor.label)
+                  .byTitleFont(JobsFont.systemFont(ofSize: 14, weight: .medium))
+                  .bySubTitle("每 1 秒翻页")
+                  .bySubTitleColor(JobsCor.secondaryLabel)
+                  .bySubTitleFont(JobsFont.systemFont(ofSize: 11, weight: .regular))
+                  .byImage("arrow.up.square.fill".sysImg)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8))
+                  .byTitleEdgeInsets(UIEdgeInsets(top: 0, left: 6, bottom: 0, right: -6))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔔 向上间隔 · 公告 3 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      sender.title?.toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      }
-              ])
-              .byBackgroundColor(.randomColor)
-              .byAddTo(self.scrollView) { [unowned self] make in
-                  make.top.equalTo(self.rightContinuousMarquee.snp.bottom).offset(self.verticalSpacing * 2)
-                  make.left.right.height.equalTo(self.upContinuousMarquee)
-              }
-      }()
+                  }
+          ])
+          .byBackgroundColor(.randomColor)
+          .byAddTo(self.scrollView) { [unowned self] make in
+              make.top.equalTo(self.rightContinuousMarquee.snp.bottom).offset(self.verticalSpacing * 2)
+              make.left.right.height.equalTo(self.upContinuousMarquee)
+          }
+  }()
   ```
 
 ### <span id="jobs-toc-heading-11" data-jobs-toc="v2">2、轮播图 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -391,83 +393,83 @@ public enum ItemSizeMode {
   ```swift
   import JobsSwiftBaseDefines
 
-  private lazy var localImageButtonsMarquee: JobsMarqueeView = {  [unowned self] in
-          JobsMarqueeView()
-              .byDirection(.left)
-              .byScrollMode(.frequency(interval: 1.0))
-              .byItemSizeMode(.fillBounds)
-              .byManualScrollEnabled(true)   // ✅ 开启手动拖拽
-              .byDataSourceButtons([
-                  UIButton.sys()
-                      .byImage("唐老鸭".img)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 极端 本地图 · 唐老鸭 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了唐老鸭".toast
+  private lazy var localImageButtonsMarquee: JobsMarqueeView = { [unowned self] in
+      JobsMarqueeView()
+          .byDirection(.left)
+          .byScrollMode(.frequency(interval: 1.0))
+          .byItemSizeMode(.fillBounds)
+          .byManualScrollEnabled(true)   // ✅ 开启手动拖拽
+          .byDataSourceButtons([
+              UIButton.sys()
+                  .byImage("唐老鸭".img)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 极端 本地图 · 唐老鸭 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了唐老鸭".toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byImage("米老鼠".img)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 极端 本地图 · 米老鼠 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了米老鼠".toast
+                  },
+              UIButton.sys()
+                  .byImage("米老鼠".img)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 极端 本地图 · 米老鼠 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了米老鼠".toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byImage("迪斯尼".img)
-                      .byContentEdgeInsets(UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12))
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 极端 本地图 · 迪斯尼 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了迪斯尼".toast
+                  },
+              UIButton.sys()
+                  .byImage("迪斯尼".img)
+                  .byContentEdgeInsets(UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12))
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 极端 本地图 · 迪斯尼 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了迪斯尼".toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      }
-              ])
-              .byBackgroundColor(.randomColor)
-              .byAddTo(self.scrollView) { [unowned self] make in
-                  make.top.equalTo(self.twoButtonsMarquee.snp.bottom).offset(self.verticalSpacing)
-                  make.left.right.height.equalTo(self.upContinuousMarquee)
-              }
-              .then { v in
-  //                v.pageControlPosition = .bottomCenter   // 默认（不写也行）
-  //                v.pageControlPosition = .leftBottom
-                  v.pageControlPosition = .rightBottom
-                  v.isPageControlEnabled = true
-                  v.pageControl.jobs_setIndicatorImageURLs(
-                      normalURL: URL(string: "https://picsum.photos/seed/dot_normal/18/18"),
-                      currentURL: URL(string: "https://picsum.photos/seed/dot_current/18/18"),
-                      fallbackNormal: "circle".sysImg,
-                      fallbackCurrent: "circle.fill".sysImg
-                  )
-              }
-      }()
+                  }
+          ])
+          .byBackgroundColor(.randomColor)
+          .byAddTo(self.scrollView) { [unowned self] make in
+              make.top.equalTo(self.twoButtonsMarquee.snp.bottom).offset(self.verticalSpacing)
+              make.left.right.height.equalTo(self.upContinuousMarquee)
+          }
+          .then { v in
+              // v.pageControlPosition = .bottomCenter   // 默认（不写也行）
+              // v.pageControlPosition = .leftBottom
+              v.pageControlPosition = .rightBottom
+              v.isPageControlEnabled = true
+              v.pageControl.jobs_setIndicatorImageURLs(
+                  normalURL: URL(string: "https://picsum.photos/seed/dot_normal/18/18"),
+                  currentURL: URL(string: "https://picsum.photos/seed/dot_current/18/18"),
+                  fallbackNormal: "circle".sysImg,
+                  fallbackCurrent: "circle.fill".sysImg
+              )
+          }
+  }()
   ```
 
 * [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)@背景图
@@ -476,109 +478,109 @@ public enum ItemSizeMode {
   import JobsSwiftBaseDefines
 
   private lazy var sdWebImageButtonsMarquee: JobsMarqueeView = { [unowned self] in
-          JobsMarqueeView()
-              .byDirection(.left)
-              .byScrollMode(.frequency(interval: 1.0))
-              .byItemSizeMode(.fillBounds)
-              .byManualScrollEnabled(true)   // ✅ 开启手动拖拽
-              .byDataSourceButtons([
-                  UIButton.sys()
-                      .byBorderColor(JobsCor.systemGray3)
-                      .byTitle("我是UIButton主标题@SDWebImage")
-                      .bySubTitle("我是UIButton副标题@SDWebImage")
-                      .sd_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
-                      .sd_placeholderImage(nil)
-                      .sd_options([.retryFailed, .highPriority, .scaleDownLargeImages])
-                      .sd_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 SDWebImage@背景图 1 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了SDWebImage@背景图".toast
+      JobsMarqueeView()
+          .byDirection(.left)
+          .byScrollMode(.frequency(interval: 1.0))
+          .byItemSizeMode(.fillBounds)
+          .byManualScrollEnabled(true)   // ✅ 开启手动拖拽
+          .byDataSourceButtons([
+              UIButton.sys()
+                  .byBorderColor(JobsCor.systemGray3)
+                  .byTitle("我是UIButton主标题@SDWebImage")
+                  .bySubTitle("我是UIButton副标题@SDWebImage")
+                  .sd_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
+                  .sd_placeholderImage(nil)
+                  .sd_options([.retryFailed, .highPriority, .scaleDownLargeImages])
+                  .sd_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 SDWebImage@背景图 1 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了SDWebImage@背景图".toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byBorderColor(JobsCor.systemGray3)
-                      .byTitle("我是UIButton主标题@SDWebImage")
-                      .bySubTitle("我是UIButton副标题@SDWebImage")
-                      .sd_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
-                      .sd_placeholderImage(nil)
-                      .sd_options([.retryFailed, .highPriority, .scaleDownLargeImages])
-                      .sd_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 SDWebImage@背景图 2 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了SDWebImage@背景图".toast
+                  },
+              UIButton.sys()
+                  .byBorderColor(JobsCor.systemGray3)
+                  .byTitle("我是UIButton主标题@SDWebImage")
+                  .bySubTitle("我是UIButton副标题@SDWebImage")
+                  .sd_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
+                  .sd_placeholderImage(nil)
+                  .sd_options([.retryFailed, .highPriority, .scaleDownLargeImages])
+                  .sd_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 SDWebImage@背景图 2 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了SDWebImage@背景图".toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byBorderColor(JobsCor.systemGray3)
-                      .byTitle("我是UIButton主标题@SDWebImage")
-                      .bySubTitle("我是UIButton副标题@SDWebImage")
-                      .sd_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
-                      .sd_placeholderImage(nil)
-                      .sd_options([.retryFailed, .highPriority, .scaleDownLargeImages])
-                      .sd_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 SDWebImage@背景图 3 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了SDWebImage@背景图".toast
+                  },
+              UIButton.sys()
+                  .byBorderColor(JobsCor.systemGray3)
+                  .byTitle("我是UIButton主标题@SDWebImage")
+                  .bySubTitle("我是UIButton副标题@SDWebImage")
+                  .sd_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
+                  .sd_placeholderImage(nil)
+                  .sd_options([.retryFailed, .highPriority, .scaleDownLargeImages])
+                  .sd_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 SDWebImage@背景图 3 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了SDWebImage@背景图".toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
                       }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      }
-              ])
-              .byBackgroundColor(.randomColor)
-              .byAddTo(self.scrollView) { [unowned self] make in
-                  make.top.equalTo(self.localImageButtonsMarquee.snp.bottom).offset(self.verticalSpacing)
-                  make.left.right.height.equalTo(self.upContinuousMarquee)
-              }
-              .then { v in
-  //                v.pageControlPosition = .bottomCenter   // 默认（不写也行）
-  //                v.pageControlPosition = .leftBottom
-                  v.pageControlPosition = .rightBottom
-                  v.isPageControlEnabled = true
-                  v.pageControl.jobs_setIndicatorImageURLs(
-                      normalURL: URL(string: "https://picsum.photos/seed/dot_normal/18/18"),
-                      currentURL: URL(string: "https://picsum.photos/seed/dot_current/18/18"),
-                      fallbackNormal: "circle".sysImg,
-                      fallbackCurrent: "circle.fill".sysImg
-                  )
-              }
-              .then { v in
-  //                v.pageControlPosition = .bottomCenter   // 默认（不写也行）
-  //                v.pageControlPosition = .leftBottom
-                  v.pageControlPosition = .rightBottom
-                  v.isPageControlEnabled = true
-                  v.pageControl.jobs_setIndicatorImageURLs(
-                      normalURL: URL(string: "https://picsum.photos/seed/dot_normal/18/18"),
-                      currentURL: URL(string: "https://picsum.photos/seed/dot_current/18/18"),
-                      fallbackNormal: "circle".sysImg,
-                      fallbackCurrent: "circle.fill".sysImg
-                  )
-              }
-      }()
+                  }
+          ])
+          .byBackgroundColor(.randomColor)
+          .byAddTo(self.scrollView) { [unowned self] make in
+              make.top.equalTo(self.localImageButtonsMarquee.snp.bottom).offset(self.verticalSpacing)
+              make.left.right.height.equalTo(self.upContinuousMarquee)
+          }
+          .then { v in
+              // v.pageControlPosition = .bottomCenter   // 默认（不写也行）
+              // v.pageControlPosition = .leftBottom
+              v.pageControlPosition = .rightBottom
+              v.isPageControlEnabled = true
+              v.pageControl.jobs_setIndicatorImageURLs(
+                  normalURL: URL(string: "https://picsum.photos/seed/dot_normal/18/18"),
+                  currentURL: URL(string: "https://picsum.photos/seed/dot_current/18/18"),
+                  fallbackNormal: "circle".sysImg,
+                  fallbackCurrent: "circle.fill".sysImg
+              )
+          }
+          .then { v in
+              // v.pageControlPosition = .bottomCenter   // 默认（不写也行）
+              // v.pageControlPosition = .leftBottom
+              v.pageControlPosition = .rightBottom
+              v.isPageControlEnabled = true
+              v.pageControl.jobs_setIndicatorImageURLs(
+                  normalURL: URL(string: "https://picsum.photos/seed/dot_normal/18/18"),
+                  currentURL: URL(string: "https://picsum.photos/seed/dot_current/18/18"),
+                  fallbackNormal: "circle".sysImg,
+                  fallbackCurrent: "circle.fill".sysImg
+              )
+          }
+  }()
 
   ```
 
@@ -588,118 +590,118 @@ public enum ItemSizeMode {
   import JobsSwiftBaseDefines
 
   private lazy var kingfisherImageButtonsMarquee: JobsMarqueeView = { [unowned self] in
-          JobsMarqueeView()
-              .byDirection(.left)
-              .byScrollMode(.frequency(interval: 1.0))
-              .byItemSizeMode(.fillBounds)
-              .byManualScrollEnabled(true)   // ✅ 开启手动拖拽
-              .byDataSourceButtons ([
-                  UIButton.sys()
-                      .byTitle("我是UIButton主标题@Kingfisher").byTitleColor(JobsCor.red)
-                      .bySubTitle("我是UIButton副标题@Kingfisher").bySubTitleColor(JobsCor.yellow)
-                      .kf_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
-                      .kf_placeholderImage("唐老鸭".img)
-                      .kf_options([
-                          .processor(DownsamplingImageProcessor(size: CGSize(width: 500, height: 200))),
-                          .scaleFactor(UIScreen.main.scale),
-                          .cacheOriginalImage,
-                          .transition(.fade(0.25)),
-                          .retryStrategy(DelayRetryStrategy(maxRetryCount: 2, retryInterval: .seconds(1)))
-                      ])
-                      .kf_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 Kingfisher@背景图 1 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了Kingfisher@背景图".toast
-                      }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byTitle("我是UIButton主标题@Kingfisher").byTitleColor(JobsCor.red)
-                      .bySubTitle("我是UIButton副标题@Kingfisher").bySubTitleColor(JobsCor.yellow)
-                      .kf_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
-                      .kf_placeholderImage("唐老鸭".img)
-                      .kf_options([
-                          .processor(DownsamplingImageProcessor(size: CGSize(width: 500, height: 200))),
-                          .scaleFactor(UIScreen.main.scale),
-                          .cacheOriginalImage,
-                          .transition(.fade(0.25)),
-                          .retryStrategy(DelayRetryStrategy(maxRetryCount: 2, retryInterval: .seconds(1)))
-                      ])
-                      .kf_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 Kingfisher@背景图 2 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了Kingfisher@背景图".toast
-                      }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-                  UIButton.sys()
-                      .byTitle("我是UIButton主标题@Kingfisher").byTitleColor(JobsCor.red)
-                      .bySubTitle("我是UIButton副标题@Kingfisher").bySubTitleColor(JobsCor.yellow)
-                      .kf_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
-                      .kf_placeholderImage("唐老鸭".img)
-                      .kf_options([
-                          .processor(DownsamplingImageProcessor(size: CGSize(width: 500, height: 200))),
-                          .scaleFactor(UIScreen.main.scale),
-                          .cacheOriginalImage,
-                          .transition(.fade(0.25)),
-                          .retryStrategy(DelayRetryStrategy(maxRetryCount: 2, retryInterval: .seconds(1)))
-                      ])
-                      .kf_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
-                      .byTapSound("Sound.wav")
-                      .onTap { sender in
-                          print("🔴 Kingfisher@背景图 3 tapped, selected=\(sender.jobs_effectiveState == .selected)")
-                          "点击了Kingfisher@背景图".toast
-                      }
-                      .onLongPress(minimumPressDuration: 0.8) { btn, gr in
-                          if gr.state == .began {
-                              btn.byAlpha(0.6)
-                              print("长按开始 on \(btn)")
-                          } else if gr.state == .ended || gr.state == .cancelled {
-                              btn.byAlpha(1.0)
-                              print("长按结束")
-                          }
-                      },
-              ])
-              .byBackgroundColor(.randomColor)
-              .byAddTo(self.scrollView) { [unowned self] make in
-                  make.top.equalTo(self.sdWebImageButtonsMarquee.snp.bottom).offset(self.verticalSpacing)
-                  make.left.right.height.equalTo(self.upContinuousMarquee)
-                  // 🔚 最后一条封底，决定 scrollView.contentSize.height
-                  if #available(iOS 11.0, *) {
-                      make.bottom.equalTo(self.scrollView.contentLayoutGuide.snp.bottom).inset(20)
-                  } else {
-                      make.bottom.equalTo(self.scrollView.snp.bottom).inset(20)
+      JobsMarqueeView()
+          .byDirection(.left)
+          .byScrollMode(.frequency(interval: 1.0))
+          .byItemSizeMode(.fillBounds)
+          .byManualScrollEnabled(true)   // ✅ 开启手动拖拽
+          .byDataSourceButtons ([
+              UIButton.sys()
+                  .byTitle("我是UIButton主标题@Kingfisher").byTitleColor(JobsCor.red)
+                  .bySubTitle("我是UIButton副标题@Kingfisher").bySubTitleColor(JobsCor.yellow)
+                  .kf_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
+                  .kf_placeholderImage("唐老鸭".img)
+                  .kf_options([
+                      .processor(DownsamplingImageProcessor(size: CGSize(width: 500, height: 200))),
+                      .scaleFactor(UIScreen.main.scale),
+                      .cacheOriginalImage,
+                      .transition(.fade(0.25)),
+                      .retryStrategy(DelayRetryStrategy(maxRetryCount: 2, retryInterval: .seconds(1)))
+                  ])
+                  .kf_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 Kingfisher@背景图 1 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了Kingfisher@背景图".toast
                   }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
+                      }
+                  },
+              UIButton.sys()
+                  .byTitle("我是UIButton主标题@Kingfisher").byTitleColor(JobsCor.red)
+                  .bySubTitle("我是UIButton副标题@Kingfisher").bySubTitleColor(JobsCor.yellow)
+                  .kf_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
+                  .kf_placeholderImage("唐老鸭".img)
+                  .kf_options([
+                      .processor(DownsamplingImageProcessor(size: CGSize(width: 500, height: 200))),
+                      .scaleFactor(UIScreen.main.scale),
+                      .cacheOriginalImage,
+                      .transition(.fade(0.25)),
+                      .retryStrategy(DelayRetryStrategy(maxRetryCount: 2, retryInterval: .seconds(1)))
+                  ])
+                  .kf_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 Kingfisher@背景图 2 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了Kingfisher@背景图".toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
+                      }
+                  },
+              UIButton.sys()
+                  .byTitle("我是UIButton主标题@Kingfisher").byTitleColor(JobsCor.red)
+                  .bySubTitle("我是UIButton副标题@Kingfisher").bySubTitleColor(JobsCor.yellow)
+                  .kf_imageURL("https://picsum.photos/" + ScreenWidth().toString(0) + "/" + self.marqueeHeight.toString(0))
+                  .kf_placeholderImage("唐老鸭".img)
+                  .kf_options([
+                      .processor(DownsamplingImageProcessor(size: CGSize(width: 500, height: 200))),
+                      .scaleFactor(UIScreen.main.scale),
+                      .cacheOriginalImage,
+                      .transition(.fade(0.25)),
+                      .retryStrategy(DelayRetryStrategy(maxRetryCount: 2, retryInterval: .seconds(1)))
+                  ])
+                  .kf_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
+                  .byTapSound("Sound.wav")
+                  .onTap { sender in
+                      print("🔴 Kingfisher@背景图 3 tapped, selected=\(sender.jobs_effectiveState == .selected)")
+                      "点击了Kingfisher@背景图".toast
+                  }
+                  .onLongPress(minimumPressDuration: 0.8) { btn, gr in
+                      if gr.state == .began {
+                          btn.byAlpha(0.6)
+                          print("长按开始 on \(btn)")
+                      } else if gr.state == .ended || gr.state == .cancelled {
+                          btn.byAlpha(1.0)
+                          print("长按结束")
+                      }
+                  },
+          ])
+          .byBackgroundColor(.randomColor)
+          .byAddTo(self.scrollView) { [unowned self] make in
+              make.top.equalTo(self.sdWebImageButtonsMarquee.snp.bottom).offset(self.verticalSpacing)
+              make.left.right.height.equalTo(self.upContinuousMarquee)
+              // 🔚 最后一条封底，决定 scrollView.contentSize.height
+              if #available(iOS 11.0, *) {
+                  make.bottom.equalTo(self.scrollView.contentLayoutGuide.snp.bottom).inset(20)
+              } else {
+                  make.bottom.equalTo(self.scrollView.snp.bottom).inset(20)
               }
-              .then { v in
-  //                v.pageControlPosition = .bottomCenter   // 默认（不写也行）
-  //                v.pageControlPosition = .leftBottom
-                  v.pageControlPosition = .rightBottom
-                  v.isPageControlEnabled = true
-                  v.pageControl.jobs_setIndicatorImageURLs(
-                      normalURL: URL(string: "https://picsum.photos/seed/dot_normal/18/18"),
-                      currentURL: URL(string: "https://picsum.photos/seed/dot_current/18/18"),
-                      fallbackNormal: "circle".sysImg,
-                      fallbackCurrent: "circle.fill".sysImg
-                  )
-              }
-      }()
+          }
+          .then { v in
+              // v.pageControlPosition = .bottomCenter   // 默认（不写也行）
+              // v.pageControlPosition = .leftBottom
+              v.pageControlPosition = .rightBottom
+              v.isPageControlEnabled = true
+              v.pageControl.jobs_setIndicatorImageURLs(
+                  normalURL: URL(string: "https://picsum.photos/seed/dot_normal/18/18"),
+                  currentURL: URL(string: "https://picsum.photos/seed/dot_current/18/18"),
+                  fallbackNormal: "circle".sysImg,
+                  fallbackCurrent: "circle.fill".sysImg
+              )
+          }
+  }()
   ```
 
 ## <span id="jobs-toc-heading-12" data-jobs-toc="v2">Jobs DSL 调用约定</span><!-- jobs-toc:heading-end -->

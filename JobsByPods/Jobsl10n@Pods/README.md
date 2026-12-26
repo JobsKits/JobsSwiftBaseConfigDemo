@@ -410,7 +410,7 @@ TRBind.bind(self, translated: "KEY".tr) { vc, text in
 - 语言状态、provider 和绑定表的内部读写受锁保护，语言变化通知与控件 apply 在主线程执行。注入 provider 的求值及旧 provider / 绑定捕获对象的释放在锁外，支持读取状态与析构重入；provider 自身捕获的可变状态由调用方隔离。
 - `followSystemLanguage()` 同时恢复系统模式并清除 Bundle 覆盖；完整语言码找不到资源时再查基础语言码，最终回退原资源 Bundle。把 `Bundle.main` 设为覆盖 Bundle 会自动清除覆盖，避免自调用递归。
 - 每个目标以 `slot` 区分独立属性，重复绑定同一 slot 替换旧 key；注册表弱持有目标并清理失效项。UIKit 入口已为文本、placeholder、按钮 state 和分段索引分别设置 slot。
-- 推荐 `TRBind.bind(target, key: "KEY", table: nil, slot: "title") { target, text in ... }` 显式绑定。旧 `translated:` API 和默认 `"default"` slot 继续兼容，线程 marker 只接受匹配的翻译值；普通字符串、nil 与富文本替换会解除对应旧 slot。
+- 推荐 使用 `TRBind.bind(_:key:table:slot:apply:)` 显式绑定。例如传入 `key: "KEY"`、`table: nil`、`slot: "title"`，在 `apply` 闭包中接收 `target` 和 `text`。旧 `translated:` API 和默认 `"default"` slot 继续兼容，线程 marker 只接受匹配的翻译值；普通字符串、nil 与富文本替换会解除对应旧 slot。
 - 同一对象自定义多个属性绑定时必须传不同 slot；直接给 UIKit 属性赋值不会自动解除注册，应使用本库设置入口或 `TRAutoRefresh.unbind(target, slot:)`。
 - apply 闭包应使用传入 target，不再强捕获目标本身。后台 bind 的初次 UI 写入异步投递主队列；依赖完成顺序的界面配置在主线程串行调用。
 

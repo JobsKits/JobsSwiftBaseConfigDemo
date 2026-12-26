@@ -106,7 +106,7 @@ if decision.isDeviceBlocked {
 | `allowsBusinessInitialization` | 尚未判定或已被拦截时不允许进入显式业务初始化。 |
 | `makeBlockedViewController()` | 每个被拦 Scene 创建独立页面；自定义工厂须返回无业务初始化的原生控制器。 |
 
-默认策略是 `{ $0.isJailbroken }`，不是 `shouldRestrict`：仅 `jailbroken` 拦截，`noIndicators`、`suspicious`、`indeterminate`、`unsupported` 当前继续启动。它们不因此变成安全结论；未来可通过启动前策略接口调整。策略须同步完成纯判定，不重入 `evaluateAtLaunch()`；工厂每次返回新控制器。当前快照不提供持续监控或逐请求拦截，也不能撤销 `didFinishLaunching` 之前系统、动态库加载或父类基础构造阶段已经发生的动作。
+默认策略只读取检测结果的 `isJailbroken` 属性，未使用 `shouldRestrict`。仅 `jailbroken` 拦截，`noIndicators`、`suspicious`、`indeterminate`、`unsupported` 当前继续启动。它们不因此变成安全结论；未来可通过启动前策略接口调整。策略须同步完成纯判定，不重入 `evaluateAtLaunch()`；工厂每次返回新控制器。当前快照不提供持续监控或逐请求拦截，也不能撤销 `didFinishLaunching` 之前系统、动态库加载或父类基础构造阶段已经发生的动作。
 
 ### 1.2、<span id="on-demand-inspection">按需检测接口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

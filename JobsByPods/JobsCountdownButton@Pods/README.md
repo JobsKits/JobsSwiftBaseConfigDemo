@@ -22,7 +22,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：185（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：193（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**验证码倒计时**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsCountdownButton/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -138,11 +138,15 @@ flowchart LR
       UIButton.sys()
           /// 普通@点按事件触发
           .onTap { [weak self] sender in
-              guard let self else { return }
+              guard let self else {
+                  return
+              }
               self.点击事件()
           }
           .onCountdownTick { [weak self] btn, remain, total, kind in
-              guard let self else { return }
+              guard let self else {
+                  return
+              }
               /// 正在倒计时
               isCountdownTime = YES
           }
@@ -166,7 +170,9 @@ flowchart LR
               total: 60,
               interval: 1,
               kind: nil) { [weak self] btn in
-                  guard let self else { return }
+                  guard let self else {
+                      return
+                  }
                   isCountdownTime = YES
   								/// TODO
               };return
@@ -201,7 +207,9 @@ flowchart LR
           .onTap { [weak self] sender in
               guard let self = self,
                     let ctrl = sender.jobsCountdownController
-              else { return }
+              else {
+                  return
+              }
   
               if ctrl.isRunning {
                   // 正在跑

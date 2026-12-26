@@ -34,7 +34,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：130（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：133（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**滚轮选择器**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/BRPickerViewSwift/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -193,29 +193,32 @@ Panel 会：
 ### <span id="jobs-toc-heading-8" data-jobs-toc="v2">1、文本选择 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
-BRStringPicker()
-    .byDataSource(["A","B","C"])
+BRStringPicker().byDataSource(["A", "B", "C"])
     .bySelectedIndex(0)
-    .byResult { value in print(value) }
+    .byResult { value in
+        print(value)
+    }
     .byPresent(in: self.view)
 ```
 
 ### <span id="jobs-toc-heading-9" data-jobs-toc="v2">2、系统日期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
-BRSystemDatePicker()
-    .bySelectDate(Date())
-    .byResult { date in print(date) }
+BRSystemDatePicker().bySelectDate(Date())
+    .byResult { date in
+        print(date)
+    }
     .byPresent(in: self.view)
 ```
 
 ### <span id="jobs-toc-heading-10" data-jobs-toc="v2">3、自定义 YMD <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
-BRDatePicker()
-    .byMode(.ymd)
+BRDatePicker().byMode(.ymd)
     .bySelectDate(Date())
-    .byResult { date in print(date) }
+    .byResult { date in
+        print(date)
+    }
     .byPresent(in: self.view)
 ```
 

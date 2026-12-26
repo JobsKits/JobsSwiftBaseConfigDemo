@@ -2,7 +2,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：50（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**媒体九宫格**　[组件官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -76,7 +76,9 @@ private lazy var grid = JobsMediaGridView()
     .byPresenter(self)
     .byEditing(true)
     .byAccessibilityPrefix("profile.media")
-    .byOnItemsChange { [weak self] in self?.save($0) }
+    .byOnItemsChange { [weak self] in
+        self?.save($0)
+    }
     .byItems(initialItems)
 ```
 

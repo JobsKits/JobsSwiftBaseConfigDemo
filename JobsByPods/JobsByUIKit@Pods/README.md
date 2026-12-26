@@ -102,7 +102,7 @@ flowchart LR
 - `UICollectionView.byRegisterSupplementaryView(_:kind:reuseID:)` 在集合视图配置链中注册指定种类和复用 ID 的补充视图。取用补充视图时沿用同一组 `kind` 和 `reuseID`。省略 `reuseID` 时使用类名。
 - `UIBezierPath` 创建统一使用 `make()` / `make(rect:)` / `make(ovalIn:)` / `make(roundedRect:cornerRadius:)` / `make(arcCenter:...)`。
 - `UIAction` / `UIMenu` 创建统一使用 `make(...)`；`UIBarButtonItem` 的标题、图片、系统项和自定义视图均使用对应 `make(...)` 工厂。
-- 空 `UIImage` 使用 `UIImage.make { image in ... }`，调用侧不直接写 `UIImage()`；`DateFormatter.make { ... }` 和 `NSUserActivity.make(activityType:configure:)` 分别承接无参格式器与带参 Activity 创建。
+- 空 `UIImage` 使用 `UIImage.make(_:)`，调用侧不直接写 `UIImage()`；`DateFormatter.make(_:)` 和 `NSUserActivity.make(activityType:configure:)` 分别承接无参格式器与带参 Activity 创建。
 - 明确 Bundle 的本地图片使用 `UIImage.make(named:in:compatibleWith:configure:)`；返回 `UIImage?`，资源不存在时保留 `nil`，不强制替换成未知占位图。
 - SDWebImage / Kingfisher 的按钮图片回调会避开 `UIButton.Configuration` 内部视图替换期间的过渡动画，不在回调中强制布局；前景 shimmer 直接作用于当前 `imageView.layer`，不再向 `UIButton` 插入 overlay 或启用 UIButton overlay 的 `layoutSubviews` swizzle。
 - `UIButton.jobs_contentEdgeInsets` 在 iOS / tvOS 15+ 读取 `Configuration.contentInsets` 并转换 RTL 方向；无 Configuration 时返回零。`jobs_imageEdgeInsets` 在新系统返回零偏移，图片布局读取 `jobs_cfgImagePadding` / `jobs_cfgImagePlacement`；旧系统才读取原边距属性。历史 `jobs_legacyContentEdgeInsets` / `jobs_legacyImageEdgeInsets` 入口转发相同规则，前景 shimmer 共用这些兼容查询，不通过 KVC 访问废弃属性。

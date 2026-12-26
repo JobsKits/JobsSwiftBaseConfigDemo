@@ -96,9 +96,9 @@ flowchart LR
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、创建与依赖边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `NSObject.jobsMake { object in ... }` 统一无参系统对象创建，原生 `init()` 只存在于该入口内部。
+- `NSObject.jobsMake(_:)` 统一无参系统对象创建，原生 `init()` 只存在于该入口内部。
 - `NSObject` 统一遵循 `JobsNSObjectMaking`，工厂在 `Self: NSObject` 的协议扩展中实现；配置参数和返回值都保留调用类型，调用方无需额外遵循协议或改变现有写法。
-- `JSONDecoder.make { decoder in ... }` / `JSONEncoder.make { encoder in ... }` 为不继承 `NSObject` 的 Foundation 类提供同语义入口。
+- `JSONDecoder.make(_:)` / `JSONEncoder.make(_:)` 为不继承 `NSObject` 的 Foundation 类提供同语义入口。
 - `JobsSwiftDSL` 通过桥接文件公开转出本 Pod；底层 Pod 可以直接依赖 `JobsSwiftBlock`，避免为了创建对象反向依赖 `JobsByUIKit`。
 
 创建完成后的属性、无参实例方法和单参实例方法不由本 Pod 承担，统一进入真实类型的 `JobsSwiftDSL.byXxx(...)`。
