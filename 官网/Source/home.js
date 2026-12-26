@@ -278,7 +278,7 @@ export function mountHomeGestures(screen, phone, camera, viewport) {
   function up(e) {
     if (gesture?.id !== e.pointerId) return
     const cancelled = e.type !== 'pointerup'
-    if (!cancelled) move(e)
+    if (!cancelled && gesture.moved) move(e)
     const { isClock, time, moved, delta } = gesture
     gesture = null
     const elapsed = e.timeStamp - time
@@ -289,6 +289,10 @@ export function mountHomeGestures(screen, phone, camera, viewport) {
       else if (!cancelled && elapsed >= 450) {
         ignoreClick = true
         showClock(false)
+      } else if (!cancelled && e.pointerType === 'touch') {
+        // A tap can be retargeted when the browser synthesizes click after a drag.
+        ignoreClick = true
+        location.hash = 'lab/RootWorldClockVC'
       }
     } else if (moved) {
       const velocity = (delta * 1000) / Math.max(1, elapsed)

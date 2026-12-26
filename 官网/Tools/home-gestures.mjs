@@ -34,6 +34,28 @@ async function verify(browser, site, root, touch) {
     hasTouch: touch,
   })
   const errors = []
+  await page.addInitScript(() => {
+    const events = (window.gestureTrace = [])
+    for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture', 'click']) {
+      document.addEventListener(
+        type,
+        (event) => {
+          const target = event.target.closest('button, a') ?? event.target
+          events.push([
+            Math.round(event.timeStamp),
+            type,
+            event.pointerType,
+            event.pointerId,
+            target.className?.toString(),
+            event.clientX,
+            event.clientY,
+          ])
+          if (events.length > 12) events.shift()
+        },
+        true,
+      )
+    }
+  })
   page.on('pageerror', (error) => errors.push(error.message))
   page.setDefaultTimeout(15000)
   const cdp = await page.context().newCDPSession(page)
@@ -186,6 +208,23 @@ async function verify(browser, site, root, touch) {
     assert(await clock.isVisible(), label + ' 设置未恢复浮钟')
     assert.deepEqual(errors, [])
     console.log('通过', label)
+  } catch (error) {
+    const trace = await page
+      .evaluate(
+        (root) => ({
+          hash: location.hash,
+          open: document.querySelector('#lab')?.open,
+          clock: document
+            .querySelector(root + ' .ios-clock')
+            ?.getBoundingClientRect()
+            .toJSON(),
+          events: window.gestureTrace,
+        }),
+        root,
+      )
+      .catch(() => null)
+    console.error(label, JSON.stringify(trace), errors)
+    throw error
   } finally {
     await page.close()
   }
