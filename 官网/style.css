@@ -140,6 +140,8 @@ footer .wrap,
 }
 .brand {
   gap: 10px;
+  white-space: nowrap;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
   font-weight: 730;
   letter-spacing: -0.035em;
   font-size: 19px;
@@ -281,8 +283,10 @@ footer .wrap,
 }
 h1 {
   font-family: 'Helvetica Neue', Arial, sans-serif;
-  font-size: 5vw;
-  font-size: 12.35cqi;
+  width: 118%;
+  white-space: nowrap;
+  font-size: min(3.7vw, 49px);
+  font-size: 9.1cqi;
   letter-spacing: -0.039em;
   font-weight: 740;
   line-height: 1.01;
@@ -1287,8 +1291,8 @@ footer .brand {
     gap: 18px;
     font-size: 14px;
   }
-  #global .brand span {
-    width: 8.2em;
+  #global .brand {
+    font-size: 17px;
   }
   .gh span {
     display: none;
@@ -1361,7 +1365,7 @@ footer .brand {
     padding: 14px;
   }
 }
-@media (max-width: 940px) {
+@media (max-width: 1010px) {
   :root {
     --top: 103px;
   }
@@ -1379,9 +1383,6 @@ footer .brand {
     order: 3;
     height: 44px;
     gap: 24px;
-  }
-  #global .brand {
-    font-size: 17px;
   }
   #nav .active:after {
     bottom: 0;
@@ -1472,8 +1473,9 @@ footer .brand {
     font-size: 13px;
   }
   h1 {
-    font-size: min(10.5vw, 70px);
-    font-size: min(12.35cqi, 70px);
+    width: 100%;
+    font-size: 6.65vw;
+    font-size: 7.65cqi;
     line-height: 1.025;
     margin: 16px 0;
   }
@@ -1651,14 +1653,25 @@ footer .brand {
     display: block;
   }
 }
+@media (max-width: 430px) {
+  #global .brand {
+    gap: 6px;
+    font-size: clamp(12px, 7vw - 12px, 17px);
+  }
+  #global .brand img {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (max-width: 359px) {
+  #global .brand img {
+    display: none;
+  }
+}
 @media (max-width: 400px) {
   .actions a {
     padding: 0 11px;
     gap: 6px;
-  }
-  #global .brand {
-    gap: 6px;
-    font-size: clamp(13px, 4vw, 16px);
   }
   #settings {
     gap: 7px;

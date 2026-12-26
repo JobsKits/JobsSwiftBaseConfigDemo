@@ -95,7 +95,7 @@ try {
       )
     }
   }
-  for (const width of [320, 360, 768, 1100, 1440]) {
+  for (const width of [320, 360, 390, 768, 1100, 1440]) {
     await page.setViewportSize({ width, height: 815 })
     for (const hash of ['home', 'pods', 'graph', 'architecture', 'scripts', 'review', 'lab/TimerDemoVC']) {
       await route(hash, hash.startsWith('lab') ? '#device .shot' : '#article h2')
@@ -109,10 +109,18 @@ try {
           await page.evaluate(() => {
             const title = document.querySelector('#hero h1')
             const brand = document.querySelector('#global .brand')
-            const settings = document.querySelector('#settings')
+            const controls = document.querySelector('#settings').getBoundingClientRect()
+            const logo = brand.getBoundingClientRect()
+            const singleLine = (element) =>
+              element.getBoundingClientRect().height <= parseFloat(getComputedStyle(element).lineHeight) + 1
             return (
+              singleLine(title) &&
+              singleLine(brand.querySelector('span')) &&
+              singleLine(document.querySelector('footer .brand span')) &&
+              title.getBoundingClientRect().right <= innerWidth &&
               title.scrollWidth <= title.clientWidth + 1 &&
-              brand.getBoundingClientRect().right <= settings.getBoundingClientRect().left &&
+              logo.right <= controls.left &&
+              Math.abs(logo.top + logo.height / 2 - controls.top - controls.height / 2) < 1 &&
               brand.scrollWidth <= brand.clientWidth + 1
             )
           }),

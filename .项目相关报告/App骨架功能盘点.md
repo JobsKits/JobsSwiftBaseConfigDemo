@@ -528,7 +528,7 @@ iOS 27.2 模拟器使用同一 XCTest 复现旧包点「显示」未打开。旧
 
 | 项目 | 本次官网验收 |
 | --- | --- |
-| 入口 | [JobsSwiftBaseConfigDemo 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/) → 在线体验，或直达 [组件目录](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#pods)、[依赖图](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#graph)、[工作流](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#workflow)。 |
+| 入口 | [JobsSwiftBaseConfigDemo 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/)的页头、首屏和页脚将项目全名单行显示。由首页进入在线体验，或直达 [组件目录](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#pods)、[依赖图](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#graph)、[工作流](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#workflow)。 |
 | 计数 | Web 单页站点，10 个正文栏目。按控制器标识去重为 169 个浏览器体验路由，含 App 首页 19 组 148 个登记项和 21 个根、设置或下级页面。含有条件编译的跨端入口。弹层、重复打开和页面内部状态不单计。 |
 | 交互 | [设备投影](../官网/Source/scene.js)、[体验入口](../官网/Source/lab.js)、[实屏清单](../官网/Data/screens.json)。可搜索、展开、返回、浏览最近记录和查看触控区。iPhone 17 Pro 模拟器采集 159 张图，首页与最近使用另用 DOM 重建。主目录中 138 个入口有实屏，10 个入口使用[离线重建](../官网/Source/offline.js)。 |
 | 默认与生命周期 | 主题和语言默认跟随浏览器，支持三种主题选择及十种导航语言。工程说明、组件详情提供简中和英文，其他语言按中文或英文回退，原生示例保留实屏语言。浏览器本地保存偏好、最近 30 项与部分示例状态。关闭页面销毁三维视图并清理相关计时器。 |

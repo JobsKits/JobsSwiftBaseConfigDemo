@@ -2,7 +2,157 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、一些基本的原则](#%E4%B8%80%E4%BA%9B%E5%9F%BA%E6%9C%AC%E7%9A%84%E5%8E%9F%E5%88%99)
+  - [1.1、Swift 优先，但不把语言纯度当成架构目标](#jobs-toc-heading-3)
+  - [1.2、播放器与音视频能力按边界选型](#jobs-toc-heading-4)
+  - [1.3、写在 import 前面的东西，有什么用？](#swift-import)
+    - [1.3.1、@\_exported import 和 public import，差在谁能直接写出类型名](#swift-import-reexport)
+    - [1.3.2、import 能加哪几种访问级别？](#swift-import-access)
+    - [1.3.3、@testable import，为什么测试能访问没有写 public 的代码？](#swift-import-testable)
+    - [1.3.4、@preconcurrency import，能让音视频对象跨线程安全吗？](#swift-import-concurrency)
+    - [1.3.5、import 后面也能加东西，甚至只转导出一个名字](#swift-import-selective)
+    - [1.3.6、#if canImport、#if compiler、#if swift 分别在判断什么？](#swift-import-conditions)
+    - [1.3.7、读框架源码时还会遇到的导入属性](#swift-import-advanced)
+- [二、我对iOS开发的认知](#jobs-toc-heading-13)
+- [三、我的构架方案](#jobs-toc-heading-14)
+  - [3.1、外部依赖分层](#jobs-toc-heading-15)
+    - [3.1.1、ObjectBox Swift 集成基线](#jobs-toc-heading-16)
+  - [3.2、我的封装（重点）](#swift-api)
+    - [3.2.0、系统类创建与实例 DSL](#jobs-toc-heading-18)
+    - [3.2.1、对UIViewController的封装](#jobs-toc-heading-19)
+    - [3.2.2、对UIView层的封装格式](#jobs-toc-heading-20)
+    - [3.2.3、对UIButton按钮的封装](#jobs-toc-heading-21)
+      - [3.2.3.1、利用分类作用于UIButton](#jobs-toc-heading-22)
+      - [3.2.3.2、利用继承作用于JobsButton](#jobs-toc-heading-23)
+    - [3.2.4、对UIGestureRecognizer手势的封装](#jobs-toc-heading-24)
+    - [3.2.5、对UITextView的封装（含输入监控过滤）](#jobs-toc-heading-25)
+    - [3.2.6、对UITextField输入框的封装](#jobs-toc-heading-26)
+      - [3.2.6.1、利用分类，对UITextField输入框的封装（含输入监控过滤）](#jobs-toc-heading-27)
+      - [3.2.6.2、组合输入控件 ➤ JobsTextField](#jobs-toc-heading-28)
+    - [3.2.7、对 UIImageView 的封装（本地资源、网络图片与复用）](#jobs-toc-heading-29)
+    - [3.2.8、对UICollectionView的封装](#jobs-toc-heading-30)
+    - [3.2.9、对UITableView的封装](#jobs-toc-heading-31)
+    - [3.2.10、对UILabel的封装](#jobs-toc-heading-32)
+      - [3.2.10.1、动效数字标签（内核基于JobsSwiftTimer）](#jobs-toc-heading-33)
+      - [3.2.10.2、单行文字溢出滚动](#jobs-toc-heading-34)
+    - [3.2.11、对UIScrollView的封装](#jobs-toc-heading-35)
+    - [3.2.12、对UIAlertController的封装](#UIAlertController)
+    - [3.2.13、对WebView的封装](#jobs-toc-heading-37)
+    - [3.2.14、带箭头的对话框](#jobs-toc-heading-38)
+    - [3.2.15、对计时器的封装JobsSwiftTimer](#jobs-toc-heading-39)
+      - [3.2.15.1、倒计时按钮](#jobs-toc-heading-40)
+      - [3.2.15.2、跑马灯（实际展现的控件是按钮）](#swift-marquee)
+      - [3.2.15.3、轮播图（实际展现的控件是按钮）](#jobs-toc-heading-42)
+      - [3.2.15.4、计划任务（内核基于JobsSwiftTimer）](#jobs-toc-heading-43)
+      - [3.2.15.5、动态时钟图标（内核基于JobsSwiftTimer）](#jobs-toc-heading-44)
+      - [3.2.15.6、红包雨](#jobs-toc-heading-45)
+      - [3.2.15.7、网络数据的监听](#jobs-toc-heading-46)
+      - [3.2.15.8、旋转的抽奖轮盘](#jobs-toc-heading-47)
+    - [3.2.16、进度条](#jobs-toc-heading-48)
+      - [3.2.16.1、系统进度条](#jobs-toc-heading-49)
+      - [3.2.16.2、自定义进度条（内核基于JobsSwiftTimer）  ➤ JobsProgressBar](#jobs-toc-heading-50)
+    - [3.2.17、雪花算法的Swift实践](#jobs-toc-heading-51)
+    - [3.2.18、对字符串的封装](#jobs-toc-heading-52)
+      - [3.2.18.1、多语言化](#jobs-toc-heading-53)
+      - [3.2.18.2、通用格式的转换](#jobs-toc-heading-54)
+      - [3.2.18.3、字符串加载图片资源](#swift-image-string)
+      - [3.2.18.4、字符串打开](#jobs-toc-heading-56)
+      - [3.2.18.5、🍡 字符串取色🎨（校验规定格式）](#jobs-toc-heading-57)
+      - [3.2.18.6、对全局普通的字符串进行多语言国际化的处理](#%E5%9B%BD%E9%99%85%E5%8C%96)
+      - [3.2.18.7、富文本相关](#%E5%AF%8C%E6%96%87%E6%9C%AC)
+      - [3.2.18.8、条形码](#jobs-toc-heading-60)
+      - [3.2.18.9、二维码](#jobs-toc-heading-61)
+      - [3.2.18.10、裁剪](#jobs-toc-heading-62)
+    - [3.2.19、对点击事件的封装](#jobs-toc-heading-63)
+      - [3.2.19.1、封装在UIControl 层的点击事件](#jobs-toc-heading-64)
+      - [3.2.19.3、整数步进控件](#jobs-toc-heading-65)
+    - [3.2.20、对弹出框的封装](#jobs-toc-heading-66)
+    - [3.2.21、安全取Cell](#jobs-toc-heading-67)
+    - [3.2.22、（全局）协议传参（支持不定参数）](#swift-data)
+      - [3.2.22.1、正向传参数：byData](#jobs-toc-heading-69)
+      - [3.2.22.2、逆向传参数：sendResult ➤ onResult](#jobs-toc-heading-70)
+    - [3.2.23、Debug模式下弹窗检测是否释放UIViewController](#jobs-toc-heading-71)
+    - [3.2.24、统一搜索组件](#jobs-toc-heading-72)
+    - [3.2.25、收发通知与回到主线程](#jobs-toc-heading-73)
+    - [3.2.26、观察数据变化](#jobs-toc-heading-74)
+    - [3.2.27、图形验证码](#jobs-toc-heading-75)
+    - [3.2.28、头像历史](#jobs-toc-heading-76)
+    - [3.2.29、滚轮选择器的回调和异步等待](#jobs-toc-heading-77)
+    - [3.2.30、列表长按和侧滑](#jobs-toc-heading-78)
+    - [3.2.31、按功能找其它自建组件](#swift-components)
+      - [3.2.31.1、导航、页面与列表](#jobs-toc-heading-80)
+      - [3.2.31.2、相册、图像、声音与外设](#jobs-toc-heading-81)
+      - [3.2.31.3、基础扩展与系统框架](#jobs-toc-heading-82)
+    - [3.2.32、系统来电与 VoIP 推送](#jobs-call-kit)
+  - [3.3、对抗记忆衰弱](#swift-snippets)
+  - [3.4、工程脚本与 JobsGenesis](#jobs-toc-heading-85)
+  - [3.5、将组件库 Pod 化](#jobs-toc-heading-86)
+- [四、网络环境与 BaseURL 架构](#jobs-toc-heading-87)
+  - [4.1、发起和取消请求](#jobs-toc-heading-88)
+  - [4.2、分别传递查询参数和请求体](#jobs-toc-heading-89)
+  - [4.3、长连接](#jobs-toc-heading-90)
+- [五、快速 UI DSL 全配置](#swift-ui-dsl)
+  - [5.1、书写约定](#jobs-toc-heading-92)
+  - [5.2、UILabel](#jobs-toc-heading-93)
+  - [5.3、UIButton](#jobs-toc-heading-94)
+  - [5.4、UITextField](#jobs-toc-heading-95)
+  - [5.5、UITextView](#jobs-toc-heading-96)
+  - [5.6、UIImageView](#jobs-toc-heading-97)
+  - [5.7、UITableView](#jobs-toc-heading-98)
+  - [5.8、UICollectionView](#jobs-toc-heading-99)
+- [六、成熟工程总览](#jobs-toc-heading-100)
+  - [6.1、工程基线](#jobs-toc-heading-101)
+  - [6.2、目录职责](#jobs-toc-heading-102)
+  - [6.3、分层关系](#jobs-toc-heading-103)
+  - [6.4、权威源与所有权](#jobs-toc-heading-104)
+- [七、启动、根容器与全局 UI](#jobs-toc-heading-105)
+  - [7.1、启动链路](#jobs-toc-heading-106)
+  - [7.2、根容器](#jobs-toc-heading-107)
+  - [7.3、BaseVC 与导航](#jobs-toc-heading-108)
+  - [7.4、全局主题](#jobs-toc-heading-109)
+  - [7.5、页面标准骨架](#jobs-toc-heading-110)
+- [八、本地 Pod 与依赖治理](#jobs-toc-heading-111)
+  - [8.1、标准目录](#jobs-toc-heading-112)
+  - [8.2、Podspec 职责](#jobs-toc-heading-113)
+  - [8.3、依赖方向](#jobs-toc-heading-114)
+  - [8.4、Podfile 与脚本边界](#jobs-toc-heading-115)
+  - [8.5、修改本地 Pod 后的同步扫描](#jobs-toc-heading-116)
+  - [8.6、设备越狱风险信号与业务门禁](#jobs-toc-heading-117)
+- [九、资源、多语言、隐私与系统扩展](#jobs-toc-heading-118)
+  - [9.1、宿主资源](#jobs-toc-heading-119)
+  - [9.2、Pod 资源](#jobs-toc-heading-120)
+  - [9.3、多语言](#jobs-toc-heading-121)
+  - [9.4、权限、Entitlements 与 Privacy Manifest](#jobs-toc-heading-122)
+  - [9.5、Widget Extension 与 App Group](#jobs-toc-heading-123)
+  - [9.6、AppIcon 与最终资源](#jobs-toc-heading-124)
+- [十、跨栈能力、工具链与 CI](#jobs-toc-heading-125)
+  - [10.1、网络、数据、日志与崩溃](#jobs-toc-heading-126)
+  - [10.2、Flutter Module](#jobs-toc-heading-127)
+  - [10.3、Unity](#jobs-toc-heading-128)
+  - [10.4、本地 Swift Package Manager](#jobs-toc-heading-129)
+  - [10.5、依赖图、CodeGraph 与 CI](#jobs-toc-heading-130)
+- [十一、新项目落地清单](#jobs-toc-heading-131)
+  - [11.1、先复制骨架，再做减法](#jobs-toc-heading-132)
+  - [11.2、启动与根页面](#jobs-toc-heading-133)
+  - [11.3、资源与系统能力](#jobs-toc-heading-134)
+  - [11.4、组件与业务](#jobs-toc-heading-135)
+  - [11.5、测试与交付](#jobs-toc-heading-136)
+- [十二、验证与持续维护](#jobs-toc-heading-137)
+  - [12.1、低副作用静态检查](#jobs-toc-heading-138)
+  - [12.2、按风险升级验证](#jobs-toc-heading-139)
+  - [12.3、文档防漂移](#jobs-toc-heading-140)
+- [十三、自建 Pod 稳定性与编译门禁](#jobs-toc-heading-141)
+  - [13.1、稳定性接口与迁移](#jobs-toc-heading-142)
+  - [13.2、编译与回归入口](#jobs-toc-heading-143)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -28,7 +178,7 @@
   - 默认排除：根目录 `Pods/`、`JobsByPods/ManualBySwiftPods@Pods/`、`Generated/`、Flutter 生成目录、Unity 导出产物、构建缓存和所有权不明源码。
   - 生成物只由对应流程刷新，不手工改 `Podfile.lock`、Pods 工程、依赖报告或最终构建产物。
 
-### 1.1、Swift 优先，但不把语言纯度当成架构目标 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、Swift 优先，但不把语言纯度当成架构目标 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - Jobs 新写的宿主和自建组件优先使用 [**Swift**](https://www.swift.org/)，让类型系统、并发能力、模块化和 Apple 新 API 成为默认路径。
 - 依赖选择看维护状态、源码可审计性、许可证、二进制体积、最低系统版本、能力完整度和替换成本，不按“Swift / Objective-C”单一条件决策。
@@ -36,7 +186,7 @@
 - 第三方依赖通过 [**CocoaPods**](https://cocoapods.org/) 或 [**Swift Package Manager**](https://www.swift.org/package-manager/) 固定版本和依赖图。不要因为库较旧就把源码复制进主工程，更不能直接修改根目录 `Pods/` 或手工第三方目录。
 - 评估体积时以链接结果、最终 App 包和 `Assets.car` 为证据；“调用旧 API 就一定额外打入旧 framework”不是通用结论。
 
-### 1.2、播放器与音视频能力按边界选型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">1.2、播放器与音视频能力按边界选型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 播放器选型至少检查：协议和封装格式、硬解支持、直播 / 点播、缓存、首帧、Seek、倍速、字幕、后台音频、AirPlay、日志、许可证和维护频率。
 - 当前工程用 `BMPlayer` 展示播放器能力，用 `HaishinKit` 承接采集编码类能力；业务层仍应通过 Jobs 包装层或独立功能 Pod 接入，避免页面直接绑定某一家实现。
@@ -241,7 +391,7 @@ public typealias jobsByConstraintMakerBlock = (_ make: ConstraintMaker) -> Void
 
 **回到业务代码**，直接使用模块就写普通 `import`。写公共组件时先看公开签名需不需要依赖类型，再决定是否还要让下游直接使用该模块的名字。测试访问和并发兼容各自在需要它们的文件里处理。
 
-## 二、我对iOS开发的认知 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-13" data-jobs-toc="v2">二、我对iOS开发的认知 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - iOS 是客户端工程，不只是“画 UI”。完整交付至少包含视图、状态、数据、生命周期、权限、错误恢复、缓存、日志、可测试性和发布配置。
 - 数据可以来自网络、数据库、App Group、Keychain、文件缓存和系统框架；轻重由业务决定，不预设“客户端只存轻量数据”。
@@ -255,9 +405,9 @@ public typealias jobsByConstraintMakerBlock = (_ make: ConstraintMaker) -> Void
 
 - 数据模型生成工具只能减少样板代码；字段语义、可选性、日期格式、兼容策略和业务校验仍需人工确认。
 
-## 三、我的构架方案 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-14" data-jobs-toc="v2">三、我的构架方案 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### 3.1、外部依赖分层 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-15" data-jobs-toc="v2">3.1、外部依赖分层 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 下面只列代表性的依赖类别。接入范围和 subspec 选择看 [`Podfile`](../../Podfile) 与 [`Podfile.deps`](../../Podfile.deps)，实际安装版本看 [`Podfile.lock`](../../Podfile.lock)。
 
@@ -270,7 +420,7 @@ public typealias jobsByConstraintMakerBlock = (_ make: ConstraintMaker) -> Void
 | 数据与安全 | [**WCDB**](https://github.com/Tencent/wcdb)、[**ObjectBox**](https://github.com/objectbox/objectbox-swift)、[**Cache**](https://github.com/hyperoslo/Cache)、[**KeychainAccess**](https://github.com/kishikawakatsumi/KeychainAccess) | 数据所有权、迁移、线程模型、加密和清理策略由具体模块声明。 |
 | 工程工具 | [**CocoaLumberjack**](https://github.com/CocoaLumberjack/CocoaLumberjack)、[**DeviceKit**](https://github.com/devicekit/DeviceKit) | 基础能力只暴露稳定门面，第三方类型不向业务模型扩散。 |
 
-#### 3.1.1、ObjectBox Swift 集成基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-16" data-jobs-toc="v2">3.1.1、ObjectBox Swift 集成基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 本工程通过 Swift SDK 使用 ObjectBox 实体和存储，CRUD Demo 从首页「数据库 → 第三方数据库 → ObjectBox」直达。
 - `Podfile.deps` 负责声明 `ObjectBox`，`Podfile.lock` 负责记录实际版本；首次或依赖结构变化后按官方 `Pods/ObjectBox/setup.rb` 结果维护 `[OBX] Update Sourcery Generated Files` 构建阶段。
@@ -297,14 +447,14 @@ public typealias jobsByConstraintMakerBlock = (_ make: ConstraintMaker) -> Void
 
 下列片段默认在 iOS 15.6 宿主的页面或其回调里使用。公共导入见[快速 UI DSL](#swift-ui-dsl)。继承 `BaseVC` 或使用 `JobsButton`、`JobsTextField`、`BaseWebView` 时另引入 `JobsInheritance`。`JobsRichText`、`JobsRichRun`、`JobsText` 需 `JobsTextTools`，`.h` / `.w` 需 `JobsScale`，Toast 需 `JobsToast`。代码块里的 `import` 均放到文件顶部。不同示例可以使用同名属性，按场景选用。
 
-#### 3.2.0、系统类创建与实例 DSL <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-18" data-jobs-toc="v2">3.2.0、系统类创建与实例 DSL <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 无参对象从 `Type.jobsMake { _ in }` 起链，已有专用工厂的类型优先走专用入口，例如 `UIButton.sys()`、`UIButton.custom()`、`WKWebView.make(configuration:)`。`jobsMake` 的闭包在构造时同步执行，不要在里面再次访问正在初始化的懒属性。
 - 带参构造先核实该类型实际提供的重载。当前集合视图沿用宿主的 `UICollectionView(frame:collectionViewLayout:)`，分组表格沿用 `UITableView(frame:style:)`，后续配置从该对象一路点下去。不要自行拼出一个不存在的 `make`。系统控件的创建入口逐步下沉到各自工厂。
 - [JobsByUIKit](../../JobsByPods/JobsByUIKit@Pods/JobsByUIKitDSLBridge.swift) 转出 `JobsSwiftDSL`，后者通过[桥接文件](../../JobsByPods/JobsSwiftDSL@Pods/JobsSwiftBlockBridge.swift)转出 `JobsSwiftBlock`。这两层[转导出](#swift-import-reexport)方便调用方少写导入。自建 Pod 仍要在 Podspec 写清实际依赖。优先使用返回 `Self` 的 `byXxx`，遇到查询值、可选值或 `Void` 时结束当前链。
 - `NSObject.jobsMake` 由 `JobsNSObjectMaking where Self: NSObject` 的协议扩展承载，保留配置参数与返回对象的具体类型，避免类扩展动态 `Self` 在旧 Swift 编译器的协议调用方中触发 IRGen 崩溃。调用方写法不变；CI 同时验证回调行为和 arm64 / x86_64 模拟器代码生成。
 
-#### 3.2.1、对`UIViewController`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-19" data-jobs-toc="v2">3.2.1、对`UIViewController`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <img src="./assets/image-20260221233907415.png" alt="image-20260221233907415" style="zoom:50%;" />
 
@@ -333,7 +483,7 @@ public typealias jobsByConstraintMakerBlock = (_ make: ConstraintMaker) -> Void
       .byPresent(self)
   ```
 
-#### 3.2.2、对`UIView`层的封装格式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-20" data-jobs-toc="v2">3.2.2、对`UIView`层的封装格式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <img src="./assets/image-20260221233840263.png" alt="image-20260221233840263" style="zoom:50%;" />
 
@@ -453,9 +603,9 @@ public typealias jobsByConstraintMakerBlock = (_ make: ConstraintMaker) -> Void
     }
     ```
 
-#### 3.2.3、对`UIButton`按钮的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-21" data-jobs-toc="v2">3.2.3、对`UIButton`按钮的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-##### 3.2.3.1、利用分类作用于`UIButton` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-22" data-jobs-toc="v2">3.2.3.1、利用分类作用于`UIButton` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <img src="./assets/image-20260221233801095.png" alt="image-20260221233801095" style="zoom:50%;" />
 
@@ -675,7 +825,7 @@ private lazy var cardButton = UIButton.sys()
         }
     ```
 
-##### 3.2.3.2、利用继承作用于`JobsButton` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-23" data-jobs-toc="v2">3.2.3.2、利用继承作用于`JobsButton` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > [JobsButton](../../JobsByPods/JobsInheritance@Pods/JobsButton/JobsButton.swift) 继承 `UIImageView`。背景图交给自身，前景图交给 `byForegroundImageView`。需要独立控制主副标题、图文间距和布局时使用它。事件使用视图手势，和系统按钮的 `onTap` 分开。
 
@@ -743,7 +893,7 @@ private lazy var btn1: JobsButton = JobsButton()
     }
 ```
 
-#### 3.2.4、对`UIGestureRecognizer`手势的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-24" data-jobs-toc="v2">3.2.4、对`UIGestureRecognizer`手势的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <p align="center">
   <img src="./assets/image-20251206153407706.png" width="45%">
@@ -887,7 +1037,7 @@ private lazy var btn1: JobsButton = JobsButton()
         }
     ```
 
-#### 3.2.5、对`UITextView`的封装（含输入监控过滤） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-25" data-jobs-toc="v2">3.2.5、对`UITextView`的封装（含输入监控过滤） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsTextInputObserver](../../JobsByPods/JobsSwiftBaseDefines@Pods/JobsBaseObserver.swift) 在代理方法中先判断输入是否允许。`byOnInput(limit:)` 的六个参数依次如下。
 
@@ -977,9 +1127,9 @@ private lazy var btn1: JobsButton = JobsButton()
       }
   ```
 
-#### 3.2.6、对`UITextField`输入框的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-26" data-jobs-toc="v2">3.2.6、对`UITextField`输入框的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-##### 3.2.6.1、利用分类，对`UITextField`输入框的封装（含输入监控过滤） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-27" data-jobs-toc="v2">3.2.6.1、利用分类，对`UITextField`输入框的封装（含输入监控过滤） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 先绑定业务代理，再安装输入监听。示例只读输入状态，避免在 `shouldChange` 期间写回控件。邮箱在结束编辑时去掉首尾空白。密码与邮箱的长度是演示值，实际限制由业务决定。
 
@@ -1059,7 +1209,7 @@ private lazy var btn1: JobsButton = JobsButton()
       }
   ```
 
-##### 3.2.6.2、组合输入控件 ➤ `JobsTextField` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-28" data-jobs-toc="v2">3.2.6.2、组合输入控件 ➤ `JobsTextField` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > [JobsTextField](../../JobsByPods/JobsInheritance@Pods/UITextField/JobsTextField.swift) 继承 `UIImageView`，内部才是 `UITextField`。输入行为放进 `byTextFieldConfig`，内边距、圆角和外框设置在父视图。`byInsetHorizontal` / `byInsetVertical` 可换成四个方向的独立入口。
 
@@ -1104,7 +1254,7 @@ private lazy var titleTF: JobsTextField = JobsTextField().byTextFieldConfig { fi
     }
 ```
 
-#### 3.2.7、对 `UIImageView` 的封装（本地资源、网络图片与复用） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-29" data-jobs-toc="v2">3.2.7、对 `UIImageView` 的封装（本地资源、网络图片与复用） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [图片加载入口](../../JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIImageView/UIImageView+自研骨架屏呼吸占位效果Shimmer.swift) 统一接收本地名或网络地址。`preferredLoader` 默认 `.automatic`，也可以选 `.kingfisher`、`.sdwebimage` 或 `.urlSession`。下面三张图同属一条滚动内容链。
 
@@ -1173,7 +1323,7 @@ private lazy var titleTF: JobsTextField = JobsTextField().byTextFieldConfig { fi
       }
   ```
 
-#### 3.2.8、对`UICollectionView`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-30" data-jobs-toc="v2">3.2.8、对`UICollectionView`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ![image-20251206153328096](./assets/image-20251206153328096.png)
 
@@ -1376,7 +1526,7 @@ func collectionView(
 }
 ```
 
-#### 3.2.9、对`UITableView`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-31" data-jobs-toc="v2">3.2.9、对`UITableView`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [表格闭包代理](../../JobsByPods/JobsByUIKit@Pods/iOS.SDK/UITableView/UITableView.swift) 与集合视图一样由 `byTarget` 安装。`byRegisterCell` 和 `byDequeueReusableCell(withType:for:)` 使用同一个类。先更新 `rows`，再 `byReloadData()`，最后复位头部及尾部。
 * 这里演示按钮自己提供 `byEmptyLayout`，上一节演示列表的 `byEmptyButtonLayout`。下拉换一批数据，尾部没有下一页时切换到 `.noMoreData`。侧拉和动画配置同上一节，表格的回调操作自身。
@@ -1493,13 +1643,13 @@ extension MenuDemoVC: UITableViewDataSource,
 }
 ```
 
-#### 3.2.10、对`UILabel`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-32" data-jobs-toc="v2">3.2.10、对`UILabel`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 用 `JobsByUIKit` 的数字动效时先决定显示目标，再配置时间。重复使用同一标签先停止上次动画。下面 `cardView` 是页面上的容器，`cardInset` 为两侧间距。
 
 <img src="./assets/image-20260221234038355.png" alt="image-20260221234038355" style="zoom:50%;" />
 
-##### 3.2.10.1、动效数字标签（内核基于`JobsSwiftTimer`） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-33" data-jobs-toc="v2">3.2.10.1、动效数字标签（内核基于`JobsSwiftTimer`） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 private lazy var valueLabel: UILabel = UILabel.jobsMake { _ in }
@@ -1529,7 +1679,7 @@ valueLabel.byStopAnimatedTextNumber()
     .byStartAnimatedTextNumber("1234.56")
 ```
 
-##### 3.2.10.2、单行文字溢出滚动 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-34" data-jobs-toc="v2">3.2.10.2、单行文字溢出滚动 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsSwiftUILabelScrolling](../../JobsByPods/JobsSwiftUILabelScrolling@Pods/Core/UILabel+Scrolling/UILabel+Scrolling.swift) 直接作用在标签上。`byTextDisplayMode(.scrolling)` 会配置并尝试启动。只调用 `byTextScroll` 时还要 `byStartTextScroll()`。内容未超出单行宽度时保持静止。
 
@@ -1550,7 +1700,7 @@ private lazy var headline = UILabel.jobsMake { _ in }
 
 文案、字体或可用宽度改变后调用 `byReloadTextScroll()`。离屏可暂停 `byPauseTextScroll()`，回来后 `byResumeTextScroll()`。复用时用 `byStopTextScroll()` 恢复原始绘制。需要轮播多个可点击元素时看[跑马灯](#swift-marquee)。
 
-#### 3.2.11、对`UIScrollView`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-35" data-jobs-toc="v2">3.2.11、对`UIScrollView`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <img src="./assets/image-20260221234116329.png" alt="image-20260221234116329" style="zoom:50%;" />
 
@@ -1685,7 +1835,7 @@ private func refreshList() {
                  anchor: .view(sender, sender.bounds)) // 指定锚点
   ```
 
-#### 3.2.13、对`WebView`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-37" data-jobs-toc="v2">3.2.13、对`WebView`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [BaseWebView](../../JobsByPods/JobsInheritance@Pods/UIWebView/BaseWebView/BaseWebView.swift) 在加载第一个文档前完成数据存储和 `byWebViewConfiguration` 配置。加载中或已有文档时再改创建配置会设置 `lastConfigurationError`。`byURLRewriter` 返回 `nil` 表示不改写，`bySafariFallbackRule` 返回 `false` 表示不外跳。
 * [导航和桥接](../../JobsByPods/JobsInheritance@Pods/UIWebView/BaseWebView/BaseWebView+ConfigDSL.swift) 分开设置。`byAllowedHosts` 约束访问主机，空数组不限制。`byBridgeAllowedOrigins` 单独列出允许远程桥接的完整来源，包含协议和必要端口。默认只允许本地文件主框架。示例域名需换成业务实际来源。
@@ -1759,7 +1909,7 @@ private func refreshList() {
       }
   ```
 
-#### 3.2.14、带箭头的对话框 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-38" data-jobs-toc="v2">3.2.14、带箭头的对话框 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsDialogBox](../../JobsByPods/JobsBy3rdTools@Pods/JobsDialogBox.swift) 从触发按钮 `sender` 取得锚点。`byDialogBoxContent` 返回构建器，最后的 `byShowDialogBox(in:)` 才会展示，并返回可选的 `JobsDialogBoxView`。需要主动关闭时保存返回值并调用 `dismiss()`。
 
@@ -1787,7 +1937,7 @@ _ = sender.byDialogBoxContent { dialogBoxView in
     .byShowDialogBox(in: view)
 ```
 
-#### 3.2.15、对计时器的封装`JobsSwiftTimer` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-39" data-jobs-toc="v2">3.2.15、对计时器的封装`JobsSwiftTimer` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <img src="./assets/image-20260221234215242.png" alt="image-20260221234215242" style="zoom:50%;" />
 
@@ -1929,7 +2079,7 @@ _ = sender.byDialogBoxContent { dialogBoxView in
   ```
 * 和我以前用的 [**YYKit**](https://github.com/ibireme/YYKit) 中的 `YYTimer` 相比，这套封装把选择内核、设置步频、处理每次触发与结束事件分别交给调用方。普通轮询只保留必要回调，倒计时页面可以直接消费剩余时间快照。
 
-##### 3.2.15.1、倒计时按钮 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-40" data-jobs-toc="v2">3.2.15.1、倒计时按钮 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 方案一用 [UIButton 计时扩展](../../JobsByPods/JobsByUIKit@Pods/iOS.SDK/UIButton/UIButton+倒计时.swift)。`total` 传秒数是倒计时，传 `nil` 是正计时。`startTimer` 会停止上一次计时，暂停、继续和停止分别用 `pauseTimer()`、`resumeTimer()`、`stopTimer()`。
 
@@ -2032,7 +2182,7 @@ private lazy var upContinuousMarquee = JobsMarqueeView().byDirection(.top)
     }
 ```
 
-##### 3.2.15.3、轮播图（实际展现的控件是按钮） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-42" data-jobs-toc="v2">3.2.15.3、轮播图（实际展现的控件是按钮） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 按间隔切换用 `.frequency(interval:)`，默认内核是 `.gcd`。`.fillBounds` 让一页占满容器。`kf_imageURL`、`kf_options` 配置按钮图片，`kf_bgNormalLoad()` 才把图片加载到普通态背景。`banner` 与上一节共用滚动容器，同样需管理 `start()` / `stop()`。
 
@@ -2076,7 +2226,7 @@ private lazy var banner = JobsMarqueeView().byDirection(.left)
     }
 ```
 
-##### 3.2.15.4、计划任务（内核基于`JobsSwiftTimer`） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-43" data-jobs-toc="v2">3.2.15.4、计划任务（内核基于`JobsSwiftTimer`） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsPlan](../../JobsByPods/JobsSwiftTaskCenter@Pods/JobsTaskCenterDefine.swift) 描述调度计划，`do` 返回 `JobsTask`。把需跨回调控制的任务保存为属性，通过 `suspend()`、`resume()` 和 `cancel()` 管理。
 
@@ -2089,7 +2239,7 @@ let task = JobsPlan.after(.second * 2).do {
 print("任务状态", task.lifecycle)
 ```
 
-##### 3.2.15.5、动态时钟图标（内核基于`JobsSwiftTimer`） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-44" data-jobs-toc="v2">3.2.15.5、动态时钟图标（内核基于`JobsSwiftTimer`） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `JobsClockIconView` 只输出无数字、无刻度的时钟图形：时针固定，分针按固定步频绕圆心旋转；默认顺时针，外界可主动传入逆时针和 Timer tick 间隔。
 
@@ -2115,7 +2265,7 @@ override func viewWillDisappear(_ animated: Bool) {
 }
 ```
 
-##### 3.2.15.6、红包雨 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-45" data-jobs-toc="v2">3.2.15.6、红包雨 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `JobsLuckyEnvelopeRain` 提供 `RedPacketRainView`。装配后用 `byStart()`、`byPause()`、`byResume()` 驱动。离开时 `byStop(clear: true)` 一并清除场上红包。
 
@@ -2141,7 +2291,7 @@ private lazy var rainView = RedPacketRainView.dsl(config: RedPacketRainConfig(sp
     }
 ```
 
-##### 3.2.15.7、网络数据的监听 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-46" data-jobs-toc="v2">3.2.15.7、网络数据的监听 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ![image-20260315180854842](./assets/image-20260315180854842.png)
 
@@ -2178,7 +2328,7 @@ private lazy var rainView = RedPacketRainView.dsl(config: RedPacketRainConfig(sp
   }
   ```
 
-##### 3.2.15.8、旋转的抽奖轮盘 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-47" data-jobs-toc="v2">3.2.15.8、旋转的抽奖轮盘 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [LuckyWheelView](../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@抽奖轮盘/LuckyWheelView.swift) 和同目录的 `LuckyWheelStruct.swift` 属于宿主 Demo。复用时同时查看扇区模型与减速计算。
 
@@ -2237,9 +2387,9 @@ private lazy var rainView = RedPacketRainView.dsl(config: RedPacketRainConfig(sp
   wheelView.stopSpin() // 停止
   ```
 
-#### 3.2.16、进度条 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-48" data-jobs-toc="v2">3.2.16、进度条 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-##### 3.2.16.1、系统进度条 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-49" data-jobs-toc="v2">3.2.16.1、系统进度条 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 /// 进度条（显示剩余/已完成比例，取决于 progressMode）
@@ -2252,7 +2402,7 @@ private lazy var progressView: UIProgressView = UIProgressView.jobsMake { _ in }
     }
 ```
 
-##### 3.2.16.2、自定义进度条（内核基于`JobsSwiftTimer`）  ➤ `JobsProgressBar` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-50" data-jobs-toc="v2">3.2.16.2、自定义进度条（内核基于`JobsSwiftTimer`）  ➤ `JobsProgressBar` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 /// 自定义进度条
@@ -2276,7 +2426,7 @@ private lazy var progressView: JobsProgressBar = JobsProgressBar()
     }
 ```
 
-#### 3.2.17、雪花算法的[**Swift**](https://www.swift.org/)实践 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-51" data-jobs-toc="v2">3.2.17、雪花算法的[**Swift**](https://www.swift.org/)实践 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [SnowflakeSwift](../../JobsByPods/JobsSwiftBaseTools@Pods/SnowflakeSwift.swift) 按节点复用一个生成器。机房和机器编号各占 5 位，取值 `0...31`。所有生成器共享固定纪元。可失败构造在配置错误时返回 `nil`，`nextID()` 在时钟回拨、时间超界或同毫秒序列用尽时也可能返回 `nil`，交给业务稍后重试。
 
@@ -2294,15 +2444,15 @@ private func issueID() -> SnowflakeID? {
 }
 ```
 
-#### 3.2.18、对字符串的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-52" data-jobs-toc="v2">3.2.18、对字符串的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-##### 3.2.18.1、多语言化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-53" data-jobs-toc="v2">3.2.18.1、多语言化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 titleLab.byText("🔑 注册登录".tr)
 ```
 
-##### 3.2.18.2、通用格式的转换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-54" data-jobs-toc="v2">3.2.18.2、通用格式的转换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [格式转换](../../JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+格式转换.swift) 中 `toInt()` 转换失败回落到 `0`。需要区分失败和真实的零时用 `intValue()` 或 `Int(text)`。`toDouble(_:_:)` 返回数值，显示固定两位小数还要单独格式化。`toBool()` 会去掉首尾空白并忽略大小写。
 
@@ -2365,7 +2515,7 @@ print(text, plain.string, marked.string)
                                preferredLoader: .sdwebimage)
   ```
 
-##### 3.2.18.4、字符串打开 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-56" data-jobs-toc="v2">3.2.18.4、字符串打开 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [系统功能调用](../../JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+系统功能调用.swift) 在主线程执行。`open` 会尝试补齐 scheme 和编码。完成回调描述系统能否调起，不能据此认定网页加载成功或邮件发送成功。应用内打开页面可使用 `JobsSwiftOpen` 的 `JobsOpenConfiguration`，将 `byCompletion` 与 `byPageLoadCompletion` 分开处理。
 
@@ -2426,7 +2576,7 @@ private func openHelp(_ url: URL) {
   }
   ```
 
-##### 3.2.18.5、🍡 字符串取色🎨（校验规定格式） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-57" data-jobs-toc="v2">3.2.18.5、🍡 字符串取色🎨（校验规定格式） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [String+取色](../../JobsByPods/JobsByUIKit@Pods/iOS.SDK/String/String+取色.swift) 支持 `RGB`、`RRGGBB` 和 `AARRGGBB`，可带 `#` 或 `0x` 前缀。非法值取 `cor` 回退到红色，指定兜底色用 `cor(_:)`。八位颜色的透明度在最前面。
 
@@ -2804,7 +2954,7 @@ private func removeSubtitleBinding() {
       ```
 
 
-##### 3.2.18.8、条形码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-60" data-jobs-toc="v2">3.2.18.8、条形码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * `Code128 条形码`（可指定目标尺寸；自动无插值放大）
 
@@ -2820,7 +2970,7 @@ private func removeSubtitleBinding() {
                                                                  barHeight: 100))
   ```
 
-##### 3.2.18.9、二维码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-61" data-jobs-toc="v2">3.2.18.9、二维码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 纯二维码（中间无Logo）
 
@@ -2842,7 +2992,7 @@ private func removeSubtitleBinding() {
       .byImage(code)
   ```
 
-##### 3.2.18.10、裁剪 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-62" data-jobs-toc="v2">3.2.18.10、裁剪 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 去掉首尾空白 / 换行
 
@@ -2886,9 +3036,9 @@ private func removeSubtitleBinding() {
   print(httpString as Any, httpString2 as Any)
   ```
 
-#### 3.2.19、对点击事件的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-63" data-jobs-toc="v2">3.2.19、对点击事件的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-##### 3.2.19.1、封装在`UIControl` 层的点击事件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-64" data-jobs-toc="v2">3.2.19.1、封装在`UIControl` 层的点击事件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```swift
   private lazy var toggle: UISwitch = UISwitch.jobsMake { _ in }
@@ -2944,7 +3094,7 @@ UIButton.sys().byTitle("提交".tr)
     }
 ```
 
-##### 3.2.19.3、整数步进控件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-65" data-jobs-toc="v2">3.2.19.3、整数步进控件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsSwiftNumberStepper](../../JobsByPods/JobsSwiftNumberStepper@Pods/Core/JobsSwiftNumberStepper/JobsSwiftNumberStepper.swift) 使用 `UIControl` 的变化事件。`setValue(_:)` 默认不发事件，程序赋值时要通知观察者就显式传 `sendActions: true`。上下界和步长由 `configure` 统一处理。
 
@@ -2961,7 +3111,7 @@ private lazy var quantity = JobsSwiftNumberStepper(frame: .zero)
     }
 ```
 
-#### 3.2.20、对弹出框的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-66" data-jobs-toc="v2">3.2.20、对弹出框的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**UIAlertController**](#UIAlertController)
 
@@ -2993,7 +3143,7 @@ private lazy var quantity = JobsSwiftNumberStepper(frame: .zero)
                    })
     ```
 
-#### 3.2.21、安全取Cell <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-67" data-jobs-toc="v2">3.2.21、安全取Cell <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 取到的是当前可见且已经创建的 Cell。位置越界或尚未显示时可能得到 `nil`，要访问离屏数据请从数据源查询。
 
@@ -3006,7 +3156,7 @@ visibleRow?.byAccessoryType(.checkmark)
 
 #### 3.2.22、<span id="swift-data">（全局）协议传参（支持不定参数）</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-##### 3.2.22.1、正向传参数：<font size=5>**`byData`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-69" data-jobs-toc="v2">3.2.22.1、正向传参数：<font size=5>**`byData`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **VC / View**
 
@@ -3079,7 +3229,7 @@ visibleRow?.byAccessoryType(.checkmark)
 
   基座的默认渲染见[表格 Cell 的实现](../../JobsByPods/JobsByUIKit@Pods/iOS.SDK/UITableViewCell/UITableViewCell+数据渲染.swift)。这里通过具体类型声明同名方法，并非覆写父类虚方法。过早把接收者写成 `UITableViewCell` 或 `ViewDataProtocol`，可能选中基座的默认实现。
 
-##### 3.2.22.2、逆向传参数：<font size=5>**`sendResult`**</font> ➤ <font size=5>**`onResult`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-70" data-jobs-toc="v2">3.2.22.2、逆向传参数：<font size=5>**`sendResult`**</font> ➤ <font size=5>**`onResult`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 调用方先注册接收闭包，再跳转。一个实例只保存当前回调，重复注册会替换先前的回调。
 
@@ -3110,7 +3260,7 @@ detail.sendResult("Jobs",
                   18)
 ```
 
-#### 3.2.23、Debug模式下弹窗检测是否释放`UIViewController` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-71" data-jobs-toc="v2">3.2.23、Debug模式下弹窗检测是否释放`UIViewController` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [JobsDebugPanel](../../JobsByPods/JobsDebugPanel@Pods/README.md) 承担 Debug 悬浮按钮、功能列表与环境切换；在 `AppDelegate+JobsDebugPanel.swift` 通过 `byEnvironments`、`byEnvironmentDidChange`、`byAddAction`、`byStart` 初始化。环境 Model 的 `byIdentifier` / `byTitle` / `byBaseURL` 与 OC 的模型语义对齐；自定义 Model 通过 `byTitle` / `byImage` / `byAction` 包装一行 Cell 及其行为，先注册先展示。
 - 悬浮按钮再次点击会退出本次菜单、环境页和自定义工具页面，返回打开前的宿主页面；显式 `open(from:)` 保持单向打开。Demo 的原生单元格背景、文字、选中态、附件和分隔线跟随宿主有效主题，避免 App 与系统外观不一致时颜色错配。
@@ -3138,7 +3288,7 @@ detail.sendResult("Jobs",
 
 * 独占搜索通过 `VCDebugDeallocDebug.temporarilySuppressesDeinitTips` 临时隐藏销毁调试 Toast，退出或销毁时解除；所有调用放在 `#if DEBUG` 内，不改变 `showsDeinitTips` 持久偏好或业务 Toast。公开入口示例见 [JobsSwiftDebugTools](<../../JobsByPods/JobsSwiftDebugTools@Pods/README.md>)。
 
-#### 3.2.24、统一搜索组件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-72" data-jobs-toc="v2">3.2.24、统一搜索组件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsSwiftSearcher](<../../JobsByPods/JobsSwiftSearcher@Pods/README.md>) 在现有 `Config + UIView` 内承接首页与独立 Demo 的能力并集：同一个输入头、可选提交／取消、推荐、账号 scope／持久及仅内存历史、JobsEmptyAuto 空态、历史与宿主结果 View 切换。旧公开入口保留，新增 `byQuery(_:recordHistory:)`、`byResultCount(_:)`、`byResultContentView(_:)`、`focus()`／`dismissKeyboard()` 与可选 `inputOnly`。只有规范化关键词真实改变才通知一次输入变化，组合输入提交前暂缓；结果数／重配不生成输入事件，重配保留 query 与焦点。
 
@@ -3188,7 +3338,7 @@ search.byAddTo(view) { make in
     .focus()
 ```
 
-#### 3.2.25、收发通知与回到主线程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-73" data-jobs-toc="v2">3.2.25、收发通知与回到主线程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [NSObject+通知](../../JobsByPods/JobsByUIKit@Pods/iOS.SDK/NSObject/NSObject+通知.swift) 有两种写法。实例方法的 `queue:` 指定回调队列，接收者保存观察令牌。类方法用 `on:` 指定队列，调用方要自行保存和取消令牌。下面把一轮订阅的建立与清理放在一起，防止页面反复出现时重复收消息。
 
@@ -3230,7 +3380,7 @@ onMainAsync(self) { owner in
 }
 ```
 
-#### 3.2.26、观察数据变化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-74" data-jobs-toc="v2">3.2.26、观察数据变化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsObservable](../../JobsByPods/JobsSwiftWorker@Pods/JobsObservable.swift) 的 `observe` 返回订阅编号。首次展示读取 `currentValue`，之后 `accept` 写入新值，`mutate` 在锁内完成读改写。观察者在解锁后收到旧值和新值，UI 更新仍要切到主线程。只想存值可用 `acceptSilently`。
 
@@ -3250,17 +3400,17 @@ count.accept(1)
 count.removeObserver(observerID)
 ```
 
-#### 3.2.27、图形验证码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-75" data-jobs-toc="v2">3.2.27、图形验证码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `JobsSwiftGraphicCaptchaCharacterUnit.simplifiedChinese` / `.traditionalChinese` 分别表示简体、繁体汉字，兼容值 `.chinese` 表示两者合集。英文大写、英文小写、阿拉伯数字、简体汉字、繁体汉字按五类独立组合；配置可使用 `twoMixedConfig`、`threeMixedConfig`、`fourMixedConfig`、`fullMixedConfig`。
 
 具体配置见 [JobsSwiftGraphicCaptcha](../../JobsByPods/JobsSwiftGraphicCaptcha@Pods/README.md)。在方法内展开 `JobsSwiftGraphicCaptchaFiveGroups` 可以比较各组字符组合。
 
-#### 3.2.28、头像历史 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-76" data-jobs-toc="v2">3.2.28、头像历史 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsAvatarHistory](../../JobsByPods/JobsAvatarHistory@Pods/README.md) 将头像的下拉放大、轮播和长按动作封装为 UIKit 列表头。宿主提供带稳定标识的媒体 View 和操作回调；计时、布局及手势由组件管理。视频页可复用 `JobsAvatarHistoryVideoView`，宿主提供本地文件或可取消的下载函数，并回报真实字节进度。当前视频页下载完成即播放，默认静音，有音轨时才提供声音开关。
 
-#### 3.2.29、滚轮选择器的回调和异步等待 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-77" data-jobs-toc="v2">3.2.29、滚轮选择器的回调和异步等待 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [BRStringPicker](../../JobsByPods/BRPickerViewSwift@Pods/Picker/BRStringPicker.swift) 每次 `byDataSource` 都重置选中行，先设置数据，再设 `bySelectedIndex`。回调式调用在展示前绑定 `byResult`。异步方式可以从已展示的面板读取本次选择。
 
@@ -3278,7 +3428,7 @@ private func chooseLanguage() async throws -> String? {
 
 [BRBasePicker](../../JobsByPods/BRPickerViewSwift@Pods/Core/BRBasePicker.swift) 的 `awaitResultOrNil()` 把面板取消和任务取消都转为 `nil`，并发等待仍会抛错。要按原因分别收尾，用 `try await panel.awaitResult()` 区分 `BRPickerAwaitError.cancelled` 与 `CancellationError`。同一面板已有等待者时，再次等待会抛 `BRPickerAwaitError.alreadyAwaiting`。
 
-#### 3.2.30、列表长按和侧滑 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-78" data-jobs-toc="v2">3.2.30、列表长按和侧滑 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsListCellContextMenu](../../JobsByPods/JobsListCellContextMenu@Pods/Core/JobsListCellContextMenu/JobsListCellContextMenu.swift) 和 [JobsListCellSwipeActions](../../JobsByPods/JobsListCellSwipeActions@Pods/Core/JobsListCellSwipeView/JobsListCellSwipeView.swift) 都支持表格与集合视图。长按时把 `makeMenu` 的返回值交给系统的上下文菜单代理。侧滑时，每个 Cell 持有自己的 `JobsListCellSwipeView`，初始化调用一次 `jobsInstallSwipeView(_:)`，行内容放到 `swipe.foreground` 中。
 
@@ -3316,7 +3466,7 @@ private func configureSwipe(
 
 #### 3.2.31、<span id="swift-components">按功能找其它自建组件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-##### 3.2.31.1、导航、页面与列表 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-80" data-jobs-toc="v2">3.2.31.1、导航、页面与列表 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 使用场景 | 先看哪个模块 | 如何接入 |
 | --- | --- | --- |
@@ -3331,7 +3481,7 @@ private func configureSwipe(
 | 冻结行列 | [JobsSwiftExcel](../../JobsByPods/JobsSwiftExcel@Pods/Core/JobsSwiftExcelView/JobsSwiftExcelView.swift) | `configure` 的 `freezeThroughColumn` 和 `freezeThroughRow` 是从 0 开始且包含末端的索引，传 `nil` 取消冻结。 |
 | 卡包 | [JobsWalletCard](../../JobsByPods/JobsWalletCard@Pods/Core/JobsWalletCardView/JobsWalletCardView.swift) | `JobsWalletCardView.byCards` 接受模型数组，重新设置会收起已展开卡片。展开模式默认 `.individual`。 |
 
-##### 3.2.31.2、相册、图像、声音与外设 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-81" data-jobs-toc="v2">3.2.31.2、相册、图像、声音与外设 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 使用场景 | 先看哪个模块 | 如何接入 |
 | --- | --- | --- |
@@ -3345,7 +3495,7 @@ private func configureSwipe(
 | 蓝牙 | [JobsBluetooth](../../JobsByPods/JobsBluetooth@Pods/README.md) | `JobsBluetoothManager` 通过 `byProfile` 设置设备配置，`byCallbackQueue` 选择回调队列，模拟设备用 `byMockTransport`。 |
 | 图标与构建标识 | [JobsImageTools](../../JobsByPods/JobsImageTools@Pods/README.md)、[JobsIconfont](../../JobsByPods/JobsIconfont@Pods/README.md)、[JobsAppIconRibbon](../../JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbon.sh) | 运行期图片与字形分别查看 `JobsImageSource` 和 `JobsIconfontGlyph`。图标角标在编译前由脚本生成，构建配置选取对应的 AppIcon。 |
 
-##### 3.2.31.3、基础扩展与系统框架 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-82" data-jobs-toc="v2">3.2.31.3、基础扩展与系统框架 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [JobsSwiftStandardLibrary](../../JobsByPods/JobsSwiftStandardLibrary@Pods/容器/Collection.swift) 的 `items[safe: index]` 返回可选元素。[JobsSwiftFoundation](../../JobsByPods/JobsSwiftFoundation@Pods/UserDefaults.swift) 为 `UserDefaults` 补充 `int(forKey:default:)` 等带默认值的读取方法。
 - [JobsLocalNotification](../../JobsByPods/JobsLocalNotification@Pods/JobsMakeLocalNotification.swift) 用 `JobsLocalNotificationModel` 描述本地通知，交给 `JobsMakeLocalNotification.triggerLocalNotification` 调度。只需进程内消息时用 3.2.25 的通知观察者。
@@ -3410,14 +3560,14 @@ private func peerDeviceAnswered(_ id: UUID) {
 | 设备与启动 | `JobsSwiftDevice`、`JobsSwiftDeviceGuard`、`JobsSwiftDeviceLaunchGate`、`JobsSwiftDeviceLaunchScene`、`Jobs@CoreMotionSwift`、`win` | 两个启动片段依赖宿主的 `JobsDeviceLaunchGate`，窗口归属当前 Scene。 |
 | 调试与工具 | `JobsDebugPanel`、`JobsSwiftUIDebugPanel`、`Jobs@Bundle`、`JobsSwiftGraphicCaptchaFiveGroups`、`Jobs@SwiftEnum`、`ws`、`jd` | 区分 UIKit 与独立 SwiftUI 调试面板，按需保留 `DEBUG` 条件和闭包捕获列表。 |
 
-### 3.4、工程脚本与 JobsGenesis <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-85" data-jobs-toc="v2">3.4、工程脚本与 JobsGenesis <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `Scripts/ScriptsByDevTools/`：面向开发机环境、Xcode 配件、打包和效率工具。
 - `Scripts/ScriptsByPods/`：由 `Podfile` 可选调用的 Flutter、Unity、SPM、依赖图和 [**CodeGraph**](https://github.com/colbymchenry/codegraph) 工程脚本。
 - 简单系统编排优先使用 zsh；结构化解析、跨平台数据处理或现有工具链更适合 [**Python**](https://www.python.org) 时可以使用 Python，不把语言偏好凌驾于可维护性和验证性。
 - 每个双击脚本需要配套 README、内置自述、防误触、日志和语法检查。
 
-### 3.5、将组件库 Pod 化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-86" data-jobs-toc="v2">3.5、将组件库 Pod 化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `Podfile.deps` 只定义 `debugPods`、`testPods`、`swiftAppCommon` 和 `byJobs` 四组依赖。`Podfile` 加载分组后声明主 target 和测试 target，主 target 负责接入 Flutter 并保留旧版网络 Demo 的两项依赖。
 - `Podfile` 负责安装策略、静态 framework、统一部署目标、Build Settings、Flutter/Unity/SPM 可选脚本和安装后的依赖报告。
@@ -3451,7 +3601,7 @@ private func peerDeviceAnswered(_ id: UUID) {
 - 新建 Pod 时，代码放 `Core/`，资源放平级 `Resource/`，必要的兼容文件放 `Support/`；禁止出现磁盘 `Core/Core/`。
 - Pod 的直接依赖写进自己的 `*.podspec`，调用方显式导入直接消费的模块，不依赖偶然的转导出。
 
-## 四、网络环境与 BaseURL 架构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-87" data-jobs-toc="v2">四、网络环境与 BaseURL 架构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `JobsNetworking/Core` 负责请求模型、`JobsRequestConfig`、Agent、上传、下载、缓存和统一错误。`AF5` 用于兼容适配，`Async` 提供 iOS 13 及以上的异步调用，`PromiseKit` 按需接入。
 - 宿主在 [Podfile.deps](../../Podfile.deps) 的 `byJobs` 里引入 `JobsNetworking` 及 `Stability` 测试、`/Async` 和 `/AF5`。主 target 在 [Podfile](../../Podfile) 里另留 `YTKNetwork` 和 `AFNetworking` 供旧 Demo 使用。新请求通过同一个 Agent 管理地址、请求头、重试和缓存。
@@ -3468,7 +3618,7 @@ private func peerDeviceAnswered(_ id: UUID) {
 - 动态域名不能代替安全设计。TLS、证书策略、请求签名、Token 生命周期、重放保护和敏感日志脱敏仍需独立完成。
 - [JobsNetworking 使用说明](../../JobsByPods/JobsNetworking@Pods/README.md)和[宿主配置请求头的示例](<../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@一般数据请求(配置请求头).swift>)可对照阅读。
 
-### 4.1、发起和取消请求 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-88" data-jobs-toc="v2">4.1、发起和取消请求 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 页面保留 Agent 和当前请求的 `JobsRequestToken`。切换页码时先取消旧请求，页面销毁时也要清理。下例取回原始 `Data`，实际对接时替换示例服务地址、用户作用域和响应类型。
 
@@ -3504,7 +3654,7 @@ deinit {
 }
 ```
 
-### 4.2、分别传递查询参数和请求体 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-89" data-jobs-toc="v2">4.2、分别传递查询参数和请求体 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 沿用上面的 `agent`。`query` 放在 URL，`body` 放在请求体，值由 `JobsValue` 包装。[JobsParameterEncoding](../../JobsByPods/JobsNetworking@Pods/Request/JobsParameterEncoding.swift) 中 JSON 请求体用 `.jsonBody`，表单用 `.formURLEncoded`。接入 `/Async` 后可以直接 `try await`，让调用方统一处理错误。
 
@@ -3520,7 +3670,7 @@ private func submit(_ name: String) async throws -> Data {
 }
 ```
 
-### 4.3、长连接 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-90" data-jobs-toc="v2">4.3、长连接 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [JobsSwiftWebSocketClient](../../JobsByPods/JobsSwiftWebSocket@Pods/Core/JobsSwiftWebSocketClient/JobsSwiftWebSocketClient.swift) 先装配回调，再连接。下例每次进入 `.connected` 都会发送一条消息，重连时也会触发。需要只执行一次的业务动作要单独记录状态。
 
@@ -3553,7 +3703,7 @@ deinit {
 
 ## 五、<span id="swift-ui-dsl">快速 UI DSL 全配置</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### 5.1、书写约定 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-92" data-jobs-toc="v2">5.1、书写约定 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 所有 UI 配置优先使用 `JobsSwiftDSL` 点语法链式写法。
 - 同一配置语义必须“一镜到底”：主对象只作为链起点出现一次，后续属性、子对象和终止动作继续从当前链点出；缺 API 时先补返回 `Self` 的底层 DSL。
@@ -3588,7 +3738,7 @@ deinit {
       }
   ```
 
-### 5.2、`UILabel` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-93" data-jobs-toc="v2">5.2、`UILabel` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 private lazy var titleLab: UILabel = UILabel.jobsMake { _ in }
@@ -3608,7 +3758,7 @@ private lazy var titleLab: UILabel = UILabel.jobsMake { _ in }
     }
 ```
 
-### 5.3、`UIButton` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-94" data-jobs-toc="v2">5.3、`UIButton` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 private lazy var submitBtn: UIButton = UIButton.sys()
@@ -3636,7 +3786,7 @@ private lazy var submitBtn: UIButton = UIButton.sys()
     }
 ```
 
-### 5.4、`UITextField` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-95" data-jobs-toc="v2">5.4、`UITextField` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 private lazy var nameTextField: UITextField = UITextField.jobsMake { _ in }
@@ -3659,7 +3809,7 @@ private lazy var nameTextField: UITextField = UITextField.jobsMake { _ in }
     }
 ```
 
-### 5.5、`UITextView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-96" data-jobs-toc="v2">5.5、`UITextView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 private lazy var remarkTextView: UITextView = UITextView.jobsMake { _ in }
@@ -3682,7 +3832,7 @@ private lazy var remarkTextView: UITextView = UITextView.jobsMake { _ in }
     }
 ```
 
-### 5.6、`UIImageView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-97" data-jobs-toc="v2">5.6、`UIImageView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 private lazy var avatarImgView: UIImageView = UIImageView.jobsMake { _ in }
@@ -3701,7 +3851,7 @@ private lazy var avatarImgView: UIImageView = UIImageView.jobsMake { _ in }
     }
 ```
 
-### 5.7、`UITableView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-98" data-jobs-toc="v2">5.7、`UITableView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 private lazy var tableView: UITableView = UITableView.jobsMake { _ in }
@@ -3720,7 +3870,7 @@ private lazy var tableView: UITableView = UITableView.jobsMake { _ in }
     }
 ```
 
-### 5.8、`UICollectionView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-99" data-jobs-toc="v2">5.8、`UICollectionView` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 用 `byRegisterSupplementaryView(_:kind:reuseID:)` 在配置链中注册补充视图。数据源取用补充视图时传入相同的种类和复用 ID，省略复用 ID 的注册方式使用类名。
 
@@ -3742,7 +3892,7 @@ private lazy var collectionView: UICollectionView = UICollectionView(frame: .zer
     }
 ```
 
-## 六、成熟工程总览 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-100" data-jobs-toc="v2">六、成熟工程总览 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 当前宿主基线：
 
@@ -3752,7 +3902,7 @@ private lazy var collectionView: UICollectionView = UICollectionView(frame: .zer
 
 - **JobsAsyncUIKit** 通过 Swift 本地 Pod 接入。`JobsAsyncUIKitControls` 创建原生交互控件，SnapKit 管理宿主约束。文本、图片和图形在后台准备，主线程校验任务后提交。控件目录按 UIKit 类型组织，朋友圈独立归档。模块与测试入口见 [JobsAsyncUIKit 资产盘点](../../.项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)。
 
-### 6.1、工程基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-101" data-jobs-toc="v2">6.1、工程基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 维度 | 当前方案 | 维护边界 |
 | --- | --- | --- |
@@ -3765,7 +3915,7 @@ private lazy var collectionView: UICollectionView = UICollectionView(frame: .zer
 | 可选跨栈 | Flutter、Unity、本地 SPM | 通过安全脚本和明确入口接入，缺失时默认不阻塞主流程。 |
 | 自动化 | GitHub Actions Simulator Build | 安装 Pods、构建 workspace、打包模拟器 `.app` 产物。 |
 
-### 6.2、目录职责 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-102" data-jobs-toc="v2">6.2、目录职责 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 以下路径均以仓库根目录为基准：
 
@@ -3789,7 +3939,7 @@ private lazy var collectionView: UICollectionView = UICollectionView(frame: .zer
 - 主业务按 `VC`、`View` 与功能 Demo 组织；可复用能力达到稳定边界后下沉本地 Pod，不在多个页面复制。
 - 一个类型或一组成套文件用同名目录包裹；控制器不顺手塞入独立 Model、Cell、View 或 Helper。
 
-### 6.3、分层关系 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-103" data-jobs-toc="v2">6.3、分层关系 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 下面以 `JobsInheritance`、`JobsByUIKit` 和 `JobsSwiftDSL` 的 Podspec 为例，箭头从使用方指向它依赖的模块。图中只列主要关系。
 ```mermaid
 flowchart TD
@@ -3818,16 +3968,16 @@ flowchart TD
 - `JobsInheritance`：`BaseVC`、通用控制器 / View 基座和统一生命周期。
 - 功能 Pod：只组合完成本功能所需的直接依赖，不反向污染基础层。
 
-### 6.4、权威源与所有权 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-104" data-jobs-toc="v2">6.4、权威源与所有权 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 自建 API 的唯一权威源是 `JobsByUIKit`、`JobsSwiftDSL` 等当前实现；README、本文和 CodeSnippets 都是消费说明。
 - 文件位于 `JobsByPods/` 不代表一定属于 Jobs。文件头、版权、上游路径或仓库历史显示为第三方时仍然排除。
 - 依赖关系以 `*.podspec` 和自动生成的 `PodspecDependencyReport` 为证据；文档不维护第二份全量依赖图。
 - 未执行 `pod install` 时，不手工修改 `Podfile.lock`、Pods 工程和安装后生成的报告。
 
-## 七、启动、根容器与全局 UI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-105" data-jobs-toc="v2">七、启动、根容器与全局 UI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### 7.1、启动链路 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-106" data-jobs-toc="v2">7.1、启动链路 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mermaid
 sequenceDiagram
@@ -3870,7 +4020,7 @@ sequenceDiagram
 - Scene Demo 覆盖冷连接、热继续 `NSUserActivity` 与独立状态恢复。宿主未实现原生 URL scheme / 深链路由；Flutter 回调转发不等于新增原生业务支持。第三方 `LiveChat.windowScene` 仍是单一窗口入口，激活时更新、断开时清理，不承诺并发多窗口聊天。
 - 新业务初始化不要继续堆进 `SA()`；能模块化的能力放到对应 Pod 或独立启动任务，再由入口编排。
 
-### 7.2、根容器 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-107" data-jobs-toc="v2">7.2、根容器 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 常规启动通过 [RootListPreferences.makeAppRootViewController()](../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift) 构造根页面。工厂无参数，`windowScene` 交给 `UIWindow.jobsMake(scene:root:)`。
 - 默认结构是 `RootListVC → Jobs Navigation Container → JobsSideDrawerVC`。
@@ -3878,7 +4028,7 @@ sequenceDiagram
 - 更改根入口时，`RootListPreferences.applyAppRootViewController()` 遍历已连接且未脱离的场景，更新其中符合条件的普通窗口。
 - 根列表新增、删除或重命名 Demo 时，同时对账 section、路由、图标映射、资源和独立 DemoVC；同一能力不因 Table / Collection 两种表现重复占用根入口。
 
-### 7.3、`BaseVC` 与导航 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-108" data-jobs-toc="v2">7.3、`BaseVC` 与导航 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - Jobs 自维护页面默认继承 `BaseVC`，不要直接继承 `UIViewController`。
 - `BaseVC.viewWillAppear` / `viewDidAppear` 统一补齐导航默认项、返回按钮和侧滑返回能力，不覆盖页面在 `viewDidLoad` 中声明的背景色。
@@ -3890,7 +4040,7 @@ sequenceDiagram
   - GK 默认返回项绑定 App 语言，系统导航沿用原生返回项并更新标题。
   - 原有业务按钮先配置，再由公共导航层收纳，不能被主题按钮覆盖。
 
-### 7.4、全局主题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-109" data-jobs-toc="v2">7.4、全局主题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [JobsThemeCenter](../../JobsByPods/JobsSwiftBaseDefines@Pods/JobsTheme.swift) 位于 `JobsSwiftBaseDefines`。宿主在启动时调用 `try JobsThemeCenter.shared.configure(resource: "JobsThemeResources")` 读取[主题资源](../../JobsSwiftBaseConfigDemo/其他/Resources/Json文件/JobsThemeResources.json)。切换用 `JobsThemeCenter.shared.setMode(.system)`、`.light` 或 `.dark`。主题中心维护当前选择、弱引用绑定及 `.JobsThemeDidChange` 通知。
 - 除基本背景和文本色外，还支持 `background.emphasizedCard`、`text.onEmphasizedCard`、`text.onEmphasizedCard.secondary`、`background.floatingControl`、`background.menu`、`text.action`、`background.foldCard`、`text.selectedTab` 和 `separator.opaque` 九个语义色，涵盖卡片、悬浮操作、菜单、Tab 和设置分隔线。内建明暗值由宿主主题 JSON 定义，缺少这些角色的旧包使用基础层回退。
@@ -3921,7 +4071,7 @@ center.bind(label,
 
 同一个对象使用不同的 `slot` 分别管理各个属性。撤去边框的自动更新时调用 `center.unbind(label, slot: "preview.border")`。
 
-### 7.5、页面标准骨架 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-110" data-jobs-toc="v2">7.5、页面标准骨架 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 import UIKit
@@ -3955,9 +4105,9 @@ final class FeatureDemoVC: BaseVC {
 - `viewDidLoad` 只编排导航、唤醒 UI、绑定数据和首屏请求，不承载大段创建与业务状态机。
 - UI 验证覆盖初始、布局、交互、刷新 / 停止、前后台、明暗主题、键盘、弹层和自定义绘制状态。
 
-## 八、本地 Pod 与依赖治理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-111" data-jobs-toc="v2">八、本地 Pod 与依赖治理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### 8.1、标准目录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-112" data-jobs-toc="v2">8.1、标准目录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```text
 JobsByPods/FeatureName@Pods/
@@ -3974,7 +4124,7 @@ JobsByPods/FeatureName@Pods/
 - 聚合入口、README、podspec、Package 清单和发布脚本可以留在根部。
 - Pod 内一个主类型及其 extension、资源适配文件用同名目录成组，避免大量源码平铺在功能根目录。
 
-### 8.2、Podspec 职责 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-113" data-jobs-toc="v2">8.2、Podspec 职责 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 配置 | 规则 |
 | --- | --- |
@@ -3991,7 +4141,7 @@ JobsByPods/FeatureName@Pods/
 - `JobsBluetooth` 将 `PrivacyInfo.xcprivacy` 通过资源 Bundle 交付。
 - `JobsAdvancedMessageList` 通过宿主配置使用 `UITableViewCell` 或 `UICollectionViewCell`，并独立启用左滑和长按。普通表格也可直接引入两项手势 Pod。[组件与操作接口](../../JobsByPods/JobsAdvancedMessageList@Pods/README.md)
 
-### 8.3、依赖方向 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-114" data-jobs-toc="v2">8.3、依赖方向 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 基础定义层不能依赖 UI 业务层；功能 Pod 可以依赖基础层，基础层不能反向依赖功能 Pod。
 - 链式 DSL 默认返回当前具体对象类型；子类专属能力不能接在会把静态类型降为父类的 DSL 后面。
@@ -3999,7 +4149,7 @@ JobsByPods/FeatureName@Pods/
 - Apple API 的版本差异和 deprecated 回退在封装内部处理；业务调用方不重复写新旧分支。
 - 使用 `JobsCor`、`JobsFont`、`YES` / `NO` 的文件显式导入 `JobsSwiftBaseDefines`，使用纯 DSL 的 Pod 显式依赖并导入 `JobsSwiftDSL`。
 
-### 8.4、`Podfile` 与脚本边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-115" data-jobs-toc="v2">8.4、`Podfile` 与脚本边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `Podfile.deps` 不执行外部脚本，只声明 Pods。
 - `Podfile` 中脚本统一经 `jobs_run_external_script(...)`，调用前检查文件、解释器、权限和执行条件。
@@ -4007,14 +4157,14 @@ JobsByPods/FeatureName@Pods/
 - 用户明确选择执行 SPM 门禁后，构建或测试失败可以停止集成，因为这是已选择的验证动作。
 - `post_install` 统一宿主与 Pods Build Settings，`post_integrate` 再处理安装完成后的 CodeGraph。
 
-### 8.5、修改本地 Pod 后的同步扫描 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-116" data-jobs-toc="v2">8.5、修改本地 Pod 后的同步扫描 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 同步检查宿主 import、类型 / 方法调用、Demo 入口、其它 Pod 的依赖、`Podfile.deps`、README、SwiftDoc 和 CodeSnippets。
 - 删除或重命名时同时处理目录、文件、公开类型、菜单文案、资源名和依赖声明。
 - 资源变化同步检查 resource bundle、podspec、访问 helper 和最终构建产物。
 - 没有执行依赖生成流程时，最终说明 `Podfile.lock`、Pods 工程和依赖报告仍待刷新，不手工伪造一致。
 
-### 8.6、设备越狱风险信号与业务门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-117" data-jobs-toc="v2">8.6、设备越狱风险信号与业务门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [JobsSwiftDeviceGuard](../../JobsByPods/JobsSwiftDeviceGuard@Pods/README.md) 独立封装路径、当前进程已加载镜像和可选沙盒写入三类信号，无其它 Pod 依赖。默认只读，显式开启写探测后使用随机独占文件并清理；报告保留命中、跳过、不可用和清理错误。
 - `JobsDeviceGuard.inspectAsync(configuration:completion:)` 在后台执行、主线程回调，不缓存检测结果。同类多条路径仅算一类，默认两类命中标记 `jailbroken`；单类为 `suspicious`，零命中但探测不可用为 `indeterminate`；模拟器、Mac Catalyst 与 Mac 上的 iOS App 返回 `unsupported`。
@@ -4022,16 +4172,16 @@ JobsByPods/FeatureName@Pods/
 - 宿主预埋 `configureBeforeLaunch(policy:blockedViewControllerFactory:)`，只能在首个判定前配置；`decision`、`isDeviceBlocked` 与 `allowsBusinessInitialization` 提供冻结启动状态，多 Scene、现有 URL / 活动恢复 / 快捷与生命周期回调沿用同一结果。工厂每次返回新的无业务初始化原生页；不提供运行中重置或逐请求拦截。测试专用编译标志不进入 Release 的运行配置。
 - 宿主“系统能力与硬件通信”分组提供独立 Demo：只读复检、显式写探测、先复检再门禁、三类完整结果与诊断。OC 新工程使用平行本地 Pod，OC 老工程在主工程集成同语义实现。
 
-## 九、资源、多语言、隐私与系统扩展 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-118" data-jobs-toc="v2">九、资源、多语言、隐私与系统扩展 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### 9.1、宿主资源 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-119" data-jobs-toc="v2">9.1、宿主资源 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - App 通用资源放 `JobsSwiftBaseConfigDemo/其他/Resources/`，按类型分目录；不要把图片、JSON、字体和视频散落在控制器目录。
 - 颜色优先使用语义 Asset 或 `JobsCor`；系统字体使用 `JobsFont`，不拿某个语言字体替代系统 fallback 语义。
 - 本地图、网络图、SVG、Icon Font 和 Unicode 图标优先通过 `JobsImageTools` / `JobsIconfont` 等统一门面访问。
 - 新增入口图标先从 [**iconfont**](https://www.iconfont.cn/) 选择语义匹配资源，落入实际使用的 Assets 或 Pod Resource Bundle；业务代码不散落远程 URL 和 codepoint。
 
-### 9.2、Pod 资源 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-120" data-jobs-toc="v2">9.2、Pod 资源 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 功能资源跟随功能 Pod，通过 `resource_bundles` 交付。
 - Bundle 名是公开契约，重命名时同步修改 podspec、访问 helper、README、Demo 和测试。
@@ -4039,21 +4189,21 @@ JobsByPods/FeatureName@Pods/
 - 动图、视频和大 JSON 需要评估首屏解码、内存峰值、后台行为和缓存清理。
 - Markdown 文档浏览功能由 `JobsSwiftMarkdown` 提供运行时资源；宿主 Build Phase 扫描仓库内 Jobs 自有 `*.md`，保留相对目录并复制本地引用资源到 `JobsMarkdownDocuments.bundle`。设备端只读取该构建产物，不依赖开发机文件路径。
 
-### 9.3、多语言 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-121" data-jobs-toc="v2">9.3、多语言 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - App 文案使用 `Localizable.strings` 与 `.tr`；`Info.plist` 展示名和权限文案使用各语言 `InfoPlist.strings`。
 - 宿主当前包含 `en`、`zh-Hans`、`zh-Hant`、`bo`、`ja`、`fr`、`ko`、`ru`、`es`、`de` 和 `tl` 语言资源。新增语言时检查 target membership、`CFBundleLocalizations` 和缺失 key。
 - `jobsSetupGKNav` 支持翻译绑定，切换语言后导航标题也要刷新。
 - 不把服务端原始错误、硬编码 Toast 或按钮下一步行为留在单一语言。
 
-### 9.4、权限、Entitlements 与 Privacy Manifest <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-122" data-jobs-toc="v2">9.4、权限、Entitlements 与 Privacy Manifest <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 权限 key 只在真实能力需要时启用，文案说明“为什么需要”和“用户会得到什么”，不写空泛占位。
 - `Info.plist`、`InfoPlist.strings`、target capabilities 和调用代码必须成套存在。
 - App Group、后台音频、本地网络、Bonjour、相册、相机、麦克风、蓝牙等能力分别核对系统版本和审核边界。
 - 使用 Required Reason API 的自建 Pod，在自己的 `Resource/PrivacyInfo.xcprivacy` 中声明并由 podspec 打包；第三方清单不手工改写。
 
-### 9.5、Widget Extension 与 App Group <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-123" data-jobs-toc="v2">9.5、Widget Extension 与 App Group <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `JobsSwiftWidgetExtension/` 承载 WidgetKit target；`JobsSwiftWidgetShared/JobsSwiftWidgetSharedStore.swift` 是宿主与 Widget 的共享状态入口。
 - App 与 Widget 的 Entitlements 必须使用完全相同的 App Group。
@@ -4061,16 +4211,16 @@ JobsByPods/FeatureName@Pods/
 - Widget target 保持 `APPLICATION_EXTENSION_API_ONLY = YES`，不能引用仅 App 可用的 API 或把宿主 Pod 全量拖入扩展。
 - 验证需要真机 / 模拟器桌面添加 Widget，不以宿主页预览卡片代替系统 Widget 运行证据。
 
-### 9.6、AppIcon 与最终资源 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-124" data-jobs-toc="v2">9.6、AppIcon 与最终资源 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 备用 AppIcon 是编译期资源，名称必须与 Build Settings 和 Info 配置一致。
 - 当前工程在 CocoaPods 资源阶段后重新合并主工程、Pods Assets 和 Icon Composer `*.icon`，生成最终 `Assets.car`。
 - 相册照片只能作为 App 内副本；要成为桌面图标，必须制作无透明通道的 `1024×1024` 编译期资源并重新构建安装。
 - 排查空白图标时检查最终安装包的 `Assets.car`，不能只看 `setAlternateIconName` 回调或中间 actool 输出。
 
-## 十、跨栈能力、工具链与 CI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-125" data-jobs-toc="v2">十、跨栈能力、工具链与 CI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### 10.1、网络、数据、日志与崩溃 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-126" data-jobs-toc="v2">10.1、网络、数据、日志与崩溃 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 网络统一经 `JobsNetworking`；页面状态至少区分加载、成功、空、可重试失败、不可恢复失败和取消。
 - 数据层按业务选择 WCDB、ObjectBox、文件 Cache、UserDefaults 或 Keychain，不把所有状态塞进单例。
@@ -4103,37 +4253,37 @@ private func execute(
 
 [宿主的离线演示](../../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@JobsMobileDB/JobsMobileDBDemoStore.swift) 使用 `jmdb_demo_run`，通过 `defer` 调用 `jmdb_demo_release`。接入时根据实际入口配对释放。
 
-### 10.2、Flutter Module <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-127" data-jobs-toc="v2">10.2、Flutter Module <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `my_flutter/` 是可选 Flutter module；`Podfile` 先检查生成的 `podhelper.rb` 与 `Generated.xcconfig`。
 - 环境或生成文件缺失时，通过 `Scripts/ScriptsByPods/配置Flutter环境.sh/` 和 `拉取Flutter侧三方资源.sh/` 尝试准备；失败默认降级为占位 helper，不阻塞原生主流程。
 - `FlutterEngine` 由 `AppDelegate` 长期持有并注册 `FlutterBridge`，避免页面每次进入重复冷启动。
 - Flutter 生成目录不作为手工维护源码；业务桥接协议放在 Jobs 自维护边界。
 
-### 10.3、Unity <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-128" data-jobs-toc="v2">10.3、Unity <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - Unity 导出和 `.DerivedDataUnity` 是可选集成，不属于普通 Swift 页面源码。
 - `pre_install` 仅在检测到 Unity 痕迹时清理 Bee / Tundra 中间缓存并解压大资源。
 - 清理脚本要有范围保护，不对仓库根目录、用户目录或未知路径做递归删除。
 - Unity 生成源码和缓存不做 Jobs Swift 风格批改；桥接层与宿主装配才进入维护范围。
 
-### 10.4、本地 Swift Package Manager <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-129" data-jobs-toc="v2">10.4、本地 Swift Package Manager <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [JobsSPMDemoPackage](../../JobsBySwiftPackageManager/JobsSPMDemoPackage/Package.swift) 是宿主可引用的零远程依赖 Library。
 - [MacroDemo](../../JobsBySwiftPackageManager/JobsSPMDemoPackage/MacroDemo/Package.swift) 独立承载 `swift-syntax`、Macro、Client 与宏测试，不进入 App 的默认依赖图。
 - 验证脚本依次执行解析、构建、测试和 Client；`pod install` 只提供一次可选门禁，不强制所有环境下载宏依赖。
 - 根目录的 [Package.swift](../../Package.swift) 由[转换脚本](../../Scripts/ScriptsByPods/jobs_podspec_to_spm.rb)依据本地 Podspec 生成，提供 `JobsAllPods`。同一 target 不要同时链接同一模块的 Pod 和 SPM 产物。
 
-### 10.5、依赖图、CodeGraph 与 CI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-130" data-jobs-toc="v2">10.5、依赖图、CodeGraph 与 CI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `PodspecDependencyReport` 在安装后生成 Markdown、Mermaid、DOT、PNG 和交互 HTML，并检查 Pod 间循环依赖。
 - 仓库存在 `.codegraph/` 时，理解符号和调用路径优先使用 CodeGraph；索引是辅助证据，编译器和测试仍是正确性门禁。
 - GitHub Actions 使用 workspace + App scheme 构建 iOS Simulator，并打包 `.app`；本地仅打开 `.xcodeproj` 不能代表集成构建成功。
 - CI 应保持依赖安装、构建命令和产物路径可复现，避免写死个人证书、Cookie、Token 或开发机缓存。
 
-## 十一、新项目落地清单 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-131" data-jobs-toc="v2">十一、新项目落地清单 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### 11.1、先复制骨架，再做减法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-132" data-jobs-toc="v2">11.1、先复制骨架，再做减法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [ ] 修改 App、Tests、UITests、Extension target 名称和 Scheme。
 - [ ] 修改 Bundle ID、Display Name、Development Team、版本号和 AppIcon。
@@ -4142,7 +4292,7 @@ private func execute(
 - [ ] 从 `JobsInheritance` 依次核对 `JobsByUIKit`、`JobsSwiftDSL`、`JobsSwiftBaseDefines`、`JobsSwiftBlock` 的依赖，保留各模块实际需要的分支。
 - [ ] 按真实需求决定 Flutter、Unity、SPM、Widget 和 App Group，不把演示能力全部带进生产项目。
 
-### 11.2、启动与根页面 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-133" data-jobs-toc="v2">11.2、启动与根页面 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [ ] `AppDelegate` 只保留生产需要的全局初始化，Demo 数据解析和测试打印迁出。
 - [ ] `SceneDelegate` 创建 Window，并通过唯一工厂返回根容器。
@@ -4150,7 +4300,7 @@ private func execute(
 - [ ] 开屏、深链、推送和登录态跳转都通过可测试的路由 / 配置入口编排。
 - [ ] 多 Scene 场景下，主题、语言、根切换和全局浮层覆盖全部 Window。
 
-### 11.3、资源与系统能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-134" data-jobs-toc="v2">11.3、资源与系统能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [ ] 整理 `Resources/`，删除靶场无关大资源和未引用字体 / 视频。
 - [ ] 对账 `Info.plist`、`InfoPlist.strings`、`Localizable.strings` 与权限调用。
@@ -4158,7 +4308,7 @@ private func execute(
 - [ ] 自建 Pod 资源使用独立 Bundle；Privacy Manifest 跟随真实使用 API 的模块。
 - [ ] AppIcon、备用图标和最终 `Assets.car` 在 Debug / Release 都能生成。
 
-### 11.4、组件与业务 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-135" data-jobs-toc="v2">11.4、组件与业务 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [ ] 页面继承 `BaseVC`，导航统一 `jobsSetupGKNav`。
 - [ ] UI 使用属性 + 懒加载 + Jobs DSL + SnapKit。
@@ -4167,7 +4317,7 @@ private func execute(
 - [ ] 网络、缓存、日志、计时器、权限和通知分别通过稳定门面接入。
 - [ ] 每个独立功能有独立 Demo / Feature 页面，空壳和聚合 Workbench 不作为完成标准。
 
-### 11.5、测试与交付 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-136" data-jobs-toc="v2">11.5、测试与交付 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - [ ] Unit Tests 覆盖纯逻辑、解析、缓存键和状态机。
 - [ ] UI Tests 覆盖启动、根入口、关键导航、主题和语言切换。
@@ -4175,9 +4325,9 @@ private func execute(
 - [ ] README、SwiftDoc、Pod README、CodeSnippets 与真实 API 对齐。
 - [ ] 删除、重命名或拆 Pod 后重新生成依赖图，并确认无循环依赖。
 
-## 十二、验证与持续维护 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-137" data-jobs-toc="v2">十二、验证与持续维护 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### 12.1、低副作用静态检查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-138" data-jobs-toc="v2">12.1、低副作用静态检查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```shell
 git diff --check -- \
@@ -4197,7 +4347,7 @@ ruby -c Podfile.deps
 - 改动 Swift 文件时，对变更文件执行 `xcrun swiftc -frontend -parse`；这只能证明语法可解析，不能替代模块编译。
 - 改动 podspec 时先做语法 / spec 解析，再生成依赖报告；不把旧报告当当前证据。
 
-### 12.2、按风险升级验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-139" data-jobs-toc="v2">12.2、按风险升级验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 变更类型 | 最低验证 | 完整验证 |
 | --- | --- | --- |
@@ -4215,7 +4365,7 @@ ruby -c Podfile.deps
 - 页面巡检清单与执行脚本放在本工程 `Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/`，分别支持 iOS 模拟器与 iPhone 真机。Debug 的 `--jobs-coverage-route` 入口复用真实页面工厂，目标真正入窗后才发布就绪标记；Release 不启用该路由。登录 Demo 仍执行本地输入校验，未接入的服务端认证不能记录为登录成功。
 - `JobsGestureUnlock` 的 Debug 公开入口 `debugReplayNodeSequence(_:)` 复用原节点命中、补点、去重与结束回调，只作为组件状态机测试，不生成系统触摸。九宫格 Demo 同时保留真实短轨迹及四点 A/B 触摸场景，报告分开统计；巡检保存图案和目录排序使用独立偏好键，不覆盖正常演示状态。调用方式见对应 Pod 的 README 与宿主 Demo；公共 Xcode CodeSnippets 当前没有该测试入口的既有片段。
 
-### 12.3、文档防漂移 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-140" data-jobs-toc="v2">12.3、文档防漂移 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 新增或修改 Swift 底层自建 API：同步 Swift 对应实现、公开入口、相关 Pod / 根 README、宿主示例、本文相关章节以及公共 Xcode 代码块目录 `~/Library/Developer/Xcode/UserData/CodeSnippets`；没有对应项也要完成检索并在交付中说明。
 - OC 底层自建 API 按相同流程同步 OC 新老工程对应实现、相关 README / Demo、两份《OC工程项目框架配置方案@Jobs.md》和同一个公共 Xcode CodeSnippets 目录。
@@ -4225,11 +4375,11 @@ ruby -c Podfile.deps
 - 文档示例应能直接复制，但仍需按使用模块保留最小必要 import、依赖和系统版本边界。
 
 
-## 十三、自建 Pod 稳定性与编译门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-141" data-jobs-toc="v2">十三、自建 Pod 稳定性与编译门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 当前宿主最低系统为 iOS 15.6，与已集成 LiveChat 的要求一致；独立 Pod 的最低系统仍以各自 Podspec 和独立消费验证为准。生产 source glob 排除测试、示例和临时文件，实际使用 UserDefaults、文件时间或系统运行时间的模块随独立资源 bundle 交付隐私原因清单。
 
-### 13.1、稳定性接口与迁移 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-142" data-jobs-toc="v2">13.1、稳定性接口与迁移 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 能力 | 当前合同与调用调整 |
 | --- | --- |
@@ -4242,7 +4392,7 @@ ruby -c Podfile.deps
 | PNPlayer | 主线程隔离；`byAttach` 同步实际 MTKView 配置；Metal 错误及视频错误走公开回调，宿主 Demo 展示失败。 |
 | SwiftTools | 默认 Core + Flutter 保持宿主兼容；`JobsSwiftTools/Core` 不包含 FlutterBridge，不硬引 Flutter engine / registrant。 |
 
-### 13.2、编译与回归入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-143" data-jobs-toc="v2">13.2、编译与回归入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 在仓库根目录运行：
 
