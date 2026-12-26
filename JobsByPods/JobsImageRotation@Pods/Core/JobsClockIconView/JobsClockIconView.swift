@@ -130,7 +130,9 @@ private extension JobsClockIconView {
         minuteHandContainer.byUserInteractionEnabled(false)
         minuteHandContainer.layer.addSublayer(minuteHandLayer)
         layer.addSublayer(centerDotLayer)
-        [dialLayer, hourHandLayer, minuteHandLayer].forEach { shapeLayer in
+        [dialLayer,
+         hourHandLayer,
+         minuteHandLayer].forEach { shapeLayer in
             shapeLayer
                 .byFillColor(UIColor.clear)
                 .byLineCap(.round)

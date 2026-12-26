@@ -24,8 +24,10 @@ final class JobsDebugPanelStabilityTests: XCTestCase {
     }
 
     func testEnvironmentRejectsCredentialsAndNonHTTPAddresses() {
-        for candidate in ["file:///tmp/private", "javascript:alert(1)",
-                          "https://user:password@example.com", "https://"] {
+        for candidate in ["file:///tmp/private",
+                          "javascript:alert(1)",
+                          "https://user:password@example.com",
+                          "https://"] {
             XCTAssertNil(JobsDebugEnvironment().byURL(candidate).url, candidate)
         }
     }

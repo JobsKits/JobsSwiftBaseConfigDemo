@@ -173,14 +173,12 @@ public final class CrashLogCenter {
 
     private func installLifecycleObservers() {
         let center = NotificationCenter.default
-        let events: [(Notification.Name, String)] = [
-            (UIApplication.didReceiveMemoryWarningNotification, "memory_warning"),
-            (UIApplication.willResignActiveNotification, "will_resign_active"),
-            (UIApplication.didEnterBackgroundNotification, "did_enter_background"),
-            (UIApplication.willEnterForegroundNotification, "will_enter_foreground"),
-            (UIApplication.didBecomeActiveNotification, "did_become_active"),
-            (UIApplication.willTerminateNotification, "will_terminate")
-        ]
+        let events: [(Notification.Name, String)] = [(UIApplication.didReceiveMemoryWarningNotification, "memory_warning"),
+                                                     (UIApplication.willResignActiveNotification, "will_resign_active"),
+                                                     (UIApplication.didEnterBackgroundNotification, "did_enter_background"),
+                                                     (UIApplication.willEnterForegroundNotification, "will_enter_foreground"),
+                                                     (UIApplication.didBecomeActiveNotification, "did_become_active"),
+                                                     (UIApplication.willTerminateNotification, "will_terminate")]
         notificationTokens = events.map { name, event in
             center.addObserver(forName: name,
                                object: nil,

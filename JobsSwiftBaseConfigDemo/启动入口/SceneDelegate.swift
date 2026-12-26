@@ -205,7 +205,9 @@ class SceneDelegate: UIResponder,
         if FileManager.default.fileExists(atPath: fileURL.path) {
             return fileURL
         }
-        let frames = ["米老鼠".img, "唐老鸭".img, "迪斯尼".img].compactMap(\.cgImage)
+        let frames = ["米老鼠".img,
+                      "唐老鸭".img,
+                      "迪斯尼".img].compactMap(\.cgImage)
         guard frames.count > 1,
               let destination = CGImageDestinationCreateWithURL(fileURL as CFURL,
                                                                 "com.compuserve.gif" as CFString,

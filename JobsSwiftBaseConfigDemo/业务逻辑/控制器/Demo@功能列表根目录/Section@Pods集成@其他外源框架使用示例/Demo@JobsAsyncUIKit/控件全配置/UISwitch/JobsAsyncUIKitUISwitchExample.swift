@@ -22,7 +22,8 @@ extension JobsAsyncUIKitInputControlVC {
             .onJobsChange { [weak self] (control: UISwitch) in
                 self?.showOutput(control.isOn ? "离线缓存开启" : "离线缓存关闭")
             }
-        mount(JobsAsyncUIKitControls.stackView(arrangedSubviews: [specimen, JobsAsyncUIKitControls.view()]))
+        mount(JobsAsyncUIKitControls.stackView(arrangedSubviews: [specimen,
+                                                                  JobsAsyncUIKitControls.view()]))
         showOutput("离线缓存开启")
     }
 }

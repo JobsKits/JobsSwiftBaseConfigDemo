@@ -21,7 +21,8 @@ final class JobsToolsStabilityTests: XCTestCase {
 
     func testMissingAndNullFieldsReceiveDeclaredDefaults() throws {
         let decoder = JSONDecoder.make { _ in }
-        for raw in ["{}", #"{"count":null,"title":null,"enabled":null}"#] {
+        for raw in ["{}",
+                    #"{"count":null,"title":null,"enabled":null}"#] {
             let payload = try decoder.decode(Payload.self, from: Data(raw.utf8))
             XCTAssertEqual(payload.count, 0)
             XCTAssertEqual(payload.title, "")

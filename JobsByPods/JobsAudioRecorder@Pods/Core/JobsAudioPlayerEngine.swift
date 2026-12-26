@@ -36,7 +36,8 @@ public final class JobsAudioPlayerEngine: NSObject,
 
     public override init() {
         super.init()
-        for name in [AVAudioSession.interruptionNotification, AVAudioSession.mediaServicesWereResetNotification] {
+        for name in [AVAudioSession.interruptionNotification,
+                     AVAudioSession.mediaServicesWereResetNotification] {
             observations.append(NotificationCenter.default.addObserver(forName: name,
                                                                        object: nil,
                                                                        queue: .main) { [weak self] note in

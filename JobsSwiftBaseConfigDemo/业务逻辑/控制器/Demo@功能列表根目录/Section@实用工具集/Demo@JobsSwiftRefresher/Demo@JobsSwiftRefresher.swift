@@ -30,24 +30,20 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 final class JobsSwiftRefresherDemoVC: BaseVC {
 
     private let cardHeight: CGFloat = 110
-    private let animatorTitles = [
-        "今日头条",
-        "抖音双球",
-        "单图",
-        "多图定时轮播",
-        "GIF",
-        "Lottie",
-        "系统菊花"
-    ]
-    private let animatorDetails = [
-        "蝴蝶结与尖角轮廓连续形变",
-        "红绿双球交叉换位",
-        "一张 UIImage 静态展示",
-        "多张 UIImage 由 JobsTimer 定时换帧",
-        "运行时生成 GIF Data 并循环播放",
-        "下拉进度驱动 Lottie，刷新态循环播放",
-        "UIActivityIndicatorView 系统动画"
-    ]
+    private let animatorTitles = ["今日头条",
+                                  "抖音双球",
+                                  "单图",
+                                  "多图定时轮播",
+                                  "GIF",
+                                  "Lottie",
+                                  "系统菊花"]
+    private let animatorDetails = ["蝴蝶结与尖角轮廓连续形变",
+                                   "红绿双球交叉换位",
+                                   "一张 UIImage 静态展示",
+                                   "多张 UIImage 由 JobsTimer 定时换帧",
+                                   "运行时生成 GIF Data 并循环播放",
+                                   "下拉进度驱动 Lottie，刷新态循环播放",
+                                   "UIActivityIndicatorView 系统动画"]
     private let instructions = "选择同一套动画，应用到横向左右侧拉和竖向下拉、上拉。横向两端分别回退和添加卡片；竖向下拉刷新列表，上拉加载更多。"
     private var hItems = 18
     private var rows = 20
@@ -211,26 +207,28 @@ final class JobsSwiftRefresherDemoVC: BaseVC {
     override func viewDidLoad() {
         super.viewDidLoad()
         jobsSetupGKNav(title: "JobsSwiftRefresher")
-        gk_navTitleView = UIStackView(arrangedSubviews: [
-            UILabel.jobsMake { _ in }
-                .byText("JobsSwiftRefresher")
-                .byFont(JobsFont.systemFont(ofSize: 17, weight: .semibold))
-                .byThemeTextColor(.textPrimary),
-            UILabel.jobsMake { _ in }
-                .tr_setText("横向与竖向刷新".tr)
+        gk_navTitleView = UIStackView(arrangedSubviews: [UILabel.jobsMake { _ in }
+            .byText("JobsSwiftRefresher")
+            .byFont(JobsFont.systemFont(ofSize: 17,
+                                        weight: .semibold))
+            .byThemeTextColor(.textPrimary),
+                                                         UILabel.jobsMake { _ in }
+                                                             .tr_setText("横向与竖向刷新".tr)
                 .byFont(JobsFont.systemFont(ofSize: 12))
-                .byThemeTextColor(.textSecondary),
-        ])
+                                                             .byThemeTextColor(.textSecondary),])
         .byAxis(.vertical)
         .byAlignment(.center)
         .bySpacing(1)
         view.byBackgroundColor(JobsCor.systemBackground)
         instructionsTextView.byText(instructions.tr)
         animatorPicker.isHidden = true
-        let stack = UIStackView(arrangedSubviews: [
-            instructionsTextView, animationSectionButton, animatorPicker,
-            demoLabel("横向刷新".tr), collectionView, demoLabel("竖向刷新".tr), tableView,
-        ]).byAxis(.vertical).bySpacing(6)
+        let stack = UIStackView(arrangedSubviews: [instructionsTextView,
+                                                   animationSectionButton,
+                                                   animatorPicker,
+                                                   demoLabel("横向刷新".tr),
+                                                   collectionView,
+                                                   demoLabel("竖向刷新".tr),
+                                                   tableView,]).byAxis(.vertical).bySpacing(6)
         stack.byAddTo(view) { [unowned self] make in
             make.top.equalTo(gk_navigationBar.snp.bottom).offset(8)
             make.leading.trailing.equalTo(view.safeAreaLayoutGuide).inset(12)
@@ -339,11 +337,13 @@ private extension JobsSwiftRefresherDemoVC {
             return
         }
         selectedAnimatorIndex = index
-        let vertical: [JobsPosition] = [.header, .footer]
+        let vertical: [JobsPosition] = [.header,
+                                        .footer]
         for edge in vertical {
             tableView.byReplaceRefreshAnimator(jobs_makeAnimator(at: index), at: edge)
         }
-        let horizontal: [JobsPosition] = [.left, .right]
+        let horizontal: [JobsPosition] = [.left,
+                                          .right]
         for edge in horizontal {
             collectionView.byReplaceRefreshAnimator(jobs_makeAnimator(at: index), at: edge)
         }
@@ -375,18 +375,14 @@ private extension JobsSwiftRefresherDemoVC {
     }
 
     func jobs_makeRefreshFrames() -> [UIImage] {
-        let names = [
-            "arrow.up",
-            "arrow.right",
-            "arrow.down",
-            "arrow.left"
-        ]
-        let colors = [
-            JobsCor.systemRed,
-            JobsCor.systemOrange,
-            JobsCor.systemBlue,
-            JobsCor.systemGreen
-        ]
+        let names = ["arrow.up",
+                     "arrow.right",
+                     "arrow.down",
+                     "arrow.left"]
+        let colors = [JobsCor.systemRed,
+                      JobsCor.systemOrange,
+                      JobsCor.systemBlue,
+                      JobsCor.systemGreen]
         let symbolConfiguration = UIImage.SymbolConfiguration(pointSize: 28,
                                                               weight: .semibold)
         return zip(names,

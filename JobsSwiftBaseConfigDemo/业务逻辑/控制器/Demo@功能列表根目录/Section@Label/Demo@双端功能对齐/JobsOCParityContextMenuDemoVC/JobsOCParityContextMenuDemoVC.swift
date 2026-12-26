@@ -20,14 +20,12 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsContextMenuDemoVC: BaseVC {
 
-    private let venues = [
-        "DG體育",
-        "DG真人",
-        "DG電子",
-        "DG彩票",
-        "DG棋牌",
-        "DA電子"
-    ]
+    private let venues = ["DG體育",
+                          "DG真人",
+                          "DG電子",
+                          "DG彩票",
+                          "DG棋牌",
+                          "DA電子"]
 
     private var selectedIndex = 0
 
@@ -125,7 +123,8 @@ extension JobsContextMenuDemoVC: UITableViewDataSource,
                 "Action 2 · \(self.venues[indexPath.row])".toast
             }
             return UIMenu(title: self.venues[indexPath.row],
-                          children: [action1, action2])
+                          children: [action1,
+                                     action2])
         })
     }
 }

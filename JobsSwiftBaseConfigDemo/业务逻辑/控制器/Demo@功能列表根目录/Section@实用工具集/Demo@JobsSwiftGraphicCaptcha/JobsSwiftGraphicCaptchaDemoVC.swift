@@ -155,19 +155,21 @@ final class JobsSwiftGraphicCaptchaDemoVC: BaseVC {
 private extension JobsSwiftGraphicCaptchaDemoVC {
 
     var optionGroups: [(title: String, options: [JobsSwiftGraphicCaptchaDemoOption])] {
-        let units = [
-            JobsSwiftGraphicCaptchaDemoUnit(title: "英文大写",
-                                            characterUnit: .uppercaseLetter),
-            JobsSwiftGraphicCaptchaDemoUnit(title: "英文小写",
-                                            characterUnit: .lowercaseLetter),
-            JobsSwiftGraphicCaptchaDemoUnit(title: "阿拉伯数字",
-                                            characterUnit: .number),
-            JobsSwiftGraphicCaptchaDemoUnit(title: "简体汉字",
-                                            characterUnit: .simplifiedChinese),
-            JobsSwiftGraphicCaptchaDemoUnit(title: "繁体汉字",
-                                            characterUnit: .traditionalChinese)
-        ]
-        let groupTitles = ["单个演示", "两两混合", "三三混合", "四四混合", "全部混合"]
+        let units = [JobsSwiftGraphicCaptchaDemoUnit(title: "英文大写",
+                                                     characterUnit: .uppercaseLetter),
+                     JobsSwiftGraphicCaptchaDemoUnit(title: "英文小写",
+                                                     characterUnit: .lowercaseLetter),
+                     JobsSwiftGraphicCaptchaDemoUnit(title: "阿拉伯数字",
+                                                     characterUnit: .number),
+                     JobsSwiftGraphicCaptchaDemoUnit(title: "简体汉字",
+                                                     characterUnit: .simplifiedChinese),
+                     JobsSwiftGraphicCaptchaDemoUnit(title: "繁体汉字",
+                                                     characterUnit: .traditionalChinese)]
+        let groupTitles = ["单个演示",
+                           "两两混合",
+                           "三三混合",
+                           "四四混合",
+                           "全部混合"]
         return groupTitles.enumerated().map { index, groupTitle in
             let groupCount = index + 1
             let options = combinations(units,

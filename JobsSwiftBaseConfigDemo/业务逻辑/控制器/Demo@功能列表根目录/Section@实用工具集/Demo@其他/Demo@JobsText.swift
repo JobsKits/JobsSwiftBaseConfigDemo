@@ -30,7 +30,8 @@ final class JobsTextDemoVC: BaseVC {
     private var history: [JobsText] = []
     // MARK: - UI（懒加载）
     private lazy var sourceControl: UISegmentedControl = { [unowned self] in
-        UISegmentedControl(items: ["纯文本", "富文本样例"])
+        UISegmentedControl(items: ["纯文本",
+                                   "富文本样例"])
             .bySelectedSegmentIndex(0)
             .onJobsTap { [weak self] _ in
                 guard let self else {

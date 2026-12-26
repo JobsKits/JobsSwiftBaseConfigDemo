@@ -525,7 +525,8 @@ extension UIView {
         }
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        for layer in [jobs_fuseTrackLayer, ring].compactMap({
+        for layer in [jobs_fuseTrackLayer,
+                      ring].compactMap({
             $0
         }) {
             layer

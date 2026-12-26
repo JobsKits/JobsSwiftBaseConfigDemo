@@ -90,7 +90,10 @@ final class JobsAppDoorDemoVC: BaseVC {
     }()
 
     private lazy var contentStack: UIStackView = {
-        UIStackView(arrangedSubviews: [titleLabel, detailLabel, style1Button, style2Button])
+        UIStackView(arrangedSubviews: [titleLabel,
+                                       detailLabel,
+                                       style1Button,
+                                       style2Button])
             .byAxis(.vertical)
             .byAlignment(.fill)
             .byDistribution(.fill)
@@ -120,7 +123,8 @@ private extension JobsAppDoorDemoVC {
 
     func openAppDoor(_ controller: JobsAppDoorBaseVC) {
         controller.usernameSuggestions = { query in
-            ["JobsDemo", "JobsTester"].filter {
+            ["JobsDemo",
+             "JobsTester"].filter {
                 query.isEmpty || $0.localizedStandardContains(query)
             }
         }

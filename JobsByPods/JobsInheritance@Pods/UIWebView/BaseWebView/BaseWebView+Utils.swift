@@ -115,7 +115,8 @@ extension BaseWebView {
         }
         if let s = value as? String, let data = s.data(using: .utf8) {
             let first = s.trimmingCharacters(in: .whitespacesAndNewlines).first
-            if let f = first, ["{", "["].contains(f) {
+            if let f = first, ["{",
+                               "["].contains(f) {
                 return try decoder.decode(T.self,
                                           from: data)
             }
@@ -124,7 +125,22 @@ extension BaseWebView {
         if let data = fallback.data(using: .utf8) {
             let first = fallback.trimmingCharacters(in: .whitespacesAndNewlines).first
             if let f = first,
-               ["{", "[", "\"", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "t", "f", "n"].contains(f),
+               ["{",
+                "[",
+                "\"",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "t",
+                "f",
+                "n"].contains(f),
                let decoded = try? decoder.decode(T.self,
                                                  from: data) {
                 return decoded

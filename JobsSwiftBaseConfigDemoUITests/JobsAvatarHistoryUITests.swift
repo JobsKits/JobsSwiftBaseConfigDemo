@@ -12,7 +12,10 @@ final class JobsAvatarHistoryUITests: XCTestCase {
     func testPullSwipeDeleteAndCollapse() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "JobsAvatarHistoryDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "JobsAvatarHistoryDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launch()
         let table = app.tables["jobs.avatarHistory.demoTable"]
         let editAvatar = app.buttons["jobs.avatarHistory.edit"]
@@ -50,14 +53,18 @@ final class JobsAvatarHistoryUITests: XCTestCase {
         waitForExpectations(timeout: 4)
         let sound = gallery.buttons["jobs.avatarHistory.videoSound"]
         XCTAssertTrue(sound.waitForExistence(timeout: 8))
-        XCTAssertTrue(["开启视频声音", "Turn video sound on"].contains(sound.label))
+        XCTAssertTrue(["开启视频声音",
+                       "Turn video sound on"].contains(sound.label))
         sound.tap()
-        expectation(for: NSPredicate(format: "label IN %@", ["关闭视频声音", "Turn video sound off"]), evaluatedWith: sound)
+        expectation(for: NSPredicate(format: "label IN %@", ["关闭视频声音",
+                                                             "Turn video sound off"]), evaluatedWith: sound)
         waitForExpectations(timeout: 4)
         sound.tap()
-        XCTAssertTrue(["开启视频声音", "Turn video sound on"].contains(sound.label))
+        XCTAssertTrue(["开启视频声音",
+                       "Turn video sound on"].contains(sound.label))
         oldPhoto.press(forDuration: 0.7)
-        let delete = app.buttons.matching(NSPredicate(format: "label IN %@", ["删除", "Delete"])).firstMatch
+        let delete = app.buttons.matching(NSPredicate(format: "label IN %@", ["删除",
+                                                                              "Delete"])).firstMatch
         XCTAssertTrue(delete.waitForExistence(timeout: 4))
         XCTAssertTrue(oldPhoto.exists)
         delete.tap()
@@ -80,7 +87,10 @@ final class JobsAvatarHistoryUITests: XCTestCase {
     func testPhotoLibraryVideoAppearsInCarousel() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "JobsAvatarHistoryDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "JobsAvatarHistoryDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launch()
         defer { app.terminate() }
 
@@ -105,7 +115,8 @@ final class JobsAvatarHistoryUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [hittable], timeout: 18), .completed, app.debugDescription)
         sound.tap()
         let soundOn = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "label IN %@", ["关闭视频声音", "Turn video sound off"]), object: sound)
+            predicate: NSPredicate(format: "label IN %@", ["关闭视频声音",
+                                                           "Turn video sound off"]), object: sound)
         XCTAssertEqual(XCTWaiter.wait(for: [soundOn], timeout: 5), .completed)
         XCTAssertFalse(app.staticTexts["暂无数据"].exists)
     }

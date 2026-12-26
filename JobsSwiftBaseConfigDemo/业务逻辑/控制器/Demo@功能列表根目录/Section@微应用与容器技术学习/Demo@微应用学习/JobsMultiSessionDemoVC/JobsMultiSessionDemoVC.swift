@@ -27,7 +27,12 @@ final class JobsMultiSessionDemoVC: JobsMicroAppLabBaseVC,
         return "在 A 点 +1，再切 B 点「读取」并试 −1。切回 A 比较各自的计数和 Web 草稿。原生计数会保留，重新进入页面时 Web 会话重新创建。"
     }
     override var lessonActions: [UIButton] {
-        return [accountAButton, accountBButton, writeButton, subtractButton, readButton, resetButton]
+        return [accountAButton,
+                accountBButton,
+                writeButton,
+                subtractButton,
+                readButton,
+                resetButton]
     }
     override var lessonFeedbackView: UIView? {
         return sessionStatus

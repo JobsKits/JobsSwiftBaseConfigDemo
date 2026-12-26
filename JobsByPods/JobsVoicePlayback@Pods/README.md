@@ -18,7 +18,66 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：51（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**语音播放与进度同步**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+播放本地语音文件，同步顶部控制条与消息波形。
+
+**适用环境**　`JobsVoicePlayback 0.0.1` · `iOS 15.0 及以上 · Swift 5.0`　[JobsVoicePlayback.podspec](./JobsVoicePlayback.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsByUIKit、JobsSwiftDSL、SnapKit。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsVoicePlayback', :path => 'JobsByPods/JobsVoicePlayback@Pods'
+```
+
+**调用示例**　在 @MainActor 异步抛错上下文中传入本地 fileURL。持续持有 player，开始录音前用 stop() 停止播放。
+
+```swift
+import JobsVoicePlayback
+
+let player = JobsVoicePlayback().byOnChange { state in
+    print(state?.elapsed ?? 0)
+}
+try await player.play(fileURL,
+                      id: "voice-1")
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsVoicePlayback"]
+  P --> A["JobsVoicePlayback"]
+  A --> B["激活播放会话"]
+  P -.-> D["JobsByUIKit · JobsSwiftDSL 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["本地语音文件"] --> B["JobsVoicePlayback"] --> C["激活播放会话"] --> D["byOnChange 返回播放状态"]
+```
+
+**数据库与版本**　从调用方指定的 URL 读取音频波形及播放内容，录音输出路径由宿主提供，不独立建业务库。
+
+**工程评分 · 接入就绪度 90/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsVoicePlayback.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsVoicePlayback.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsVoicePlayback@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 20 / 30 | 在 Tests/ 识别 5 个测试声明，每项 5 分，上限 20 分。 **缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 `JobsVoicePlayback` 为本地语音文件提供原生播放、暂停、进度、关闭和 1×／2×／3×／5× 倍速。`JobsVoicePlaybackBar` 接收播放状态，宿主提供文字、主题和排版位置。
 

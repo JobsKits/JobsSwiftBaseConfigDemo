@@ -16,20 +16,15 @@ extension AppDelegate {
 
     func setupDebugPanel() {
         JobsDebugPanel.shared
-            .byEnvironments([
-                JobsDebugEnvironment()
-                    .byIdentifier("local")
-                    .byTitle("本地 Mock".tr)
-                    .byBaseURL("http://127.0.0.1:18080"),
-                JobsDebugEnvironment()
-                    .byIdentifier("httpbin")
-                    .byTitle("公共测试".tr)
-                    .byBaseURL("https://httpbin.org"),
-                JobsDebugEnvironment()
-                    .byIdentifier("postman")
-                    .byTitle("联调测试".tr)
-                    .byBaseURL("https://postman-echo.com")
-            ])
+            .byEnvironments([JobsDebugEnvironment().byIdentifier("local")
+                .byTitle("本地 Mock".tr)
+                .byBaseURL("http://127.0.0.1:18080"),
+                             JobsDebugEnvironment().byIdentifier("httpbin")
+                                 .byTitle("公共测试".tr)
+                                 .byBaseURL("https://httpbin.org"),
+                             JobsDebugEnvironment().byIdentifier("postman")
+                                 .byTitle("联调测试".tr)
+                                 .byBaseURL("https://postman-echo.com")])
             .byEnvironmentDidChange { environment in
                 JobsNetworkingDebugEnvironment.shared.byBaseURL(environment.baseURL)
             }

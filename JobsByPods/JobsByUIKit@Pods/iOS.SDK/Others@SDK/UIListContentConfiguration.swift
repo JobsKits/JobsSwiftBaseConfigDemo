@@ -343,17 +343,15 @@ extension UIListContentConfiguration {
     public func byPreferredSymbol(pointSize: CGFloat? = nil,
                                   weight: UIImage.SymbolWeight? = nil,
                                   scale: UIImage.SymbolScale? = nil) -> Self {
-        let pieces: [UIImage.SymbolConfiguration] = [
-            pointSize.map {
+        let pieces: [UIImage.SymbolConfiguration] = [pointSize.map {
             .init(pointSize: $0)
         },
-            weight.map    {
-            .init(weight: $0)
-        },
-            scale.map     {
-            .init(scale: $0)
-        }
-        ].compactMap {
+                                                     weight.map    {
+                                                         .init(weight: $0)
+                                                     },
+                                                     scale.map     {
+                                                         .init(scale: $0)
+                                                     }].compactMap {
             $0
         }
         let merged = pieces.reduce(nil as UIImage.SymbolConfiguration?) { acc, cfg in

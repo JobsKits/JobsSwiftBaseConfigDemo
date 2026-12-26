@@ -79,7 +79,8 @@ struct JobsHomeWidgetView: View {
 
     private var background: some View {
         LinearGradient(
-            colors: [Color.indigo, Color.purple],
+            colors: [Color.indigo,
+                     Color.purple],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )

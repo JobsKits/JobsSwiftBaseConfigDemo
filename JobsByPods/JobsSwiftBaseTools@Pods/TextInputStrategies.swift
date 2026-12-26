@@ -197,7 +197,8 @@ public struct TextInputStrategyFactory {
 
         /// 展示：3-4-4 分组；校验：11 位
         public static var formatter: (String) -> String {
-            TextFormatStrategy.chain([.trimSpaces, .phoneCNGrouped])
+            TextFormatStrategy.chain([.trimSpaces,
+                                      .phoneCNGrouped])
         }
         public static var validator: (String) -> Bool {
             TextValidateStrategy.all([.phoneCN])
@@ -207,7 +208,8 @@ public struct TextInputStrategyFactory {
     public struct BankCard {
 
         public static var formatter: (String) -> String {
-            TextFormatStrategy.chain([.trimSpaces, .bankCardGrouped])
+            TextFormatStrategy.chain([.trimSpaces,
+                                      .bankCardGrouped])
         }
         public static var validator: (String) -> Bool {
             TextValidateStrategy.all([.bankCard(min: 12)])
@@ -217,7 +219,8 @@ public struct TextInputStrategyFactory {
     public struct Email {
 
         public static var formatter: (String) -> String {
-            TextFormatStrategy.chain([.trimSpaces, .lowercased])
+            TextFormatStrategy.chain([.trimSpaces,
+                                      .lowercased])
         }
         public static var validator: (String) -> Bool {
             TextValidateStrategy.all([.email])

@@ -17,7 +17,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：21（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：22（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 对应「系统能力与硬件通信」分组。通过首页的 makeDemo2D()查看列表顺序和页面入口。
 
@@ -32,6 +32,7 @@
 - [Demo@JobsDeviceGuard](<./Demo@JobsDeviceGuard>)，入口 `JobsDeviceGuardDemoVC`。
 - [Demo@JobsAudioRecorder](<./Demo@JobsAudioRecorder>)，入口 `JobsAudioRecorderDemoVC`。
 - [Demo@语音消息播放](<./Demo@语音消息播放>)，入口 `JobsVoicePlaybackDemoVC`。
+- [Demo@JobsCallKit](<./Demo@JobsCallKit/JobsCallKitDemoVC.swift>)，入口 `JobsCallKitDemoVC`。本机来电和有效样本会请求系统来电，30 秒后自动结束。过期样本只提示拒绝。真实推送需另配签名与后台模式。
 - [Demo@JobsBluetooth](<./Demo@JobsBluetooth>)，入口 `JobsBluetoothDemoVC`。
 - [Demo@CoreMotion](<./Demo@CoreMotion>)，入口 `JobsCoreMotionDemoVC`。
 - [Demo@SceneDelegate](<./Demo@SceneDelegate>)，入口 `JobsSceneDelegateDemoVC`。

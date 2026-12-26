@@ -38,7 +38,9 @@ public final class JobsAppDoorStyle2VC: JobsAppDoorBaseVC {
 
     public override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        for mode in [JobsAppDoorMode.login, .register, .forgotPassword] {
+        for mode in [JobsAppDoorMode.login,
+                     .register,
+                     .forgotPassword] {
             topConstraints[mode]?.update(offset: cardTop(for: mode))
             heightConstraints[mode]?.update(offset: cardHeight(for: mode))
             if mode != currentMode, form(for: mode).isHidden {
@@ -53,7 +55,9 @@ public final class JobsAppDoorStyle2VC: JobsAppDoorBaseVC {
             return
         }
         hasRunEntranceAnimation = true
-        runEntrancePop(views: [logoView, loginForm, customerServiceButton])
+        runEntrancePop(views: [logoView,
+                               loginForm,
+                               customerServiceButton])
     }
 
     override func handleKeyboardOffset(_ offset: CGFloat,

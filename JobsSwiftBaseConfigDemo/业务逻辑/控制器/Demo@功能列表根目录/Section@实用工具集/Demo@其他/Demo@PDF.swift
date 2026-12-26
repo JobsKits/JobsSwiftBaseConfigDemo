@@ -139,7 +139,9 @@ final class PDFDemoVC: BaseVC {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
         jobsSetupGKNav(title: "PDF",
-                       rightButtons: [previousPageButton, nextPageButton, shareButton])
+                       rightButtons: [previousPageButton,
+                                      nextPageButton,
+                                      shareButton])
         previousPageButton.isEnabled = false
         nextPageButton.isEnabled = false
         shareButton.isEnabled = false

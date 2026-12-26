@@ -32,7 +32,64 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：564（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：596（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**公告滚动视图**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+将多条公告或卡片排成可滚动的展示区域。
+
+**适用环境**　`JobsMarqueeView 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsMarqueeView.podspec](./JobsMarqueeView.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsByUIKit、JobsSwiftTimer、JobsSwiftBaseDefines、JobsSwiftDSL、Kingfisher、SDWebImage。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsMarqueeView', :path => 'JobsByPods/JobsMarqueeView@Pods'
+```
+
+**调用示例**　marquee 是已完成布局的 JobsMarqueeView，buttons 是非空的 UIButton 数组。离屏时暂停，重新出现时恢复。
+
+```swift
+import JobsMarqueeView
+
+marquee.byDirection(.top)
+    .byDataSourceButtons(buttons)
+    .start()
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsMarqueeView"]
+  P --> A["JobsMarqueeView"]
+  A --> B["定时滚动"]
+  P -.-> D["JobsByUIKit · JobsSwiftTimer 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["公告按钮数组"] --> B["JobsMarqueeView"] --> C["定时滚动"] --> D["循环展示内容"]
+```
+
+**数据库与版本**　网络图像可交给图片加载库缓存，轮播进度由视图维护，不独立建业务库。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsMarqueeView.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsMarqueeView.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsMarqueeView@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

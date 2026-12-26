@@ -43,7 +43,10 @@ struct MomentPost {
 
     static func makeSample(rows: Int) -> [MomentPost] {
         var arr: [MomentPost] = []
-        let authorAvatars = ["真人01", "真人02", "真人03", "真人04"]
+        let authorAvatars = ["真人01",
+                             "真人02",
+                             "真人03",
+                             "真人04"]
         arr.append(MomentPost(name: "User 1",
                               avatarAssetName: authorAvatars[0],
                               text: "单视频动态：更像朋友圈的视频预览。",
@@ -57,12 +60,10 @@ struct MomentPost {
                               timeText: "2分钟前",
                               isLiked: true,
                               likeCount: 12,
-                              comments: [
-                    .init(user: "Alice",
-                          text: "拍得真不错"),
-                    .init(user: "Bob",
-                          text: "这个色调我喜欢")
-                ]))
+                              comments: [.init(user: "Alice",
+                                               text: "拍得真不错"),
+                                         .init(user: "Bob",
+                                               text: "这个色调我喜欢")]))
         arr.append(MomentPost(name: "User 2",
                               avatarAssetName: authorAvatars[1],
                               text: "普通图文动态 #2：这里是文字内容，支持展开/收起。这是一段更长的文本，用于触发“全文”。这是一段更长的文本，用于触发“全文”。这是一段更长的文本，用于触发“全文”。",
@@ -83,17 +84,15 @@ struct MomentPost {
                               text: "我这里夹带一个视频，还混了两张图。",
                               richText: nil,
                               isExpanded: false,
-                              media: [
-                    MomentMedia(coverURL: "https://picsum.photos/800/800?random=501",
-                                isVideo: true,
-                                videoURL: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"),
-                    MomentMedia(coverURL: "https://picsum.photos/800/800?random=502",
-                                isVideo: false,
-                                videoURL: nil),
-                    MomentMedia(coverURL: "https://picsum.photos/800/800?random=503",
-                                isVideo: false,
-                                videoURL: nil)
-                ],
+                              media: [MomentMedia(coverURL: "https://picsum.photos/800/800?random=501",
+                                                  isVideo: true,
+                                                  videoURL: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"),
+                                      MomentMedia(coverURL: "https://picsum.photos/800/800?random=502",
+                                                  isVideo: false,
+                                                  videoURL: nil),
+                                      MomentMedia(coverURL: "https://picsum.photos/800/800?random=503",
+                                                  isVideo: false,
+                                                  videoURL: nil)],
                               timeText: "1小时前",
                               isLiked: false,
                               likeCount: 0,

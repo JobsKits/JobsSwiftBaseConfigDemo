@@ -27,7 +27,8 @@ final class JobsAvatarDemoMediaView: UIImageView {
         video.byHidden(true).byAddTo(self) { make in
             make.edges.equalToSuperview()
         }
-        for name in [UIApplication.didBecomeActiveNotification, UIApplication.willResignActiveNotification,
+        for name in [UIApplication.didBecomeActiveNotification,
+                     UIApplication.willResignActiveNotification,
                      UIAccessibility.reduceMotionStatusDidChangeNotification] {
             NotificationCenter.default.addObserver(self, selector: #selector(applicationChanged(_:)), name: name, object: nil)
         }

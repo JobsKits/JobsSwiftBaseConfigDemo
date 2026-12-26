@@ -40,7 +40,8 @@ final class JobsAsyncUIKitTests: XCTestCase {
         XCTAssertEqual(urls.count, 9)
         let images = try urls.map { try Data(contentsOf: $0) }
         XCTAssertEqual(Set(images).count, 9)
-        XCTAssertTrue(images.allSatisfy { $0.starts(with: [0xff, 0xd8]) })
+        XCTAssertTrue(images.allSatisfy { $0.starts(with: [0xff,
+                                                           0xd8]) })
     }
 
     @MainActor

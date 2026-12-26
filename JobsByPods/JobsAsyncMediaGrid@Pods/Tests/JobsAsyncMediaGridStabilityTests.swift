@@ -17,7 +17,9 @@ final class JobsAsyncMediaGridStabilityTests: XCTestCase {
         let thumbnail = grid.makeThumbnailView()
         XCTAssertTrue(thumbnail.subviews.contains { NSStringFromClass(type(of: $0)).contains("JobsAsyncUIKitRenderView") })
 
-        let item = JobsMediaGridItem(kind: .animatedImage(Data([1, 2, 3])))
+        let item = JobsMediaGridItem(kind: .animatedImage(Data([1,
+                                                                2,
+                                                                3])))
         grid.configureThumbnail(thumbnail, item: item)
         grid.configureThumbnail(thumbnail, item: nil)
         grid.byEditing(true).byItems([item])

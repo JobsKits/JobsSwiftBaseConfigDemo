@@ -60,7 +60,8 @@ public struct JobsValue: Sendable {
                     return .invalid("JSON number must be finite")
                 }
                 return .number(value.stringValue,
-                               floating: !(value is NSDecimalNumber) && ["f", "d"].contains(String(cString: value.objCType)))
+                               floating: !(value is NSDecimalNumber) && ["f",
+                                                                         "d"].contains(String(cString: value.objCType)))
             case let value as [String: JobsValue]:
                 return .object(value.mapValues {
                     $0.value

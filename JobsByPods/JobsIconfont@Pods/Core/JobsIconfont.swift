@@ -387,7 +387,8 @@ public extension UIButton {
                                      &JobsIconfont.glyphScaleObservationKey,
                                      true,
                                      .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
-            registerForTraitChanges([UITraitDisplayScale.self, UITraitUserInterfaceStyle.self]) { (button: UIButton, _: UITraitCollection) in
+            registerForTraitChanges([UITraitDisplayScale.self,
+                                     UITraitUserInterfaceStyle.self]) { (button: UIButton, _: UITraitCollection) in
                 let reloads = objc_getAssociatedObject(button,
                                                        &JobsIconfont.glyphReloadKey) as? [UInt: (UIButton) -> Void] ?? [:]
                 reloads.values.forEach { reload in
@@ -414,12 +415,10 @@ private extension JobsIconfont {
         return .module
         #else
         let ownerBundle = Bundle(for: BundleToken.self)
-        let urls = [
-            ownerBundle.url(forResource: "JobsIconfontAssets",
-                            withExtension: "bundle"),
-            Bundle.main.url(forResource: "JobsIconfontAssets",
-                            withExtension: "bundle")
-        ]
+        let urls = [ownerBundle.url(forResource: "JobsIconfontAssets",
+                                    withExtension: "bundle"),
+                    Bundle.main.url(forResource: "JobsIconfontAssets",
+                                    withExtension: "bundle")]
         for url in urls.compactMap({
             $0
         }) {

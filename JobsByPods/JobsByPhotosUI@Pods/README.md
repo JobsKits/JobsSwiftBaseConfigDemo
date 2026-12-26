@@ -22,7 +22,67 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：32（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：67（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**系统照片选择器**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+为系统照片选择器保留 Swift 配置扩展。
+
+**适用环境**　`JobsByPhotosUI 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsByPhotosUI.podspec](./JobsByPhotosUI.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsSwiftDSL。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsByPhotosUI', :path => 'JobsByPods/JobsByPhotosUI@Pods'
+```
+
+**调用示例**　configuration 是已有 PHPickerConfiguration。配置为值类型，用返回的 options 创建控制器，再通过代理读取结果。
+
+```swift
+import PhotosUI
+import JobsByPhotosUI
+
+if #available(iOS 14.0, *) {
+    let options = configuration.byFilter(.images)
+        .bySelectionLimit(3)
+    print(options.selectionLimit)
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsByPhotosUI"]
+  P --> A["byFilter"]
+  A --> B["限制图片数量"]
+  P -.-> D["JobsSwiftDSL"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["已有选择器配置"] --> B["byFilter"] --> C["限制图片数量"] --> D["新 PHPickerConfiguration"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsByPhotosUI.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsByPhotosUI.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsByPhotosUI@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

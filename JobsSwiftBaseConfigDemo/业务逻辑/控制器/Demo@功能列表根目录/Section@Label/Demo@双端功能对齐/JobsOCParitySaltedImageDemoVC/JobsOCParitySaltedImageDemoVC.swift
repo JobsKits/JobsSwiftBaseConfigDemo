@@ -74,7 +74,8 @@ final class JobsSaltedImageStoreDemoVC: BaseVC {
     }()
 
     private lazy var navigationTitleView: UIStackView = {
-        UIStackView(arrangedSubviews: [navigationMainTitleLabel, navigationSubtitleLabel])
+        UIStackView(arrangedSubviews: [navigationMainTitleLabel,
+                                       navigationSubtitleLabel])
             .byAxis(.vertical)
             .byAlignment(.center)
             .bySpacing(1)
@@ -466,12 +467,10 @@ private final class JobsSaltedImageCodecDemoVC: BaseVC {
             guard value <= UInt32.max else {
                 return nil
             }
-            let decoded = [
-                UInt8((value >> 24) & 0xFF),
-                UInt8((value >> 16) & 0xFF),
-                UInt8((value >> 8) & 0xFF),
-                UInt8(value & 0xFF)
-            ]
+            let decoded = [UInt8((value >> 24) & 0xFF),
+                           UInt8((value >> 16) & 0xFF),
+                           UInt8((value >> 8) & 0xFF),
+                           UInt8(value & 0xFF)]
             output.append(contentsOf: decoded.prefix(max(0,
                                                          count - 1)))
             index += count

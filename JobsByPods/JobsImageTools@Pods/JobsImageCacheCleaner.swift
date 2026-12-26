@@ -136,11 +136,9 @@ public enum JobsImageCacheCleaner {
                                    url: URL) {
             let target = _guessImageViewTargetSize(iv)
             group.enter()
-            let opts: KingfisherOptionsInfo = [
-                .forceRefresh,
-                .processor(DownsamplingImageProcessor(size: target)),
-                .scaleFactor(iv.traitCollection.displayScale)
-            ]
+            let opts: KingfisherOptionsInfo = [.forceRefresh,
+                                               .processor(DownsamplingImageProcessor(size: target)),
+                                               .scaleFactor(iv.traitCollection.displayScale)]
             iv.kf.setImage(with: url,
                            placeholder: placeholder,
                            options: opts) { _ in
@@ -153,11 +151,9 @@ public enum JobsImageCacheCleaner {
             let target = _guessButtonForegroundTargetSize(btn)
             let generation = btn.jobs_remoteBindingGeneration
             group.enter()
-            let opts: KingfisherOptionsInfo = [
-                .forceRefresh,
-                .processor(DownsamplingImageProcessor(size: target)),
-                .scaleFactor(btn.traitCollection.displayScale)
-            ]
+            let opts: KingfisherOptionsInfo = [.forceRefresh,
+                                               .processor(DownsamplingImageProcessor(size: target)),
+                                               .scaleFactor(btn.traitCollection.displayScale)]
             btn.kf.setImage(with: url,
                             for: state,
                             placeholder: placeholder,
@@ -188,11 +184,9 @@ public enum JobsImageCacheCleaner {
             let target = _guessButtonBackgroundTargetSize(btn)
             let generation = btn.jobs_bgBindingGeneration
             group.enter()
-            let opts: KingfisherOptionsInfo = [
-                .forceRefresh,
-                .processor(DownsamplingImageProcessor(size: target)),
-                .scaleFactor(btn.traitCollection.displayScale)
-            ]
+            let opts: KingfisherOptionsInfo = [.forceRefresh,
+                                               .processor(DownsamplingImageProcessor(size: target)),
+                                               .scaleFactor(btn.traitCollection.displayScale)]
             btn.kf.setBackgroundImage(with: url,
                                       for: state,
                                       placeholder: placeholder,

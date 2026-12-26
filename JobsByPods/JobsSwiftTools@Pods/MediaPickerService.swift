@@ -99,7 +99,9 @@ public final class MediaPickerService: NSObject {
                 if #available(iOS 14, *) {
                     let config = PHPickerConfiguration(photoLibrary: .shared())
                         .bySelectionLimit(maxSelection)
-                        .byFilter(imagesOnly ? .images : .any(of: [.images, .livePhotos, .videos]))
+                        .byFilter(imagesOnly ? .images : .any(of: [.images,
+                                                                   .livePhotos,
+                                                                   .videos]))
                     let proxy = PHPickerProxy(timeout: loadTimeout,
                                               thumbnailMaxPixelSize: thumbnailMaxPixelSize,
                                               jobsByVoidBlock: onImages)
@@ -153,7 +155,8 @@ public final class MediaPickerService: NSObject {
         }
         var configuration = PHPickerConfiguration(photoLibrary: PHPhotoLibrary.shared())
         configuration.selectionLimit = 1
-        configuration.filter = .any(of: [.images, .videos])
+        configuration.filter = .any(of: [.images,
+                                         .videos])
         configuration.preferredAssetRepresentationMode = .current
         let proxy = PhotoOrVideoPickerProxy(directory: directory, onFailure: onFailure, onMedia: onMedia)
         let picker = PHPickerViewController(configuration: configuration)

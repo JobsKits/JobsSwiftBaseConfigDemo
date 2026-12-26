@@ -163,7 +163,13 @@ extension UIView {
         self.layer.add(CAKeyframeAnimation(keyPath: "transform.translation.x")
             .byTimingFunction(CAMediaTimingFunction(name: .linear))
             .byDuration(duration)
-            .byValues([-10, 10, -8, 8, -5, 5, 0])   // 左右偏移
+            .byValues([-10,
+                       10,
+                       -8,
+                       8,
+                       -5,
+                       5,
+                       0])   // 左右偏移
             .byRepeatCount(repeatCount) ,            // 注意 repeatCount 是 Float,
                        forKey: "shake")
     }

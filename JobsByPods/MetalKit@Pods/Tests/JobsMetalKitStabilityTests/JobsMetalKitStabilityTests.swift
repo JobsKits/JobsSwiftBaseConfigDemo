@@ -13,7 +13,9 @@ import JobsSwiftMetalKit  // 图形渲染工具
 final class JobsMetalKitStabilityTests: XCTestCase {
 
     func testVideoSamplerPresetClampsAnisotropyWithoutCreatingGPUDevice() {
-        for (requested, expected) in [(-5, 1), (4, 4), (100, 16)] {
+        for (requested, expected) in [(-5, 1),
+                                      (4, 4),
+                                      (100, 16)] {
             let sampler = MTLSamplerDescriptor.videoLinearClamp(aniso: requested)
             XCTAssertEqual(sampler.maxAnisotropy, expected)
             XCTAssertEqual(sampler.minFilter, .linear)

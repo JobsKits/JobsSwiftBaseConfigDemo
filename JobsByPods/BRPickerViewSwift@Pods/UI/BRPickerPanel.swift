@@ -107,7 +107,8 @@ public final class BRPickerPanel: UIView {
         host.addSubview(self)
         frame = host.bounds
         dimmingControl.byFrame(bounds)
-        autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        autoresizingMask = [.flexibleWidth,
+                            .flexibleHeight]
         let finalFrame = finalPanelFrame()
         panelView.byFrame(finalFrame)
         layoutPanelSubviews()

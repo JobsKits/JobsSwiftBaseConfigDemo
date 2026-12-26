@@ -33,7 +33,8 @@ extension JobsDefaultAgent: JobsUploadCapable {
         let baseURL = effectiveBaseURL
         guard let url = URL(string: request.path,
                             relativeTo: baseURL)?.absoluteURL,
-              ["http", "https"].contains(url.scheme?.lowercased() ?? ""), url.host != nil else {
+              ["http",
+               "https"].contains(url.scheme?.lowercased() ?? ""), url.host != nil else {
             finish(.failure(.invalidRequest(reason: "Upload URL must contain an http/https host")))
             return token
         }
@@ -91,7 +92,8 @@ extension JobsDefaultAgent: JobsUploadCapable {
                                name,
                                fileName,
                                mimeType):
-                    let values = try fileURL.resourceValues(forKeys: [.isRegularFileKey, .isReadableKey])
+                    let values = try fileURL.resourceValues(forKeys: [.isRegularFileKey,
+                                                                      .isReadableKey])
                     guard fileURL.isFileURL, values.isRegularFile == true, values.isReadable == true else {
                         throw JobsError.invalidRequest(reason: "Upload file must be a readable regular file: \(fileURL.lastPathComponent)")
                     }

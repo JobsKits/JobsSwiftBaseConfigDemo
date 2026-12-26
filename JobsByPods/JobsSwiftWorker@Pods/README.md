@@ -4,7 +4,69 @@
 
 ## 🔥 前言
 
-> 当前总行数：74（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：111（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**可观察值与订阅**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+观察数值变化并组合轻量的响应式任务。
+
+**适用环境**　`JobsSwiftWorker 0.1.0` · `iOS 12.0 及以上 · Swift 5.0`　[JobsSwiftWorker.podspec](./JobsSwiftWorker.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　SnapKit、Jobsl10n、JobsByUIKit、JobsSwiftRefresher、JobsSwiftTimer、JobsSwiftTaskCenter、JobsSwiftBaseDefines。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftWorker', :path => 'JobsByPods/JobsSwiftWorker@Pods'
+```
+
+**调用示例**　需要持续监听时由页面保留 count 和 bag。订阅者只读取变化值，页面离开后统一释放订阅。
+
+```swift
+import JobsSwiftWorker
+
+let count = JobsObservable<Int>(0,
+                                name: "count")
+let bag = JobsWorkerBag()
+count.ever { change in
+    print(change.newValue)
+}
+    .store(in: bag)
+count.accept(1)
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftWorker"]
+  P --> A["JobsObservable"]
+  A --> B["accept 触发值变化"]
+  P -.-> D["SnapKit · Jobsl10n 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["初始值"] --> B["JobsObservable"] --> C["accept 触发值变化"] --> D["通知 ever 订阅者"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 85/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftWorker.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsSwiftWorker.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftWorker@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 15 / 30 | 在 Tests/ 识别 3 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

@@ -130,19 +130,34 @@ final class JobsARKitDemoVC: BaseVC {
     }
 
     private func assemble() {
-        addRow([("preview", "preview"), ("start", "start")])
+        addRow([("preview", "preview"),
+                ("start", "start")])
         stack.byAddArrangedSubview(stepLabel)
-        addRow([("cube", "model.cube"), ("sphere", "model.sphere"), ("robot", "model.robot")])
+        addRow([("cube", "model.cube"),
+                ("sphere", "model.sphere"),
+                ("robot", "model.robot")])
         stack.byAddArrangedSubview(pendingLabel)
         addRow([("place", "place")])
-        stack.byAddArrangedSubviews([status, stage, countLabel, adjustTitle, currentLabel, adjustGuide])
+        stack.byAddArrangedSubviews([status,
+                                     stage,
+                                     countLabel,
+                                     adjustTitle,
+                                     currentLabel,
+                                     adjustGuide])
         stage.snp.makeConstraints { make in
             make.height.equalTo(260)
         }
-        addRow([("smaller", "smaller"), ("rotate", "rotate"), ("larger", "larger")])
-        addRow([("clear", "clear"), ("reset", "reset")])
-        addRow([("retry", "retry"), ("settings", "settings")])
-        stack.byAddArrangedSubviews([aboutTitle, intro, pipeline, guide])
+        addRow([("smaller", "smaller"),
+                ("rotate", "rotate"),
+                ("larger", "larger")])
+        addRow([("clear", "clear"),
+                ("reset", "reset")])
+        addRow([("retry", "retry"),
+                ("settings", "settings")])
+        stack.byAddArrangedSubviews([aboutTitle,
+                                     intro,
+                                     pipeline,
+                                     guide])
         stack.setCustomSpacing(24, after: countLabel)
         if let lastRow = rows.last {
             stack.setCustomSpacing(24, after: lastRow)
@@ -263,7 +278,10 @@ final class JobsARKitDemoVC: BaseVC {
             String(format: JobsARKitText.text("currentModel"), modelName($0))
         } ?? JobsARKitText.text("currentEmpty"))
         buttons["place"]?.byEnabled(stage.canPlace)
-        for key in ["smaller", "rotate", "larger", "clear"] {
+        for key in ["smaller",
+                    "rotate",
+                    "larger",
+                    "clear"] {
             buttons[key]?.byEnabled(stage.hasModels)
         }
         buttons["retry"]?.byHidden(stage.previewing)
@@ -273,7 +291,9 @@ final class JobsARKitDemoVC: BaseVC {
     }
 
     private func modelName(_ kind: Int) -> String {
-        return JobsARKitText.text(["cube", "sphere", "robot"][kind])
+        return JobsARKitText.text(["cube",
+                                   "sphere",
+                                   "robot"][kind])
     }
 
     private func applyTheme() {
@@ -288,14 +308,25 @@ final class JobsARKitDemoVC: BaseVC {
         let outline = UIColor(hex: center.isDarkMode ? "#51565E" : "#B8C2CB") ?? .separator
         view.byBackgroundColor(page)
         stage.byBackgroundColor(surface)
-        for label in [stepLabel, status, currentLabel, adjustTitle, aboutTitle, intro, pipeline] {
+        for label in [stepLabel,
+                      status,
+                      currentLabel,
+                      adjustTitle,
+                      aboutTitle,
+                      intro,
+                      pipeline] {
             label.byTextColor(foreground)
         }
-        for label in [pendingLabel, countLabel, adjustGuide, guide] {
+        for label in [pendingLabel,
+                      countLabel,
+                      adjustGuide,
+                      guide] {
             label.byTextColor(mutedForeground)
         }
 
-        let modelKeys = ["cube", "sphere", "robot"]
+        let modelKeys = ["cube",
+                         "sphere",
+                         "robot"]
         let activeModel = modelKeys.indices.contains(stage.selectedModel) ? modelKeys[stage.selectedModel] : nil
         let activeMode = stage.previewing ? "preview" : "start"
         let font = UIFontMetrics(forTextStyle: .subheadline).scaledFont(

@@ -223,11 +223,9 @@ final class UILabelScrollingDemoVC: BaseVC {
             .byAxis(.horizontal)
             .bySpacing(10)
             .byDistribution(.fillEqually)
-            .byAddArrangedSubviews([
-                pauseButton,
-                resumeButton,
-                switchTextButton
-            ])
+            .byAddArrangedSubviews([pauseButton,
+                                    resumeButton,
+                                    switchTextButton])
             .byAddTo(contentView) { [unowned self] make in
                 make.top.equalTo(self.shortCardView.snp.bottom).offset(28)
                 make.left.right.equalToSuperview().inset(20)

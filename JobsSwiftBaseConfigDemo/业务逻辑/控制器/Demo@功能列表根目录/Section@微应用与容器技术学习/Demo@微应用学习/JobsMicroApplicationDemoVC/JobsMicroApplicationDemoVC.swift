@@ -23,15 +23,16 @@ final class JobsMicroApplicationDemoVC: JobsMicroAppLabBaseVC,
         return "微应用 / Native-JS Bridge"
     }
     override var lessonSummary: String {
-        return [
-            "直接联调｜点「getHostInfo」查看宿主回包，再点未授权调用和错误参数，观察拒绝原因。也可以在网页输入 1–140 字并点「保存草稿」，结果会同时显示在网页和原生日志。".tr,
-            "接入自己的网页｜以 JobsMicroAppLab.bundle/microapp.html 为模板，把 HTML、JS 和资源放进业务包，随 App 构建运行。网页负责界面和参数，宿主负责注册入口、校验来源和写入草稿。".tr,
-            "消息约定｜JS 调用 window.webkit.messageHandlers.jobsLab.postMessage({action, payload})。例如 action 为 saveDraft，payload 为 {text: \"你好\"}。实现 window.receiveNative({ok, message})，显示宿主回包。".tr,
-            "网页和宿主只需约定白名单能力、参数和回包。当前允许 getHostInfo 和 saveDraft。修改业务包后重新构建，再点「重新加载业务包」。".tr
-        ].joined(separator: "\n\n")
+        return ["直接联调｜点「getHostInfo」查看宿主回包，再点未授权调用和错误参数，观察拒绝原因。也可以在网页输入 1–140 字并点「保存草稿」，结果会同时显示在网页和原生日志。".tr,
+                "接入自己的网页｜以 JobsMicroAppLab.bundle/microapp.html 为模板，把 HTML、JS 和资源放进业务包，随 App 构建运行。网页负责界面和参数，宿主负责注册入口、校验来源和写入草稿。".tr,
+                "消息约定｜JS 调用 window.webkit.messageHandlers.jobsLab.postMessage({action, payload})。例如 action 为 saveDraft，payload 为 {text: \"你好\"}。实现 window.receiveNative({ok, message})，显示宿主回包。".tr,
+                "网页和宿主只需约定白名单能力、参数和回包。当前允许 getHostInfo 和 saveDraft。修改业务包后重新构建，再点「重新加载业务包」。".tr].joined(separator: "\n\n")
     }
     override var lessonActions: [UIButton] {
-        return [allowedButton, deniedButton, invalidButton, reloadButton]
+        return [allowedButton,
+                deniedButton,
+                invalidButton,
+                reloadButton]
     }
 
     private lazy var bridge: JobsLabBridgeHandler = {

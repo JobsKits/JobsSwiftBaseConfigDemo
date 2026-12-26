@@ -39,15 +39,21 @@ public final class JobsVoicePlaybackBar: UIView {
         super.init(frame: frame)
         byCornerRadius(12).byClipsToBounds(true).byAccessibilityIdentifier("voice.playback.bar")
         let details = UIStackView.jobsMake { stack in
-            stack.byAxis(.vertical).bySpacing(2).byAddArrangedSubviews([title, times])
+            stack.byAxis(.vertical).bySpacing(2).byAddArrangedSubviews([title,
+                                                                        times])
         }
         title.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         times.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         let row = UIStackView.jobsMake { stack in
             stack.byAxis(.horizontal).byAlignment(.center).bySpacing(4)
-                .byAddArrangedSubviews([toggle, details, rate, close])
+                .byAddArrangedSubviews([toggle,
+                                        details,
+                                        rate,
+                                        close])
         }
-        for button in [toggle, rate, close] {
+        for button in [toggle,
+                       rate,
+                       close] {
             button.snp.makeConstraints { make in
                 make.width.height.greaterThanOrEqualTo(44).priority(999)
             }

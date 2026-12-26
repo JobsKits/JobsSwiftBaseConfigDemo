@@ -102,7 +102,8 @@ final class RootWorldClockVC: BaseVC,
     }()
 
     private lazy var sectionHeaderLabels: [UILabel] = {
-        ["当前时区", "世界时区"].enumerated().map { index, title in
+        ["当前时区",
+         "世界时区"].enumerated().map { index, title in
             UILabel.jobsMake { _ in }
                 .byText(title.tr)
                 .byFont(JobsFont.preferredFont(forTextStyle: .caption1))
@@ -279,12 +280,13 @@ final class RootWorldClockVC: BaseVC,
     }
 
     private func observeChanges() {
-        let changes: [Notification.Name] = [
-            .JobsLanguageDidChange, .JobsThemeDidChange,
-            UIApplication.didBecomeActiveNotification, UIApplication.willResignActiveNotification,
-            UIApplication.significantTimeChangeNotification, .NSSystemTimeZoneDidChange,
-            NSLocale.currentLocaleDidChangeNotification
-        ]
+        let changes: [Notification.Name] = [.JobsLanguageDidChange,
+                                            .JobsThemeDidChange,
+                                            UIApplication.didBecomeActiveNotification,
+                                            UIApplication.willResignActiveNotification,
+                                            UIApplication.significantTimeChangeNotification,
+                                            .NSSystemTimeZoneDidChange,
+                                            NSLocale.currentLocaleDidChangeNotification]
         observerTokens = changes.map { name in
             NotificationCenter.default.addObserver(forName: name,
                                                      object: nil,
@@ -341,7 +343,8 @@ final class RootWorldClockVC: BaseVC,
     }
 
     private func refreshSectionHeaders() {
-        let titles = ["当前时区", "世界时区"]
+        let titles = ["当前时区",
+                      "世界时区"]
         for (index, label) in sectionHeaderLabels.enumerated() {
             label
                 .byText(titles[index].tr)

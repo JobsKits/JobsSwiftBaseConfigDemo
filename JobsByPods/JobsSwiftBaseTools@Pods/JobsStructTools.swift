@@ -59,7 +59,23 @@ public struct CNID {
 
     private static let re18 = try! NSRegularExpression(pattern: #"^\d{17}[\dX]$"#)
     private static let re15 = try! NSRegularExpression(pattern: #"^\d{15}$"#)
-    private static let weights = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]
+    private static let weights = [7,
+                                  9,
+                                  10,
+                                  5,
+                                  8,
+                                  4,
+                                  2,
+                                  1,
+                                  6,
+                                  3,
+                                  7,
+                                  9,
+                                  10,
+                                  5,
+                                  8,
+                                  4,
+                                  2]
     private static let map: [Int: Character] = [0: "1", 1: "0", 2: "X", 3: "9", 4: "8", 5: "7", 6: "6", 7: "5", 8: "4", 9: "3", 10: "2"]
     /// 快速校验：自动兼容 15/18 位
     static func isValid(_ raw: String) -> Bool {

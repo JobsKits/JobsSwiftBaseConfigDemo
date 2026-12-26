@@ -21,7 +21,65 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：28（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：61（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**红包雨动画**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+用可点击的下落动画实现红包雨。
+
+**适用环境**　`JobsLuckyEnvelopeRain 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsLuckyEnvelopeRain.podspec](./JobsLuckyEnvelopeRain.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　SnapKit、JobsSwiftTimer、JobsByUIKit、JobsSwiftDSL、JobsSwiftBaseDefines。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsLuckyEnvelopeRain', :path => 'JobsByPods/JobsLuckyEnvelopeRain@Pods'
+```
+
+**调用示例**　rain 是已加入页面的 RedPacketRainView。页面离开时调用 stop(clear:)，点击次数只驱动界面，奖品以业务系统确认为准。
+
+```swift
+import JobsLuckyEnvelopeRain
+
+rain.onPacketTap { _, count in
+    print(count)
+}
+    .byStart()
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsLuckyEnvelopeRain"]
+  P --> A["RedPacketRainView"]
+  A --> B["下落与点击检测"]
+  P -.-> D["SnapKit · JobsSwiftTimer 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["活动页面"] --> B["RedPacketRainView"] --> C["下落与点击检测"] --> D["返回累计点击次数"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsLuckyEnvelopeRain.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsLuckyEnvelopeRain.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsLuckyEnvelopeRain@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 # <span id="前言">红包雨</span>
 

@@ -46,13 +46,16 @@ final class MessageCell: UITableViewCell {
     }()
 
     private lazy var titleRow: UIStackView = {
-        UIStackView(arrangedSubviews: [titleLabel, UIView.jobsMake { _ in }, timeLabel])
+        UIStackView(arrangedSubviews: [titleLabel,
+                                       UIView.jobsMake { _ in },
+                                       timeLabel])
             .byAxis(.horizontal)
             .byAlignment(.center)
     }()
 
     private lazy var textStack: UIStackView = {
-        UIStackView(arrangedSubviews: [titleRow, previewLabel])
+        UIStackView(arrangedSubviews: [titleRow,
+                                       previewLabel])
             .byAxis(.vertical)
             .bySpacing(6)
             .byAddTo(swipeView.foreground) { make in

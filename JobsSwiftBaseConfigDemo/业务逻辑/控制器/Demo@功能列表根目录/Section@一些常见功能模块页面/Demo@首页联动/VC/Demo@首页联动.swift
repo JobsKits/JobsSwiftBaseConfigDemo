@@ -25,8 +25,16 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 final class CashbackRootVC: BaseVC {
 
     // MARK: - Data
-    private let segments = ["活动".tr, "任务".tr, "VIP".tr, "利息宝".tr, "返水".tr]
-    private let segmentRouteIDs = ["activity", "task", "vip", "interest", "rebate"]
+    private let segments = ["活动".tr,
+                            "任务".tr,
+                            "VIP".tr,
+                            "利息宝".tr,
+                            "返水".tr]
+    private let segmentRouteIDs = ["activity",
+                                   "task",
+                                   "vip",
+                                   "interest",
+                                   "rebate"]
     // MARK: - Segment DataSource（懒加载 + 链式）
     private lazy var segmentedDataSource: JXSegmentedTitleDataSource = {
         JXSegmentedTitleDataSource()

@@ -45,13 +45,18 @@ struct JobsDeviceCollectionSession: Decodable,
         let collectionMethod: String?
 
         var values: [(String, String?)] {
-            [
-                ("udid", udid), ("imei", imei), ("imei2", imei2),
-                ("iccid", iccid), ("meid", meid), ("osVersion", osVersion),
-                ("modelName", modelName), ("serial", serial),
-                ("modelNumber", modelNumber), ("seid", seid),
-                ("product", product), ("version", version)
-            ]
+            [("udid", udid),
+             ("imei", imei),
+             ("imei2", imei2),
+             ("iccid", iccid),
+             ("meid", meid),
+             ("osVersion", osVersion),
+             ("modelName", modelName),
+             ("serial", serial),
+             ("modelNumber", modelNumber),
+             ("seid", seid),
+             ("product", product),
+             ("version", version)]
         }
 
         var hasValidUDID: Bool {
@@ -78,6 +83,7 @@ struct JobsDeviceCollectionSession: Decodable,
     }
 
     var isValid: Bool {
-        ["waiting", "received"].contains(state) && expirationDate != nil
+        ["waiting",
+         "received"].contains(state) && expirationDate != nil
     }
 }

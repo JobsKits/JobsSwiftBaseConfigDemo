@@ -21,7 +21,8 @@ final class JobsAsyncUIKitUITabBarExampleVC: JobsAsyncUIKitSystemControlVC, UITa
         let main = JobsAsyncUIKitControls.tabBarItem(title: "首页", image: "house".sysImg)
         let account = JobsAsyncUIKitControls.tabBarItem(title: "我的", image: "person.crop.circle".sysImg)
         let bar = JobsAsyncUIKitControls.tabBar()
-            .byItems([main, account], selected: main, delegate: self)
+            .byItems([main,
+                      account], selected: main, delegate: self)
         mount(bar, height: 52)
         showOutput("已选中：首页")
     }

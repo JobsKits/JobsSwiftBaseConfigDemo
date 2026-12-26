@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#234cd0;--light:#98b3ff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用设备配置和命令模型组织 BLE 中心端通信。">
+<title>JobsBluetooth · 蓝牙外设通信</title>
+<script>try{const mode=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(mode))document.documentElement.dataset.mode=mode}catch{}</script>
+<style>:root{--paper:#fafbf9;--panel:white;--ink:#15191f;--muted:#505967;--line:#dcdfe2;--grid:#1e396709;--accent:var(--primary);--bar:68px;color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:root[data-mode=dark]{--paper:#101418;--panel:#1c2229;--ink:#edf1f7;--muted:#b6bfcb;--line:#343c45;--grid:#eef4ff0b;--accent:var(--light);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-mode=system]{--paper:#101418;--panel:#1c2229;--ink:#edf1f7;--muted:#b6bfcb;--line:#343c45;--grid:#eef4ff0b;--accent:var(--light);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.72;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{opacity:.8}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:5px 11px;font-size:14px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1152px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.actions,.chartbar,.tools,footer,.code>div,.caption{display:flex;align-items:center}
+.bar,.chartbar,footer,.code>div{justify-content:space-between;gap:15px}
+.bar{min-height:68px}
+.brand{gap:10px;font:bold 20px Arial;letter-spacing:-.6px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:32px;color:var(--accent)}
+nav{gap:clamp(16px,2.2vw,34px);white-space:nowrap;overflow:auto;scrollbar-width:thin}
+nav a{font-weight:500;font-size:14px;color:var(--muted);text-decoration:none;padding:10px 0}
+nav a:hover,nav a.current{color:var(--accent)}
+.hero{display:grid;grid-template-columns:56% 44%;align-items:center;min-height:490px;padding:42px 0 35px;gap:0}
+.kicker,h2 small,.caption,.index,code,pre,.code>div span,output,footer{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kicker,.caption,h2 small,.index{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:13px}
+.kicker:before{content:"";display:inline-block;vertical-align:middle;height:2px;width:27px;background:currentColor;margin-right:12px}
+h1,h2,h3,p,figure,pre{margin:0}
+h1{font-size:clamp(37px,4.4vw,64px);font-weight:720;line-height:1.22;letter-spacing:-.044em;margin:20px 0 12px;text-wrap:balance}
+.pkg{font-size:clamp(18px,2vw,27px);font-family:ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:-.035em}
+.intro{max-width:33em;font-size:18px;color:var(--muted);margin:18px 5% 28px 0;text-wrap:pretty}
+.actions{gap:24px;flex-wrap:wrap}
+.actions a{text-decoration:none;font-size:15px;font-weight:600}
+.actions a:first-child{color:white;background:var(--primary);padding:12px 21px;border-radius:8px}
+.stage{height:390px;position:relative;isolation:isolate;display:grid;place-items:center;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.stage:before{position:absolute;content:"";width:60%;height:12%;bottom:11%;border-radius:50%;background:#10234f35;filter:blur(20px);z-index:-1}
+.stage:after{content:"";position:absolute;width:77%;aspect-ratio:1;border:1px dashed var(--line);border-radius:50%;z-index:-2;max-width:350px}
+.stage canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab;visibility:hidden}
+.stage canvas:active{cursor:grabbing}
+.stage .fallback{font:bold 92px Arial;color:#fff;background:var(--primary);border-radius:24%;padding:44px;transform:rotate(-12deg);box-shadow:0 15px #c4d1eb,0 28px #1b243c}
+.active canvas{visibility:visible}
+.stage.active .fallback,.stage:not(.active) .controls{display:none}
+.controls{position:absolute;display:flex;align-items:center;gap:12px;bottom:0;right:0;color:var(--muted);font-size:13px}
+.controls button{background:var(--panel);font-size:13px}
+.caption{position:absolute;top:4px;left:5px;font-size:11px;color:var(--muted);gap:6px}
+.caption:before{content:"+";font-size:20px;font-weight:400}
+section{padding-bottom:55px}
+section,[id]{scroll-margin-top:var(--bar)}
+h2{position:sticky;top:var(--bar);z-index:3;background:var(--paper);border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:18px 0;font-size:25px;line-height:1.4;letter-spacing:-.025em}
+h2 small{font-size:14px}
+h3{font-size:17px;margin:0 0 10px}
+.columns,.facts,.charts{display:grid;gap:32px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts{grid-template-columns:1fr 1fr 1.45fr;gap:0;padding:8px 0 0}
+.facts>div{padding:0 26px;border-left:1px solid var(--line)}
+.facts>div:first-child{border-left:0;padding-left:0}
+.facts>div:last-child{padding-right:0}
+.facts p,.rubric,.columns p,.storage{font-size:15px;color:var(--muted)}
+.facts strong{display:block;margin-bottom:6px}
+.facts .deps{max-height:155px;overflow:auto}
+.storage{border-top:1px dashed var(--line);margin-top:24px;padding-top:18px}
+.storage b{color:var(--ink);margin-right:14px}
+.code,pre{background:#121c2a;color:#edf3ff;border-radius:10px}
+.code{margin-top:15px}
+.code>div{padding:8px 16px;border-bottom:1px solid #2c3745;color:#b6c9e0;font-size:13px}
+.code button{color:#d8e5fa;border-color:#445166;font-size:13px;min-height:32px}
+pre{padding:19px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font-size:14px;line-height:1.75}
+.code code{color:#e0ebff}
+.charts{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chartbar{padding:12px 16px;border-bottom:1px solid var(--line)}
+.tools{gap:5px}
+.tools button{width:36px;height:36px;font-size:18px;padding:0}
+output{font-size:12px;color:var(--muted);margin-right:5px}
+.viewport{height:256px;overflow:hidden;touch-action:none;cursor:move;padding:14px;background:radial-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px}
+.viewport svg{display:block;width:100%;height:100%;max-width:none!important;pointer-events:none}
+.viewport:focus-visible{outline-offset:-4px}
+.chart summary{border-top:1px solid var(--line);padding:11px 16px;font-size:14px}
+.chart pre{border-radius:0}
+details>summary{cursor:pointer;color:var(--accent)}
+.marks{display:grid;grid-template-columns:1fr 2.4fr;gap:50px}
+.total{font-size:78px;line-height:1.2;font-weight:680;letter-spacing:-.07em;color:var(--accent)}
+.total small{font-size:21px;color:var(--muted);letter-spacing:0}
+.row{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:100px 74px 1fr;gap:12px;font-size:15px}
+.row:first-child{border:0;padding-top:0}
+.row .points{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+mark{background:#ffed83;color:#9a1711;font-weight:bold}
+article{max-width:960px;margin:auto}
+article :is(h3,h4){margin-top:25px}article :is(p,pre,ul,ol,table){margin:12px 0}
+article table{border-collapse:collapse;display:block;overflow:auto}
+article td,article th{border:1px solid var(--line);padding:8px;text-align:left}
+article [id]{scroll-margin-top:calc(var(--bar) + 90px)}
+article blockquote{margin:12px 0;padding-left:1em;border-left:3px solid var(--line)}
+article .chart{margin:1em 0}
+.docs{padding:16px 0;border-bottom:1px solid var(--line)}
+footer{padding:24px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.jump{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:var(--panel);box-shadow:0 4px 18px #18264016;z-index:6;border:1px solid var(--line);border-radius:9px}
+.jump button{display:block;border:0;font-size:20px;width:42px;height:42px;padding:0}
+.jump button+button{border-top:1px solid var(--line)}
+@media(max-width:960px){
+ .bar{flex-wrap:wrap;gap:0;padding-top:10px}
+ nav{order:3;width:100%;justify-content:space-between;gap:18px}
+ .hero{grid-template-columns:55% 45%}
+ .stage{height:335px}
+ .charts,.marks{grid-template-columns:1fr;gap:22px}
+ .facts{grid-template-columns:1fr 1fr;gap:20px}
+ .facts>div:last-child{grid-column:1/-1;border:0;padding:0}
+}
+@media(max-width:720px){
+ .wrap{width:89%}
+ nav{justify-content:flex-start}
+ .hero,.columns,.facts{grid-template-columns:minmax(0,1fr)}
+ .hero{padding:34px 0 22px;gap:18px}
+ .intro{font-size:16px;margin:12px 0 20px}
+ h1{margin-top:15px}
+ .stage{height:295px}
+ .stage:after{max-width:250px}
+ h2{font-size:21px;padding:14px 0}
+ .facts>div{padding:0;border:0}
+ section{padding-bottom:38px}
+ .row{grid-template-columns:1fr auto;gap:6px}
+ .row>div{grid-column:1/-1}
+ .jump{right:5px}
+ .jump button{width:34px;height:39px}
+ .viewport{height:225px}
+ .chartbar{gap:4px;padding:10px}
+ pre{font-size:13px;padding:14px}
+ .controls{right:8px}
+ .total{font-size:60px}
+ .actions{gap:16px}
+}
+
+.viewport svg+svg{display:none}
+@media(max-width:720px){
+ .viewport:has(svg+svg){height:295px}
+ .viewport svg:has(+svg){display:none}
+ .viewport svg+svg{display:block}
+}
+</style>
+<script defer src="./Site.js"></script>
+</head>
+<body id="top">
+<header><div class="bar wrap"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 10 18 2 34 10 18 18Z" fill="currentColor"/><path d="m2 18 16 8 16-8M2 26l16 8 16-8"/></svg>Jobs Kits</a>
+<nav aria-label="章节"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a><a href="#reference">详细文档</a></nav>
+<select id="theme" aria-label="主题"><option value="light">白天</option><option value="dark">黑夜</option><option value="system" selected>跟随系统</option></select>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><div class="kicker">Swift / iOS　·　v1.0.0</div>
+<h1>蓝牙外设通信</h1><div class="pkg">JobsBluetooth</div>
+<p class="intro">用设备配置和命令模型组织 BLE 中心端通信。</p>
+<div class="actions"><a href="#install">开始接入　↗</a><a href="#design">查看架构　↓</a></div></div>
+<figure class="stage" data-mark="BL" data-color="#234cd0">
+<div class="caption">POD / BL</div>
+<div class="fallback">BL</div><canvas tabindex="0" aria-label="JobsBluetooth 三维标志，拖动或方向键旋转，回车展开，Home 复位"></canvas>
+<div class="controls"><span>拖动旋转</span><button aria-pressed="false">展开标志</button></div>
+</figure></div>
+<section id="environment"><h2><small>01</small>适用环境</h2><div class="facts"><div><strong>JobsBluetooth · 1.0.0</strong><p>iOS 12.0 及以上 · Swift 5.0</p></div>
+<div><strong>运行条件</strong><p>最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。</p></div>
+<div><strong>清单依赖</strong><p class="deps">清单未列出额外的包依赖</p></div></div>
+<div class="storage" id="storage"><b>数据库与版本</b>此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。</div></section>
+<section id="install"><h2><small>02</small>接入示例</h2><div class="columns"><div><h3>安装到宿主</h3><p>在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。</p><div class="code"><div><span>Podfile</span><button class="copy">复制</button></div><pre><code>pod 'JobsBluetooth', :path =&gt; 'JobsByPods/JobsBluetooth@Pods'</code></pre></div></div>
+<div><h3>调用示例</h3><p>示例使用模拟传输，宿主需持续持有 manager。真机扫描前配置蓝牙用途说明，并按外设协议填写服务与特征 UUID。</p><div class="code"><div><span>swift</span><button class="copy">复制</button></div><pre><code>import JobsBluetooth
+
+let manager = JobsBluetoothManager().byMockTransport(JobsBluetoothMockTransport().byEnabled(true))
+    .onPeripheralDiscovered { device in
+        print(device.name)
+    }
+manager.startScan()</code></pre></div></div></div></section>
+<section id="design"><h2><small>03</small>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg xmlns="http://www.w3.org/2000/svg" id="diagram0" class="flowchart" viewBox="0 0 232.5625 306" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram0{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram0 .error-icon{fill:hsl(45, 100%, 100%);}#diagram0 .error-text{fill:#000000;stroke:#000000;}#diagram0 .edge-thickness-normal{stroke-width:1px;}#diagram0 .edge-thickness-thick{stroke-width:3.5px;}#diagram0 .edge-pattern-solid{stroke-dasharray:0;}#diagram0 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram0 .edge-pattern-dashed{stroke-dasharray:3;}#diagram0 .edge-pattern-dotted{stroke-dasharray:2;}#diagram0 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram0 .marker.cross{stroke:#6c82b2;}#diagram0 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram0 p{margin:0;}#diagram0 .label{font-family:Arial,sans-serif;color:#132756;}#diagram0 .cluster-label text{fill:#000000;}#diagram0 .cluster-label span{color:#000000;}#diagram0 .cluster-label span p{background-color:transparent;}#diagram0 .label text,#diagram0 span{fill:#132756;color:#132756;}#diagram0 .node rect,#diagram0 .node circle,#diagram0 .node ellipse,#diagram0 .node polygon,#diagram0 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram0 .rough-node .label text,#diagram0 .node .label text,#diagram0 .image-shape .label,#diagram0 .icon-shape .label{text-anchor:middle;}#diagram0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram0 .rough-node .label,#diagram0 .node .label,#diagram0 .image-shape .label,#diagram0 .icon-shape .label{text-align:center;}#diagram0 .node.clickable{cursor:pointer;}#diagram0 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram0 .arrowheadPath{fill:#0b0b0b;}#diagram0 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram0 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram0 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram0 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram0 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram0 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram0 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram0 .cluster text{fill:#000000;}#diagram0 .cluster span{color:#000000;}#diagram0 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram0 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram0 rect.text{fill:none;stroke-width:0;}#diagram0 .icon-shape,#diagram0 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram0 .icon-shape p,#diagram0 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram0 .icon-shape .label rect,#diagram0 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram0 .node .neo-node{stroke:#546dcc;}#diagram0 [data-look="neo"].node rect,#diagram0 [data-look="neo"].cluster rect,#diagram0 [data-look="neo"].node polygon{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram0 [data-look="neo"].node path{stroke:url(#diagram0-gradient);stroke-width:1px;}#diagram0 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram0 [data-look="neo"].node circle{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram0 [data-look="neo"].icon-shape .icon{fill:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram0_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram0_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M116.281,58L116.281,60.5C116.281,63,116.281,68,116.281,72.333C116.281,76.667,116.281,80.333,116.281,82.167L116.281,84" id="diagram0-L_H_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H_P_0" data-points="W3sieCI6MTE2LjI4MTI1LCJ5Ijo1OH0seyJ4IjoxMTYuMjgxMjUsInkiOjczfSx7IngiOjExNi4yODEyNSwieSI6ODh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M116.281,138L116.281,140.5C116.281,143,116.281,148,116.281,152.333C116.281,156.667,116.281,160.333,116.281,162.167L116.281,164" id="diagram0-L_P_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_A_0" data-points="W3sieCI6MTE2LjI4MTI1LCJ5IjoxMzh9LHsieCI6MTE2LjI4MTI1LCJ5IjoxNTN9LHsieCI6MTE2LjI4MTI1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M116.281,218L116.281,220.5C116.281,223,116.281,228,116.281,232.333C116.281,236.667,116.281,240.333,116.281,242.167L116.281,244" id="diagram0-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTE2LjI4MTI1LCJ5IjoyMTh9LHsieCI6MTE2LjI4MTI1LCJ5IjoyMzN9LHsieCI6MTE2LjI4MTI1LCJ5IjoyNDh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_H_P_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_P_A_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram0-flowchart-H-0" data-look="classic" transform="translate(116.28125, 33)"><rect class="basic label-container" style="" x="-57.5625" y="-25" width="115.125" height="50"/><g class="label" style="" transform="translate(-31.5625, -12)"><rect/><foreignObject width="63.125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>iOS 宿主</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-P-1" data-look="classic" transform="translate(116.28125, 113)"><rect class="basic label-container" style="" x="-76.703125" y="-25" width="153.40625" height="50"/><g class="label" style="" transform="translate(-50.703125, -12)"><rect/><foreignObject width="101.40625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsBluetooth</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-A-3" data-look="classic" transform="translate(116.28125, 193)"><rect class="basic label-container" style="" x="-108.28125" y="-25" width="216.5625" height="50"/><g class="label" style="" transform="translate(-82.28125, -12)"><rect/><foreignObject width="164.5625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsBluetoothManager</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-B-5" data-look="classic" transform="translate(116.28125, 273)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>扫描匹配外设</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram0-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram0-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram0-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg></div>
+<details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+  H[&quot;iOS 宿主&quot;] --&gt; P[&quot;JobsBluetooth&quot;]
+  P --&gt; A[&quot;JobsBluetoothManager&quot;]
+  A --&gt; B[&quot;扫描匹配外设&quot;]</code></pre></details></div><div class="chart"><div class="chartbar"><strong>关键流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="关键流程，加减键缩放，方向键平移，数字零复位"><svg xmlns="http://www.w3.org/2000/svg" id="diagram1" class="flowchart" viewBox="0 0 734.5625 66" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram1{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram1 .error-icon{fill:hsl(45, 100%, 100%);}#diagram1 .error-text{fill:#000000;stroke:#000000;}#diagram1 .edge-thickness-normal{stroke-width:1px;}#diagram1 .edge-thickness-thick{stroke-width:3.5px;}#diagram1 .edge-pattern-solid{stroke-dasharray:0;}#diagram1 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram1 .edge-pattern-dashed{stroke-dasharray:3;}#diagram1 .edge-pattern-dotted{stroke-dasharray:2;}#diagram1 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram1 .marker.cross{stroke:#6c82b2;}#diagram1 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram1 p{margin:0;}#diagram1 .label{font-family:Arial,sans-serif;color:#132756;}#diagram1 .cluster-label text{fill:#000000;}#diagram1 .cluster-label span{color:#000000;}#diagram1 .cluster-label span p{background-color:transparent;}#diagram1 .label text,#diagram1 span{fill:#132756;color:#132756;}#diagram1 .node rect,#diagram1 .node circle,#diagram1 .node ellipse,#diagram1 .node polygon,#diagram1 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram1 .rough-node .label text,#diagram1 .node .label text,#diagram1 .image-shape .label,#diagram1 .icon-shape .label{text-anchor:middle;}#diagram1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram1 .rough-node .label,#diagram1 .node .label,#diagram1 .image-shape .label,#diagram1 .icon-shape .label{text-align:center;}#diagram1 .node.clickable{cursor:pointer;}#diagram1 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram1 .arrowheadPath{fill:#0b0b0b;}#diagram1 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram1 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram1 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram1 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram1 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram1 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram1 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram1 .cluster text{fill:#000000;}#diagram1 .cluster span{color:#000000;}#diagram1 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram1 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram1 rect.text{fill:none;stroke-width:0;}#diagram1 .icon-shape,#diagram1 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram1 .icon-shape p,#diagram1 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram1 .icon-shape .label rect,#diagram1 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram1 .node .neo-node{stroke:#546dcc;}#diagram1 [data-look="neo"].node rect,#diagram1 [data-look="neo"].cluster rect,#diagram1 [data-look="neo"].node polygon{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram1 [data-look="neo"].node path{stroke:url(#diagram1-gradient);stroke-width:1px;}#diagram1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram1 [data-look="neo"].node circle{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram1 [data-look="neo"].icon-shape .icon{fill:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M124,33L126.5,33C129,33,134,33,138.333,33C142.667,33,146.333,33,148.167,33L150,33" id="diagram1-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTI0LCJ5IjozM30seyJ4IjoxMzksInkiOjMzfSx7IngiOjE1NCwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/><path d="M370.563,33L373.063,33C375.563,33,380.563,33,384.896,33C389.229,33,392.896,33,394.729,33L396.563,33" id="diagram1-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MzcwLjU2MjUsInkiOjMzfSx7IngiOjM4NS41NjI1LCJ5IjozM30seyJ4Ijo0MDAuNTYyNSwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/><path d="M548.563,33L551.063,33C553.563,33,558.563,33,562.896,33C567.229,33,570.896,33,572.729,33L574.563,33" id="diagram1-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6NTQ4LjU2MjUsInkiOjMzfSx7IngiOjU2My41NjI1LCJ5IjozM30seyJ4Ijo1NzguNTYyNSwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram1-flowchart-A-0" data-look="classic" transform="translate(66, 33)"><rect class="basic label-container" style="" x="-58" y="-25" width="116" height="50"/><g class="label" style="" transform="translate(-32, -12)"><rect/><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>设备配置</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-B-1" data-look="classic" transform="translate(262.28125, 33)"><rect class="basic label-container" style="" x="-108.28125" y="-25" width="216.5625" height="50"/><g class="label" style="" transform="translate(-82.28125, -12)"><rect/><foreignObject width="164.5625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsBluetoothManager</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-C-2" data-look="classic" transform="translate(474.5625, 33)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>扫描匹配外设</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-D-3" data-look="classic" transform="translate(652.5625, 33)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>发现设备回调</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg><svg xmlns="http://www.w3.org/2000/svg" id="diagram2" class="flowchart" viewBox="0 0 232.5625 306" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram2{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram2 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram2 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram2 .error-icon{fill:hsl(45, 100%, 100%);}#diagram2 .error-text{fill:#000000;stroke:#000000;}#diagram2 .edge-thickness-normal{stroke-width:1px;}#diagram2 .edge-thickness-thick{stroke-width:3.5px;}#diagram2 .edge-pattern-solid{stroke-dasharray:0;}#diagram2 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram2 .edge-pattern-dashed{stroke-dasharray:3;}#diagram2 .edge-pattern-dotted{stroke-dasharray:2;}#diagram2 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram2 .marker.cross{stroke:#6c82b2;}#diagram2 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram2 p{margin:0;}#diagram2 .label{font-family:Arial,sans-serif;color:#132756;}#diagram2 .cluster-label text{fill:#000000;}#diagram2 .cluster-label span{color:#000000;}#diagram2 .cluster-label span p{background-color:transparent;}#diagram2 .label text,#diagram2 span{fill:#132756;color:#132756;}#diagram2 .node rect,#diagram2 .node circle,#diagram2 .node ellipse,#diagram2 .node polygon,#diagram2 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram2 .rough-node .label text,#diagram2 .node .label text,#diagram2 .image-shape .label,#diagram2 .icon-shape .label{text-anchor:middle;}#diagram2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram2 .rough-node .label,#diagram2 .node .label,#diagram2 .image-shape .label,#diagram2 .icon-shape .label{text-align:center;}#diagram2 .node.clickable{cursor:pointer;}#diagram2 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram2 .arrowheadPath{fill:#0b0b0b;}#diagram2 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram2 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram2 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram2 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram2 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram2 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram2 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram2 .cluster text{fill:#000000;}#diagram2 .cluster span{color:#000000;}#diagram2 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram2 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram2 rect.text{fill:none;stroke-width:0;}#diagram2 .icon-shape,#diagram2 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram2 .icon-shape p,#diagram2 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram2 .icon-shape .label rect,#diagram2 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram2 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram2 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram2 .node .neo-node{stroke:#546dcc;}#diagram2 [data-look="neo"].node rect,#diagram2 [data-look="neo"].cluster rect,#diagram2 [data-look="neo"].node polygon{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram2 [data-look="neo"].node path{stroke:url(#diagram2-gradient);stroke-width:1px;}#diagram2 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram2 [data-look="neo"].node circle{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram2 [data-look="neo"].icon-shape .icon{fill:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram2_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M116.281,58L116.281,60.5C116.281,63,116.281,68,116.281,72.333C116.281,76.667,116.281,80.333,116.281,82.167L116.281,84" id="diagram2-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTE2LjI4MTI1LCJ5Ijo1OH0seyJ4IjoxMTYuMjgxMjUsInkiOjczfSx7IngiOjExNi4yODEyNSwieSI6ODh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/><path d="M116.281,138L116.281,140.5C116.281,143,116.281,148,116.281,152.333C116.281,156.667,116.281,160.333,116.281,162.167L116.281,164" id="diagram2-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MTE2LjI4MTI1LCJ5IjoxMzh9LHsieCI6MTE2LjI4MTI1LCJ5IjoxNTN9LHsieCI6MTE2LjI4MTI1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/><path d="M116.281,218L116.281,220.5C116.281,223,116.281,228,116.281,232.333C116.281,236.667,116.281,240.333,116.281,242.167L116.281,244" id="diagram2-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6MTE2LjI4MTI1LCJ5IjoyMTh9LHsieCI6MTE2LjI4MTI1LCJ5IjoyMzN9LHsieCI6MTE2LjI4MTI1LCJ5IjoyNDh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram2-flowchart-A-0" data-look="classic" transform="translate(116.28125, 33)"><rect class="basic label-container" style="" x="-58" y="-25" width="116" height="50"/><g class="label" style="" transform="translate(-32, -12)"><rect/><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>设备配置</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-B-1" data-look="classic" transform="translate(116.28125, 113)"><rect class="basic label-container" style="" x="-108.28125" y="-25" width="216.5625" height="50"/><g class="label" style="" transform="translate(-82.28125, -12)"><rect/><foreignObject width="164.5625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsBluetoothManager</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-C-2" data-look="classic" transform="translate(116.28125, 193)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>扫描匹配外设</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-D-3" data-look="classic" transform="translate(116.28125, 273)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>发现设备回调</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram2-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram2-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram2-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg></div>
+<details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+  A[&quot;设备配置&quot;] --&gt; B[&quot;JobsBluetoothManager&quot;] --&gt; C[&quot;扫描匹配外设&quot;] --&gt; D[&quot;发现设备回调&quot;]</code></pre></details></div></div></section>
+<section id="score"><h2><small>04</small>工程评分</h2><div class="marks"><div><strong>接入就绪度</strong><div class="total">80<small> / 100</small></div><p class="rubric">按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。</p></div>
+<div><div class="row"><strong>发布信息</strong><span class="points">20 / 20</span><div>JobsBluetooth.podspec 标明版本和适用环境。</div></div><div class="row"><strong>入口与授权</strong><span class="points">15 / 15</span><div>JobsBluetooth.podspec 与 LICENSE 可查。</div></div><div class="row"><strong>宿主接入</strong><span class="points">20 / 20</span><div>JobsByPods/JobsBluetooth@Pods 已出现在宿主依赖清单。</div></div><div class="row"><strong>使用说明</strong><span class="points">15 / 15</span><div>提供安装、调用、边界说明和两张可编辑图。</div></div><div class="row"><strong>测试证据</strong><span class="points">10 / 30</span><div>在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。<mark>声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。</mark></div></div></div></div></section>
+<section id="reference"><h2><small>05</small>详细文档</h2><details class="docs"><summary>展开 JobsBluetooth 使用说明</summary><article><p></p>
+<h3><span id="doc-前言">前言</span></h3>
+<blockquote>
+<p><code>JobsBluetooth</code> 基于 <a href="https://developer.apple.com/ios/" target="_blank" rel="noopener noreferrer"><strong>iOS</strong></a> 的 <a href="https://developer.apple.com/documentation/corebluetooth" target="_blank" rel="noopener noreferrer"><strong>Core Bluetooth</strong></a> 框架，实现<a href="https://www.bluetooth.com/bluetooth-le-primer/" target="_blank" rel="noopener noreferrer"><strong>低功耗蓝牙（BLE）</strong></a>中心设备的数据通信。本地 Pod 负责扫描、连接和数据收发，宿主通过链式 DSL 配置设备协议。下文介绍 <a href="#doc-ble-basics">BLE 通信原理</a>、<a href="#doc-ble-quick-start">模拟扫描示例</a>与<a href="#doc-jobs-architecture">模块架构</a>。</p>
+</blockquote>
+<h3>一、BLE 通信原理与模块范围</h3>
+<ul>
+<li>每个 <code>JobsBluetoothManager</code> 可以发现多台外设，同一时刻仅维护一个连接。连接后支持发现服务和特征、读写数据、订阅通知和断开连接。</li>
+<li><code>JobsBluetoothProfile</code> 配置服务、特征和编解码策略。<code>JobsBluetoothCommand</code> 描述待发数据、优先级、超时、重试和应答匹配规则。</li>
+<li><code>JobsBluetoothMockTransport</code> 默认开启，可在模拟器上验证扫描和回调。与真实外设的互操作性需单独验证。</li>
+<li>本模块的范围限于 BLE 数据通信，不涉及<a href="https://www.bluetooth.com/learn-about-bluetooth/tech-overview/" target="_blank" rel="noopener noreferrer"><strong>经典蓝牙</strong></a>通用接口、音频路由或 <a href="https://developer.apple.com/documentation/externalaccessory" target="_blank" rel="noopener noreferrer"><strong>External Accessory</strong></a> 配件会话。</li>
+</ul>
+<h3>1.1、<span id="doc-ble-basics">低功耗机制与设备角色</span></h3>
+<p><strong>低功耗蓝牙</strong>（Bluetooth Low Energy，<strong>BLE</strong>）是蓝牙核心规范 4.0 引入的近距离无线通信技术。以环境温度传感器为例，设备可以周期性地传输测量值，在两次通信事件之间让射频收发器进入休眠状态，从而降低平均功耗。缩短广播间隔通常有助于更快地发现设备，同时也会增加广播次数。实际功耗还受连接间隔、数据量和硬件设计影响。</p>
+<p>经典蓝牙（BR/EDR）常用于耳机、音箱等持续传输音频的场景。BLE 常用于可穿戴设备、环境监测和近距离控制。两者的应用范围存在交集，设备选型需要核对其支持的传输方式和服务。</p>
+<p><a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-61/out/en/host/generic-access-profile.html" target="_blank" rel="noopener noreferrer"><strong>通用访问规范（GAP）</strong></a>定义设备发现与建立连接时的角色。在本例中，传感器作为<strong>外设</strong>（Peripheral）发送可连接广播，手机作为<strong>中心设备</strong>（Central）扫描并发起连接。在 <a href="https://developer.apple.com/library/archive/documentation/NetworkingInternetWeb/Conceptual/CoreBluetooth_concepts/CoreBluetoothOverview/CoreBluetoothOverview.html" target="_blank" rel="noopener noreferrer"><strong>Core Bluetooth 的对象模型</strong></a>中，<code>CBCentralManager</code> 管理扫描和连接，<code>CBPeripheral</code> 代表远端设备。手机若要作为外设发布服务并广播，需使用 <code>CBPeripheralManager</code>，该角色超出本模块范围。</p>
+<h3>1.2、<span id="doc-ble-gatt">GATT 数据模型与 ATT 属性访问</span></h3>
+<p><a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-61/out/en/host/generic-attribute-profile--gatt-.html" target="_blank" rel="noopener noreferrer"><strong>通用属性配置文件（GATT）</strong></a>规定数据的组织方式和访问过程。<a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-61/out/en/host/attribute-protocol--att-.html" target="_blank" rel="noopener noreferrer"><strong>属性协议（ATT）</strong></a>负责传递请求、响应、命令、通知等消息。GATT 的客户端与服务端角色独立于 GAP 的连接角色。本例中，手机作为 GATT 客户端访问数据，传感器作为 GATT 服务端提供数据。</p>
+<p><strong>服务</strong>（<code>CBService</code>）将相关功能分组。每个<strong>特征</strong>（<code>CBCharacteristic</code>）包含一个值及其支持的操作，例如读取、写入或通知。特征还可包含<strong>描述符</strong>（<code>CBDescriptor</code>），用于补充说明或配置特征的行为。</p>
+<p>服务和特征通过通用唯一标识符（UUID）区分类型。同型号的多台设备可以使用相同的服务和特征 UUID。应用从扫描结果中选择具体设备时，使用的是外设标识符 <code>peripheral.identifier</code>。</p>
+<p>下表沿用示例工程中的 UUID，以虚构的温度监测服务说明配置方法。实际设备的映射以其服务表为准。</p>
+<table>
+<thead>
+<tr>
+<th>UUID</th>
+<th>属性类型与操作</th>
+<th>温度监测示例</th>
+<th><code>JobsBluetoothProfile</code> 配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FFF0</code></td>
+<td>服务（Service）</td>
+<td>组织温度监测相关特征</td>
+<td><code>byServiceUUIDStrings</code></td>
+</tr>
+<tr>
+<td><code>FFF1</code></td>
+<td>特征写入（Write）</td>
+<td>设置上报周期</td>
+<td><code>byWriteUUIDString</code></td>
+</tr>
+<tr>
+<td><code>FFF2</code></td>
+<td>特征通知（Notify）</td>
+<td>订阅后接收执行结果和周期读数</td>
+<td><code>byNotifyUUIDString</code></td>
+</tr>
+<tr>
+<td><code>FFF3</code></td>
+<td>特征读取（Read）</td>
+<td>主动获取当前温度</td>
+<td><code>byReadUUIDString</code></td>
+</tr>
+</tbody></table>
+<h3>1.3、<span id="doc-ble-reply">特征写入确认与应用层应答</span></h3>
+<p>本例将温度上报周期设为 5 秒。应用先订阅 <code>FFF2</code>，再向 <code>FFF1</code> 写入命令，以便接收传感器返回的执行结果。下图假定设备支持本地配置、授权已完成且采用带响应写入。</p>
+<pre><code>sequenceDiagram
+    participant App as 手机应用
+    participant Sensor as 环境温度传感器
+    Sensor--&gt;&gt;App: 广播服务 UUID FFF0
+    App-&gt;&gt;Sensor: 建立连接，发现服务和特征
+    App-&gt;&gt;Sensor: 订阅 FFF2
+    Sensor--&gt;&gt;App: 订阅成功
+    App-&gt;&gt;Sensor: 写入 FFF1（10 2A 05）
+    Sensor--&gt;&gt;App: ATT 写响应，确认特征已写入
+    Sensor--&gt;&gt;App: FFF2 通知（90 2A 00），确认设置成功
+</code></pre>
+<p><strong>ATT 写入确认</strong>取决于<a href="https://developer.apple.com/documentation/corebluetooth/cbperipheral/writevalue%28_%3Afor%3Atype%3A%29" target="_blank" rel="noopener noreferrer">写入方式</a>。带响应写入（<code>withResponse</code>）的成功回调确认特征值已写入。无响应写入（<code>withoutResponse</code>）没有逐次写入确认，应用无法仅凭本地提交判断外设是否收到数据。</p>
+<p><strong>应用层的执行结果</strong>由设备协议定义。下表以十六进制表示各字节。命令码、请求号和状态码均为示例协议的约定。</p>
+<table>
+<thead>
+<tr>
+<th>消息</th>
+<th>字节序列</th>
+<th>字段含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>设置请求</td>
+<td><code>10 2A 05</code></td>
+<td><code>10</code> 表示设置周期，<code>2A</code> 为请求号，<code>05</code> 表示 5 秒</td>
+</tr>
+<tr>
+<td>成功应答</td>
+<td><code>90 2A 00</code></td>
+<td><code>90</code> 表示设置结果，<code>2A</code> 对应原请求，<code>00</code> 表示成功</td>
+</tr>
+<tr>
+<td>拒绝应答</td>
+<td><code>90 2A 01</code></td>
+<td>同一请求的应答，<code>01</code> 表示设备拒绝该设置</td>
+</tr>
+</tbody></table>
+<p>校验帧长和格式后，<code>responseMatcher</code> 可根据应答类型 <code>90</code> 和请求号 <code>2A</code> 识别对应消息，再由业务层解析状态码。若仅匹配成功状态，明确的拒绝应答也可能被误判为超时。周期性温度读数即使通过同一特征上报，也不应结束当前命令。</p>
+<p>BLE 规范定义数据传输过程。具体命令、帧格式、字节序、鉴权及重试条件由相应的标准服务规范或设备协议规定。示例工程的 Mock 模拟扫描和数据回显，未实现上述温度监测协议。</p>
+<h3>二、架构</h3>
+<p>流程图见<a href="#doc-jobs-architecture-diagram-1">架构脉络与关键设计</a>。</p>
+<h3>三、<span id="doc-ble-quick-start">模拟扫描与真实设备接入</span></h3>
+<p>以下示例使用默认的模拟传输。宿主应在异步操作期间持有 <code>manager</code> 的强引用。扫描日志应列出 <code>Jobs Sensor</code>、<code>Jobs Light</code> 和 <code>Jobs OTA</code> 三台模拟设备。</p>
+<pre><code>let profile = JobsBluetoothProfile()
+    .byIdentifier("jobs.sensor")
+    .byServiceUUIDStrings(["FFF0"])
+    .byWriteUUIDString("FFF1")
+    .byNotifyUUIDString("FFF2")
+    .byReadUUIDString("FFF3")
+    .byScanTimeout(10)
+    .byMaximumReconnectCount(3)
+
+let manager = JobsBluetoothManager(profile: profile)
+    .byMockTransport(JobsBluetoothMockTransport().byEnabled(true))
+    .onPeripheralDiscovered { peripheral in
+        print(peripheral.name, peripheral.identifier)
+    }
+    .onLog { message in
+        print(message)
+    }
+
+manager.startScan()
+</code></pre>
+<p><strong>真实设备接入</strong>需将 <code>byEnabled(true)</code> 改为 <code>byEnabled(false)</code>，按外设服务表替换示例 UUID。若设备不支持主动读取，应省略 <code>byReadUUIDString</code>。若同一特征支持多种操作，可为相应操作配置同一个 UUID。</p>
+<ul>
+<li>扫描前应确认宿主的蓝牙授权状态及系统蓝牙状态。若首次扫描时蓝牙尚未就绪，应在蓝牙可用后重新扫描。按服务过滤时，广播中缺少目标服务 UUID 可能导致扫描结果为空。</li>
+<li>在 <code>onPeripheralDiscovered</code> 的扫描结果中选定设备后，调用 <code>manager.connect(identifier: peripheral.identifier)</code>。配置了通知特征时，管理器默认发起订阅，订阅成功后进入 <code>.ready</code>。</li>
+<li>就绪后可调用 <code>manager.read()</code> 读取已配置的读特征，通过 <code>onDataReceived</code> 接收读值和通知。发送命令前先按设备协议编码 <code>payload</code>，需要确认执行结果时配置 <a href="#doc-ble-reply"><code>responseMatcher</code></a>。</li>
+<li>在真实传输模式下，当前实现要求带 <code>responseMatcher</code> 的命令在通知订阅生效后发送。若通知特征未配置或尚未订阅，命令将以 <code>characteristicNotFound</code> 结束。</li>
+</ul>
+<h3>四、线程与生命周期</h3>
+<ul>
+<li>内部状态、CoreBluetooth 调用、队列与截止时间均在主线程。公开操作/状态查询会同步切主线程；宿主不要让主线程等待调用这些操作的后台任务。</li>
+<li>回调（包含 send completion）默认投递到主队列，可通过 <code>byCallbackQueue</code> 指定；它只影响用户回调，不改变内部工作上下文。</li>
+<li>Profile、MockTransport、Command 在主线程配置，send 时快照命令；不要在执行中跨线程修改可变模型。需要改 Profile/Transport 时使用 Manager DSL，它会结束现有扫描/连接/命令。</li>
+<li>公开回调属性与对应 DSL 的读写统一到主线程；自定义队列回调里的耗时解析不得反向阻塞主线程。</li>
+<li>decoder/matcher 在主线程同步执行，允许重入断连/连接/发送；返回后按连接、命令与尝试身份复核，旧数据不能完成新命令。decoder 内切换连接时不再发布原连接的数据。</li>
+<li>活跃连接与扫描均属于当前 Manager；释放时取消截止时间/连接并向未完成命令返回 cancelled。</li>
+<li>业务层只接触不可变外设快照，不直接修改 <code>CBPeripheral</code>。</li>
+<li>配置 DSL 返回当前对象；扫描、连接、发送等终止动作保持真实异步语义。</li>
+</ul>
+<h3>五、权限配置</h3>
+<ul>
+<li>App 的 <code>Info.plist</code> 至少配置 <code>NSBluetoothAlwaysUsageDescription</code>。</li>
+<li>兼容旧系统时同时配置 <code>NSBluetoothPeripheralUsageDescription</code>。</li>
+<li>后台 BLE 由宿主 App 显式启用 <code>bluetooth-central</code>。</li>
+</ul>
+<h3>六、协议扩展</h3>
+<ul>
+<li>UUID 与连接策略写入 Profile。</li>
+<li>Encoder 把业务命令转换为字节。</li>
+<li>Decoder 把 Notify 字节转换为业务对象。</li>
+<li>CRC、加密、设备业务握手、OTA 协议和包重组由设备协议层提供；发送入口消费已经编码的 payload，encoder 为宿主可用的编码策略。</li>
+<li><code>allowsChunking</code> 默认为 <code>false</code>，单次写入超出当前写入方式的 <code>maximumWriteValueLength</code> 时返回错误。仅当设备协议允许连续字节分片时才可设为 <code>true</code>，由管理器按该上限分片。包头、序号和 CRC 由上层协议提供。</li>
+</ul>
+<h3>七、Demo 覆盖</h3>
+<p>Demo 的功能入口包含扫描、RSSI、连接、Read/Write/Notify、Profile/Codec 与 Mock，以及 OTA/未知协议的扩展展示。入口数量不证明存在设备协议实现。Core 管理单个当前连接，多个设备需独立 Manager；不提供固件协议、录制回放、业务鉴权或后台恢复保证。</p>
+<p><a id="doc-jobs-architecture"></a></p>
+<h3>八、架构脉络与关键设计</h3>
+<p>本节说明设备配置、连接管理、命令调度与模拟传输之间的关系。</p>
+<h3>8.1、设计目的与职责划分</h3>
+<p>以 Manager 组织 BLE 扫描、单个当前连接、服务特征发现、读写和通知，Profile 描述 UUID 与编解码入口，Command 保存 payload 及扩展参数，MockTransport 提供模拟广播与数据回显。Manager 提供单连接身份、就绪检查与可靠命令队列；设备业务协议由宿主承接。</p>
+<h3>8.2、运行脉络</h3>
+<p>配置 Profile → 扫描/连接与截止时间 → 全部必需服务/特征及通知就绪 → 优先级队列执行 → 写确认/业务应答或错误一次终结</p>
+<p><a id="doc-jobs-architecture-diagram-1"></a></p>
+<p>管理器根据传输配置选择真实设备或模拟设备。</p>
+<pre><code>flowchart TD
+    A["业务与 Demo"] --&gt; B["Device Profile"]
+    B --&gt; C["Command 与 Codec"]
+    C --&gt; D["JobsBluetoothManager 状态机"]
+    D --&gt; E["CoreBluetooth Transport"]
+    D --&gt; F["Mock Transport"]
+</code></pre>
+<h3>8.3、关键设计与边界</h3>
+<ul>
+<li>扫描每次有独立 generation 和可取消截止时间，旧扫描不结束新扫描。scanTimeout 有限正数启用截止（最高一天）；0/非法数停用截止。重新扫描会结束已有连接，避免单一状态同时表示 ready/scanning。</li>
+<li>一个 Manager 只有一个当前连接。A→B 先结束 A、清空特征及命令，收到 A 断开后再连接 B；所有设备回调按当前 peripheral 身份过滤。未知外设返回失败。连接/服务/特征/notify 整个准备阶段受 connectTimeout 约束（默认 12 秒，非有限/非正值使用默认，最高一天）。</li>
+<li>ready 要求 Profile 指定的全部服务存在；所有 service 的特征回调结束后检查 UUID 与 read/write/notify 属性，指定 Notify 默认自动订阅并等待系统确认。ready 不代表设备业务鉴权完成。</li>
+<li>异常断连/超时最多重连 maximumReconnectCount（0...10，默认 3），退避 1/2/4/8/16 秒，主动 disconnect 不重连；蓝牙关→开恢复 idle，业务决定是否重新扫描/连接。</li>
+<li>命令队列最多 256 个等待项，同优先级 FIFO，较高 priority 优先；当前命令不被抢占。timeout 必须为有限正数，默认 5 秒，截止最高一天；retryCount 0...10，默认 0。responseMatcher 等待匹配通知/读取响应；没有应答不得回报 applicationResponse。</li>
+<li>优先 <code>.withResponse</code> 并等待 didWrite；只有外设仅支持无响应写时选择 <code>.withoutResponse</code> 并等待系统背压允许。写入未完成时发生超时会断开并失败全部队列，避免迟到 ACK 被下一命令误用。应用应答超时可按显式 retryCount 重试；重试可能重复设备动作，payload/matcher 必须带业务事务身份并具备幂等策略。</li>
+<li><code>sendReliably</code> 回报 <code>submitted</code>（无响应写已提交）、<code>writeAcknowledged</code>（系统写确认）、<code>applicationResponse</code>（matcher 匹配的数据）；三者不混淆。旧 send 回报 receipt.data，前两者为空 Data，matcher/Mock 回显有数据。主动断连、Profile切换、通知关闭、释放、超时都终结命令一次。</li>
+<li>Mock 默认开启，不实例化真实 CBCentralManager；固定三个模拟外设标识，latency 可控，dropsResponses/injectedError/responseTransform 可注入丢应答、错误与不匹配数据。Mock 结果只是本地协议演示。</li>
+</ul>
+<h3>8.4、实现分析与源码索引</h3>
+<p>分析实现时，可从 Profile、Command 和状态定义入手，沿 Manager 的扫描、连接、发送与通知回调追踪数据，再对照 MockTransport 的行为。扩展协议时需明确命令完成条件和错误处理方式。</p>
+<p>下列源码路径均相对于本文档所在目录。</p>
+<ul>
+<li><a href=".././Core/JobsBluetoothManager/JobsBluetoothManager.swift" target="_blank" rel="noopener noreferrer">Core/JobsBluetoothManager/JobsBluetoothManager.swift</a></li>
+<li><a href=".././Core/JobsBluetoothCommand/JobsBluetoothCommand.swift" target="_blank" rel="noopener noreferrer">Core/JobsBluetoothCommand/JobsBluetoothCommand.swift</a></li>
+<li><a href=".././Core/JobsBluetoothMockTransport/JobsBluetoothMockTransport.swift" target="_blank" rel="noopener noreferrer">Core/JobsBluetoothMockTransport/JobsBluetoothMockTransport.swift</a></li>
+<li><a href=".././Core/JobsBluetoothPeripheral/JobsBluetoothPeripheral.swift" target="_blank" rel="noopener noreferrer">Core/JobsBluetoothPeripheral/JobsBluetoothPeripheral.swift</a></li>
+<li><a href=".././Core/JobsBluetoothProfile/JobsBluetoothProfile.swift" target="_blank" rel="noopener noreferrer">Core/JobsBluetoothProfile/JobsBluetoothProfile.swift</a></li>
+</ul>
+<p>依赖与编译入口：<a href=".././JobsBluetooth.podspec" target="_blank" rel="noopener noreferrer">JobsBluetooth.podspec</a>。源码范围、资源及可选 subspec 以这里的声明为准；辅助脚本动态补充的依赖不在上述摘录中展开。</p>
+<h3>九、回归验收</h3>
+<p><code>../../Scripts/Tests/JobsPodsUpgrade/Network/BluetoothRegression.swift</code> 直接编译真实 Core，使用 Mock 验证扫描重启不受旧截止影响、matcher、丢应答超时/重试、优先级顺序、断连后迟到回显隔离、decoder/matcher 重入后旧响应隔离、释放与取消一次结束。原生 macOS CoreBluetooth 编译与 Mock 回归已通过；不申请系统蓝牙权限，不连接真实设备。工程根执行 <code>ruby Scripts/Tests/JobsPodsUpgrade/Network/run_regressions.rb --output-dir /tmp/JobsPodsUpgradeNetwork</code> 可复现并保存日志。</p>
+<p>真机仍需验证缺服务/缺特征、多个 service 回调顺序、A→B、旧设备迟到、写入拒绝、超过 MTU、无响应背压、通知订阅失败、蓝牙关开与连接超时。宿主权限、后台 BLE 和设备实际协议必须独立验证。源码包括 <a href=".././Core/JobsBluetoothCommand/JobsBluetoothCommandReceipt.swift" target="_blank" rel="noopener noreferrer">命令回执</a> 与 <a href=".././Core/JobsBluetoothCommand/JobsBluetoothPendingCommand.swift" target="_blank" rel="noopener noreferrer">队列快照</a>。</p>
+<h3>十、生产集成与构建验证</h3>
+<p>生产源码排除 Tests / Test、Demo / Example、build / DerivedData、测试入口及临时文件；回归脚本位于宿主 <code>Scripts/Tests/JobsPodsUpgrade</code>，不被 Pod 生产 target 编入。</p>
+<p>隐私清单通过独立资源 bundle 交付。当前所需理由 API：清单内未声明所需理由 API。理由对应本库实际用途；宿主仍需核对业务数据收集、App Group / 用户授权文件等实际使用场景，资源声明与最终 App 内 bundle 都应验收。</p>
+<p>从宿主根目录执行当前 Pod 单元验证：</p>
+<pre><code>ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb --pods JobsBluetooth --skip-host
+</code></pre>
+<p>全量命令为 <code>ruby Scripts/Tests/JobsPodsUpgrade/validate_builds.rb</code>：逐个自建 Pod 编译成功后才构建宿主 workspace。当前集成验证使用最低部署目标 iOS 15.6 / arm64 Simulator / Swift 5 语言模式；独立 Pod 更低部署目标、动态集成和真机行为需相应消费配置验证。编译日志、JSON 结果及行为回归边界见宿主项目相关报告目录《JobsByPods升级与编译验收报告.md》，不能用 Parse 或 fixture 的成功替代真实模块 / App 编译。</p>
+</article></details></section>
+</main>
+<footer class="wrap" id="bottom"><span>JobsBluetooth · 1.0.0</span><span>Three.js r180 · Mermaid 11.17.2</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+<div class="jump" hidden><button aria-label="回到顶部">↑</button><button aria-label="到底部">↓</button></div>
+</body></html>

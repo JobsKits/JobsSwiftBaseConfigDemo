@@ -17,10 +17,8 @@ enum JobsMarkdownResourceLocator {
         return .module
         #else
         let bundleName = "JobsSwiftMarkdownResources"
-        let candidates = [
-            Bundle.main,
-            Bundle(for: JobsMarkdownResourceToken.self)
-        ]
+        let candidates = [Bundle.main,
+                          Bundle(for: JobsMarkdownResourceToken.self)]
         for candidate in candidates {
             guard let url = candidate.url(forResource: bundleName,
                                           withExtension: "bundle"),

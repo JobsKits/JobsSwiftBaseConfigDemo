@@ -32,7 +32,8 @@ struct JobsLabSandboxStore {
         root = lab.appendingPathComponent(namespace,
                                           isDirectory: true)
         // 先检查自有目录，避免 createDirectory 沿着预置链接在其它目录产生副作用。
-        for directory in [lab, root] {
+        for directory in [lab,
+                          root] {
             if let attributes = try? FileManager.default.attributesOfItem(atPath: directory.path) {
                 guard attributes[.type] as? FileAttributeType == .typeDirectory,
                       directory.path == directory.resolvingSymlinksInPath().path else {

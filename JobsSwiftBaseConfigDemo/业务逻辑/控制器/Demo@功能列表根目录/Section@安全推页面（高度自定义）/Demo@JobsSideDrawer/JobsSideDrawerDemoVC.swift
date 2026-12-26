@@ -59,17 +59,22 @@ final class JobsSideDrawerDemoVC: BaseVC {
 #endif
 
     private lazy var directionControl: UISegmentedControl = {
-        UISegmentedControl(items: ["上".tr, "下".tr, "左".tr, "右".tr])
+        UISegmentedControl(items: ["上".tr,
+                                   "下".tr,
+                                   "左".tr,
+                                   "右".tr])
             .bySelectedSegmentIndex(2)
     }()
 
     private lazy var modeControl: UISegmentedControl = {
-        UISegmentedControl(items: ["跟随".tr, "固定".tr])
+        UISegmentedControl(items: ["跟随".tr,
+                                   "固定".tr])
             .bySelectedSegmentIndex(0)
     }()
 
     private lazy var carrierControl: UISegmentedControl = {
-        UISegmentedControl(items: ["UIViewController", "UIView"])
+        UISegmentedControl(items: ["UIViewController",
+                                   "UIView"])
             .bySelectedSegmentIndex(0)
     }()
 
@@ -100,14 +105,12 @@ final class JobsSideDrawerDemoVC: BaseVC {
     }()
 
     private lazy var optionStack: UIStackView = {
-        UIStackView(arrangedSubviews: [
-                self.directionControl,
-                self.modeControl,
-                self.carrierControl,
-                self.ratioLabel,
-                self.ratioSlider,
-                self.previewButton
-            ])
+        UIStackView(arrangedSubviews: [self.directionControl,
+                                       self.modeControl,
+                                       self.carrierControl,
+                                       self.ratioLabel,
+                                       self.ratioSlider,
+                                       self.previewButton])
             .byAxis(.vertical)
             .bySpacing(22)
             .byTranslatesAutoresizingMaskIntoConstraints(false)
@@ -147,7 +150,10 @@ final class JobsSideDrawerDemoVC: BaseVC {
     }
 
     private func preview() {
-        let directions: [JobsSideDrawerDirection] = [.top, .bottom, .left, .right]
+        let directions: [JobsSideDrawerDirection] = [.top,
+                                                     .bottom,
+                                                     .left,
+                                                     .right]
         let configuration = JobsSideDrawerConfiguration(direction: directions[directionControl.selectedSegmentIndex],
                                                         contentMode: modeControl.selectedSegmentIndex == 0 ? .following : .fixed,
                                                         presentedRatio: CGFloat(ratioSlider.value),

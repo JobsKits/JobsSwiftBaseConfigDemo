@@ -170,10 +170,12 @@ final class TraitChangeDemoVC: BaseVC {
         configureForCurrentTraits()
         // iOS 17+：注册式监听（按需精确注册，避免全量刷新）
         if #available(iOS 17.0, *) {
-            store(registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitUserInterfaceLevel.self]) { (self: Self, _) in
+            store(registerForTraitChanges([UITraitUserInterfaceStyle.self,
+                                           UITraitUserInterfaceLevel.self]) { (self: Self, _) in
                 self.updateColors()
             })
-            store(registerForTraitChanges([UITraitHorizontalSizeClass.self, UITraitVerticalSizeClass.self]) { (self: Self, _) in
+            store(registerForTraitChanges([UITraitHorizontalSizeClass.self,
+                                           UITraitVerticalSizeClass.self]) { (self: Self, _) in
                 self.reflowForSizeClass()
             })
             store(registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (self: Self, _) in
@@ -183,7 +185,8 @@ final class TraitChangeDemoVC: BaseVC {
                 self.updateForLayoutDirection()
             })
             // 可选：如果有位图/缩放缓存
-            store(registerForTraitChanges([UITraitDisplayScale.self, UITraitDisplayGamut.self]) { (self: Self, _) in
+            store(registerForTraitChanges([UITraitDisplayScale.self,
+                                           UITraitDisplayGamut.self]) { (self: Self, _) in
                 self.rerenderRasterizedStuff()
             })
         }
@@ -237,7 +240,8 @@ extension TraitChangeDemoVC {
             leftBox.byBackgroundColor(JobsCor.systemFill)
             rightBox.byBackgroundColor(JobsCor.secondarySystemFill)
         }
-        gradientLayer.byColors([c1.cgColor, c2.cgColor])
+        gradientLayer.byColors([c1.cgColor,
+                                c2.cgColor])
 
     }
 

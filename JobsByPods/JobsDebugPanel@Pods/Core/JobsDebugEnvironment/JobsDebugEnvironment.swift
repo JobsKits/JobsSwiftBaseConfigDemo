@@ -24,7 +24,8 @@ public final class JobsDebugEnvironment {
     public var url: URL? {
         guard let url = URL(string: urlString),
               let scheme = url.scheme?.lowercased(),
-              ["http", "https"].contains(scheme),
+              ["http",
+               "https"].contains(scheme),
               let host = url.host,
               !host.isEmpty,
               url.user == nil,

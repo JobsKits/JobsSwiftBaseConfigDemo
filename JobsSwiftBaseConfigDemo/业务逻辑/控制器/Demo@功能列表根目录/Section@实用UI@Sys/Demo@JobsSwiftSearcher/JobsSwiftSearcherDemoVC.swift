@@ -147,17 +147,17 @@ final class JobsSwiftSearcherDemoVC: BaseVC {
 
 private extension JobsSwiftSearcherDemoVC {
 
-    static let scopeTitles = ["账号 A", "账号 B", "仅内存"]
-    private static let catalog: [SearchResult] = [
-        ("Java", "Java 是运行在 Java 虚拟机上的编程语言。"),
-        ("Python", "Python 是常用于脚本、自动化和数据处理的编程语言。"),
-        ("Objective-C", "Objective-C 是支持消息发送和运行时机制的编程语言。"),
-        ("Swift", "Swift 是 Apple 平台应用开发使用的编程语言。"),
-        ("iOS", "iOS 是 iPhone 使用的操作系统。"),
-        ("UIKit", "UIKit 提供窗口、视图、控件和页面导航等原生界面能力。"),
-        ("SnapKit", "SnapKit 是基于 Auto Layout 的 Swift 布局库。"),
-        ("JobsSwiftSearcher", "JobsSwiftSearcher 统一管理输入、推荐词、搜索历史和结果区域。")
-    ]
+    static let scopeTitles = ["账号 A",
+                              "账号 B",
+                              "仅内存"]
+    private static let catalog: [SearchResult] = [("Java", "Java 是运行在 Java 虚拟机上的编程语言。"),
+                                                  ("Python", "Python 是常用于脚本、自动化和数据处理的编程语言。"),
+                                                  ("Objective-C", "Objective-C 是支持消息发送和运行时机制的编程语言。"),
+                                                  ("Swift", "Swift 是 Apple 平台应用开发使用的编程语言。"),
+                                                  ("iOS", "iOS 是 iPhone 使用的操作系统。"),
+                                                  ("UIKit", "UIKit 提供窗口、视图、控件和页面导航等原生界面能力。"),
+                                                  ("SnapKit", "SnapKit 是基于 Auto Layout 的 Swift 布局库。"),
+                                                  ("JobsSwiftSearcher", "JobsSwiftSearcher 统一管理输入、推荐词、搜索历史和结果区域。")]
 
     func hideDemoAppearanceButton() {
         // BaseVC 在两个 appearance 回调中补默认入口，本页均在 super 后清理。

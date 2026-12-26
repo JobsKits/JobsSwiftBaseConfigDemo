@@ -28,7 +28,68 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：39（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：75（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**页面与控件基类**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+让页面和控件继承统一的导航与生命周期约定。
+
+**适用环境**　`JobsInheritance 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsInheritance.podspec](./JobsInheritance.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　SnapKit、GKNavigationBarSwift、JobsToast、JobsNavBar、JobsByUIKit、JobsByWebKit、JobsSwiftBlock、JobsSwiftDebugTools、JobsSwiftFoundation、JobsSwiftBaseDefines、JobsSwiftStandardLibrary、JobsSwiftDSL。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsInheritance', :path => 'JobsByPods/JobsInheritance@Pods'
+```
+
+**调用示例**　业务页面继承 BaseVC，调用父类生命周期方法，跳转时传入标题。需要特定导航样式时检查页面出现阶段的默认处理。
+
+```swift
+import UIKit
+import JobsInheritance
+
+final class DetailsViewController: BaseVC {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        print("详情页已加载")
+    }
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsInheritance"]
+  P --> A["BaseVC"]
+  A --> B["执行父类生命周期"]
+  P -.-> D["SnapKit · GKNavigationBarSwift 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["业务页面"] --> B["BaseVC"] --> C["执行父类生命周期"] --> D["应用公共导航设置"]
+```
+
+**数据库与版本**　网页数据与 Cookie 由 WebKit 的网站数据存储管理，网页下载可写入临时目录，不独立建业务库。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsInheritance.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsInheritance.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsInheritance@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > `JobsInheritance` 集中维护 Jobs [**Swift**](https://www.swift.org/) 工程的公共基类。
 

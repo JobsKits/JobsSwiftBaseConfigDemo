@@ -137,10 +137,8 @@ final class JobsNavigationDemoVC: BaseVC {
     }()
 
     private lazy var titleStackView: UIStackView = {
-        UIStackView(arrangedSubviews: [
-                mainTitleLabel,
-                subTitleLabel
-            ])
+        UIStackView(arrangedSubviews: [mainTitleLabel,
+                                       subTitleLabel])
             .byAxis(.vertical)
             .byAlignment(.center)
             .byDistribution(.fill)
@@ -176,12 +174,10 @@ final class JobsNavigationDemoVC: BaseVC {
     }()
 
     private lazy var titleModeStackView: UIStackView = {
-        UIStackView(arrangedSubviews: [
-                singleLinePlainTitleButton,
-                singleLineRichTitleButton,
-                mainSubPlainTitleButton,
-                mainSubRichTitleButton
-            ])
+        UIStackView(arrangedSubviews: [singleLinePlainTitleButton,
+                                       singleLineRichTitleButton,
+                                       mainSubPlainTitleButton,
+                                       mainSubRichTitleButton])
             .byAxis(.vertical)
             .byAlignment(.fill)
             .byDistribution(.fillEqually)
@@ -217,17 +213,15 @@ final class JobsNavigationDemoVC: BaseVC {
         // 如果有需求，也可以：
         // navigationController?.interactivePopGestureRecognizer?.delegate = self
         // MARK: - 右边：一个系统 hi + 一个按钮 DSL 铃铛
-        navigationItem.rightBarButtonItems = [
-            UIBarButtonItem
-                .make(title: "hi")
-                .onTap { [weak self] (item: UIBarButtonItem) in
+        navigationItem.rightBarButtonItems = [UIBarButtonItem.make(title: "hi")
+            .onTap { [weak self] (item: UIBarButtonItem) in
                 guard let self else {
                     return
                 }
                 print("👉 点击了右侧『hi』按钮")
                 "点击了右侧\(item.title!)按钮".toast
             },
-            UIBarButtonItem.make(customView: bellButton)]
+                                              UIBarButtonItem.make(customView: bellButton)]
         titleModeStackView.byVisible(YES)
     }
 
@@ -278,20 +272,18 @@ extension JobsNavigationDemoVC {
 
     private func showSingleLineRichTitle() {
         navigationItem.titleView = singleLineTitleLabel
-            .richTextBy([
-                JobsRichRun(.text("合理".tr))
+            .richTextBy([JobsRichRun(.text("合理".tr))
                     .font(JobsFont.systemFont(ofSize: 12,
                                               weight: .regular))
                     .color(JobsCor.systemBlue),
-                JobsRichRun(.text("的".tr))
+                         JobsRichRun(.text("的".tr))
                     .font(JobsFont.systemFont(ofSize: 13,
                                               weight: .semibold))
                     .color(JobsCor.white),
-                JobsRichRun(.text("语法糖".tr))
+                         JobsRichRun(.text("语法糖".tr))
                     .font(JobsFont.systemFont(ofSize: 14,
                                               weight: .ultraLight))
-                    .color(JobsCor.red)
-            ],
+                    .color(JobsCor.red)],
                         paragraphStyle: jobsMakeParagraphStyle {
             $0.alignment = .center
             $0.lineSpacing = 0
@@ -319,36 +311,32 @@ extension JobsNavigationDemoVC {
 
     private func showMainSubRichTitle() {
         mainTitleLabel
-            .richTextBy([
-                JobsRichRun(.text("系统".tr))
+            .richTextBy([JobsRichRun(.text("系统".tr))
                     .font(JobsFont.systemFont(ofSize: 14,
                                               weight: .bold))
                     .color(JobsCor.systemBlue),
-                JobsRichRun(.text("导航栏".tr))
+                         JobsRichRun(.text("导航栏".tr))
                     .font(JobsFont.systemFont(ofSize: 14,
                                               weight: .semibold))
-                    .color(JobsCor.red)
-            ],
+                    .color(JobsCor.red)],
                         paragraphStyle: jobsMakeParagraphStyle {
             $0.alignment = .center
             $0.lineSpacing = 0
         })
             .bySizeToFit()
         subTitleLabel
-            .richTextBy([
-                JobsRichRun(.text("主标题".tr))
+            .richTextBy([JobsRichRun(.text("主标题".tr))
                     .font(JobsFont.systemFont(ofSize: 10,
                                               weight: .medium))
                     .color(JobsCor.white),
-                JobsRichRun(.text(" · ".tr))
+                         JobsRichRun(.text(" · ".tr))
                     .font(JobsFont.systemFont(ofSize: 9,
                                               weight: .regular))
                     .color(JobsCor.systemBlue),
-                JobsRichRun(.text("副标题".tr))
+                         JobsRichRun(.text("副标题".tr))
                     .font(JobsFont.systemFont(ofSize: 10,
                                               weight: .medium))
-                    .color(JobsCor.red)
-            ],
+                    .color(JobsCor.red)],
                         paragraphStyle: jobsMakeParagraphStyle {
             $0.alignment = .center
             $0.lineSpacing = 0

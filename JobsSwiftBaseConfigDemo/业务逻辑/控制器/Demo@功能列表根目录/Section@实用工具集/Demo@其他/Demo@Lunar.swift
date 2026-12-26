@@ -222,12 +222,10 @@ final class LunarDemoVC: BaseVC {
                                      lunarDay: 21)
         let desc  = lunar.description
         let solar = lunar.solar.fullString
-        exampleRows = [
-            .init(title: "农历（描述）".tr,
-                  value: desc),
-            .init(title: "对应公历".tr,
-                  value: solar)
-        ]
+        exampleRows = [.init(title: "农历（描述）".tr,
+                             value: desc),
+                       .init(title: "对应公历".tr,
+                             value: solar)]
     }
 
     private func buildTodayRows() {
@@ -257,12 +255,10 @@ final class LunarDemoVC: BaseVC {
                                      second: ss)
         let solarStr = solar.fullString
         let lunarStr = solar.lunar.description
-        return [
-            .init(title: "公历".tr,
-                  value: solarStr),
-            .init(title: "农历".tr,
-                  value: lunarStr)
-        ]
+        return [.init(title: "公历".tr,
+                      value: solarStr),
+                .init(title: "农历".tr,
+                      value: lunarStr)]
     }
 }
 // MARK: - UITableViewDataSource / UITableViewDelegate

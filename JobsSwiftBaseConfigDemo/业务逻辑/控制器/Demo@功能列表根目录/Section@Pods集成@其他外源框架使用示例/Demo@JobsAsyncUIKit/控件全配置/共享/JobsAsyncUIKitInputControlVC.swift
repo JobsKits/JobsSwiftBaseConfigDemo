@@ -13,7 +13,9 @@ import JobsAsyncUIKit        // 异步界面组件
 import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsAsyncUIKitInputControlVC: JobsAsyncUIKitControlExampleVC {
-    let options = ["当天", "本周", "本月"]
+    let options = ["当天",
+                   "本周",
+                   "本月"]
 
     override func viewDidLoad() {
         super.viewDidLoad()

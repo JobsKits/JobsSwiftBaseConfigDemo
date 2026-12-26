@@ -237,7 +237,9 @@ final class JobsTimerMgrDemoVC: BaseVC {
     }()
 
     private lazy var kindSegment: UISegmentedControl = {
-        UISegmentedControl(items: ["GCD", "DisplayLink", "NSTimer"])
+        UISegmentedControl(items: ["GCD",
+                                   "DisplayLink",
+                                   "NSTimer"])
             .bySelectedSegmentIndex(0)
             .onJobsChange { [weak self] (_: UISegmentedControl) in
                 self?.updateKindDescription()
@@ -345,7 +347,9 @@ final class JobsTimerMgrDemoVC: BaseVC {
     }()
 
     private lazy var metricsStackView: UIStackView = {
-        UIStackView(arrangedSubviews: [aMetricView, bMetricView, oneShotMetricView])
+        UIStackView(arrangedSubviews: [aMetricView,
+                                       bMetricView,
+                                       oneShotMetricView])
             .byAxis(.horizontal)
             .bySpacing(8)
             .byDistribution(.fillEqually)
@@ -404,7 +408,8 @@ final class JobsTimerMgrDemoVC: BaseVC {
     }()
 
     private lazy var identityButtonsStackView: UIStackView = {
-        UIStackView(arrangedSubviews: [createBtn, replaceABtn])
+        UIStackView(arrangedSubviews: [createBtn,
+                                       replaceABtn])
             .byAxis(.horizontal)
             .bySpacing(10)
             .byDistribution(.fillEqually)
@@ -463,7 +468,8 @@ final class JobsTimerMgrDemoVC: BaseVC {
     }()
 
     private lazy var lifecycleButtonsStackView: UIStackView = {
-        UIStackView(arrangedSubviews: [pauseABtn, resumeABtn])
+        UIStackView(arrangedSubviews: [pauseABtn,
+                                       resumeABtn])
             .byAxis(.horizontal)
             .bySpacing(10)
             .byDistribution(.fillEqually)
@@ -522,7 +528,8 @@ final class JobsTimerMgrDemoVC: BaseVC {
     }()
 
     private lazy var oneShotButtonsStackView: UIStackView = {
-        UIStackView(arrangedSubviews: [oneShotBtn, cancelOneShotBtn])
+        UIStackView(arrangedSubviews: [oneShotBtn,
+                                       cancelOneShotBtn])
             .byAxis(.horizontal)
             .bySpacing(10)
             .byDistribution(.fillEqually)
@@ -581,7 +588,8 @@ final class JobsTimerMgrDemoVC: BaseVC {
     }()
 
     private lazy var managerButtonsStackView: UIStackView = {
-        UIStackView(arrangedSubviews: [dumpIdsBtn, stopAllBtn])
+        UIStackView(arrangedSubviews: [dumpIdsBtn,
+                                       stopAllBtn])
             .byAxis(.horizontal)
             .bySpacing(10)
             .byDistribution(.fillEqually)
@@ -679,19 +687,38 @@ final class JobsTimerMgrDemoVC: BaseVC {
         super.viewDidLoad()
         jobsSetupGKNav(title: "Jobs 时间管理大师".tr)
         view.byBackgroundColor(JobsCor.systemGroupedBackground)
-        [
-            scrollView, contentView,
-            heroTitleLabel, heroDetailLabel,
-            guideTitleLabel, guideDetailLabel,
-            kindTitleLabel, kindDetailLabel, kindSegment, kindFootnoteLabel,
-            statusTitleLabel, statusLabel,
-            countALabel, countBLabel, oneShotLabel, metricsStackView,
-            identityTitleLabel, identityDetailLabel, identityButtonsStackView,
-            lifecycleTitleLabel, lifecycleDetailLabel, lifecycleButtonsStackView,
-            oneShotTitleLabel, oneShotDetailLabel, oneShotButtonsStackView,
-            managerTitleLabel, managerDetailLabel, managerButtonsStackView,
-            logTitleLabel, clearLogBtn, logHintLabel, logView
-        ].forEach {
+        [scrollView,
+         contentView,
+         heroTitleLabel,
+         heroDetailLabel,
+         guideTitleLabel,
+         guideDetailLabel,
+         kindTitleLabel,
+         kindDetailLabel,
+         kindSegment,
+         kindFootnoteLabel,
+         statusTitleLabel,
+         statusLabel,
+         countALabel,
+         countBLabel,
+         oneShotLabel,
+         metricsStackView,
+         identityTitleLabel,
+         identityDetailLabel,
+         identityButtonsStackView,
+         lifecycleTitleLabel,
+         lifecycleDetailLabel,
+         lifecycleButtonsStackView,
+         oneShotTitleLabel,
+         oneShotDetailLabel,
+         oneShotButtonsStackView,
+         managerTitleLabel,
+         managerDetailLabel,
+         managerButtonsStackView,
+         logTitleLabel,
+         clearLogBtn,
+         logHintLabel,
+         logView].forEach {
             $0.byVisible(YES)
         }
         updateKindDescription()
@@ -1020,11 +1047,9 @@ final class JobsTimerMgrDemoVC: BaseVC {
     @MainActor
     private func dumpIDs() {
         let uiBridge = self.uiBridge
-        let ids = [
-            JobsTimerMgrDemoID.A_pauseResume.identifier!,
-            JobsTimerMgrDemoID.B_cancelInBackground.identifier!,
-            JobsTimerMgrDemoID.C_oneShot.identifier!
-        ]
+        let ids = [JobsTimerMgrDemoID.A_pauseResume.identifier!,
+                   JobsTimerMgrDemoID.B_cancelInBackground.identifier!,
+                   JobsTimerMgrDemoID.C_oneShot.identifier!]
         let alive = ids.filter {
             JobsSwiftTimerMgr.shared.timer(for: $0) != nil
         }

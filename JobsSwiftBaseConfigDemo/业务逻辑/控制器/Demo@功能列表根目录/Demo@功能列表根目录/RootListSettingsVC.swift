@@ -239,7 +239,9 @@ enum RootListPreferences {
         profileViewController.tabBarItem = UITabBarItem(title: "我的".tr,
                                                         image: "person".sysImg,
                                                         selectedImage: "person.fill".sysImg)
-        tabBarController.byViewControllers([demoListEntry, messageViewController, profileViewController])
+        tabBarController.byViewControllers([demoListEntry,
+                                            messageViewController,
+                                            profileViewController])
         return tabBarController
     }
 
@@ -370,11 +372,9 @@ enum RootListPreferences {
         appearance.shadowColor = separatorColor
         let normalAttrs: [NSAttributedString.Key: Any] = [.foregroundColor: primaryTextColor]
         let selectedAttrs: [NSAttributedString.Key: Any] = [.foregroundColor: selectedTintColor]
-        [
-            appearance.stackedLayoutAppearance,
-            appearance.inlineLayoutAppearance,
-            appearance.compactInlineLayoutAppearance
-        ].forEach {
+        [appearance.stackedLayoutAppearance,
+         appearance.inlineLayoutAppearance,
+         appearance.compactInlineLayoutAppearance].forEach {
             $0.normal.titleTextAttributes = normalAttrs
             $0.selected.titleTextAttributes = selectedAttrs
             $0.normal.iconColor = primaryTextColor

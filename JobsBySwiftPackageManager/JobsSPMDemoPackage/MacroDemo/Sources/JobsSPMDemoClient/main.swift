@@ -20,10 +20,10 @@ struct JobsSPMDemoClient {
         let catalog = try JobsSPMDemoCatalog.loadBundled()
         let repository = JobsSPMDemoRepository(catalog: catalog)
         let matches = await repository.search("macro")
-        let users = Set([
-            ClientUser(id: 1, name: "Jobs"),
-            ClientUser(id: 1, name: "Codex")
-        ])
+        let users = Set([ClientUser(id: 1,
+                                    name: "Jobs"),
+                         ClientUser(id: 1,
+                                    name: "Codex")])
         print(JobsSPMDemoKit.packageSummary)
         print(JobsSPMDemoFormatter.lines(matches.map(\.title)))
         print("@EquatableBy 去重后用户数：\(users.count)")

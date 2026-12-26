@@ -21,7 +21,9 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsSwiftCommentDemoVC: BaseVC {
 
-    private let modeArr: [JobsSwiftCommentMode] = [.netEase, .toutiao, .custom]
+    private let modeArr: [JobsSwiftCommentMode] = [.netEase,
+                                                   .toutiao,
+                                                   .custom]
     private lazy var commentArr = makeDemoComments()
     private var popupDetailViewController: JobsSwiftCommentModeDetailVC?
     private var pushedDetailViewController: JobsSwiftCommentModeDetailVC?
@@ -125,7 +127,8 @@ private extension JobsSwiftCommentDemoVC {
                                                                  height: popupDetailViewController?.popUpHeight ?? 0)
         popupDetailViewController?.modalPresentationStyle = .pageSheet
         if #available(iOS 15.0, *), let sheet = popupDetailViewController?.sheetPresentationController {
-            sheet.detents = [.medium(), .large()]
+            sheet.detents = [.medium(),
+                             .large()]
             sheet.prefersGrabberVisible = true
         }
         if let popupDetailViewController {
@@ -170,7 +173,8 @@ private extension JobsSwiftCommentDemoVC {
                                                      content: "网易风格里这种回复会留在当前评论块里，不需要再打开新页面。",
                                                      device: "iPhone",
                                                      location: "杭州",
-                                                     children: [reply1_1_1, reply1_1_2])
+                                                     children: [reply1_1_1,
+                                                                reply1_1_2])
         let reply1_2 = JobsSwiftCommentModel.comment(messageID: "c-1001-2",
                                                      nickname: "咖啡续杯",
                                                      replyID: "c-1001",
@@ -210,7 +214,11 @@ private extension JobsSwiftCommentDemoVC {
                                                      content: "这是一级评论：不需要显示回复谁，只表达对整个新闻事件的观点。",
                                                      device: "iPhone",
                                                      location: "深圳",
-                                                     children: [reply1_1, reply1_2, reply1_3, reply1_4, reply1_5])
+                                                     children: [reply1_1,
+                                                                reply1_2,
+                                                                reply1_3,
+                                                                reply1_4,
+                                                                reply1_5])
         let reply2_1 = JobsSwiftCommentModel.comment(messageID: "c-1002-1",
                                                      nickname: "月台来信",
                                                      replyID: "c-1002",
@@ -234,6 +242,8 @@ private extension JobsSwiftCommentDemoVC {
                                                      content: "模式三主要看层级：二级缩进，三级以后回到主缩进并显示回复对象。",
                                                      device: "Web",
                                                      location: "厦门")
-        return [comment1, comment2, comment3]
+        return [comment1,
+                comment2,
+                comment3]
     }
 }

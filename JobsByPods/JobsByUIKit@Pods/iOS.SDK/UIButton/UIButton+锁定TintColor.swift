@@ -18,7 +18,10 @@ extension UIButton {
     // MARK: - 锁死标题颜色：任何 state 都保持同一种颜色，不跟 tint / 系统态自动变化
     public func byLockTitleColor(_ color: UIColor) -> Self {
         // 1) 锁死所有状态的 titleColor
-        let states: [UIControl.State] = [.normal, .highlighted, .selected, .disabled]
+        let states: [UIControl.State] = [.normal,
+                                         .highlighted,
+                                         .selected,
+                                         .disabled]
         states.forEach {
             self.setTitleColor(color,
                                for: $0)
@@ -41,7 +44,10 @@ extension UIButton {
     /// 强制图片保持原色（完全不吃 tint）
     @discardableResult
     public func byLockImageRenderingOriginal() -> Self {
-        let states: [UIControl.State] = [.normal, .highlighted, .selected, .disabled]
+        let states: [UIControl.State] = [.normal,
+                                         .highlighted,
+                                         .selected,
+                                         .disabled]
         for st in states {
             if let img = image(for: st) {
                 setImage(img.withRenderingMode(.alwaysOriginal),

@@ -250,7 +250,11 @@ public final class JobsSwiftPatchMgr {
         let name = NSStringFromSelector(selector).drop(while: {
             $0 == "_"
         })
-        for family in ["alloc", "new", "copy", "mutableCopy", "init"] {
+        for family in ["alloc",
+                       "new",
+                       "copy",
+                       "mutableCopy",
+                       "init"] {
             guard name.hasPrefix(family) else {
                 continue
             }

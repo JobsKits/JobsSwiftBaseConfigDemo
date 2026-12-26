@@ -26,7 +26,8 @@ extension JobsAsyncUIKitInputControlVC {
             .onJobsChange { [weak self] (control: UIStepper) in
                 self?.showOutput("数量 \(Int(control.value))")
             }
-        mount(JobsAsyncUIKitControls.stackView(arrangedSubviews: [specimen, JobsAsyncUIKitControls.view()]))
+        mount(JobsAsyncUIKitControls.stackView(arrangedSubviews: [specimen,
+                                                                  JobsAsyncUIKitControls.view()]))
         showOutput("数量 2")
     }
 }

@@ -116,7 +116,9 @@ final class CardNode: ASDisplayNode {
                 row.spacing = 6
                 row.alignItems = .center
                 row.justifyContent = .spaceBetween
-                row.children = [a, b, c].compactMap {
+                row.children = [a,
+                                b,
+                                c].compactMap {
                     $0
                 }
                 return row
@@ -135,7 +137,9 @@ final class CardNode: ASDisplayNode {
             self._customContentLayout = { [weak t1, weak t2, weak t3] in
                 let col = ASStackLayoutSpec.vertical()
                 col.spacing = 4
-                col.children = [t1, t2, t3].compactMap {
+                col.children = [t1,
+                                t2,
+                                t3].compactMap {
                     $0
                 }
                 return col
@@ -283,10 +287,12 @@ final class CardNode: ASDisplayNode {
         // 标题 + 副标题
         let head = ASStackLayoutSpec.vertical()
         head.spacing = 2
-        head.children = [titleNode, subtitleNode]
+        head.children = [titleNode,
+                         subtitleNode]
         // 内容布局
         let contentElement: ASLayoutElement = _customContentLayout?() ?? contentNode
-        column.children = [head, contentElement]
+        column.children = [head,
+                           contentElement]
         // 内边距（卡片内容留白）
         let innerInset = ASInsetLayoutSpec(insets: UIEdgeInsets(top: 12,
                                                                 left: 12,

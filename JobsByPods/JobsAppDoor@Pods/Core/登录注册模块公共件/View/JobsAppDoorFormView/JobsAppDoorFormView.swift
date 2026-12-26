@@ -182,7 +182,8 @@ public final class JobsAppDoorFormView: UIView {
     }()
 
     private lazy var loginOptionsStack: UIStackView = {
-        UIStackView(arrangedSubviews: [rememberButton, forgotButton])
+        UIStackView(arrangedSubviews: [rememberButton,
+                                       forgotButton])
             .byAxis(.horizontal)
             .byAlignment(.fill)
             .byDistribution(.fillEqually)
@@ -587,12 +588,16 @@ private extension JobsAppDoorFormView {
         switch mode {
         /// 登录只需用户名和密码
         case .login:
-            return [.username, .password]
+            return [.username,
+                    .password]
         /// 注册按配置追加手机绑定与图形验证码
         case .register:
-            var fields: [JobsAppDoorField] = [.username, .password, .confirmPassword]
+            var fields: [JobsAppDoorField] = [.username,
+                                              .password,
+                                              .confirmPassword]
             if configuration.registerConfig.showsMobileBinding {
-                fields.append(contentsOf: [.phone, .smsCode])
+                fields.append(contentsOf: [.phone,
+                                           .smsCode])
             }
             if configuration.registerConfig.showsGraphicCaptcha {
                 fields.append(.graphicCaptcha)
@@ -600,7 +605,10 @@ private extension JobsAppDoorFormView {
             return fields
         /// 找回密码需要账号、手机验证和新密码
         case .forgotPassword:
-            var fields: [JobsAppDoorField] = [.username, .phone, .smsCode, .password]
+            var fields: [JobsAppDoorField] = [.username,
+                                              .phone,
+                                              .smsCode,
+                                              .password]
             if configuration.registerConfig.showsGraphicCaptcha {
                 fields.append(.graphicCaptcha)
             }

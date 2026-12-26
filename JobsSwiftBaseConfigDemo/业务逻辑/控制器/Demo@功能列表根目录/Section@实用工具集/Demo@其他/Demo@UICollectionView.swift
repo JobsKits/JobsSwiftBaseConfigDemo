@@ -151,31 +151,28 @@ final class EmptyCollectionViewDemoVC: BaseVC {
         jobsSetupGKNav(title: "UICollectionView@空态刷新".tr,
                        rightButtons: [
                 // 清空两个列表
-                UIButton.sys()
-                    .byImage("xmark.bin".sysImg,
-                             for: .normal)
+                UIButton.sys().byImage("xmark.bin".sysImg,
+                                       for: .normal)
                     .onTap { [weak self] _ in
-                guard let self else {
+                        guard let self else {
                     return
                 }
-                itemsV.removeAll()
-                itemsH.removeAll()
-                collectionViewV.byReloadData()
-                collectionViewH.byReloadData()
-                collectionViewV.byReloadEmptyViewAuto()
-                collectionViewH.byReloadEmptyViewAuto()
-            },
+                        itemsV.removeAll()
+                        itemsH.removeAll()
+                        collectionViewV.byReloadData()
+                        collectionViewH.byReloadData()
+                        collectionViewV.byReloadEmptyViewAuto()
+                        collectionViewH.byReloadEmptyViewAuto()
+                    },
                 // 追加两个列表
-                UIButton.sys()
-                    .byImage("plus".sysImg,
-                             for: .normal)
+                UIButton.sys().byImage("plus".sysImg,
+                                       for: .normal)
                     .onTap { [weak self] _ in
-                guard let self else {
+                        guard let self else {
                     return
                 }
-                addAllData()
-            }
-            ])
+                        addAllData()
+                    }])
         // 布局：上竖向、下横向
         collectionViewV.reloadData()
         collectionViewH.reloadData()

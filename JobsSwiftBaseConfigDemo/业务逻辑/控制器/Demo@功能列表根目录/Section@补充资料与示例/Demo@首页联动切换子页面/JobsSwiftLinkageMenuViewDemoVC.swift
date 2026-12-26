@@ -30,10 +30,19 @@ final class JobsSwiftLinkageMenuViewDemoVC: BaseVC {
     }
 
     private var linkageView: JobsSwiftLinkageMenuView?
-    private let menuTitles = ["日常.1", "新人.1", "电子.1", "体育.1", "棋牌.1", "真人.1", "捕鱼.1", "钱包教程.1"]
+    private let menuTitles = ["日常.1",
+                              "新人.1",
+                              "电子.1",
+                              "体育.1",
+                              "棋牌.1",
+                              "真人.1",
+                              "捕鱼.1",
+                              "钱包教程.1"]
 
     private lazy var modeControl: UISegmentedControl = {
-        let control = UISegmentedControl(items: ["菜单固定", "内容固定", "比例"])
+        let control = UISegmentedControl(items: ["菜单固定",
+                                                 "内容固定",
+                                                 "比例"])
         control
             .bySelectedSegmentIndex(LayoutMode.fixedMenu.rawValue)
             .byAddTarget(self,

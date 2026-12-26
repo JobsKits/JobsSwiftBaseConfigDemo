@@ -53,7 +53,8 @@ final class JobsPatchStabilityTests: XCTestCase {
             manager.rollbackPatch(identifier: first)
             manager.rollbackPatch(identifier: second)
         }
-        for (identifier, kind) in [(first, "one"), (second, "two")] {
+        for (identifier, kind) in [(first, "one"),
+                                   (second, "two")] {
             XCTAssertTrue(manager.installPayloadPatch(.init(identifier: identifier,
                                                              targetClass: PayloadChild.self,
                                                              selector: #selector(PayloadBase.payload),

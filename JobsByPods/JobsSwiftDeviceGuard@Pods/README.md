@@ -22,7 +22,63 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：70（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：101（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**设备环境报告**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+汇总设备运行环境信号，向宿主返回风险报告。
+
+**适用环境**　`JobsSwiftDeviceGuard 1.0.0` · `iOS 12.0 及以上 · Swift 5.0`　[JobsSwiftDeviceGuard.podspec](./JobsSwiftDeviceGuard.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftDeviceGuard', :path => 'JobsByPods/JobsSwiftDeviceGuard@Pods'
+```
+
+**调用示例**　inspect 只生成报告，是否限制业务操作由宿主决定。检查不可用与未发现风险需要区分，未命中也不能保证设备安全。
+
+```swift
+import JobsSwiftDeviceGuard
+
+let report = JobsDeviceGuard.inspect()
+let needsReview = report.shouldRestrict || report.hasUnavailableChecks
+print(needsReview)
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftDeviceGuard"]
+  P --> A["JobsDeviceGuard.inspect"]
+  A --> B["汇总环境信号"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["检查配置"] --> B["JobsDeviceGuard.inspect"] --> C["汇总环境信号"] --> D["返回风险与不可用项"]
+```
+
+**数据库与版本**　检测器可检查路径并尝试创建和清理临时探测文件，检测结果交给调用方，不独立建业务库。
+
+**工程评分 · 接入就绪度 85/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftDeviceGuard.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsSwiftDeviceGuard.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftDeviceGuard@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 15 / 30 | 在 Tests/ 识别 3 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 用 <u>[**Swift**](https://www.swift.org/)</u> 编写的独立 [**CocoaPods**](https://cocoapods.org/) 本地组件，在 [**iOS**](https://developer.apple.com/ios/) App 运行时收集设备风险信号。它不能阻止安装，也不能保证识别所有越狱。检测结果与业务策略分开，不上传数据、不弹窗、不退出进程。
 

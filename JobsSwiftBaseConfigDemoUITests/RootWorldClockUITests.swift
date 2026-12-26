@@ -13,7 +13,8 @@ final class RootWorldClockUITests: XCTestCase {
     func testHomeControlsFollowWindow() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo")
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC"]
         app.launch()
         dismissSystemAlerts()
         let clock = app.buttons["jobs.root.time"]
@@ -44,7 +45,9 @@ final class RootWorldClockUITests: XCTestCase {
             defer {
                 hinge.angle = originalAngle
             }
-            for angle in [CGFloat.zero, .pi / 2, .pi] {
+            for angle in [CGFloat.zero,
+                          .pi / 2,
+                          .pi] {
                 hinge.angle = angle
                 XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
                 XCTAssertTrue(menu.wait(for: \.isHittable, toEqual: true, timeout: 10))
@@ -58,14 +61,15 @@ final class RootWorldClockUITests: XCTestCase {
     func testHomeClockFinalColorSnapshot() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo")
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC"]
         app.launch()
         dismissSystemAlerts()
         let clock = app.buttons["jobs.root.time"]
         XCTAssertTrue(clock.waitForExistence(timeout: 20))
         XCTAssertTrue(clock.isHittable)
         for (name, screenshot) in [("UIKit final home clock deep blue", clock.screenshot()),
-                                    ("UIKit final home first layout", app.screenshot())] {
+                                   ("UIKit final home first layout", app.screenshot())] {
             let attachment = XCTAttachment(screenshot: screenshot)
             attachment.name = name
             attachment.lifetime = .keepAlways
@@ -91,8 +95,12 @@ final class RootWorldClockUITests: XCTestCase {
     func testStationaryLongPressHidesClockAndSettingsRestoreIt() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo")
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC",
-                               "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)",
+                               "-AppleLocale",
+                               "zh_CN"]
         app.launch()
         dismissSystemAlerts()
         let clock = app.buttons["jobs.root.time"]
@@ -115,7 +123,8 @@ final class RootWorldClockUITests: XCTestCase {
     func testClockDragNavigationAnd12HourPersistence() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "com.jobs.JobsSwiftBaseConfigDemo.JobsSwiftBaseConfigDemo")
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC"]
         app.launch()
         dismissSystemAlerts()
         let clock = app.buttons["jobs.root.time"]
@@ -139,8 +148,17 @@ final class RootWorldClockUITests: XCTestCase {
         clock.tap()
         let table = app.tables["jobs.worldClock.list"]
         XCTAssertTrue(table.waitForExistence(timeout: 10))
-        let titles = ["世界时钟", "世界時鐘", "World Clock", "世界時計", "Horloge mondiale", "Reloj mundial",
-                      "Weltzeituhr", "Мировые часы", "세계 시계", "འཛམ་གླིང་ཆུ་ཚོད།", "Orasan ng Mundo"]
+        let titles = ["世界时钟",
+                      "世界時鐘",
+                      "World Clock",
+                      "世界時計",
+                      "Horloge mondiale",
+                      "Reloj mundial",
+                      "Weltzeituhr",
+                      "Мировые часы",
+                      "세계 시계",
+                      "འཛམ་གླིང་ཆུ་ཚོད།",
+                      "Orasan ng Mundo"]
         let title = app.staticTexts["jobs.worldClock.title"]
         XCTAssertTrue(title.waitForExistence(timeout: 5))
         XCTAssertTrue(titles.contains(title.label))
@@ -184,7 +202,8 @@ final class RootWorldClockUITests: XCTestCase {
         XCTAssertTrue(amPM.waitForExistence(timeout: 5))
 
         app.terminate()
-        app.launchArguments = ["--jobs-coverage-route", "RootWorldClockVC"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootWorldClockVC"]
         app.launch()
         dismissSystemAlerts()
         XCTAssertTrue(toggle.waitForExistence(timeout: 15))

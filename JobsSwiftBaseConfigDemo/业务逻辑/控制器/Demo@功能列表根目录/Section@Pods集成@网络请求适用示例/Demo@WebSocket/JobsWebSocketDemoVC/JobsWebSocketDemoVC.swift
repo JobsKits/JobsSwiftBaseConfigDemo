@@ -102,7 +102,9 @@ final class JobsWebSocketDemoVC: BaseVC {
     }
 
     private lazy var buttonRow: UIStackView = {
-        UIStackView(arrangedSubviews: [connectBtn, disconnectBtn, sendBtn])
+        UIStackView(arrangedSubviews: [connectBtn,
+                                       disconnectBtn,
+                                       sendBtn])
             .byAxis(.horizontal)
             .bySpacing(12)
             .byDistribution(.fillEqually)

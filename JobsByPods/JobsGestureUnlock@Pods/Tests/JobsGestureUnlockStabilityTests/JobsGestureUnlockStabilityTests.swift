@@ -11,7 +11,9 @@ import XCTest
 final class JobsGestureUnlockStabilityTests: XCTestCase {
 
     func testPatternHashMatchesKnownSHA256VectorAndIncludesSalt() {
-        let pattern = GesturePattern(indices: [0, 4, 8])
+        let pattern = GesturePattern(indices: [0,
+                                               4,
+                                               8])
 
         XCTAssertEqual(pattern.string, "0-4-8")
         XCTAssertEqual(pattern.sha256Hex(salt: "Jobs"),

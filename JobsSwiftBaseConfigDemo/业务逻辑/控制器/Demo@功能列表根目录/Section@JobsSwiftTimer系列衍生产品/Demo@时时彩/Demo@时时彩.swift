@@ -32,36 +32,34 @@ final class JobsMultiTimerTableDemoVC: BaseVC {
     private var data: [JobsCountdownItem] = []
     private var isWisdomListVisible = false
     private weak var wisdomTableViewIdentity: UITableView?
-    private let wisdomItems: [(title: String, detail: String)] = [
-        (
+    private let wisdomItems: [(title: String, detail: String)] = [(
             "一对一的逻辑关系",
             "Cell 一次只绑定一个 Model；每个 Model 用稳定 identifier 对应一个逻辑 Timer。VC 不是只有一个 Timer。"
         ),
-        (
+                                                                  (
             "TimerMgr 才是物理托管者",
             "Timer 统一登记到 TimerMgr；VC 只持有一个 scopeIdentifier，用它管理这一页的整组 Timer。"
         ),
-        (
+                                                                  (
             "绝对时间才是真值",
             "Model 保存 endAt，剩余时间永远由 endAt - 当前时间计算；Timer 只负责触发刷新，因此暂停、卡顿和离屏都不会造成累计漂移。"
         ),
-        (
+                                                                  (
             "复用必须先解绑旧关系",
             "Cell 绑定新 Model 前，旧绑定关系必须失效；回调按 identifier 定位当前 Model 与可见 Cell，旧回调不能污染复用后的新内容。"
         ),
-        (
+                                                                  (
             "精准取消，而不是只看 ID",
             "清理时同时比对 identifier 与 expectedTimer 实例，旧清理请求不会误杀同 ID 的替换 Timer。"
         ),
-        (
+                                                                  (
             "生命周期按 Scope 治理",
             "页面离场统一 pause，返回统一 resume，VC 释放统一 stopAndRemove；单个 Cell 不负责整页生命周期。"
         ),
-        (
+                                                                  (
             "Model 先变，UI 后刷新",
             "倒计时先从 Model 的 endAt 计算，再只刷新当前可见 Cell；Cell 是展示层，不是业务时间的唯一保存者。"
-        )
-    ]
+        )]
 
     private lazy var wisdomActionButton: UIButton = {
         UIButton.sys()
@@ -144,10 +142,8 @@ final class JobsMultiTimerTableDemoVC: BaseVC {
             .byAlignment(.center)
             .byDistribution(.fill)
             .bySpacing(1)
-            .byAddArrangedSubviews([
-                navigationMainTitleLabel,
-                navigationSubTitleLabel
-            ])
+            .byAddArrangedSubviews([navigationMainTitleLabel,
+                                    navigationSubTitleLabel])
     }()
 
     private lazy var tableView: UITableView = {
@@ -175,7 +171,10 @@ final class JobsMultiTimerTableDemoVC: BaseVC {
         tableView.byVisible(YES)
         data = (0 ..< 60).map { i in
             let remain = Int.random(in: 8 ... 300)                 // 每行剩余时间不同
-            let tick = [0.5, 1.0, 1.0, 2.0].randomElement()!     // tick 间隔不同
+            let tick = [0.5,
+                        1.0,
+                        1.0,
+                        2.0].randomElement()!     // tick 间隔不同
             return JobsCountdownItem(id: UUID().uuidString,
                                      title: "Row #\(i)  (tick:\(tick)s, remain:\(remain)s)",
                                      endAt: Date().addingTimeInterval(TimeInterval(remain)),

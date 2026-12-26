@@ -11,11 +11,16 @@ import JobsSwiftDSL  // 链式配置扩展
 
 enum JobsDeviceCollectionText {
 
-    static let languages = [
-        ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("bo", "བོད་ཡིག"),
-        ("en", "English"), ("ja", "日本語"), ("fr", "Français"),
-        ("es", "Español"), ("de", "Deutsch"), ("ru", "Русский"), ("ko", "한국어")
-    ]
+    static let languages = [("zh-Hans", "简体中文"),
+                            ("zh-Hant", "繁體中文"),
+                            ("bo", "བོད་ཡིག"),
+                            ("en", "English"),
+                            ("ja", "日本語"),
+                            ("fr", "Français"),
+                            ("es", "Español"),
+                            ("de", "Deutsch"),
+                            ("ru", "Русский"),
+                            ("ko", "한국어")]
     private static let translations: [String: [String: String]] = {
         guard let url = Bundle.main.url(forResource: "JobsDeviceCollection",
                                         withExtension: "json"),

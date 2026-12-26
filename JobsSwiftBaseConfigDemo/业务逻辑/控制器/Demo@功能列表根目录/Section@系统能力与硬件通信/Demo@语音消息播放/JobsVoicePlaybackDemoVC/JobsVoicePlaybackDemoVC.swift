@@ -79,7 +79,8 @@ final class JobsVoicePlaybackDemoVC: UIViewController, UITableViewDataSource, UI
             make.height.greaterThanOrEqualTo(44)
         }
         let content = UIStackView.jobsMake { stack in
-            stack.byAxis(.vertical).bySpacing(10).byAddArrangedSubviews([bar, table])
+            stack.byAxis(.vertical).bySpacing(10).byAddArrangedSubviews([bar,
+                                                                         table])
         }
         content.byAddTo(view) { [unowned self] make in
             make.leading.trailing.equalTo(guide).inset(16)
@@ -134,10 +135,12 @@ final class JobsVoicePlaybackDemoVC: UIViewController, UITableViewDataSource, UI
         }
         let times = UILabel.jobsMake { $0.byFont(.preferredFont(forTextStyle: .caption1)).byTextColor(.secondaryLabel) }
         let track = UIStackView.jobsMake { stack in
-            stack.byAxis(.vertical).bySpacing(3).byAddArrangedSubviews([waveform, times])
+            stack.byAxis(.vertical).bySpacing(3).byAddArrangedSubviews([waveform,
+                                                                        times])
         }
         let stack = UIStackView.jobsMake { stack in
-            stack.byAxis(.horizontal).byAlignment(.center).bySpacing(8).byAddArrangedSubviews([button, track])
+            stack.byAxis(.horizontal).byAlignment(.center).bySpacing(8).byAddArrangedSubviews([button,
+                                                                                               track])
         }
         stack.byAddTo(cell.contentView) { make in
             make.edges.equalToSuperview().inset(6)

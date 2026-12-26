@@ -22,19 +22,24 @@ enum JobsDeviceInfo {
         let systemVersion = device.systemVersion.isEmpty
             ? restriction
             : "\(device.systemName) \(device.systemVersion)"
-        let local = [
-            JobsUserInfoField(name: text("deviceName"),
-                              value: deviceName,
-                              sourceDescription: text("local")),
-            JobsUserInfoField(name: text("osVersion"),
-                              value: systemVersion,
-                              sourceDescription: text("local"))
-        ]
-        let values = collection?.device?.values ?? [
-            ("udid", nil), ("imei", nil), ("imei2", nil), ("iccid", nil), ("meid", nil),
-            ("osVersion", nil), ("modelName", nil), ("serial", nil), ("modelNumber", nil),
-            ("seid", nil), ("product", nil), ("version", nil)
-        ]
+        let local = [JobsUserInfoField(name: text("deviceName"),
+                                       value: deviceName,
+                                       sourceDescription: text("local")),
+                     JobsUserInfoField(name: text("osVersion"),
+                                       value: systemVersion,
+                                       sourceDescription: text("local"))]
+        let values = collection?.device?.values ?? [("udid", nil),
+                                                    ("imei", nil),
+                                                    ("imei2", nil),
+                                                    ("iccid", nil),
+                                                    ("meid", nil),
+                                                    ("osVersion", nil),
+                                                    ("modelName", nil),
+                                                    ("serial", nil),
+                                                    ("modelNumber", nil),
+                                                    ("seid", nil),
+                                                    ("product", nil),
+                                                    ("version", nil)]
         return local + values.map { key, rawValue in
             let value = rawValue?.trimmingCharacters(in: .whitespacesAndNewlines)
             let valid = value.map {
@@ -42,7 +47,12 @@ enum JobsDeviceInfo {
             } ?? false
             let udidValid = key != "udid" || collection?.device?.hasValidUDID == true
             let available = valid && udidValid
-            let name = ["udid", "imei", "imei2", "iccid", "meid", "seid"].contains(key)
+            let name = ["udid",
+                        "imei",
+                        "imei2",
+                        "iccid",
+                        "meid",
+                        "seid"].contains(key)
                 ? key.uppercased()
                 : text(key)
             let source = collection?.device?.fieldSources?[key]

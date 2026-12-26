@@ -37,7 +37,68 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：135（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：171（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**多内核计时器**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+用相同生命周期管理四种计时内核。
+
+**适用环境**　`JobsSwiftTimer 0.1.0` · `iOS 12.0 及以上 · Swift 5.0`　[JobsSwiftTimer.podspec](./JobsSwiftTimer.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftTimer', :path => 'JobsByPods/JobsSwiftTimer@Pods'
+```
+
+**调用示例**　在主线程创建并持有 Foundation 计时器。页面离开时调用 timer.stop()，回调中避免强持有页面。
+
+```swift
+import JobsSwiftTimer
+
+let config = JobsSwiftTimerConfig(interval: 1,
+                                  repeats: true,
+                                  tolerance: 0.1)
+let timer = JobsTimer(kind: .foundation,
+                      config: config) {
+    print("刷新时间")
+}
+timer.start()
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftTimer"]
+  P --> A["JobsTimer"]
+  A --> B["启动 Foundation 计时器"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["时间间隔与容差"] --> B["JobsTimer"] --> C["启动 Foundation 计时器"] --> D["定期触发回调"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 85/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftTimer.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsSwiftTimer.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftTimer@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 15 / 30 | 在 Tests/ 识别 3 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > `JobsSwiftTimer` 统一四种定时器内核，并负责线程亲和、回调防穿透和应用活跃态治理。
 

@@ -17,7 +17,8 @@ final class JobsStandardLibraryStabilityTests: XCTestCase {
             builder.addBy(1).addBy(2)
         }
         escaped?.addBy(3)
-        XCTAssertEqual(values, [1, 2])
+        XCTAssertEqual(values, [1,
+                                2])
     }
 
     func testDurationFormattingClampsNegativeAndPreservesHourBoundary() {

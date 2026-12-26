@@ -230,37 +230,35 @@ class JobsMicroAppLabBaseVC: BaseVC {
                               allowingReadAccessTo: url.deletingLastPathComponent())
     }
 
-    private static let localWebTextKeys = [
-        "Jobs 教学微应用",
-        "教学微应用 · v2",
-        "网页渲染 UI，Swift 提供白名单能力。",
-        "微应用草稿",
-        "保存草稿",
-        "等待宿主调用",
-        "需要 Jobs iOS 宿主",
-        "独立会话",
-        "独立账号容器",
-        "每个账号使用自己的 WKWebsiteDataStore。请通过原生按钮写入/读取。",
-        "当前 Web Store 暂无草稿",
-        "当前账号 %@",
-        "账号 %@ 的 Web 草稿计数：%@",
-        "Web 草稿写入失败：%@",
-        "暂无 Web 草稿",
-        "此来源不允许 localStorage：%@",
-        "Jobs 离线学习包",
-        "Jobs 离线学习包 · v2",
-        "这段文字与按钮来自本地 HTML。Native bundle 模式断网可用；部署到 HTTPS/localhost 后才尝试注册真正的 Service Worker。",
-        "离线交互 +1",
-        "正在检查运行来源…",
-        "Native bundled 离线包\nfile:// 不注册 Service Worker",
-        "当前浏览器/容器未开放 Service Worker API",
-        "SW 已注册：%@",
-        "已受 SW 控制，可断网刷新",
-        "首次安装完成，等待 controllerchange 或再次刷新",
-        "SW controller 已生效，可断网普通刷新验证缓存",
-        "SW 注册失败：%@",
-        "来自微应用的草稿",
-    ]
+    private static let localWebTextKeys = ["Jobs 教学微应用",
+                                           "教学微应用 · v2",
+                                           "网页渲染 UI，Swift 提供白名单能力。",
+                                           "微应用草稿",
+                                           "保存草稿",
+                                           "等待宿主调用",
+                                           "需要 Jobs iOS 宿主",
+                                           "独立会话",
+                                           "独立账号容器",
+                                           "每个账号使用自己的 WKWebsiteDataStore。请通过原生按钮写入/读取。",
+                                           "当前 Web Store 暂无草稿",
+                                           "当前账号 %@",
+                                           "账号 %@ 的 Web 草稿计数：%@",
+                                           "Web 草稿写入失败：%@",
+                                           "暂无 Web 草稿",
+                                           "此来源不允许 localStorage：%@",
+                                           "Jobs 离线学习包",
+                                           "Jobs 离线学习包 · v2",
+                                           "这段文字与按钮来自本地 HTML。Native bundle 模式断网可用；部署到 HTTPS/localhost 后才尝试注册真正的 Service Worker。",
+                                           "离线交互 +1",
+                                           "正在检查运行来源…",
+                                           "Native bundled 离线包\nfile:// 不注册 Service Worker",
+                                           "当前浏览器/容器未开放 Service Worker API",
+                                           "SW 已注册：%@",
+                                           "已受 SW 控制，可断网刷新",
+                                           "首次安装完成，等待 controllerchange 或再次刷新",
+                                           "SW controller 已生效，可断网普通刷新验证缓存",
+                                           "SW 注册失败：%@",
+                                           "来自微应用的草稿",]
 
     private var localWebPayload: String {
         let bundle = LanguageManager.shared.localizedBundle
@@ -291,7 +289,9 @@ class JobsMicroAppLabBaseVC: BaseVC {
 
     private func applyLocalWebLanguage(_ webView: WKWebView) {
         guard let current = webView.url?.standardizedFileURL,
-              ["microapp.html", "session.html", "index.html"].contains(where: {
+              ["microapp.html",
+               "session.html",
+               "index.html"].contains(where: {
                   Self.resourceURL($0)?.standardizedFileURL == current
               }) else {
             return

@@ -24,7 +24,8 @@ final class JobsGraphicCaptchaStabilityTests: XCTestCase {
 
     func testCustomAlphabetFiltersEmptyEntriesAndNormalizesLength() {
         let configuration = JobsSwiftGraphicCaptchaConfig(length: 0,
-                                                           customCharacters: ["", "汉"])
+                                                           customCharacters: ["",
+                                                                              "汉"])
         XCTAssertEqual(JobsSwiftGraphicCaptchaGenerator.randomText(config: configuration), "汉")
         XCTAssertEqual(JobsSwiftGraphicCaptchaGenerator.characters(for: .number),
                        Array("0123456789").map(String.init))

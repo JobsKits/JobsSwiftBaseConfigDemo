@@ -18,15 +18,25 @@ extension String {
     }
 
     // 项目实际存在的 lproj（大小写按文件夹名写）
-    private static let jobsSupportedLproj: [String] = [
-        "en", "en-PH",
-        "tl",
-        "zh-Hans", "zh-Hant",
-        "vi", "th", "tr", "ja",
-        "bo", "fr", "de", "es", "ru", "ko",
-        "pt-BR", "es-MX",
-        "ar", "ar-EG"
-    ]
+    private static let jobsSupportedLproj: [String] = ["en",
+                                                       "en-PH",
+                                                       "tl",
+                                                       "zh-Hans",
+                                                       "zh-Hant",
+                                                       "vi",
+                                                       "th",
+                                                       "tr",
+                                                       "ja",
+                                                       "bo",
+                                                       "fr",
+                                                       "de",
+                                                       "es",
+                                                       "ru",
+                                                       "ko",
+                                                       "pt-BR",
+                                                       "es-MX",
+                                                       "ar",
+                                                       "ar-EG"]
     /// 将系统 / 外部语言码统一归一化为 App 内部支持的语言码（= lproj 文件夹名）
     var normalizedLanguageCode: String {
         return Self.normalizeToSupportedLproj(self,
@@ -87,8 +97,12 @@ extension String {
         /// 处理 "zh" 分支
         case "zh":
             // 没给 script 时按 region 推断
-            let preferHansRegions: Set<String> = ["CN", "SG", "MY"]
-            let preferHantRegions: Set<String> = ["TW", "HK", "MO"]
+            let preferHansRegions: Set<String> = ["CN",
+                                                  "SG",
+                                                  "MY"]
+            let preferHantRegions: Set<String> = ["TW",
+                                                  "HK",
+                                                  "MO"]
             if let s = script?.lowercased() {
                 if s == "hans", let hit = pick("zh-Hans") {
                     return hit

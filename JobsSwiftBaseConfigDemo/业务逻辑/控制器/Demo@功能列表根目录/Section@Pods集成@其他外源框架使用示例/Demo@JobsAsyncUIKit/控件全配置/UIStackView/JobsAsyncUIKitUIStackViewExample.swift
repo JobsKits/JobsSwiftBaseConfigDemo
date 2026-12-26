@@ -14,9 +14,9 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 extension JobsAsyncUIKitContainerDemoVC {
     func showStack() {
-        let specimen = JobsAsyncUIKitControls.stackView(arrangedSubviews: [
-            makeLabel("一"), makeLabel("二"), makeLabel("三")
-        ])
+        let specimen = JobsAsyncUIKitControls.stackView(arrangedSubviews: [makeLabel("一"),
+                                                                           makeLabel("二"),
+                                                                           makeLabel("三")])
         .byAxis(.horizontal)
         .byDistribution(.fillEqually)
         .bySpacing(12)

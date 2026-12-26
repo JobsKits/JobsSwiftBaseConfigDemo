@@ -180,12 +180,11 @@ private extension JobsSwiftCountryCodeCtrl {
 
     func loadCountryCodeDictionary() -> [String: [String]] {
         #if SWIFT_PACKAGE
-        let bundles = [Bundle.module, Bundle.main]
+        let bundles = [Bundle.module,
+                       Bundle.main]
         #else
-        let bundles = [
-            Bundle(for: JobsSwiftCountryCodeCtrl.self),
-            Bundle.main
-        ]
+        let bundles = [Bundle(for: JobsSwiftCountryCodeCtrl.self),
+                       Bundle.main]
         #endif
         for bundle in bundles {
             if let url = bundle.url(forResource: plistName,
@@ -305,7 +304,11 @@ private extension JobsSwiftCountryCodeCtrl {
     ]
 
     static let regionCodeByCountryName: [String: String] = {
-        let locales = ["en_US", "en_GB", "zh_Hans_CN", "zh_Hant_TW", "zh_Hant_HK"]
+        let locales = ["en_US",
+                       "en_GB",
+                       "zh_Hans_CN",
+                       "zh_Hant_TW",
+                       "zh_Hant_HK"]
             .map(Locale.init(identifier:))
         let regionCodes: [String]
         if #available(iOS 16.0, *) {

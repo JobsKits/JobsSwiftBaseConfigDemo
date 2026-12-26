@@ -302,12 +302,12 @@ extension SafeCodableDemoVC {
 
     private func clearValues() {
         [idLabel,
-            nameLabel,
-            vipLabel,
-            scoreLabel,
-            createdAtLabel,
-            homepageLabel,
-            avatarURLLabel].forEach {
+         nameLabel,
+         vipLabel,
+         scoreLabel,
+         createdAtLabel,
+         homepageLabel,
+         avatarURLLabel].forEach {
             $0.byText("".tr)
         }
     }

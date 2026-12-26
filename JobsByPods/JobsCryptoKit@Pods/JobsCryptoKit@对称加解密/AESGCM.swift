@@ -114,7 +114,9 @@ public struct JobsAES {
     }
 
     private static func authenticatedKeys(_ key: Data) throws -> (encryption: Data, mac: Data) {
-        guard [16, 24, 32].contains(key.count) else {
+        guard [16,
+               24,
+               32].contains(key.count) else {
             throw CryptoError.invalidKey
         }
         let encryption = authenticationCode(Data("JobsCryptoKit/v3/encryption".utf8),
@@ -160,7 +162,9 @@ public struct JobsAES {
 @available(iOS 13.0, *)
 private func makeSymmetricKey(_ key: Data) throws -> SymmetricKey {
     // AES key 必须是 16/24/32 bytes
-    guard [16, 24, 32].contains(key.count) else {
+    guard [16,
+           24,
+           32].contains(key.count) else {
         throw CryptoError.invalidKey
     }
     return SymmetricKey(data: key)
@@ -170,7 +174,9 @@ private func makeSymmetricKey(_ key: Data) throws -> SymmetricKey {
 private func aesCBCEncrypt(data: Data,
                            key: Data,
                            iv: Data) throws -> Data {
-    guard [16, 24, 32].contains(key.count) else {
+    guard [16,
+           24,
+           32].contains(key.count) else {
         throw CryptoError.invalidKey
     }
     guard iv.count == kCCBlockSizeAES128 else {
@@ -214,7 +220,9 @@ private func aesCBCDecrypt(data: Data,
     guard !data.isEmpty, data.count % kCCBlockSizeAES128 == 0 else {
         throw CryptoError.invalidData
     }
-    guard [16, 24, 32].contains(key.count) else {
+    guard [16,
+           24,
+           32].contains(key.count) else {
         throw CryptoError.invalidKey
     }
     guard iv.count == kCCBlockSizeAES128 else {

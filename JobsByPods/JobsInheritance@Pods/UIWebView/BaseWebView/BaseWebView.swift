@@ -53,19 +53,17 @@ public final class BaseWebView: UIView {
     public var rewriteBurstWindow: TimeInterval = 3
     public var rewriteBurstLimit: Int = 3
     public var allowedHosts: Set<String> = []                         // 空 = 不限制
-    public var externalSchemes: Set<String> = [
-        "tel",
-        "mailto",
-        "sms",
-        "facetime",
-        "itms-apps",
-        "maps",
-        "weixin",
-        "alipays",
-        "alipay",
-        "mqqapi",
-        "line"
-    ]
+    public var externalSchemes: Set<String> = ["tel",
+                                               "mailto",
+                                               "sms",
+                                               "facetime",
+                                               "itms-apps",
+                                               "maps",
+                                               "weixin",
+                                               "alipays",
+                                               "alipay",
+                                               "mqqapi",
+                                               "line"]
     // MARK: - WKWebViewConfiguration 外部覆盖（外部优先；外部未设置则用内部默认）
     /// 外部覆盖：nil 表示未设置（将使用内部默认值）
     var overrideWebsiteDataStore: WKWebsiteDataStore? = nil
@@ -168,7 +166,9 @@ public final class BaseWebView: UIView {
         kvoTitle?.invalidate()
         webView.stopLoading()
         let ucc = webView.configuration.userContentController
-        for name in [bridgeName, consoleName, mobileBridgeName] {
+        for name in [bridgeName,
+                     consoleName,
+                     mobileBridgeName] {
             ucc.removeScriptMessageHandler(forName: name)
         }
         webView

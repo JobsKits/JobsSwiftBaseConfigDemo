@@ -30,7 +30,8 @@ private extension UITableViewCell {
             return
         }
         let slot = "UITableViewCell.disclosureAppearance"
-        let disclosureTypes: [AccessoryType] = [.disclosureIndicator, .detailDisclosureButton]
+        let disclosureTypes: [AccessoryType] = [.disclosureIndicator,
+                                                .detailDisclosureButton]
         let usesNativeDisclosure =
         (accessoryView == nil && disclosureTypes.contains(accessoryType)) ||
             (editingAccessoryView == nil && disclosureTypes.contains(editingAccessoryType))

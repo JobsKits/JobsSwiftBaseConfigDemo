@@ -11,7 +11,8 @@ import XCTest
 final class JobsAudioRecorderStabilityTests: XCTestCase {
 
     func testRecordingModesRoundTripAndRejectUnknownValues() throws {
-        for mode in [JobsAudioRecordingMode.short, .long] {
+        for mode in [JobsAudioRecordingMode.short,
+                     .long] {
             let data = try JSONEncoder().encode(mode)
             XCTAssertEqual(try JSONDecoder().decode(JobsAudioRecordingMode.self, from: data), mode)
         }

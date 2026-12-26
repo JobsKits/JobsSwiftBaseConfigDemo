@@ -36,18 +36,16 @@ public struct EquatableByMacro: ExtensionMacro, MemberMacro {
             throw MacroError.message("@EquatableBy 只能用于 struct 或 class")
         }
         let property = try parseProperty(from: node)
-        return [
-            """
+        return ["""
             static func == (lhs: Self, rhs: Self) -> Bool {
                 lhs.\(raw: property) == rhs.\(raw: property)
             }
             """,
-            """
+                """
             func hash(into hasher: inout Hasher) {
                 hasher.combine(self.\(raw: property))
             }
-            """
-        ]
+            """]
     }
 }
 

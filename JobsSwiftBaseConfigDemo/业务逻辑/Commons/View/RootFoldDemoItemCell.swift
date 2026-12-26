@@ -52,7 +52,8 @@ final class RootFoldDemoItemCell: UITableViewCell {
         UIStackView.jobsMake { _ in }
             .byAxis(.vertical)
             .bySpacing(3)
-            .byAddArrangedSubviews([titleRow, subtitleLabel])
+            .byAddArrangedSubviews([titleRow,
+                                    subtitleLabel])
             .byAddTo(contentView) { [unowned self] make in
                 make.leading.equalTo(self.iconColumn.snp.trailing).offset(10)
                 make.trailing.equalToSuperview().inset(8)

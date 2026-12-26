@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#234cd0;--light:#98b3ff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="汇总设备运行环境信号，向宿主返回风险报告。">
+<title>JobsSwiftDeviceGuard · 设备环境报告</title>
+<script>try{const mode=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(mode))document.documentElement.dataset.mode=mode}catch{}</script>
+<style>:root{--paper:#fafbf9;--panel:white;--ink:#15191f;--muted:#505967;--line:#dcdfe2;--grid:#1e396709;--accent:var(--primary);--bar:68px;color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:root[data-mode=dark]{--paper:#101418;--panel:#1c2229;--ink:#edf1f7;--muted:#b6bfcb;--line:#343c45;--grid:#eef4ff0b;--accent:var(--light);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-mode=system]{--paper:#101418;--panel:#1c2229;--ink:#edf1f7;--muted:#b6bfcb;--line:#343c45;--grid:#eef4ff0b;--accent:var(--light);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.72;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{opacity:.8}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:5px 11px;font-size:14px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1152px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.actions,.chartbar,.tools,footer,.code>div,.caption{display:flex;align-items:center}
+.bar,.chartbar,footer,.code>div{justify-content:space-between;gap:15px}
+.bar{min-height:68px}
+.brand{gap:10px;font:bold 20px Arial;letter-spacing:-.6px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:32px;color:var(--accent)}
+nav{gap:clamp(16px,2.2vw,34px);white-space:nowrap;overflow:auto;scrollbar-width:thin}
+nav a{font-weight:500;font-size:14px;color:var(--muted);text-decoration:none;padding:10px 0}
+nav a:hover,nav a.current{color:var(--accent)}
+.hero{display:grid;grid-template-columns:56% 44%;align-items:center;min-height:490px;padding:42px 0 35px;gap:0}
+.kicker,h2 small,.caption,.index,code,pre,.code>div span,output,footer{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kicker,.caption,h2 small,.index{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:13px}
+.kicker:before{content:"";display:inline-block;vertical-align:middle;height:2px;width:27px;background:currentColor;margin-right:12px}
+h1,h2,h3,p,figure,pre{margin:0}
+h1{font-size:clamp(37px,4.4vw,64px);font-weight:720;line-height:1.22;letter-spacing:-.044em;margin:20px 0 12px;text-wrap:balance}
+.pkg{font-size:clamp(18px,2vw,27px);font-family:ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:-.035em}
+.intro{max-width:33em;font-size:18px;color:var(--muted);margin:18px 5% 28px 0;text-wrap:pretty}
+.actions{gap:24px;flex-wrap:wrap}
+.actions a{text-decoration:none;font-size:15px;font-weight:600}
+.actions a:first-child{color:white;background:var(--primary);padding:12px 21px;border-radius:8px}
+.stage{height:390px;position:relative;isolation:isolate;display:grid;place-items:center;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.stage:before{position:absolute;content:"";width:60%;height:12%;bottom:11%;border-radius:50%;background:#10234f35;filter:blur(20px);z-index:-1}
+.stage:after{content:"";position:absolute;width:77%;aspect-ratio:1;border:1px dashed var(--line);border-radius:50%;z-index:-2;max-width:350px}
+.stage canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab;visibility:hidden}
+.stage canvas:active{cursor:grabbing}
+.stage .fallback{font:bold 92px Arial;color:#fff;background:var(--primary);border-radius:24%;padding:44px;transform:rotate(-12deg);box-shadow:0 15px #c4d1eb,0 28px #1b243c}
+.active canvas{visibility:visible}
+.stage.active .fallback,.stage:not(.active) .controls{display:none}
+.controls{position:absolute;display:flex;align-items:center;gap:12px;bottom:0;right:0;color:var(--muted);font-size:13px}
+.controls button{background:var(--panel);font-size:13px}
+.caption{position:absolute;top:4px;left:5px;font-size:11px;color:var(--muted);gap:6px}
+.caption:before{content:"+";font-size:20px;font-weight:400}
+section{padding-bottom:55px}
+section,[id]{scroll-margin-top:var(--bar)}
+h2{position:sticky;top:var(--bar);z-index:3;background:var(--paper);border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:18px 0;font-size:25px;line-height:1.4;letter-spacing:-.025em}
+h2 small{font-size:14px}
+h3{font-size:17px;margin:0 0 10px}
+.columns,.facts,.charts{display:grid;gap:32px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts{grid-template-columns:1fr 1fr 1.45fr;gap:0;padding:8px 0 0}
+.facts>div{padding:0 26px;border-left:1px solid var(--line)}
+.facts>div:first-child{border-left:0;padding-left:0}
+.facts>div:last-child{padding-right:0}
+.facts p,.rubric,.columns p,.storage{font-size:15px;color:var(--muted)}
+.facts strong{display:block;margin-bottom:6px}
+.facts .deps{max-height:155px;overflow:auto}
+.storage{border-top:1px dashed var(--line);margin-top:24px;padding-top:18px}
+.storage b{color:var(--ink);margin-right:14px}
+.code,pre{background:#121c2a;color:#edf3ff;border-radius:10px}
+.code{margin-top:15px}
+.code>div{padding:8px 16px;border-bottom:1px solid #2c3745;color:#b6c9e0;font-size:13px}
+.code button{color:#d8e5fa;border-color:#445166;font-size:13px;min-height:32px}
+pre{padding:19px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font-size:14px;line-height:1.75}
+.code code{color:#e0ebff}
+.charts{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chartbar{padding:12px 16px;border-bottom:1px solid var(--line)}
+.tools{gap:5px}
+.tools button{width:36px;height:36px;font-size:18px;padding:0}
+output{font-size:12px;color:var(--muted);margin-right:5px}
+.viewport{height:256px;overflow:hidden;touch-action:none;cursor:move;padding:14px;background:radial-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px}
+.viewport svg{display:block;width:100%;height:100%;max-width:none!important;pointer-events:none}
+.viewport:focus-visible{outline-offset:-4px}
+.chart summary{border-top:1px solid var(--line);padding:11px 16px;font-size:14px}
+.chart pre{border-radius:0}
+details>summary{cursor:pointer;color:var(--accent)}
+.marks{display:grid;grid-template-columns:1fr 2.4fr;gap:50px}
+.total{font-size:78px;line-height:1.2;font-weight:680;letter-spacing:-.07em;color:var(--accent)}
+.total small{font-size:21px;color:var(--muted);letter-spacing:0}
+.row{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:100px 74px 1fr;gap:12px;font-size:15px}
+.row:first-child{border:0;padding-top:0}
+.row .points{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+mark{background:#ffed83;color:#9a1711;font-weight:bold}
+article{max-width:960px;margin:auto}
+article :is(h3,h4){margin-top:25px}article :is(p,pre,ul,ol,table){margin:12px 0}
+article table{border-collapse:collapse;display:block;overflow:auto}
+article td,article th{border:1px solid var(--line);padding:8px;text-align:left}
+article [id]{scroll-margin-top:calc(var(--bar) + 90px)}
+article blockquote{margin:12px 0;padding-left:1em;border-left:3px solid var(--line)}
+article .chart{margin:1em 0}
+.docs{padding:16px 0;border-bottom:1px solid var(--line)}
+footer{padding:24px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.jump{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:var(--panel);box-shadow:0 4px 18px #18264016;z-index:6;border:1px solid var(--line);border-radius:9px}
+.jump button{display:block;border:0;font-size:20px;width:42px;height:42px;padding:0}
+.jump button+button{border-top:1px solid var(--line)}
+@media(max-width:960px){
+ .bar{flex-wrap:wrap;gap:0;padding-top:10px}
+ nav{order:3;width:100%;justify-content:space-between;gap:18px}
+ .hero{grid-template-columns:55% 45%}
+ .stage{height:335px}
+ .charts,.marks{grid-template-columns:1fr;gap:22px}
+ .facts{grid-template-columns:1fr 1fr;gap:20px}
+ .facts>div:last-child{grid-column:1/-1;border:0;padding:0}
+}
+@media(max-width:720px){
+ .wrap{width:89%}
+ nav{justify-content:flex-start}
+ .hero,.columns,.facts{grid-template-columns:minmax(0,1fr)}
+ .hero{padding:34px 0 22px;gap:18px}
+ .intro{font-size:16px;margin:12px 0 20px}
+ h1{margin-top:15px}
+ .stage{height:295px}
+ .stage:after{max-width:250px}
+ h2{font-size:21px;padding:14px 0}
+ .facts>div{padding:0;border:0}
+ section{padding-bottom:38px}
+ .row{grid-template-columns:1fr auto;gap:6px}
+ .row>div{grid-column:1/-1}
+ .jump{right:5px}
+ .jump button{width:34px;height:39px}
+ .viewport{height:225px}
+ .chartbar{gap:4px;padding:10px}
+ pre{font-size:13px;padding:14px}
+ .controls{right:8px}
+ .total{font-size:60px}
+ .actions{gap:16px}
+}
+
+.viewport svg+svg{display:none}
+@media(max-width:720px){
+ .viewport:has(svg+svg){height:295px}
+ .viewport svg:has(+svg){display:none}
+ .viewport svg+svg{display:block}
+}
+</style>
+<script defer src="./Site.js"></script>
+</head>
+<body id="top">
+<header><div class="bar wrap"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 10 18 2 34 10 18 18Z" fill="currentColor"/><path d="m2 18 16 8 16-8M2 26l16 8 16-8"/></svg>Jobs Kits</a>
+<nav aria-label="章节"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a><a href="#reference">详细文档</a></nav>
+<select id="theme" aria-label="主题"><option value="light">白天</option><option value="dark">黑夜</option><option value="system" selected>跟随系统</option></select>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><div class="kicker">Swift / iOS　·　v1.0.0</div>
+<h1>设备环境报告</h1><div class="pkg">JobsSwiftDeviceGuard</div>
+<p class="intro">汇总设备运行环境信号，向宿主返回风险报告。</p>
+<div class="actions"><a href="#install">开始接入　↗</a><a href="#design">查看架构　↓</a></div></div>
+<figure class="stage" data-mark="DG" data-color="#234cd0">
+<div class="caption">POD / DG</div>
+<div class="fallback">DG</div><canvas tabindex="0" aria-label="JobsSwiftDeviceGuard 三维标志，拖动或方向键旋转，回车展开，Home 复位"></canvas>
+<div class="controls"><span>拖动旋转</span><button aria-pressed="false">展开标志</button></div>
+</figure></div>
+<section id="environment"><h2><small>01</small>适用环境</h2><div class="facts"><div><strong>JobsSwiftDeviceGuard · 1.0.0</strong><p>iOS 12.0 及以上 · Swift 5.0</p></div>
+<div><strong>运行条件</strong><p>最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。</p></div>
+<div><strong>清单依赖</strong><p class="deps">清单未列出额外的包依赖</p></div></div>
+<div class="storage" id="storage"><b>数据库与版本</b>检测器可检查路径并尝试创建和清理临时探测文件，检测结果交给调用方，不独立建业务库。</div></section>
+<section id="install"><h2><small>02</small>接入示例</h2><div class="columns"><div><h3>安装到宿主</h3><p>在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。</p><div class="code"><div><span>Podfile</span><button class="copy">复制</button></div><pre><code>pod 'JobsSwiftDeviceGuard', :path =&gt; 'JobsByPods/JobsSwiftDeviceGuard@Pods'</code></pre></div></div>
+<div><h3>调用示例</h3><p>inspect 只生成报告，是否限制业务操作由宿主决定。检查不可用与未发现风险需要区分，未命中也不能保证设备安全。</p><div class="code"><div><span>swift</span><button class="copy">复制</button></div><pre><code>import JobsSwiftDeviceGuard
+
+let report = JobsDeviceGuard.inspect()
+let needsReview = report.shouldRestrict || report.hasUnavailableChecks
+print(needsReview)</code></pre></div></div></div></section>
+<section id="design"><h2><small>03</small>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg xmlns="http://www.w3.org/2000/svg" id="diagram0" class="flowchart" viewBox="0 0 250.3125 306" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram0{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram0 .error-icon{fill:hsl(45, 100%, 100%);}#diagram0 .error-text{fill:#000000;stroke:#000000;}#diagram0 .edge-thickness-normal{stroke-width:1px;}#diagram0 .edge-thickness-thick{stroke-width:3.5px;}#diagram0 .edge-pattern-solid{stroke-dasharray:0;}#diagram0 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram0 .edge-pattern-dashed{stroke-dasharray:3;}#diagram0 .edge-pattern-dotted{stroke-dasharray:2;}#diagram0 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram0 .marker.cross{stroke:#6c82b2;}#diagram0 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram0 p{margin:0;}#diagram0 .label{font-family:Arial,sans-serif;color:#132756;}#diagram0 .cluster-label text{fill:#000000;}#diagram0 .cluster-label span{color:#000000;}#diagram0 .cluster-label span p{background-color:transparent;}#diagram0 .label text,#diagram0 span{fill:#132756;color:#132756;}#diagram0 .node rect,#diagram0 .node circle,#diagram0 .node ellipse,#diagram0 .node polygon,#diagram0 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram0 .rough-node .label text,#diagram0 .node .label text,#diagram0 .image-shape .label,#diagram0 .icon-shape .label{text-anchor:middle;}#diagram0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram0 .rough-node .label,#diagram0 .node .label,#diagram0 .image-shape .label,#diagram0 .icon-shape .label{text-align:center;}#diagram0 .node.clickable{cursor:pointer;}#diagram0 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram0 .arrowheadPath{fill:#0b0b0b;}#diagram0 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram0 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram0 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram0 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram0 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram0 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram0 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram0 .cluster text{fill:#000000;}#diagram0 .cluster span{color:#000000;}#diagram0 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram0 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram0 rect.text{fill:none;stroke-width:0;}#diagram0 .icon-shape,#diagram0 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram0 .icon-shape p,#diagram0 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram0 .icon-shape .label rect,#diagram0 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram0 .node .neo-node{stroke:#546dcc;}#diagram0 [data-look="neo"].node rect,#diagram0 [data-look="neo"].cluster rect,#diagram0 [data-look="neo"].node polygon{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram0 [data-look="neo"].node path{stroke:url(#diagram0-gradient);stroke-width:1px;}#diagram0 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram0 [data-look="neo"].node circle{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram0 [data-look="neo"].icon-shape .icon{fill:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram0_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram0_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M125.156,58L125.156,60.5C125.156,63,125.156,68,125.156,72.333C125.156,76.667,125.156,80.333,125.156,82.167L125.156,84" id="diagram0-L_H_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H_P_0" data-points="W3sieCI6MTI1LjE1NjI1LCJ5Ijo1OH0seyJ4IjoxMjUuMTU2MjUsInkiOjczfSx7IngiOjEyNS4xNTYyNSwieSI6ODh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M125.156,138L125.156,140.5C125.156,143,125.156,148,125.156,152.333C125.156,156.667,125.156,160.333,125.156,162.167L125.156,164" id="diagram0-L_P_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_A_0" data-points="W3sieCI6MTI1LjE1NjI1LCJ5IjoxMzh9LHsieCI6MTI1LjE1NjI1LCJ5IjoxNTN9LHsieCI6MTI1LjE1NjI1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M125.156,218L125.156,220.5C125.156,223,125.156,228,125.156,232.333C125.156,236.667,125.156,240.333,125.156,242.167L125.156,244" id="diagram0-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTI1LjE1NjI1LCJ5IjoyMTh9LHsieCI6MTI1LjE1NjI1LCJ5IjoyMzN9LHsieCI6MTI1LjE1NjI1LCJ5IjoyNDh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_H_P_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_P_A_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram0-flowchart-H-0" data-look="classic" transform="translate(125.15625, 33)"><rect class="basic label-container" style="" x="-57.5625" y="-25" width="115.125" height="50"/><g class="label" style="" transform="translate(-31.5625, -12)"><rect/><foreignObject width="63.125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>iOS 宿主</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-P-1" data-look="classic" transform="translate(125.15625, 113)"><rect class="basic label-container" style="" x="-106.921875" y="-25" width="213.84375" height="50"/><g class="label" style="" transform="translate(-80.921875, -12)"><rect/><foreignObject width="161.84375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsSwiftDeviceGuard</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-A-3" data-look="classic" transform="translate(125.15625, 193)"><rect class="basic label-container" style="" x="-117.15625" y="-25" width="234.3125" height="50"/><g class="label" style="" transform="translate(-91.15625, -12)"><rect/><foreignObject width="182.3125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsDeviceGuard.inspect</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-B-5" data-look="classic" transform="translate(125.15625, 273)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>汇总环境信号</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram0-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram0-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram0-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg></div>
+<details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+  H[&quot;iOS 宿主&quot;] --&gt; P[&quot;JobsSwiftDeviceGuard&quot;]
+  P --&gt; A[&quot;JobsDeviceGuard.inspect&quot;]
+  A --&gt; B[&quot;汇总环境信号&quot;]</code></pre></details></div><div class="chart"><div class="chartbar"><strong>关键流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="关键流程，加减键缩放，方向键平移，数字零复位"><svg xmlns="http://www.w3.org/2000/svg" id="diagram1" class="flowchart" viewBox="0 0 800.3125 66" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram1{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram1 .error-icon{fill:hsl(45, 100%, 100%);}#diagram1 .error-text{fill:#000000;stroke:#000000;}#diagram1 .edge-thickness-normal{stroke-width:1px;}#diagram1 .edge-thickness-thick{stroke-width:3.5px;}#diagram1 .edge-pattern-solid{stroke-dasharray:0;}#diagram1 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram1 .edge-pattern-dashed{stroke-dasharray:3;}#diagram1 .edge-pattern-dotted{stroke-dasharray:2;}#diagram1 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram1 .marker.cross{stroke:#6c82b2;}#diagram1 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram1 p{margin:0;}#diagram1 .label{font-family:Arial,sans-serif;color:#132756;}#diagram1 .cluster-label text{fill:#000000;}#diagram1 .cluster-label span{color:#000000;}#diagram1 .cluster-label span p{background-color:transparent;}#diagram1 .label text,#diagram1 span{fill:#132756;color:#132756;}#diagram1 .node rect,#diagram1 .node circle,#diagram1 .node ellipse,#diagram1 .node polygon,#diagram1 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram1 .rough-node .label text,#diagram1 .node .label text,#diagram1 .image-shape .label,#diagram1 .icon-shape .label{text-anchor:middle;}#diagram1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram1 .rough-node .label,#diagram1 .node .label,#diagram1 .image-shape .label,#diagram1 .icon-shape .label{text-align:center;}#diagram1 .node.clickable{cursor:pointer;}#diagram1 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram1 .arrowheadPath{fill:#0b0b0b;}#diagram1 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram1 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram1 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram1 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram1 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram1 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram1 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram1 .cluster text{fill:#000000;}#diagram1 .cluster span{color:#000000;}#diagram1 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram1 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram1 rect.text{fill:none;stroke-width:0;}#diagram1 .icon-shape,#diagram1 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram1 .icon-shape p,#diagram1 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram1 .icon-shape .label rect,#diagram1 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram1 .node .neo-node{stroke:#546dcc;}#diagram1 [data-look="neo"].node rect,#diagram1 [data-look="neo"].cluster rect,#diagram1 [data-look="neo"].node polygon{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram1 [data-look="neo"].node path{stroke:url(#diagram1-gradient);stroke-width:1px;}#diagram1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram1 [data-look="neo"].node circle{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram1 [data-look="neo"].icon-shape .icon{fill:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M124,33L126.5,33C129,33,134,33,138.333,33C142.667,33,146.333,33,148.167,33L150,33" id="diagram1-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTI0LCJ5IjozM30seyJ4IjoxMzksInkiOjMzfSx7IngiOjE1NCwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/><path d="M388.313,33L390.813,33C393.313,33,398.313,33,402.646,33C406.979,33,410.646,33,412.479,33L414.313,33" id="diagram1-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6Mzg4LjMxMjUsInkiOjMzfSx7IngiOjQwMy4zMTI1LCJ5IjozM30seyJ4Ijo0MTguMzEyNSwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/><path d="M566.313,33L568.813,33C571.313,33,576.313,33,580.646,33C584.979,33,588.646,33,590.479,33L592.313,33" id="diagram1-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6NTY2LjMxMjUsInkiOjMzfSx7IngiOjU4MS4zMTI1LCJ5IjozM30seyJ4Ijo1OTYuMzEyNSwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram1-flowchart-A-0" data-look="classic" transform="translate(66, 33)"><rect class="basic label-container" style="" x="-58" y="-25" width="116" height="50"/><g class="label" style="" transform="translate(-32, -12)"><rect/><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>检查配置</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-B-1" data-look="classic" transform="translate(271.15625, 33)"><rect class="basic label-container" style="" x="-117.15625" y="-25" width="234.3125" height="50"/><g class="label" style="" transform="translate(-91.15625, -12)"><rect/><foreignObject width="182.3125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsDeviceGuard.inspect</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-C-2" data-look="classic" transform="translate(492.3125, 33)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>汇总环境信号</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-D-3" data-look="classic" transform="translate(694.3125, 33)"><rect class="basic label-container" style="" x="-98" y="-25" width="196" height="50"/><g class="label" style="" transform="translate(-72, -12)"><rect/><foreignObject width="144" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>返回风险与不可用项</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg><svg xmlns="http://www.w3.org/2000/svg" id="diagram2" class="flowchart" viewBox="0 0 250.3125 306" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram2{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram2 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram2 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram2 .error-icon{fill:hsl(45, 100%, 100%);}#diagram2 .error-text{fill:#000000;stroke:#000000;}#diagram2 .edge-thickness-normal{stroke-width:1px;}#diagram2 .edge-thickness-thick{stroke-width:3.5px;}#diagram2 .edge-pattern-solid{stroke-dasharray:0;}#diagram2 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram2 .edge-pattern-dashed{stroke-dasharray:3;}#diagram2 .edge-pattern-dotted{stroke-dasharray:2;}#diagram2 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram2 .marker.cross{stroke:#6c82b2;}#diagram2 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram2 p{margin:0;}#diagram2 .label{font-family:Arial,sans-serif;color:#132756;}#diagram2 .cluster-label text{fill:#000000;}#diagram2 .cluster-label span{color:#000000;}#diagram2 .cluster-label span p{background-color:transparent;}#diagram2 .label text,#diagram2 span{fill:#132756;color:#132756;}#diagram2 .node rect,#diagram2 .node circle,#diagram2 .node ellipse,#diagram2 .node polygon,#diagram2 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram2 .rough-node .label text,#diagram2 .node .label text,#diagram2 .image-shape .label,#diagram2 .icon-shape .label{text-anchor:middle;}#diagram2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram2 .rough-node .label,#diagram2 .node .label,#diagram2 .image-shape .label,#diagram2 .icon-shape .label{text-align:center;}#diagram2 .node.clickable{cursor:pointer;}#diagram2 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram2 .arrowheadPath{fill:#0b0b0b;}#diagram2 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram2 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram2 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram2 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram2 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram2 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram2 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram2 .cluster text{fill:#000000;}#diagram2 .cluster span{color:#000000;}#diagram2 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram2 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram2 rect.text{fill:none;stroke-width:0;}#diagram2 .icon-shape,#diagram2 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram2 .icon-shape p,#diagram2 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram2 .icon-shape .label rect,#diagram2 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram2 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram2 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram2 .node .neo-node{stroke:#546dcc;}#diagram2 [data-look="neo"].node rect,#diagram2 [data-look="neo"].cluster rect,#diagram2 [data-look="neo"].node polygon{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram2 [data-look="neo"].node path{stroke:url(#diagram2-gradient);stroke-width:1px;}#diagram2 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram2 [data-look="neo"].node circle{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram2 [data-look="neo"].icon-shape .icon{fill:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram2_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M125.156,58L125.156,60.5C125.156,63,125.156,68,125.156,72.333C125.156,76.667,125.156,80.333,125.156,82.167L125.156,84" id="diagram2-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTI1LjE1NjI1LCJ5Ijo1OH0seyJ4IjoxMjUuMTU2MjUsInkiOjczfSx7IngiOjEyNS4xNTYyNSwieSI6ODh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/><path d="M125.156,138L125.156,140.5C125.156,143,125.156,148,125.156,152.333C125.156,156.667,125.156,160.333,125.156,162.167L125.156,164" id="diagram2-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MTI1LjE1NjI1LCJ5IjoxMzh9LHsieCI6MTI1LjE1NjI1LCJ5IjoxNTN9LHsieCI6MTI1LjE1NjI1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/><path d="M125.156,218L125.156,220.5C125.156,223,125.156,228,125.156,232.333C125.156,236.667,125.156,240.333,125.156,242.167L125.156,244" id="diagram2-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6MTI1LjE1NjI1LCJ5IjoyMTh9LHsieCI6MTI1LjE1NjI1LCJ5IjoyMzN9LHsieCI6MTI1LjE1NjI1LCJ5IjoyNDh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram2-flowchart-A-0" data-look="classic" transform="translate(125.15625, 33)"><rect class="basic label-container" style="" x="-58" y="-25" width="116" height="50"/><g class="label" style="" transform="translate(-32, -12)"><rect/><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>检查配置</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-B-1" data-look="classic" transform="translate(125.15625, 113)"><rect class="basic label-container" style="" x="-117.15625" y="-25" width="234.3125" height="50"/><g class="label" style="" transform="translate(-91.15625, -12)"><rect/><foreignObject width="182.3125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsDeviceGuard.inspect</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-C-2" data-look="classic" transform="translate(125.15625, 193)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>汇总环境信号</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-D-3" data-look="classic" transform="translate(125.15625, 273)"><rect class="basic label-container" style="" x="-98" y="-25" width="196" height="50"/><g class="label" style="" transform="translate(-72, -12)"><rect/><foreignObject width="144" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>返回风险与不可用项</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram2-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram2-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram2-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg></div>
+<details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+  A[&quot;检查配置&quot;] --&gt; B[&quot;JobsDeviceGuard.inspect&quot;] --&gt; C[&quot;汇总环境信号&quot;] --&gt; D[&quot;返回风险与不可用项&quot;]</code></pre></details></div></div></section>
+<section id="score"><h2><small>04</small>工程评分</h2><div class="marks"><div><strong>接入就绪度</strong><div class="total">85<small> / 100</small></div><p class="rubric">按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。</p></div>
+<div><div class="row"><strong>发布信息</strong><span class="points">20 / 20</span><div>JobsSwiftDeviceGuard.podspec 标明版本和适用环境。</div></div><div class="row"><strong>入口与授权</strong><span class="points">15 / 15</span><div>JobsSwiftDeviceGuard.podspec 与 LICENSE 可查。</div></div><div class="row"><strong>宿主接入</strong><span class="points">20 / 20</span><div>JobsByPods/JobsSwiftDeviceGuard@Pods 已出现在宿主依赖清单。</div></div><div class="row"><strong>使用说明</strong><span class="points">15 / 15</span><div>提供安装、调用、边界说明和两张可编辑图。</div></div><div class="row"><strong>测试证据</strong><span class="points">15 / 30</span><div>在 Tests/ 识别 3 个测试声明，每项 5 分，上限 20 分。<mark>声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。</mark></div></div></div></div></section>
+<section id="reference"><h2><small>05</small>详细文档</h2><details class="docs"><summary>展开 JobsSwiftDeviceGuard 使用说明</summary><article><h3>🔥 <span id="doc-前言">前言</span></h3>
+<blockquote>
+<p>用 <u><a href="https://www.swift.org/" target="_blank" rel="noopener noreferrer"><strong>Swift</strong></a></u> 编写的独立 <a href="https://cocoapods.org/" target="_blank" rel="noopener noreferrer"><strong>CocoaPods</strong></a> 本地组件，在 <a href="https://developer.apple.com/ios/" target="_blank" rel="noopener noreferrer"><strong>iOS</strong></a> App 运行时收集设备风险信号。它不能阻止安装，也不能保证识别所有越狱。检测结果与业务策略分开，不上传数据、不弹窗、不退出进程。</p>
+</blockquote>
+<h3>一、<span id="doc-integration">接入与调用</span></h3>
+<h3>1.1、<span id="doc-startup-gate">宿主启动门禁与预留接口</span></h3>
+<p>宿主协调器位于 <a  target="_blank" rel="noopener noreferrer">JobsDeviceLaunchGate</a>。<code>AppDelegate.application(_:didFinishLaunchingWithOptions:)</code> 的第一个启动步骤执行：</p>
+<pre><code>let decision = JobsDeviceLaunchGate.shared.evaluateAtLaunch()
+if decision.isDeviceBlocked {
+    // 返回成功让系统连接 Scene；不进入后面的业务启动或 super 调用。
+    return true
+}
+</code></pre>
+<p>检测只读、每进程启动只执行一次；协调器冻结完整报告与 <code>isDeviceBlocked</code>。被拦 Scene 直接把 <code>makeBlockedViewController()</code> 返回的新原生页面设为根控制器，随后返回，不创建正常根页面、开屏、Flutter 引擎或 Flutter 视图。现有生命周期、URL、快捷入口和活动恢复读取同一冻结结果。检测器本身的后续主动调用仍会重新检测，不与启动快照混同。</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>当前职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>configureBeforeLaunch(policy:blockedViewControllerFactory:)</code></td>
+<td>在首个 <code>evaluateAtLaunch()</code> 前配置；首次判定后返回 <code>false</code>，不修改已冻结的启动结果。</td>
+</tr>
+<tr>
+<td><code>evaluateAtLaunch()</code> / <code>decision</code></td>
+<td>同步判定一次，读取启动报告和 <code>isDeviceBlocked</code>。</td>
+</tr>
+<tr>
+<td><code>allowsBusinessInitialization</code></td>
+<td>尚未判定或已被拦截时不允许进入显式业务初始化。</td>
+</tr>
+<tr>
+<td><code>makeBlockedViewController()</code></td>
+<td>每个被拦 Scene 创建独立页面；自定义工厂须返回无业务初始化的原生控制器。</td>
+</tr>
+</tbody></table>
+<p>默认策略是 <code>{ $0.isJailbroken }</code>，不是 <code>shouldRestrict</code>：仅 <code>jailbroken</code> 拦截，<code>noIndicators</code>、<code>suspicious</code>、<code>indeterminate</code>、<code>unsupported</code> 当前继续启动。它们不因此变成安全结论；未来可通过启动前策略接口调整。策略须同步完成纯判定，不重入 <code>evaluateAtLaunch()</code>；工厂每次返回新控制器。当前快照不提供持续监控或逐请求拦截，也不能撤销 <code>didFinishLaunching</code> 之前系统、动态库加载或父类基础构造阶段已经发生的动作。</p>
+<h3>1.2、<span id="doc-on-demand-inspection">按需检测接口</span></h3>
+<ul>
+<li><p>最低 iOS 12，Swift 5 语言模式、Swift 5.7+ 编译器，无第三方依赖；<code>Core</code> 只依赖 Foundation、Darwin 与 MachO。</p>
+</li>
+<li><p>在宿主依赖清单中逐条声明，再执行项目既有依赖安装流程：</p>
+<pre><code>pod 'JobsSwiftDeviceGuard', :path =&gt; 'JobsByPods/JobsSwiftDeviceGuard@Pods'
+</code></pre>
+</li>
+<li><p>异步入口在后台探测，主线程回调；配置是值类型快照，结果不缓存：</p>
+<pre><code>import JobsSwiftDeviceGuard
+
+let configuration = JobsDeviceGuardConfiguration()
+    .bySandboxWriteProbe(false)
+    .byMinimumDetectedCategories(2)
+
+JobsDeviceGuard.inspectAsync(configuration: configuration) { report in
+    if report.shouldRestrict {
+        // 由宿主展示原因或限制敏感操作；不把未知状态当作安全。
+        return
+    }
+    // 正式业务仍须完成服务端授权。
+}
+</code></pre>
+</li>
+<li><p>示例中的 <code>if</code> / <code>return</code> 只提前结束本次检测回调，不会自动取消已发出的请求或阻断其它位置的业务。<code>inspectAsync</code> 回调之外的代码也不会等待检测结果；要限制真实操作，宿主必须在对应业务入口接入判断，将实际操作放在允许继续的分支中，并自行执行拒绝或取消逻辑。</p>
+</li>
+<li><p>同步入口 <code>inspect(configuration:)</code> 返回完整报告；<code>isJailbroken(configuration:)</code> 仅表示本次是否达到多类命中阈值。禁止用其 <code>false</code> 作为“设备安全”的证明，启动门禁已明确按当前约定处理各个 <code>verdict</code>；其它敏感业务应按自己的风险策略处理完整结果。</p>
+</li>
+<li><p>当前宿主 Demo 入口位于“系统能力与硬件通信 → 设备越狱风险检测与业务门禁”，提供只读复检、显式沙盒写探测、先复检再演示门禁与完整报告。门禁演示按钮仅将“允许 / 限制”的判定文字显示在报告区域，没有执行真实业务或业务拦截。入口使用主工程打包的 <code>JobsDeviceGuardShield</code> 图标，来源和许可见<a  target="_blank" rel="noopener noreferrer">主工程 README</a>的“项目配置支持”。</p>
+</li>
+</ul>
+<h3>二、<span id="doc-signals-and-verdicts">检测范围与判定</span></h3>
+<p>检测 Pod 核心只输出报告及 <code>shouldRestrict</code> 建议，不接管页面。宿主已经接入启动门禁：首次业务初始化前同步检测，默认仅 <code>report.isJailbroken</code> 为真时跳过后续启动流程，由 Scene 创建全屏原生拦截页。登录、支付或每次请求没有单独的拦截器；若需限制这些操作，仍须在对应业务入口接入实时判断。</p>
+<table>
+<thead>
+<tr>
+<th>独立类别</th>
+<th>当前检查</th>
+<th>默认状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fileSystem</code></td>
+<td>Cydia / Sileo / Zebra、apt / cydia、MobileSubstrate、sshd、<code>/var/jb</code> 等特征路径；使用 <code>access(F_OK)</code></td>
+<td>开启</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td>当前 App 已加载镜像的文件名精确匹配，不遍历设备进程</td>
+<td>开启</td>
+</tr>
+<tr>
+<td><code>sandbox</code></td>
+<td>在 <code>/private</code>、<code>/private/var/lib</code> 创建随机独占空文件，然后关闭、删除</td>
+<td>关闭</td>
+</tr>
+</tbody></table>
+<p>同类检测命中多少次都只计算一类；有效阈值为 2…3，越界配置会归一到该范围。路径列表与镜像文件名均可通过配置的 <code>byFeaturePaths</code> / <code>bySuspiciousImageNames</code> 修改。镜像只匹配完整 basename，不因业务路径包含 <code>cydia</code> 等子串而命中。镜像枚举为瞬时观察，动态装卸载可能导致遗漏，不保证进程全生命周期完整性。</p>
+<table>
+<thead>
+<tr>
+<th><code>verdict</code></th>
+<th>含义</th>
+<th><code>shouldRestrict</code> 建议值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>noIndicators</code></td>
+<td>至少执行一项且未命中特征，没有探测不可用项</td>
+<td><code>false</code>，仍不代表设备可信</td>
+</tr>
+<tr>
+<td><code>suspicious</code></td>
+<td>命中至少一类，尚未达到阈值</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>jailbroken</code></td>
+<td>命中类别数达到阈值</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>indeterminate</code></td>
+<td>零命中但有探测不可用项，或全部检查跳过</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>unsupported</code></td>
+<td>模拟器、Mac Catalyst、Mac 上运行的 iOS App 或非 iOS 平台</td>
+<td><code>true</code></td>
+</tr>
+</tbody></table>
+<p><code>shouldRestrict</code> 是报告上的只读建议值，读取属性不会执行任何限制。表中 <code>true</code> 表示保守限制建议；检测 Pod 和 Demo 不执行逐项业务拦截。已接入的宿主启动门禁使用前述 <code>isJailbroken</code> 策略，实际启动拦截由宿主协调器和 Scene 执行。</p>
+<p>每份报告包含 <code>evaluatedAt</code>、<code>platform</code>、<code>minimumDetectedCategories</code>、<code>detectedCategories</code> 和三类 <code>checks</code>；每类保留 <code>passed</code> / <code>detected</code> / <code>skipped</code> / <code>unavailable</code>、全部命中证据和诊断。<code>passed</code> 只表示该次检查正常完成且未见特征。<code>hasUnavailableChecks</code> 同时反映探测与清理诊断。</p>
+<p>特征路径不存在（<code>ENOENT</code> / <code>ENOTDIR</code>）属于未见特征；权限拒绝及其它错误记录为不可用。正常 iOS 沙盒可能拒绝访问路径，报告因此成为 <code>indeterminate</code>，这不等同越狱。<code>access</code> 跟随符号链接，不能识别悬空链接。没有全进程 <code>sysctl</code>、<code>fork</code>、私有 API、调试附加检测或强退。</p>
+<h3>三、<span id="doc-write-probe-boundary">写探测与清理边界</span></h3>
+<p>写探测需显式调用 <code>.bySandboxWriteProbe(true)</code>；默认只读，不把 <code>/private/tmp</code> 的行为作为无条件越狱证据。每次使用 UUID 随机名称、<code>O_CREAT | O_EXCL | O_NOFOLLOW</code> 与 <code>0600</code> 权限；只在创建成功后清理本次文件。遇到预存同名文件不会覆盖或删除。</p>
+<p><code>EACCES</code> / <code>EPERM</code> / <code>EROFS</code> 表示写入被拒绝，属于预期沙盒行为；其它错误为不可用。创建成功即记录沙盒证据，即使随后关闭或删除失败也保留证据，并列出错误及可能残留文件的精确路径。组件不删除其它文件、不修改权限。</p>
+<p>写入目录固定为组件内的两个受限系统目录，不开放任意目录配置，避免把 App 容器或系统授权目录的正常可写行为当作越狱。自定义路径及镜像规则需自行验证误报率，检测结果不可替代服务端风控。</p>
+<h3>四、<span id="doc-limitations-and-validation">平台限制与验证</span></h3>
+<ul>
+<li><p>越狱隐藏、注入 hook 或补丁可以改变本地检测结果；特征路径也可能有残留。应根据业务风险处理可疑与未知，避免把任何一个本地 Bool 当作授权依据。</p>
+</li>
+<li><p>不调用 <code>stat</code> / <code>fstat</code> / <code>lstat</code> 读取文件元数据，不为越狱扫描声明不适用的隐私理由。宿主仍需按实际 API 使用独立审核 <a href="https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype" target="_blank" rel="noopener noreferrer"><strong>Apple Required Reason API</strong></a> 与上架要求。</p>
+</li>
+<li><p><a href="https://support.apple.com/guide/security/security-of-runtime-process-sec15bfe098e/web" target="_blank" rel="noopener noreferrer"><strong>Apple 运行时安全说明</strong></a>与 <a href="https://mas.owasp.org/MASTG/knowledge/ios/MASVS-RESILIENCE/MASTG-KNOW-0084/" target="_blank" rel="noopener noreferrer"><strong>OWASP 越狱检测</strong></a>用于理解能力和局限，不代表组件获得安全认证。</p>
+</li>
+<li><p>原生回归文件为 <a href=".././Tests/main.swift" target="_blank" rel="noopener noreferrer">Tests/main.swift</a>，不进入 Pod 生产源码；验证类别去重、阈值、未知 / 不支持、镜像精确匹配、真实临时目录创建清理、创建冲突 / 清理失败与主线程回调。测试不会探测真实系统目录写入。在当前 Pod 目录执行：</p>
+<pre><code>swiftc \
+  -swift-version 5 \
+  Core/*/*.swift \
+  Tests/main.swift \
+  -o /tmp/jobs-swift-device-guard-regression
+
+/tmp/jobs-swift-device-guard-regression
+</code></pre>
+</li>
+<li><p>普通设备 / 越狱设备的真机误报、漏报与隐私审核需要独立验收；模拟器返回 <code>unsupported</code>，不能用模拟器结果宣称真机检测通过。</p>
+</li>
+<li><p>已验证 Core 原生回归、arm64 iOS 12 目标编译与链接，以及宿主 arm64 模拟器完整源码构建。宿主构建使用隔离工程，省略 IPA 清理、源代码生成、源图标生成与计时器阶段；最终 App 已包含 Demo 类、检测 API 符号及 <code>JobsDeviceGuardShield</code> 资源。真机越狱检测和页面视觉验收另行进行。</p>
+</li>
+</ul>
+</article></details></section>
+</main>
+<footer class="wrap" id="bottom"><span>JobsSwiftDeviceGuard · 1.0.0</span><span>Three.js r180 · Mermaid 11.17.2</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+<div class="jump" hidden><button aria-label="回到顶部">↑</button><button aria-label="到底部">↓</button></div>
+</body></html>

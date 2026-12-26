@@ -501,7 +501,8 @@ extension UIButton {
     public func kf_setBackgroundImageURL(_ urlString: String,
                                          for state: UIControl.State = .normal,
                                          placeholder: UIImage? = nil,
-                                         options: KingfisherOptionsInfo = [.transition(.fade(0.2)), .cacheOriginalImage]) -> Self {
+                                         options: KingfisherOptionsInfo = [.transition(.fade(0.2)),
+                                                                           .cacheOriginalImage]) -> Self {
         guard let u = URL(string: urlString) else {
             return self
         }

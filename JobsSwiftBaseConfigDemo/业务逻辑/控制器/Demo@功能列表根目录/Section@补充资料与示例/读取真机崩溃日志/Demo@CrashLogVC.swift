@@ -28,14 +28,18 @@ struct CrashLogReport {
     let time: String?
     let body: String
 
-    static let samples = [
-        Self(kind: .exception, name: "NSRangeException", time: "09:00:00",
-             body: "NSRangeException\nreason: Index 3 is outside the range 0..<3.\nstack: sampleArrayAccess()"),
-        Self(kind: .exception, name: "NSInvalidArgumentException", time: "09:01:00",
-             body: "NSInvalidArgumentException\nreason: The sample payload has an unsupported value.\nstack: sampleDecodePayload()"),
-        Self(kind: .termination, name: "SIGABRT", time: "09:02:00",
-             body: "SIGABRT\nreason: The sample raised a fatal assertion.\nstack: sampleTerminate()"),
-    ]
+    static let samples = [Self(kind: .exception,
+                               name: "NSRangeException",
+                               time: "09:00:00",
+                               body: "NSRangeException\nreason: Index 3 is outside the range 0..<3.\nstack: sampleArrayAccess()"),
+                          Self(kind: .exception,
+                               name: "NSInvalidArgumentException",
+                               time: "09:01:00",
+                               body: "NSInvalidArgumentException\nreason: The sample payload has an unsupported value.\nstack: sampleDecodePayload()"),
+                          Self(kind: .termination,
+                               name: "SIGABRT",
+                               time: "09:02:00",
+                               body: "SIGABRT\nreason: The sample raised a fatal assertion.\nstack: sampleTerminate()"),]
 
     static func reports(in log: String) -> [Self] {
         let sessions = log.components(separatedBy: "==================== MEMORY SESSION ====================")
@@ -132,7 +136,8 @@ final class CrashLogDemoVC: BaseVC {
             .byImage("arrow.clockwise".sysImg)
             .byAccessibilityLabel("刷新".tr)
             .onTap { [weak self] _ in self?.reloadReports() }
-        jobsSetupGKNav(title: "崩溃日志".tr, rightButtons: [clear, refresh])
+        jobsSetupGKNav(title: "崩溃日志".tr, rightButtons: [clear,
+                                                        refresh])
         addChild(messageList)
         messageList.view.byAddTo(view) { [unowned self] make in
             make.top.equalTo(gk_navigationBar.snp.bottom)
@@ -168,10 +173,12 @@ final class CrashLogDemoVC: BaseVC {
             }
             return item(for: report, id: id)
         }
-        messageList.bySections([
-            JobsAdvancedMessageSection(id: "sample", title: "测试数据".tr, items: sampleItems),
-            JobsAdvancedMessageSection(id: "actual", title: "真实日志".tr, items: actualItems),
-        ])
+        messageList.bySections([JobsAdvancedMessageSection(id: "sample",
+                                                           title: "测试数据".tr,
+                                                           items: sampleItems),
+                                JobsAdvancedMessageSection(id: "actual",
+                                                           title: "真实日志".tr,
+                                                           items: actualItems),])
     }
 
     private func item(for report: CrashLogReport, id: String, isSample: Bool = false) -> JobsAdvancedMessageItem {

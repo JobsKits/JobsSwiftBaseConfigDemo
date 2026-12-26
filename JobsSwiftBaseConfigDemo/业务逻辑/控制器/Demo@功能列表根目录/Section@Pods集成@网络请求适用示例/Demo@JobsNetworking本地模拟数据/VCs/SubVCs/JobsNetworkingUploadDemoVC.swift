@@ -22,11 +22,9 @@ final class JobsNetworkingUploadDemoVC: JobsNetworkingMethodDemoVC {
         let raw = service.prettyJSONString(from: data)
         if triggerError, let error = service.decode(DioErrorResponse.self,
                                                     from: data) {
-            let render = prettyPrint([
-                    "状态码：\(error.status ?? 0)",
-                    "错误码：\(error.errorCode ?? "--")",
-                    "消息：\(error.message ?? "--")"
-                ])
+            let render = prettyPrint(["状态码：\(error.status ?? 0)",
+                                      "错误码：\(error.errorCode ?? "--")",
+                                      "消息：\(error.message ?? "--")"])
             await MainActor.run {
                 self.handleFailure(render + "\n\n" + raw)
             }
@@ -34,14 +32,12 @@ final class JobsNetworkingUploadDemoVC: JobsNetworkingMethodDemoVC {
         }
         let response = service.decode(DioUPLOADResponse.self,
                                       from: data)
-        let render = prettyPrint([
-                "文件名：\(response?.data?.fileName ?? "--")",
-                "大小：\(response?.data?.size ?? 0) bytes",
-                "类型：\(response?.data?.contentType ?? "--")",
-                "说明：\(response?.data?.description ?? "--")",
-                "分类：\(response?.data?.category ?? "--")",
-                "预览：\(response?.data?.preview ?? "--")"
-            ])
+        let render = prettyPrint(["文件名：\(response?.data?.fileName ?? "--")",
+                                  "大小：\(response?.data?.size ?? 0) bytes",
+                                  "类型：\(response?.data?.contentType ?? "--")",
+                                  "说明：\(response?.data?.description ?? "--")",
+                                  "分类：\(response?.data?.category ?? "--")",
+                                  "预览：\(response?.data?.preview ?? "--")"])
         onMainSync { [weak self] in
             guard let self else {
                 return

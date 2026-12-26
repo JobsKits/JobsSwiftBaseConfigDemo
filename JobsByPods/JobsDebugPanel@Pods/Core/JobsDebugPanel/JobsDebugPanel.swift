@@ -83,11 +83,9 @@ public final class JobsDebugPanel {
         #endif
         _ = UIApplication.jobsDebugPanelShakeHook
         let center = NotificationCenter.default
-        let activationNames: [Notification.Name] = [
-            UIScene.didActivateNotification,
-            UIApplication.didBecomeActiveNotification,
-            UIWindow.didBecomeKeyNotification
-        ]
+        let activationNames: [Notification.Name] = [UIScene.didActivateNotification,
+                                                    UIApplication.didBecomeActiveNotification,
+                                                    UIWindow.didBecomeKeyNotification]
         for name in activationNames {
             notificationTokens.append(center.addObserver(forName: name,
                                                          object: nil,

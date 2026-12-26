@@ -382,14 +382,12 @@ extension PromiseKitDemoVC {
     private func 一个接口失败不影响其它接口的成功结果展示() {
         setLoading(true,
                    text: "收集中...")
-        let promises: [Promise<String>] = [
-            service.fetchWidget(name: "推荐位",
-                                shouldFail: false),
-            service.fetchWidget(name: "运营角标",
-                                shouldFail: true),
-            service.fetchWidget(name: "活动弹窗",
-                                shouldFail: false)
-        ]
+        let promises: [Promise<String>] = [service.fetchWidget(name: "推荐位",
+                                                               shouldFail: false),
+                                           service.fetchWidget(name: "运营角标",
+                                                               shouldFail: true),
+                                           service.fetchWidget(name: "活动弹窗",
+                                                               shouldFail: false)]
         when(resolved: promises).done { [weak self] (results: [Result<String>]) in
             guard let self else {
                 return
@@ -590,11 +588,9 @@ private final class MockPromiseService {
     func fetchBanners() -> Promise<[PromiseKitDemoVC.Banner]> {
         Promise { seal in
             after(seconds: 0.8).done {
-                seal.fulfill([
-                        .init(title: "新人礼".tr),
-                        .init(title: "秒杀专区".tr),
-                        .init(title: "会员日".tr)
-                    ])
+                seal.fulfill([.init(title: "新人礼".tr),
+                              .init(title: "秒杀专区".tr),
+                              .init(title: "会员日".tr)])
             }
         }
     }

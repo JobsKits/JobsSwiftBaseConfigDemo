@@ -146,18 +146,16 @@ final class JobsImageRotationDemoVC: BaseVC {
         super.viewDidLoad()
         jobsSetupGKNav(title: "动态时钟图标@JobsImageRotation".tr)
         view.byBackgroundColor(JobsCor.systemBackground)
-        [
-            descriptionLabel,
-            clockwiseClockView,
-            counterclockwiseClockView,
-            clockwiseLabel,
-            counterclockwiseLabel,
-            startButton,
-            pauseButton,
-            resumeButton,
-            stopButton,
-            statusLabel
-        ].forEach {
+        [descriptionLabel,
+         clockwiseClockView,
+         counterclockwiseClockView,
+         clockwiseLabel,
+         counterclockwiseLabel,
+         startButton,
+         pauseButton,
+         resumeButton,
+         stopButton,
+         statusLabel].forEach {
             $0.byVisible(YES)
         }
     }

@@ -105,7 +105,9 @@ final class JobsAsyncUIKitTests: XCTestCase {
 
     @MainActor
     func testSystemFontSnapshotKeepsUIKitFontAndTraits() throws {
-        let fonts = [UIFont.systemFont(ofSize: 17), UIFont.monospacedSystemFont(ofSize: 19, weight: .bold)]
+        let fonts = [UIFont.systemFont(ofSize: 17),
+                     UIFont.monospacedSystemFont(ofSize: 19,
+                                                 weight: .bold)]
         let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
         for font in fonts {
             let spec = JobsAsyncUIKitText(text: "0123", font: font, adjustsFontForContentSizeCategory: false)
@@ -163,7 +165,9 @@ final class JobsAsyncUIKitTests: XCTestCase {
                 failed.fulfill()
             }
         }
-        view.content = .image(.init(data: Data([1, 2, 3])))
+        view.content = .image(.init(data: Data([1,
+                                                2,
+                                                3])))
         view.layoutSubviews()
         let work = try XCTUnwrap(scheduler.removeFirst())
         await work.runOffMain()

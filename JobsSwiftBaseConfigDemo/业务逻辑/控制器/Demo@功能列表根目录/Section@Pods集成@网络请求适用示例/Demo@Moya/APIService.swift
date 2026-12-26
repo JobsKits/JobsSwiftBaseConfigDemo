@@ -64,7 +64,10 @@ extension APIService {
             .never
         },
                                              session: session,
-                                             plugins: [logger, curl, token, TimeoutPlugin()])
+                                             plugins: [logger,
+                                                       curl,
+                                                       token,
+                                                       TimeoutPlugin()])
         return APIService(provider: provider)
     }
     /// stubbed：本地桩
@@ -81,7 +84,9 @@ extension APIService {
         let provider = MoyaProvider<DemoAPI>(stubClosure: { _ in
             .delayed(seconds: 0.3)
         },
-                                             plugins: [logger, curl, TimeoutPlugin()])
+                                             plugins: [logger,
+                                                       curl,
+                                                       TimeoutPlugin()])
         return APIService(provider: provider)
     }
 }

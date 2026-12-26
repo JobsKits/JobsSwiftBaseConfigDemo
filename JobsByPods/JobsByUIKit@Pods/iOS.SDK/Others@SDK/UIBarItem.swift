@@ -145,7 +145,10 @@ extension UIBarItem {
     @available(iOS 5.0, *)
     @discardableResult
     public func byCopyTitleTextAttributes(from src: UIControl.State = .normal,
-                                          to targets: [UIControl.State] = [.highlighted, .disabled, .focused, .selected]) -> Self {
+                                          to targets: [UIControl.State] = [.highlighted,
+                                                                           .disabled,
+                                                                           .focused,
+                                                                           .selected]) -> Self {
         let attrs = self.titleTextAttributes(for: src)
         targets.forEach {
             self.setTitleTextAttributes(attrs,

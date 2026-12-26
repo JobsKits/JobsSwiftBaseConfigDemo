@@ -94,7 +94,9 @@ final class LottieDemoVC: BaseVC {
     }()
 
     private lazy var loopSegment: UISegmentedControl = {
-        let seg = UISegmentedControl(items: ["once", "loop", "auto"])
+        let seg = UISegmentedControl(items: ["once",
+                                             "loop",
+                                             "auto"])
         seg.bySelectedSegmentIndex(1)
         seg.onJobsChange { [weak self] (sender: UISegmentedControl) in
             guard let self else {

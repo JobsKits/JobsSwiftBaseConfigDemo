@@ -21,12 +21,10 @@ final class JobsStringCompressionDemoVC: BaseVC {
 
     private var presentationObservers: [NSObjectProtocol] = []
 
-    private lazy var pages: [JobsStringCompressionPage] = [
-        JobsStringCompressionPage(operation: .compress) { [weak self] encoded in
-            self?.pages[JobsStringCompressionOperation.decompress.rawValue].receiveCompressedText(encoded)
-        },
-        JobsStringCompressionPage(operation: .decompress)
-    ]
+    private lazy var pages: [JobsStringCompressionPage] = [JobsStringCompressionPage(operation: .compress) { [weak self] encoded in
+        self?.pages[JobsStringCompressionOperation.decompress.rawValue].receiveCompressedText(encoded)
+    },
+                                                           JobsStringCompressionPage(operation: .decompress)]
 
     private lazy var segmentedDataSource = JXSegmentedTitleDataSource()
         .byTitleNormalFont(JobsFont.preferredFont(forTextStyle: .body))
@@ -72,7 +70,8 @@ final class JobsStringCompressionDemoVC: BaseVC {
         jobsSetupGKNav(title: "字符串压缩 / 解压".tr)
         listContainer.byVisible(YES)
         refreshPresentation()
-        let notifications: [Notification.Name] = [.JobsLanguageDidChange, .JobsThemeDidChange]
+        let notifications: [Notification.Name] = [.JobsLanguageDidChange,
+                                                  .JobsThemeDidChange]
         notifications.forEach { name in
             let token = NotificationCenter.default.addObserver(forName: name,
                                                                object: nil,
@@ -185,7 +184,11 @@ private final class JobsStringCompressionPage: UIView, JXSegmentedListContainerV
         UIStackView.jobsMake { _ in }
             .byAxis(.vertical)
             .bySpacing(8)
-            .byAddArrangedSubviews([inputTitleLabel, inputTextView, outputTitleLabel, outputTextView, actionButton])
+            .byAddArrangedSubviews([inputTitleLabel,
+                                    inputTextView,
+                                    outputTitleLabel,
+                                    outputTextView,
+                                    actionButton])
             .byAddTo(scrollView) { [unowned self] make in
                 make.edges.equalTo(scrollView.contentLayoutGuide).inset(16)
                 make.width.equalTo(scrollView.frameLayoutGuide).offset(-32)

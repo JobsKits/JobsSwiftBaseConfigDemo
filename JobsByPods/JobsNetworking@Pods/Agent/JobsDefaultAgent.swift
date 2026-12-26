@@ -306,7 +306,8 @@ public final class JobsDefaultAgent: JobsAgent,
         let baseURL = effectiveBaseURL
         guard var absoluteURL = URL(string: request.path,
                                     relativeTo: baseURL)?.absoluteURL,
-              ["http", "https"].contains(absoluteURL.scheme?.lowercased() ?? ""), absoluteURL.host != nil else {
+              ["http",
+               "https"].contains(absoluteURL.scheme?.lowercased() ?? ""), absoluteURL.host != nil else {
             throw JobsError.invalidRequest(reason: "Request URL must contain an http/https host")
         }
         let timeout = request.timeout ?? config.timeout
@@ -407,7 +408,9 @@ public final class JobsDefaultAgent: JobsAgent,
                           rawBody: prepared.rawBody,
                           encoding: String(describing: JobsEncodingRule.encoding(for: request)),
                           headers: prepared.headers.dictionary.filter {
-            !Set([config.traceHeaderKeys.requestId, config.traceHeaderKeys.traceId, config.traceHeaderKeys.spanId]).contains($0.key)
+            !Set([config.traceHeaderKeys.requestId,
+                  config.traceHeaderKeys.traceId,
+                  config.traceHeaderKeys.spanId]).contains($0.key)
         })
     }
 

@@ -14,7 +14,9 @@ final class JobsLinkageMenuStabilityTests: XCTestCase {
     func testExplicitHeightOverridesArrayAndInvalidHeightFallsBack() {
         let configuration = JobsSwiftLinkageMenuViewConfig()
         configuration.defaultMenuItemHeight = 72
-        configuration.menuItemHeights = [80, .nan, 100]
+        configuration.menuItemHeights = [80,
+                                         .nan,
+                                         100]
         configuration.menuItemHeightMap = [0: 96, 2: -1]
         XCTAssertEqual(configuration.itemHeight(at: 0), 96)
         XCTAssertEqual(configuration.itemHeight(at: 1), 72)

@@ -483,7 +483,8 @@ private extension JobsSwiftCalendar {
     }
 
     func jobsStartOfMonth(_ date: Date) -> Date {
-        var components = gregorian.dateComponents([.year, .month],
+        var components = gregorian.dateComponents([.year,
+                                                   .month],
                                                   from: date)
         components.day = 1
         return gregorian.date(from: components) ?? date
@@ -505,9 +506,11 @@ private extension JobsSwiftCalendar {
 
     func jobsDate(_ date: Date,
                   isSameMonthAs otherDate: Date) -> Bool {
-        let left = gregorian.dateComponents([.year, .month],
+        let left = gregorian.dateComponents([.year,
+                                             .month],
                                             from: date)
-        let right = gregorian.dateComponents([.year, .month],
+        let right = gregorian.dateComponents([.year,
+                                              .month],
                                              from: otherDate)
         return left.year == right.year && left.month == right.month
     }

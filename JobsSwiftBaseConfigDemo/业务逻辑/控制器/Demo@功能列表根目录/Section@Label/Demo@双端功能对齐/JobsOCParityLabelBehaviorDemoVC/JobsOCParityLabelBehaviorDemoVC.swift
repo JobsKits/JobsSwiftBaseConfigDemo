@@ -47,12 +47,10 @@ fileprivate struct JobsLabelBehaviorItem {
 final class JobsLabelBehaviorDemoVC: BaseVC {
 
     private static let reuseID = "JobsLabelBehaviorDemoCell"
-    private lazy var sections: [[JobsLabelBehaviorItem]] = [
-        makeItems(target: .label,
-                  includesCategoryScroll: true),
-        makeItems(target: .buttonTitleLabel,
-                  includesCategoryScroll: false)
-    ]
+    private lazy var sections: [[JobsLabelBehaviorItem]] = [makeItems(target: .label,
+                                                                      includesCategoryScroll: true),
+                                                            makeItems(target: .buttonTitleLabel,
+                                                                      includesCategoryScroll: false)]
 
     private lazy var tableView: UITableView = {
         UITableView(frame: .zero,
@@ -80,36 +78,34 @@ final class JobsLabelBehaviorDemoVC: BaseVC {
 
     private func makeItems(target: JobsLabelBehaviorTarget,
                            includesCategoryScroll: Bool) -> [JobsLabelBehaviorItem] {
-        var items = [
-            JobsLabelBehaviorItem(title: "固定宽高省略".tr,
-                                  subtitle: "定宽、定高、定字体，超出内容以省略号收口".tr,
-                                  target: target,
-                                  kind: .fixedTruncation),
-            JobsLabelBehaviorItem(title: "AutoScroll 单行滚动".tr,
-                                  subtitle: "固定宽高，超出内容横向往返滚动".tr,
-                                  target: target,
-                                  kind: .autoScroll),
-            JobsLabelBehaviorItem(title: "宽度自适应".tr,
-                                  subtitle: "定高不定宽，按文字真实宽度撑开".tr,
-                                  target: target,
-                                  kind: .widthAdaptive),
-            JobsLabelBehaviorItem(title: "缩小字号全展示".tr,
-                                  subtitle: "固定宽高，必要时缩小字号".tr,
-                                  target: target,
-                                  kind: .scaleToFit),
-            JobsLabelBehaviorItem(title: "普通文本自动换行".tr,
-                                  subtitle: "定宽不定高，按可用宽度自动换行".tr,
-                                  target: target,
-                                  kind: .automaticWrapping),
-            JobsLabelBehaviorItem(title: "普通文本手动换行".tr,
-                                  subtitle: "文本内置换行符，固定宽度展示多行".tr,
-                                  target: target,
-                                  kind: .manualNewline),
-            JobsLabelBehaviorItem(title: "富文本手动换行".tr,
-                                  subtitle: "分段配置字体、颜色和背景，并按换行符展示".tr,
-                                  target: target,
-                                  kind: .richText)
-        ]
+        var items = [JobsLabelBehaviorItem(title: "固定宽高省略".tr,
+                                           subtitle: "定宽、定高、定字体，超出内容以省略号收口".tr,
+                                           target: target,
+                                           kind: .fixedTruncation),
+                     JobsLabelBehaviorItem(title: "AutoScroll 单行滚动".tr,
+                                           subtitle: "固定宽高，超出内容横向往返滚动".tr,
+                                           target: target,
+                                           kind: .autoScroll),
+                     JobsLabelBehaviorItem(title: "宽度自适应".tr,
+                                           subtitle: "定高不定宽，按文字真实宽度撑开".tr,
+                                           target: target,
+                                           kind: .widthAdaptive),
+                     JobsLabelBehaviorItem(title: "缩小字号全展示".tr,
+                                           subtitle: "固定宽高，必要时缩小字号".tr,
+                                           target: target,
+                                           kind: .scaleToFit),
+                     JobsLabelBehaviorItem(title: "普通文本自动换行".tr,
+                                           subtitle: "定宽不定高，按可用宽度自动换行".tr,
+                                           target: target,
+                                           kind: .automaticWrapping),
+                     JobsLabelBehaviorItem(title: "普通文本手动换行".tr,
+                                           subtitle: "文本内置换行符，固定宽度展示多行".tr,
+                                           target: target,
+                                           kind: .manualNewline),
+                     JobsLabelBehaviorItem(title: "富文本手动换行".tr,
+                                           subtitle: "分段配置字体、颜色和背景，并按换行符展示".tr,
+                                           target: target,
+                                           kind: .richText)]
         if includesCategoryScroll {
             items.insert(JobsLabelBehaviorItem(title: "UILabel 分类单行滚动".tr,
                                                subtitle: "复用四种定尺寸文字策略的连续滚动能力".tr,

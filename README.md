@@ -407,7 +407,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：9034（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：9037（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<span id="component-sites"></span>**[组件官网目录](./JobsByPods/README.md)**　79 个本地组件可按名称查看环境要求、接入示例、架构图、关键流程和百分制评分。
 
 > **项目定位：** `JobsSwiftBaseConfigDemo`，面向 iOS 开发者的 Swift UIKit 基础工程、可复用本地 Pod 与原生 / 跨端能力实验集，用于快速验证组件和工程方案。
 
@@ -456,6 +458,8 @@ Demo首页右上圆圈省略号打开带柔和投影的紧凑圆角菜单，提�
 ### 1.4、<span id="lab-hardware">文字识别、远程控制与增强现实</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsByPods/JobsRustOCR@Pods/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库。
+
+[**JobsCallKit**](./JobsByPods/JobsCallKit@Pods/README.md)　[来电与推送片段](./SwiftDoc.md/Swift工程项目框架配置方案.md/Swift工程项目框架配置方案.md#jobs-call-kit)使用 `JobsCallKit`、`JobsPushKit`。从「系统能力与硬件通信 → CallKit · PushKit」手动演示系统来电、接听、静音与挂断。可在本机模拟有效或过期的 VoIP 载荷，无需推送证书。本机演示通话最多 30 秒，不拨号、不录音。真实推送默认关闭，注册条件及[实测范围](<./.项目相关报告/App骨架功能盘点.md#jobs-call-kit>)单列。
 
 [**JobsRemoteKits**](<./.项目相关报告/App骨架功能盘点.md#jobs-remote-kits>)　首页「系统能力与硬件通信」打开离线练习。开始共享后点画布验证拦截，申请控制并允许 30 秒，再次点击查看坐标。收回后仍可观看，停止共享清空画布。只操作练习画面。
 
@@ -13632,6 +13636,7 @@ PY_STATS
 | JobsSwiftAppTools | 0.0.1 | 本仓自维护 path | `./JobsByPods/JobsSwiftAppTools@Pods` | MIT（podspec 声明） | 直接 | Swift中，对UIKit进行的拓展（持续更新中） | import `JobsSwiftAppTools`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift`） |
 | JobsLuckyEnvelopeRain | 0.0.1 | 本仓自维护 path | `./JobsByPods/JobsLuckyEnvelopeRain@Pods` | MIT（podspec 声明） | 直接 | Swift中的一些手搓工具（持续更新） | import `JobsLuckyEnvelopeRain`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@红包雨/Demo@红包雨.swift`） |
 | JobsSwiftStandardLibrary | 0.0.1 | 本仓自维护 path | `./JobsByPods/JobsSwiftStandardLibrary@Pods` | MIT（podspec 声明） | 直接 | Swift中的一些手搓工具（持续更新） | import `JobsSwiftStandardLibrary`（`JobsByPods/JobsBy3rdTools@Pods/JobsInstrumentPanelView.swift`） |
+| JobsCallKit | 1.0.0 | 本仓自维护 path | [本地组件](./JobsByPods/JobsCallKit@Pods/README.md) | MIT | 直接 | 来电上报、通话操作和 VoIP 令牌管理。 | [JobsCallKitDemoVC](<./JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsCallKit/JobsCallKitDemoVC.swift>) |
 | JobsBluetooth | 1.0.0 | 本仓自维护 path | `./JobsByPods/JobsBluetooth@Pods` | MIT（podspec 声明） | 直接 | 面向多设备、多协议并支持 DSL 的通用 BLE 基础设施。 | import `JobsBluetooth`（`JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsBluetooth/JobsBluetoothDemoVC.swift`） |
 | JobsSwiftFoundation | 0.1.1 | 本仓自维护 path | `./JobsByPods/JobsSwiftFoundation@Pods` | MIT（podspec 声明） | 直接 | Swift中关于Foundation的拓展 | import `JobsSwiftFoundation`（`JobsByPods/JobsInheritance@Pods/UIViewController/BaseWebVC.swift`） |
 | JobsSwiftMetalKit | 0.1.0 | 本仓自维护 path | `./JobsByPods/MetalKit@Pods` | MIT（podspec 声明） | 直接 | Swift中关于MetalKit的拓展 | import `JobsSwiftMetalKit`（`JobsByPods/JobsBy3rdTools@Pods/PNPlayer/MetalRenderer.swift`） |

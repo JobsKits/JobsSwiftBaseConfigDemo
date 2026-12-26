@@ -17,7 +17,10 @@ final class JobsAsyncUIKitUISearchControllerExampleVC: JobsAsyncUIKitSystemContr
         .bySearchBar { searchBar in
             searchBar.byPlaceholder("筛选水果")
         }
-    private let fruits = ["Apple", "Apricot", "Banana", "Peach"]
+    private let fruits = ["Apple",
+                          "Apricot",
+                          "Banana",
+                          "Peach"]
 
     override func viewDidLoad() {
         super.viewDidLoad()

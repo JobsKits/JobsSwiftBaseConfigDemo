@@ -18,10 +18,8 @@ import JobsInheritance       // 页面和控件基类
 import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsAsyncUIKitDemoVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
-    private let entries = [
-        ("控件全配置", "jobs.asyncUIKit.controls", "slider.horizontal.3"),
-        ("朋友圈", "jobs.asyncUIKit.moments", "rectangle.stack"),
-    ]
+    private let entries = [("控件全配置", "jobs.asyncUIKit.controls", "slider.horizontal.3"),
+                           ("朋友圈", "jobs.asyncUIKit.moments", "rectangle.stack"),]
 
     private lazy var list = JobsAsyncUIKitControls.tableView()
         .byDataSource(self)

@@ -172,7 +172,9 @@ extension LaunchChecker {
         var cal = Calendar(identifier: .gregorian)
         cal.locale = Locale(identifier: "zh_CN")
         cal.timeZone = .current
-        let c = cal.dateComponents([.year, .month, .day],
+        let c = cal.dateComponents([.year,
+                                    .month,
+                                    .day],
                                    from: date)
         let y = UInt8(clamping: (c.year ?? 2000) - yearBase)
         let m = UInt8(clamping: c.month ?? 1)
@@ -448,8 +450,7 @@ public func networkRichListenerBy(_ view: UIView) {
                 JobsRichRun(.text(downStr))
                     .font(JobsFont.monospacedDigitSystemFont(ofSize: 11,
                                                              weight: .medium))
-                    .color(JobsCor.white)
-            ],
+                    .color(JobsCor.white)],
                                          paragraphStyle: paragraph)
         // 单例悬浮 Label + 富文本
             view.makeNetworkListener()

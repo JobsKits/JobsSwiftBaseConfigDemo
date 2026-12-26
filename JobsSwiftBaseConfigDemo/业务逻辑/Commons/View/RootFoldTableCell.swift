@@ -353,10 +353,8 @@ extension RootFoldTableCell {
         let nativeCount = items.prefix {
             RootListVC.isNativeDatabase($0.vcType)
         }.count
-        innerSections = [
-            (RootListVC.nativeDatabaseSectionTitle.tr, 0..<nativeCount),
-            (RootListVC.thirdPartyDatabaseSectionTitle.tr, nativeCount..<items.count)
-        ].filter { !$0.1.isEmpty }
+        innerSections = [(RootListVC.nativeDatabaseSectionTitle.tr, 0..<nativeCount),
+                         (RootListVC.thirdPartyDatabaseSectionTitle.tr, nativeCount..<items.count)].filter { !$0.1.isEmpty }
     }
 
     private func itemIndex(at indexPath: IndexPath) -> Int? {
@@ -662,7 +660,8 @@ extension RootFoldTableCell {
         guard let cell = cell as? RootFoldDemoItemCell else {
             return
         }
-        for label in [cell.titleLabel, cell.subtitleLabel] {
+        for label in [cell.titleLabel,
+                      cell.subtitleLabel] {
             if window != nil, isExpanded {
                 label.byResumeTextScroll()
             } else {
@@ -765,6 +764,7 @@ extension RootFoldTableCell {
             "JobsSwiftCommentDemoVC": "message", "JobsSwiftSearcherDemoVC": "magnifyingglass",
             "JobsAudioRecorderDemoVC": "mic.fill",
             "JobsBluetoothDemoVC": "antenna.radiowaves.left.and.right",
+            "JobsCallKitDemoVC": "phone.arrow.down.left",
             "JobsCoreMotionDemoVC": "gyroscope",
             "JobsSceneDelegateDemoVC": "macwindow.on.rectangle",
             "JobsMotionAppIconDemoVC": "app.badge.checkmark",

@@ -18,7 +18,64 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：36（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：68（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**消息列表**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+将系统消息放进支持置顶和批量选择的列表。
+
+**适用环境**　`JobsAdvancedMessageList 0.0.1` · `iOS 15.0 及以上 · Swift 5.0`　[JobsAdvancedMessageList.podspec](./JobsAdvancedMessageList.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsListCellSwipeActions、JobsListCellContextMenu。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsAdvancedMessageList', :path => 'JobsByPods/JobsAdvancedMessageList@Pods'
+```
+
+**调用示例**　用稳定 ID 创建 JobsAdvancedMessageItem，设置标题、摘要和 byTap 回调。交给 JobsAdvancedMessageListViewController，刷新时沿用原 ID 以保留选择。
+
+```swift
+import JobsAdvancedMessageList
+
+let item = JobsAdvancedMessageItem(id: "notice-1").byTitle("系统消息")
+    .bySubtitle("今晚维护")
+let list = JobsAdvancedMessageListViewController().byItems([item])
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsAdvancedMessageList"]
+  P --> A["JobsAdvancedMessageItem"]
+  A --> B["去重与置顶"]
+  P -.-> D["JobsListCellSwipeActions · JobsListCellContextMenu"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["带稳定标识的消息"] --> B["JobsAdvancedMessageItem"] --> C["去重与置顶"] --> D["消息列表"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 85/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsAdvancedMessageList.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | JobsAdvancedMessageList.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsAdvancedMessageList@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 20 / 30 | 在 Tests/ 识别 5 个测试声明，每项 5 分，上限 20 分。 **缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 供 [**UIKit**](https://developer.apple.com/documentation/uikit) 和 [**SwiftUI**](https://developer.apple.com/documentation/swiftui) 宿主复用的本地 [**CocoaPods**](https://cocoapods.org/) 组件。最低支持 iOS 15，默认使用表格和系统长按菜单。
 

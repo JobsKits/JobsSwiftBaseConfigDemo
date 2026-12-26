@@ -467,7 +467,8 @@ private extension JobsWorkerDemoVC {
                 }
             }
             .store(in: workerBag)
-        [count as JobsAnyValueListenable, keyword as JobsAnyValueListenable]
+        [count as JobsAnyValueListenable,
+         keyword as JobsAnyValueListenable]
             .everAll(label: "all.everAll") { [weak self] change in
                 onMainAsync(self) { owner in
                     owner.appendLog("everAll -> \(change.sourceName ?? "unknown") = \(change.newValue)")
@@ -593,7 +594,12 @@ private extension JobsWorkerDemoVC {
 
     @objc func didTapReplayKeyword() {
         appendLog("开始执行：回放输入序列 a -> ab -> abc -> abc -> abcd -> abcd")
-        ["a", "ab", "abc", "abc", "abcd", "abcd"].enumerated().forEach { element in
+        ["a",
+         "ab",
+         "abc",
+         "abc",
+         "abcd",
+         "abcd"].enumerated().forEach { element in
             let text = element.element
             JobsWorkerScheduler.default.schedule(after: JobsPeriod(Double(element.offset) * 0.15)) { [weak self] in
                 guard let self else {

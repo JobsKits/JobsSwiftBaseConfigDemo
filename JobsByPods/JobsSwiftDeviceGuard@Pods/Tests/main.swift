@@ -13,7 +13,8 @@ enum JobsSwiftDeviceGuardRegression {
     static func main() throws {
         let detectedFile = JobsDeviceGuardCheck(category: .fileSystem,
                                                 state: .detected,
-                                                evidence: ["a", "b"])
+                                                evidence: ["a",
+                                                           "b"])
         let detectedRuntime = JobsDeviceGuardCheck(category: .runtime,
                                                    state: .detected,
                                                    evidence: ["image"])
@@ -35,18 +36,26 @@ enum JobsSwiftDeviceGuardRegression {
                                   minimumDetectedCategories: threshold)
         }
 
-        precondition(report([detectedFile, detectedFile, passed]).verdict == .suspicious)
-        precondition(report([detectedFile, detectedRuntime]).verdict == .jailbroken)
-        precondition(report([detectedFile, detectedRuntime],
+        precondition(report([detectedFile,
+                             detectedFile,
+                             passed]).verdict == .suspicious)
+        precondition(report([detectedFile,
+                             detectedRuntime]).verdict == .jailbroken)
+        precondition(report([detectedFile,
+                             detectedRuntime],
                             threshold: 3).verdict == .suspicious)
-        precondition(report([detectedFile, detectedRuntime, detectedSandbox],
+        precondition(report([detectedFile,
+                             detectedRuntime,
+                             detectedSandbox],
                             threshold: 99).verdict == .jailbroken)
         precondition(report([detectedFile],
                             threshold: 0).minimumDetectedCategories == 2)
-        precondition(report([unavailable, passed]).verdict == .indeterminate)
+        precondition(report([unavailable,
+                             passed]).verdict == .indeterminate)
         precondition(report([skipped]).verdict == .indeterminate)
         precondition(report([]).verdict == .indeterminate)
-        precondition(report([passed, skipped]).verdict == .noIndicators)
+        precondition(report([passed,
+                             skipped]).verdict == .noIndicators)
         precondition(!report([passed]).shouldRestrict)
         precondition(report([unavailable]).shouldRestrict)
         precondition(report([detectedFile]).shouldRestrict)
@@ -64,7 +73,8 @@ enum JobsSwiftDeviceGuardRegression {
         precondition(JobsDeviceGuard.checkLoadedImages([],
                                                        images: []).state == .skipped)
         precondition(JobsDeviceGuard.checkFeaturePaths([]).state == .skipped)
-        precondition(JobsDeviceGuard.checkFeaturePaths(["relative", "/bad\0path"]).state == .unavailable)
+        precondition(JobsDeviceGuard.checkFeaturePaths(["relative",
+                                                        "/bad\0path"]).state == .unavailable)
 
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("JobsDeviceGuardRegression-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: directory,
@@ -86,7 +96,8 @@ enum JobsSwiftDeviceGuardRegression {
         precondition(fixtureContents == "keep")
         precondition(JobsDeviceGuard.checkSandboxWrites([directory.appendingPathComponent("missing").path]).state == .unavailable)
         precondition(JobsDeviceGuard.checkSandboxWrites([]).state == .skipped)
-        precondition(JobsDeviceGuard.checkLoadedImages(["", "/bad/path"],
+        precondition(JobsDeviceGuard.checkLoadedImages(["",
+                                                        "/bad/path"],
                                                        images: []).state == .unavailable)
         let deniedOperations = JobsDeviceGuardFileOperations(openExclusive: { _ in
             -1

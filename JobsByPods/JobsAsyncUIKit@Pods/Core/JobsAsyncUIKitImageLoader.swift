@@ -92,7 +92,8 @@ public final class JobsAsyncUIKitImageLoader {
     @discardableResult
     public func load(_ url: URL, handler: @escaping Handler) -> JobsAsyncUIKitImageLoad {
         let load = JobsAsyncUIKitImageLoad()
-        guard let scheme = url.scheme?.lowercased(), ["https", "http"].contains(scheme), url.host != nil else {
+        guard let scheme = url.scheme?.lowercased(), ["https",
+                                                      "http"].contains(scheme), url.host != nil else {
             enqueue(.failure(.unsupportedURL), for: load, handler: handler)
             return load
         }

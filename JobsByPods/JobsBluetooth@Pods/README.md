@@ -33,7 +33,65 @@
 
 ## <span id="前言">前言</span>
 
-> 当前总行数：119（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：152（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**蓝牙外设通信**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+用设备配置和命令模型组织 BLE 中心端通信。
+
+**适用环境**　`JobsBluetooth 1.0.0` · `iOS 12.0 及以上 · Swift 5.0`　[JobsBluetooth.podspec](./JobsBluetooth.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsBluetooth', :path => 'JobsByPods/JobsBluetooth@Pods'
+```
+
+**调用示例**　示例使用模拟传输，宿主需持续持有 manager。真机扫描前配置蓝牙用途说明，并按外设协议填写服务与特征 UUID。
+
+```swift
+import JobsBluetooth
+
+let manager = JobsBluetoothManager().byMockTransport(JobsBluetoothMockTransport().byEnabled(true))
+    .onPeripheralDiscovered { device in
+        print(device.name)
+    }
+manager.startScan()
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsBluetooth"]
+  P --> A["JobsBluetoothManager"]
+  A --> B["扫描匹配外设"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["设备配置"] --> B["JobsBluetoothManager"] --> C["扫描匹配外设"] --> D["发现设备回调"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsBluetooth.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsBluetooth.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsBluetooth@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > `JobsBluetooth` 基于 [**iOS**](https://developer.apple.com/ios/) 的 [**Core Bluetooth**](https://developer.apple.com/documentation/corebluetooth) 框架，实现[**低功耗蓝牙（BLE）**](https://www.bluetooth.com/bluetooth-le-primer/)中心设备的数据通信。本地 Pod 负责扫描、连接和数据收发，宿主通过链式 DSL 配置设备协议。下文介绍 [BLE 通信原理](#ble-basics)、[模拟扫描示例](#ble-quick-start)与[模块架构](#jobs-architecture)。
 

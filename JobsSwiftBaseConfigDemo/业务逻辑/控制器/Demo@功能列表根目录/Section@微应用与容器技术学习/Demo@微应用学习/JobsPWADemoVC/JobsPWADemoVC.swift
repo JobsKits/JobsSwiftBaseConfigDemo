@@ -31,7 +31,10 @@ final class JobsPWADemoVC: JobsMicroAppLabBaseVC,
         "默认加载随 App 打包的网页（Native 离线包，不是 SW）。也可输入自己的 HTTPS PWA，加载后检测该来源的 Service Worker / Cache。"
     }
     override var lessonActions: [UIButton] {
-        return [offlineButton, inspectButton, refreshButton, resetButton]
+        return [offlineButton,
+                inspectButton,
+                refreshButton,
+                resetButton]
     }
     private var showingBundled = true
     private var navigationGeneration = 0

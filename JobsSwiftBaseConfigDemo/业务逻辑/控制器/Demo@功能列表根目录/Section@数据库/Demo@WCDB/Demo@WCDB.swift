@@ -93,13 +93,15 @@ final class WCDBDemoVC: BaseVC {
         .byAxis(.horizontal)
         .byDistribution(.fillEqually)
         .bySpacing(8)
-        .byAddArrangedSubviews([insertButton, queryButton])
+        .byAddArrangedSubviews([insertButton,
+                                queryButton])
 
     private lazy var buttons = UIStackView.jobsMake { _ in }
         .byAxis(.vertical)
         .byDistribution(.fillEqually)
         .bySpacing(8)
-        .byAddArrangedSubviews([primaryButtons, clearButton])
+        .byAddArrangedSubviews([primaryButtons,
+                                clearButton])
 
     private lazy var console = UITextView.jobsMake { _ in }
         .byAccessibilityIdentifier("jobs.database.wcdb.console")
@@ -118,18 +120,16 @@ final class WCDBDemoVC: BaseVC {
         layoutContent()
         refreshLanguage()
         refreshSecondaryColors()
-        appearanceTokens = [
-            NotificationCenter.default.addObserver(forName: .JobsLanguageDidChange,
-                                                   object: nil,
-                                                   queue: .main) { [weak self] _ in
-                self?.refreshLanguage()
-            },
-            NotificationCenter.default.addObserver(forName: .JobsThemeDidChange,
-                                                   object: nil,
-                                                   queue: .main) { [weak self] _ in
-                self?.refreshSecondaryColors()
-            }
-        ]
+        appearanceTokens = [NotificationCenter.default.addObserver(forName: .JobsLanguageDidChange,
+                                                                   object: nil,
+                                                                   queue: .main) { [weak self] _ in
+            self?.refreshLanguage()
+        },
+                            NotificationCenter.default.addObserver(forName: .JobsThemeDidChange,
+                                                                   object: nil,
+                                                                   queue: .main) { [weak self] _ in
+                                self?.refreshSecondaryColors()
+                            }]
     }
 
     deinit {

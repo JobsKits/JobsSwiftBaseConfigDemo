@@ -12,7 +12,10 @@ final class JobsEmbeddedFlutterUITests: XCTestCase {
     func testOpenFlutterAndReturnToNative() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "FlutterDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "FlutterDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer {

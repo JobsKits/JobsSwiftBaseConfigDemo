@@ -25,10 +25,8 @@ final class LiveCommentDemoVC: BaseVC {
     private static let inputBarBottomSpacing: CGFloat = 8
 
     // Data
-    private var data: [LiveMsg] = [
-        .init(text: "欢迎来到直播间～"),
-        .init(text: "礼貌发言，气氛更好 😄")
-    ]
+    private var data: [LiveMsg] = [.init(text: "欢迎来到直播间～"),
+                                   .init(text: "礼貌发言，气氛更好 😄")]
     // 底部输入条：只跟随键盘顶部，不带动页面其它内容
     private lazy var accessory: LiveInputBar = {
         LiveInputBar()

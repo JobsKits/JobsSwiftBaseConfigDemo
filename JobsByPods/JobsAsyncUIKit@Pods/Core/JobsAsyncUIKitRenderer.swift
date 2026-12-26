@@ -286,8 +286,10 @@ enum RenderPainter {
         context.addPath(path)
         if let endColor = spec.gradientEndColor,
            let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
-                                     colors: [spec.fillColor, endColor] as CFArray,
-                                     locations: [0, 1]) {
+                                     colors: [spec.fillColor,
+                                              endColor] as CFArray,
+                                     locations: [0,
+                                                 1]) {
             context.saveGState()
             context.clip()
             context.drawLinearGradient(gradient, start: CGPoint(x: 0, y: rect.minY),

@@ -68,14 +68,16 @@ enum AsyncMomentsContent {
         guard start <= maximumPosts else {
             return []
         }
-        let authors = ["林晴", "Alex", "🪴 沈亦", "许舟", "陶知"]
-        let themes = [
-            "遇见周末的光",
-            "街角刚好开门的咖啡店",
-            "去园子里慢慢散步",
-            "通勤路上看到的天色",
-            "晚饭之后，沿着河走到天黑",
-        ]
+        let authors = ["林晴",
+                       "Alex",
+                       "🪴 沈亦",
+                       "许舟",
+                       "陶知"]
+        let themes = ["遇见周末的光",
+                      "街角刚好开门的咖啡店",
+                      "去园子里慢慢散步",
+                      "通勤路上看到的天色",
+                      "晚饭之后，沿着河走到天黑",]
         return (start...min(start + pageSize - 1, maximumPosts)).map { id in
             let index = (id - 1) % authors.count
             let opening = themes[index]
@@ -83,7 +85,11 @@ enum AsyncMomentsContent {
             \(opening)。想把这一天记下来，回去路上挑了几张照片。我们没急着赶路，沿着岸边看水面上的倒影。
             下次想找个晴天，再带着相机走一遍这条路，顺便记录咖啡馆开门的时间和风吹过窗帘的声音。
             """
-            let photoCount = [9, 1, 3, 0, 6][index]
+            let photoCount = [9,
+                              1,
+                              3,
+                              0,
+                              6][index]
             let body: String
             switch index {
             case 3:

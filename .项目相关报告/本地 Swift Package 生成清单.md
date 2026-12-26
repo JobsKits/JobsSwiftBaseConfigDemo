@@ -23,6 +23,7 @@
 | JobsByQuartzCore | 已生成库产品 | 最低 iOS 随依赖调整到 15.0 |
 | JobsByUIKit | 已生成库产品 | 资源已声明；CocoaPods 命名 bundle 的运行时查找路径需要回归；最低 iOS 随依赖调整到 15.0 |
 | JobsByWebKit | 已生成库产品 | 最低 iOS 随依赖调整到 15.0 |
+| JobsCallKit | 已生成库产品 |  |
 | JobsContactIndex | 已生成库产品 |  |
 | JobsCountdownButton | 已生成库产品 | 最低 iOS 随依赖调整到 15.0 |
 | JobsCryptoKit | 已生成库产品 |  |

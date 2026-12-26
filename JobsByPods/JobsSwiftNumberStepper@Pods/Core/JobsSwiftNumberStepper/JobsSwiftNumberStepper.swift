@@ -58,11 +58,9 @@ public final class JobsSwiftNumberStepper: UIControl {
     }()
 
     private lazy var contentStackView: UIStackView = {
-        UIStackView(arrangedSubviews: [
-                decreaseButton,
-                textField,
-                increaseButton
-            ])
+        UIStackView(arrangedSubviews: [decreaseButton,
+                                       textField,
+                                       increaseButton])
             .byAxis(.horizontal)
             .byAlignment(.fill)
             .byDistribution(.fill)

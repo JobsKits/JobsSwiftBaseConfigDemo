@@ -51,7 +51,9 @@ public final class JobsAvatarHistoryVideoView: UIView, BMPlayerLayerViewDelegate
             .byCornerRadius(12)
             .byLayoutMargins(UIEdgeInsets(top: 10, left: 14, bottom: 10, right: 14))
             .byLayoutMarginsRelativeArrangement(true)
-            .byAddArrangedSubviews([titleLabel, progressBar, spinner])
+            .byAddArrangedSubviews([titleLabel,
+                                    progressBar,
+                                    spinner])
             .byHidden(true)
             .byAccessibilityIdentifier("jobs.avatarHistory.videoDownload")
     }
@@ -80,7 +82,8 @@ public final class JobsAvatarHistoryVideoView: UIView, BMPlayerLayerViewDelegate
             make.top.trailing.equalToSuperview().inset(12)
             make.size.equalTo(44)
         }
-        for name in [UIApplication.didBecomeActiveNotification, UIApplication.willResignActiveNotification,
+        for name in [UIApplication.didBecomeActiveNotification,
+                     UIApplication.willResignActiveNotification,
                      UIAccessibility.reduceMotionStatusDidChangeNotification] {
             NotificationCenter.default.addObserver(self, selector: #selector(applicationChanged(_:)), name: name, object: nil)
         }

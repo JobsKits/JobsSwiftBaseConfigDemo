@@ -38,6 +38,7 @@
 - [JobsAsyncUIKit Demo](#jobsasyncuikit-assets)
 - [本地 SwiftPM 资源与 Flutter 构建资产](#swiftpm-resource-lookup)
 - [离线消息恢复与确认去重](#jobs-mobile-db)
+- [系统来电与 VoIP 推送](#jobs-call-kit)
 - [JobsRemoteKits 离线授权练习](#jobs-remote-kits)
 - [Swift 官网与交互体验](#swift-site-lab)
 
@@ -54,7 +55,11 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：286（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：294（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+**集合字面量**　[主工程](../JobsSwiftBaseConfigDemo/)和[自有组件](../JobsByPods/README.md)的多元素 `Set`、`Array` 逐项对齐，嵌套项按各自层级排版。首页路由、交互、默认值、存储和生命周期未变。Swift 解析、格式复查与隔离的 arm64 模拟器 Debug 构建通过。未复测界面和真机。
+
+<span id="component-sites"></span>**[组件官网](../JobsByPods/README.md)**　79 个本地站点。从各包 `官网/index.html` 离线打开，默认跟随系统，主题保存在浏览器本地。三维标志离屏暂停，无 WebGL 时静态显示。README 与清单提供接入、存储、图表和评分依据，Agent.md 约定同轮更新。已验桌面浏览器离线加载、图表与窄屏布局。线上发布、真机交互和宿主运行另验。 [生成器](../Scripts/组件官网.mjs/README.md)提供只读核对。
 
 核查日期：2026-11-15，抽屉设置路由更新于 2026-11-30。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**不统计 Demo 子页面内的业务功能**；菜单目的页只核对是否真正路由进入。实际验证范围见第三节，实体交互尚待验收。
 
@@ -92,7 +97,7 @@ Xcode 27.3 Debug 构建通过。[布局测试](../JobsSwiftBaseConfigDemoTests/R
 | SKEL-24 | 前后台／离屏计时 | Root销毁stop并移除Timer；Scene记录前后台；首页viewWillDisappear只显式pause进度图标Timer | 时间／旋转Timer后台及离屏策略需结合公共Timer实测 | `TimerID，无新偏好` | 部分核查，不能宣称已全停 | [Demo@功能列表根目录.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift>)（`override func viewWillDisappear`） |
 | SKEL-25 | 全局通知／日志／Flutter | App启用崩溃监控、主题资源、本地通知、语言、日志、Debug工具；Flutter条件导入创建引擎与桥 | 风险门禁放行后初始化；权限和服务单独验收 | `进程资源／本地通知与崩溃状态` | 宿主接线已核，实体未验 | [AppDelegate.swift](<../JobsSwiftBaseConfigDemo/启动入口/AppDelegate.swift>) 第 250 行（`func SA()`） |
 | SKEL-26 | 最近使用 | 侧栏真实独立列表；普通组／置顶／搜索与最近列表打开真实Demo时记录；去重前插最多30个稳定类标识，按当前注册表过滤已移除项，重启恢复 | 默认空；重载动作与JobsEmptyAuto完整空态，返回列表保留视图与当前位置；全局主题／十语和原tl响应，目的页标题按当前语言解析 | `com.BSports.JobsSwiftRecentDemoUserDefaultsKey` | 存储隔离7项、11套文案解析与隔离副本arm64完整构建通过；实触待验 | [RootRecentDemoStore.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootRecentDemoStore.swift>)、[RootRecentDemosVC.swift](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootRecentDemosVC.swift>) |
-| SKEL-27 | `.项目相关报告/` 的 [**Xcode**](https://developer.apple.com/xcode/) 物理目录入口 | 根导航使用蓝色 `PBXFileSystemSynchronizedRootGroup`，按磁盘自动发现文件与子目录，增删报告不需逐个维护引用 | 仅导航，不属于任何 target，不进入 Sources／Resources／Copy Files | `磁盘文件；无App偏好或运行时生命周期` | 同步组与无target归属已只读核对；迁移前在 Xcode 已实看蓝色目录展开并显示 5 份物理报告。迁移后目录展开及文件增删跟随待实测 | [project.pbxproj](<../JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj>) 的 `.项目相关报告` 同步组与根导航 |
+| SKEL-27 | 仓库根目录 `.项目相关报告/` | 直接从磁盘查阅，[**Xcode**](https://developer.apple.com/xcode/) 工程导航不显示报告目录 | 不关联任何 target，不参与编译、资源复制或打包 | 仅存磁盘，无 App 偏好或运行时生命周期 | 工程配置已解析，已在打开的工作区确认根导航无报告项 | [project.pbxproj](<../JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj>) |
 
 ### 1.1、<span id="build-tools">构建依赖与缓存管理</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -497,6 +502,15 @@ iOS 27.2 模拟器使用同一 XCTest 复现旧包点「显示」未打开。旧
 表中保留首次接入的完整实测。2026-12-15 改用 [**CocoaPods**](https://cocoapods.org/) 后，[本地模块复验](./JobsMobileDB/CocoaPods.json)通过。锁定依赖安装和模拟器测试包构建成功，组件测试 2 项通过。宿主测试 49 项通过、2 项仅适用于阻断专用构建而跳过。以注册路由从冷启动直达页面，核对生成样例、离线发送、强退后恢复、手动重开和重复确认。最后总数为 1,001，待发 0，已发送 1。
 
 此前在隔离副本中使用 [**Xcode**](https://developer.apple.com/xcode/) 27.2（27B52），调试构建，iPhone 17 模拟器，[**iOS**](https://developer.apple.com/ios/) 27.2（24B8117），arm64。使用临时 [**XCUITest**](https://developer.apple.com/documentation/xcuiautomation) 从首页点击，逐步记录界面与耗时。主应用和宿主单测包使用工作流的 `build-for-testing` 构建通过。按工作流运行 `test-without-building`，51 项中 49 项通过，2 项需要 `JOBS_DEVICE_GUARD_FORCE_BLOCK_TESTING` 专用阻断构建而按设计跳过，0 项失败。工作流文件已通过 [**actionlint**](https://github.com/rhysd/actionlint) 1.7.12。远端同一提交运行、真机、十种语言与全部主题的逐组合检查待验。
+
+## <span id="jobs-call-kit">系统来电与 VoIP 推送</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+| 项目 | 范围 |
+| --- | --- |
+| 入口 | 首页「系统能力与硬件通信 → CallKit · PushKit」或调试路由 [JobsCallKitDemoVC](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsCallKit/JobsCallKitDemoVC.swift>)，使用 [JobsCallKit](../JobsByPods/JobsCallKit@Pods/README.md)。 |
+| 操作 | 手动请求系统来电，可接听、静音或挂断。用相同的解码器模拟有效或过期 VoIP 载荷，过期样本只显示拒绝。本机演示无需证书，不拨号、不录音，最多 30 秒。真实推送默认关闭，缺少后台 VoIP 模式时提示签名与配置要求。 |
+| 状态 | 令牌、通话和最近 256 条结束记录只驻内存。页面退出取消计时、停止注册、结束演示通话。事件绑定按页面释放，未修改宿主签名和推送权限。 |
+| 差异与验证 | Xcode 27.3、iOS 27.3 独立模拟器测试 8 项通过。注入系统结果，覆盖重复、拒绝、迟到、异常载荷、接听、静音、挂断、超时与重置。11 语资源通过语法检查。Swift 基座 Debug 构建和 [Demo 界面测试](../JobsSwiftBaseConfigDemoUITests/JobsCallKitDemoUITests.swift)通过。[页面截图](./JobsCallKit/JobsCallKitDemoVC.png)来自独立模拟器。实点过期样本仅提示拒绝，注册按钮提示缺少配置。有效样本和本机来电均返回系统拒绝且可重试。系统接听界面、30 秒限时、签名真机、锁屏推送、令牌轮换与网络媒体均待验。 |
 
 ## <span id="jobs-remote-kits">JobsRemoteKits 离线授权练习</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

@@ -21,10 +21,14 @@ final class RootFloatingClockLayoutTests: XCTestCase {
         let closed = CGRect(x: 0, y: 59, width: 390, height: 700)
         let expanded = CGRect(x: 0, y: 0, width: 869, height: 648)
         let reversed = CGRect(x: 82, y: 0, width: 869, height: 648)
-        for right in [true, false] {
+        for right in [true,
+                      false] {
             var center = CGPoint.zero
             var previous: CGRect?
-            for area in [closed, expanded, reversed, closed] {
+            for area in [closed,
+                         expanded,
+                         reversed,
+                         closed] {
                 center = RootFloatingClockLayout.actionCenter(size: size,
                                                               currentCenter: center,
                                                               previousArea: previous,
@@ -57,7 +61,9 @@ final class RootFloatingClockLayoutTests: XCTestCase {
                                                 availableSize: CGSize(width: 390, height: 700))
         XCTAssertLessThan(size.width, 166)
         XCTAssertGreaterThanOrEqual(size.height, 44)
-        for time in ["00:00:00", "11:11:11", "23:59:59"] {
+        for time in ["00:00:00",
+                     "11:11:11",
+                     "23:59:59"] {
             XCTAssertLessThanOrEqual((time as NSString).size(withAttributes: [.font: timeFont]).width,
                                      size.width - RootFloatingClockLayout.horizontalPadding * 2)
         }

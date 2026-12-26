@@ -82,49 +82,51 @@ final class EmptyTableViewDemoVC: BaseVC {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
         jobsSetupGKNav(title: "UITableView@空态刷新".tr,
-                       rightButtons: [
-                UIButton.sys()
-                    .tr_setTitle("空数据刷新".tr, for: .normal)
+                       rightButtons: [UIButton.sys()
+                    .tr_setTitle("空数据刷新".tr,
+                                 for: .normal)
                     .byTitleFont(JobsFont.systemFont(ofSize: 8,
                                                      weight: .medium))
-                /// 按钮图片@图文关系
-                .byImagePlacement(.top)
-                    .byImage("trash.circle".sysImg,
-                             for: .normal)
-                    .byImage("trash.circle.fill".sysImg,
-                             for: .selected)
-                /// 事件触发@点按
-                .onTap { [weak self] sender in
-                guard let self else {
+                           /// 按钮图片@图文关系
+                           .byImagePlacement(.top)
+                           .byImage("trash.circle".sysImg,
+                                    for: .normal)
+                           .byImage("trash.circle.fill".sysImg,
+                                    for: .selected)
+                           /// 事件触发@点按
+                           .onTap { [weak self] sender in
+                               guard let self else {
                     return
                 }
-                sender.byToggleSelected()
-                print("🛑 手动停止刷新")
-                items.removeAll()
-                tableView.byReloadData()
-                updateFooterAvailability()
-                tableView.byReloadEmptyViewAuto()
-            }
+                               sender.byToggleSelected()
+                               print("🛑 手动停止刷新")
+                               items.removeAll()
+                               tableView.byReloadData()
+                               updateFooterAvailability()
+                               tableView.byReloadEmptyViewAuto()
+                           }
                     .byAdd({ make in
-                make.size.equalTo(CGSize(width: 70, height: 44))
-            }),
-                UIButton.sys()
-                    .tr_setTitle("数据刷新".tr, for: .normal)
+                        make.size.equalTo(CGSize(width: 70,
+                                                 height: 44))
+                    }),
+                                      UIButton.sys()
+                    .tr_setTitle("数据刷新".tr,
+                                 for: .normal)
                     .byTitleFont(JobsFont.systemFont(ofSize: 8,
                                                      weight: .medium))
-                /// 按钮图片@图文关系
-                .byImagePlacement(.top)
-                    .byImage("arrow.clockwise.circle".sysImg,
-                             for: .normal)
-                    .byImage("arrow.clockwise.circle.fill".sysImg,
-                             for: .selected)
-                /// 事件触发@点按
-                .onTap { [weak self] sender in
-                guard let self else {
+                                          /// 按钮图片@图文关系
+                                          .byImagePlacement(.top)
+                                          .byImage("arrow.clockwise.circle".sysImg,
+                                                   for: .normal)
+                                          .byImage("arrow.clockwise.circle.fill".sysImg,
+                                                   for: .selected)
+                                          /// 事件触发@点按
+                                          .onTap { [weak self] sender in
+                                              guard let self else {
                     return
                 }
-                sender.byToggleSelected()
-                if items.isEmpty {
+                                              sender.byToggleSelected()
+                                              if items.isEmpty {
                     items = (1 ... 12).map {
                         "Row \($0)"
                     }
@@ -134,14 +136,14 @@ final class EmptyTableViewDemoVC: BaseVC {
                         "Row \(base + $0)"
                     }
                 }
-                tableView.byReloadData()
-                updateFooterAvailability()
-                tableView.byReloadEmptyViewAuto()
-            }
+                                              tableView.byReloadData()
+                                              updateFooterAvailability()
+                                              tableView.byReloadEmptyViewAuto()
+                                          }
                     .byAdd({ make in
-                make.size.equalTo(CGSize(width: 60, height: 44))
-            })
-            ])
+                        make.size.equalTo(CGSize(width: 60,
+                                                 height: 44))
+                    })])
         tableView.byVisible(true)
     }
     /// Footer 可用性（示例实现）

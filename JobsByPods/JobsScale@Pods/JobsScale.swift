@@ -52,13 +52,11 @@ public enum JobsScale {
     /// - 390: 1.05
     /// - 414: 1.08
     /// - 430+: 1.14
-    private static var fontBreakpoints: [(maxWidth: CGFloat, scale: CGFloat)] = [
-        (375, 1.00),
-        (390, 1.05),
-        (414, 1.08),
-        (430, 1.14),
-        (.greatestFiniteMagnitude, 1.14)
-    ]
+    private static var fontBreakpoints: [(maxWidth: CGFloat, scale: CGFloat)] = [(375, 1.00),
+                                                                                 (390, 1.05),
+                                                                                 (414, 1.08),
+                                                                                 (430, 1.14),
+                                                                                 (.greatestFiniteMagnitude, 1.14)]
     // MARK: Setup
     public static func setup(designWidth: CGFloat,
                              designHeight: CGFloat,

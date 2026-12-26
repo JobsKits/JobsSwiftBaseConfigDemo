@@ -81,11 +81,9 @@ final class SafetyPresentDemoVC: BaseVC {
     }()
 
     private lazy var heroContentStack: UIStackView = {
-        UIStackView(arrangedSubviews: [
-                heroBadgeLabel,
-                heroTitleLabel,
-                heroDetailLabel
-            ])
+        UIStackView(arrangedSubviews: [heroBadgeLabel,
+                                       heroTitleLabel,
+                                       heroDetailLabel])
             .byAxis(.vertical)
             .bySpacing(6)
             .byAlignment(.fill)
@@ -174,7 +172,9 @@ final class SafetyPresentDemoVC: BaseVC {
             )
                     .byModalPresentationStyle(.custom)
                     .byTransitioningDelegate(self)
-                    .byData(["大树".tr, "小草".tr, "太阳".tr])
+                    .byData(["大树".tr,
+                             "小草".tr,
+                             "太阳".tr])
                     .onResult { id in
                         print("回来了 \(String(describing: id))")
                     }
@@ -186,12 +186,10 @@ final class SafetyPresentDemoVC: BaseVC {
     }()
 
     private lazy var contentStack: UIStackView = {
-        UIStackView(arrangedSubviews: [
-                heroCard,
-                systemPresentButton,
-                innerPresentView,
-                halfSheetButton
-            ])
+        UIStackView(arrangedSubviews: [heroCard,
+                                       systemPresentButton,
+                                       innerPresentView,
+                                       halfSheetButton])
             .byAxis(.vertical)
             .bySpacing(16)
             .byAlignment(.fill)

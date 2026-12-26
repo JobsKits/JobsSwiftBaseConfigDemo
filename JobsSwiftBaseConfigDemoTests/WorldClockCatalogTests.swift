@@ -17,7 +17,8 @@ final class WorldClockCatalogTests: XCTestCase {
     private let summer = Date(timeIntervalSince1970: 1_784_116_800)
 
     func testEveryEffectiveOffsetHasExactlyOneRepresentative() {
-        for date in [winter, summer] {
+        for date in [winter,
+                     summer] {
             let entries = WorldClockCatalog.entries(at: date)
             let expected = Set((TimeZone.knownTimeZoneIdentifiers + ["Etc/GMT+12"]).compactMap {
                 TimeZone(identifier: $0)?.secondsFromGMT(for: date)
@@ -31,7 +32,8 @@ final class WorldClockCatalogTests: XCTestCase {
     }
 
     func testParisAndNewYorkRemainRepresentativesAcrossDST() {
-        for (date, paris, newYork) in [(winter, 3600, -18000), (summer, 7200, -14400)] {
+        for (date, paris, newYork) in [(winter, 3600, -18000),
+                                       (summer, 7200, -14400)] {
             let entries = WorldClockCatalog.entries(at: date)
             XCTAssertEqual(entries.first(where: { $0.offset == paris })?.id, "Europe/Paris")
             XCTAssertEqual(entries.first(where: { $0.offset == newYork })?.id, "America/New_York")

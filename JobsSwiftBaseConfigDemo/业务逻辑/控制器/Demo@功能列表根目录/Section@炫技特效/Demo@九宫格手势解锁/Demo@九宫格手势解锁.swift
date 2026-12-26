@@ -57,7 +57,8 @@ final class GestureUnlockDemoVC: BaseVC {
     #endif
 
     private lazy var modeControl: UISegmentedControl = {
-        UISegmentedControl(items: ["设置/重置".tr, "验证".tr])
+        UISegmentedControl(items: ["设置/重置".tr,
+                                   "验证".tr])
             .byAccessibilityIdentifier("jobs.gesture.pattern.mode")
             .bySelectedSegmentIndex(1)
             .onJobsChange { [weak self] (seg: UISegmentedControl) in
@@ -273,11 +274,16 @@ extension GestureUnlockDemoVC {
         guard ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") else {
             return
         }
-        let patterns: [(String, String, [Int])] = [
-            ("A", "组件图案 A", [0, 2, 5, 5]),
-            ("B", "组件图案 B", [0, 6, 7, 7]),
-            ("short", "组件短图案", [0, 1])
-        ]
+        let patterns: [(String, String, [Int])] = [("A", "组件图案 A", [0,
+                                                                    2,
+                                                                    5,
+                                                                    5]),
+                                                   ("B", "组件图案 B", [0,
+                                                                    6,
+                                                                    7,
+                                                                    7]),
+                                                   ("short", "组件短图案", [0,
+                                                                       1])]
         let buttons = patterns.map { key, title, indices in
             UIButton.sys()
                 .byTitle(title, for: .normal)

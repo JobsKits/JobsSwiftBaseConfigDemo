@@ -69,7 +69,8 @@ final class SkeletonUserCell: UITableViewCell {
             .byAlignment(.fill)
             .byDistribution(.fill)
             .bySpacing(6)
-            .byAddArrangedSubviews([titleLabel, subtitleLabel])
+            .byAddArrangedSubviews([titleLabel,
+                                    subtitleLabel])
             .byAddTo(contentView) { [unowned self] make in
                 make.leading.equalTo(avatar.snp.trailing).offset(12)
                 make.trailing.equalToSuperview().inset(16)

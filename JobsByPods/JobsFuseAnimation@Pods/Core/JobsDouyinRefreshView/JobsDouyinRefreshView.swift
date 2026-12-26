@@ -263,38 +263,58 @@ public final class JobsDouyinRefreshView: UIView,
         let center = CGPoint(x: bounds.midX,
                              y: bounds.midY)
         let halfTravel = config.horizontalTravel / 2
-        let redPositions = [
-            CGPoint(x: center.x - halfTravel,
-                    y: center.y),
-            CGPoint(x: center.x,
-                    y: center.y - config.jumpHeight),
-            CGPoint(x: center.x + halfTravel,
-                    y: center.y),
-            CGPoint(x: center.x,
-                    y: center.y + config.jumpHeight * 0.55),
-            CGPoint(x: center.x - halfTravel,
-                    y: center.y)
-        ]
-        let greenPositions = [
-            CGPoint(x: center.x + halfTravel,
-                    y: center.y),
-            CGPoint(x: center.x,
-                    y: center.y + config.jumpHeight * 0.55),
-            CGPoint(x: center.x - halfTravel,
-                    y: center.y),
-            CGPoint(x: center.x,
-                    y: center.y - config.jumpHeight),
-            CGPoint(x: center.x + halfTravel,
-                    y: center.y)
-        ]
+        let redPositions = [CGPoint(x: center.x - halfTravel,
+                                    y: center.y),
+                            CGPoint(x: center.x,
+                                    y: center.y - config.jumpHeight),
+                            CGPoint(x: center.x + halfTravel,
+                                    y: center.y),
+                            CGPoint(x: center.x,
+                                    y: center.y + config.jumpHeight * 0.55),
+                            CGPoint(x: center.x - halfTravel,
+                                    y: center.y)]
+        let greenPositions = [CGPoint(x: center.x + halfTravel,
+                                      y: center.y),
+                              CGPoint(x: center.x,
+                                      y: center.y + config.jumpHeight * 0.55),
+                              CGPoint(x: center.x - halfTravel,
+                                      y: center.y),
+                              CGPoint(x: center.x,
+                                      y: center.y - config.jumpHeight),
+                              CGPoint(x: center.x + halfTravel,
+                                      y: center.y)]
         let redAnimation = jobs_animationGroup(positions: redPositions,
-                                               scales: [0.84, 1.12, 0.84, 0.72, 0.84],
-                                               opacities: [0.88, 1, 0.88, 0.74, 0.88],
-                                               zPositions: [1, 2, 1, 0, 1])
+                                               scales: [0.84,
+                                                        1.12,
+                                                        0.84,
+                                                        0.72,
+                                                        0.84],
+                                               opacities: [0.88,
+                                                           1,
+                                                           0.88,
+                                                           0.74,
+                                                           0.88],
+                                               zPositions: [1,
+                                                            2,
+                                                            1,
+                                                            0,
+                                                            1])
         let greenAnimation = jobs_animationGroup(positions: greenPositions,
-                                                 scales: [0.84, 0.72, 0.84, 1.12, 0.84],
-                                                 opacities: [0.88, 0.74, 0.88, 1, 0.88],
-                                                 zPositions: [0, 0, 1, 2, 0])
+                                                 scales: [0.84,
+                                                          0.72,
+                                                          0.84,
+                                                          1.12,
+                                                          0.84],
+                                                 opacities: [0.88,
+                                                             0.74,
+                                                             0.88,
+                                                             1,
+                                                             0.88],
+                                                 zPositions: [0,
+                                                              0,
+                                                              1,
+                                                              2,
+                                                              0])
         redDotLayer.add(redAnimation,
                         forKey: "jobs.douyin.refresh")
         greenDotLayer.add(greenAnimation,
@@ -308,7 +328,11 @@ public final class JobsDouyinRefreshView: UIView,
                                      scales: [CGFloat],
                                      opacities: [Float],
                                      zPositions: [CGFloat]) -> CAAnimationGroup {
-        let keyTimes: [NSNumber] = [0, 0.25, 0.5, 0.75, 1]
+        let keyTimes: [NSNumber] = [0,
+                                    0.25,
+                                    0.5,
+                                    0.75,
+                                    1]
         let timing = CAMediaTimingFunction(controlPoints: 0.45,
                                            0,
                                            0.2,
@@ -319,24 +343,36 @@ public final class JobsDouyinRefreshView: UIView,
             NSValue(cgPoint: $0)
         })
             .byKeyTimes(keyTimes)
-            .byTimingFunctions([timing, timing, timing, timing])
+            .byTimingFunctions([timing,
+                                timing,
+                                timing,
+                                timing])
         let scale = CAKeyframeAnimation(keyPath: "transform.scale")
         scale
             .byValues(scales)
             .byKeyTimes(keyTimes)
-            .byTimingFunctions([timing, timing, timing, timing])
+            .byTimingFunctions([timing,
+                                timing,
+                                timing,
+                                timing])
         let opacity = CAKeyframeAnimation(keyPath: "opacity")
         opacity
             .byValues(opacities)
             .byKeyTimes(keyTimes)
-            .byTimingFunctions([timing, timing, timing, timing])
+            .byTimingFunctions([timing,
+                                timing,
+                                timing,
+                                timing])
         let zPosition = CAKeyframeAnimation(keyPath: "zPosition")
         zPosition
             .byValues(zPositions)
             .byKeyTimes(keyTimes)
             .byCalculationMode(.discrete)
         let group = CAAnimationGroup.jobsMake { _ in }
-        group.animations = [position, scale, opacity, zPosition]
+        group.animations = [position,
+                            scale,
+                            opacity,
+                            zPosition]
         group.duration = config.cycleDuration
         group.repeatCount = .infinity
         group.isRemovedOnCompletion = false
@@ -350,7 +386,8 @@ public final class JobsDouyinRefreshView: UIView,
         }
         pausedTime = redDotLayer.convertTime(CACurrentMediaTime(),
                                              from: nil)
-        for dotLayer in [redDotLayer, greenDotLayer] {
+        for dotLayer in [redDotLayer,
+                         greenDotLayer] {
             dotLayer.speed = 0
             dotLayer.timeOffset = pausedTime
         }
@@ -362,7 +399,8 @@ public final class JobsDouyinRefreshView: UIView,
             return
         }
         let pausedTime = redDotLayer.timeOffset
-        for dotLayer in [redDotLayer, greenDotLayer] {
+        for dotLayer in [redDotLayer,
+                         greenDotLayer] {
             dotLayer.speed = 1
             dotLayer.timeOffset = 0
             dotLayer.beginTime = 0
@@ -373,7 +411,8 @@ public final class JobsDouyinRefreshView: UIView,
     }
 
     private func jobs_removeAnimations() {
-        for dotLayer in [redDotLayer, greenDotLayer] {
+        for dotLayer in [redDotLayer,
+                         greenDotLayer] {
             dotLayer.removeAllAnimations()
             dotLayer.speed = 1
             dotLayer.timeOffset = 0

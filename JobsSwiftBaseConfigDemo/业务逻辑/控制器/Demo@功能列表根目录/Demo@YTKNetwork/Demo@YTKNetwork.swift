@@ -29,7 +29,9 @@ private enum DemoHTTPMethod: String, CaseIterable {
 
     /// 只有带正文的演示方法需要编码 JSON。
     var sendsBody: Bool {
-        [.post, .put, .patch].contains(self)
+        [.post,
+         .put,
+         .patch].contains(self)
     }
 }
 
@@ -191,7 +193,8 @@ private final class YTKHTTPMethodDemoVC: BaseVC {
         .byBackgroundColor(JobsCor.secondarySystemBackground)
         .byAccessibilityIdentifier("jobs.ytk.output")
 
-    private lazy var buttons = [chainButton, batchButton] + (method == .post ? [uploadButton] : [])
+    private lazy var buttons = [chainButton,
+                                batchButton] + (method == .post ? [uploadButton] : [])
 
     private lazy var controls = UIStackView(arrangedSubviews: buttons + [activity])
         .byAxis(.vertical)
@@ -367,7 +370,8 @@ private final class YTKHTTPMethodDemoVC: BaseVC {
         begin("并发请求".tr)
         let first = makeParallelRequestA()
         let second = makeParallelRequestB()
-        let batch = YTKBatchRequest(request: [first, second])
+        let batch = YTKBatchRequest(request: [first,
+                                              second])
         activeBatch = batch
         let completion: (YTKBatchRequest) -> Void = { [weak self] completedBatch in
             guard let self, activeBatch === completedBatch else {
@@ -416,7 +420,8 @@ private final class YTKHTTPMethodDemoVC: BaseVC {
         } else if request.responseStatusCode > 0 {
             let echo = request.echoedInput.map { " | echo = \($0)" } ?? ""
             append("\(stage) | \(methodName) | HTTP \(request.responseStatusCode)\(echo)")
-            for header in ["Date", "Allow"] {
+            for header in ["Date",
+                           "Allow"] {
                 if let value = request.header(header) {
                     append("\(header): \(value)")
                 }

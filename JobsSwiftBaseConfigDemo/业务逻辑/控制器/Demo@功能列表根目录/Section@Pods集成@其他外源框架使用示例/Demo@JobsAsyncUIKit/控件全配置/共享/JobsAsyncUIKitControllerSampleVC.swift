@@ -13,7 +13,9 @@ import JobsAsyncUIKit        // 异步界面组件
 import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsAsyncUIKitControllerSampleVC: JobsAsyncUIKitControlExampleVC {
-    lazy var pages = ["第一页", "第二页", "第三页"].map { makePage($0) }
+    lazy var pages = ["第一页",
+                      "第二页",
+                      "第三页"].map { makePage($0) }
 
     override func viewDidLoad() {
         super.viewDidLoad()

@@ -49,11 +49,9 @@ final class JobsChargingProgressIconView: UIView {
             }
     }()
 
-    private lazy var segments: [UIView] = [
-        firstSegment,
-        secondSegment,
-        thirdSegment
-    ]
+    private lazy var segments: [UIView] = [firstSegment,
+                                           secondSegment,
+                                           thirdSegment]
 
     override init(frame: CGRect) {
         super.init(frame: frame)

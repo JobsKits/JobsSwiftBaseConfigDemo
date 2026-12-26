@@ -30,14 +30,12 @@ final class JobsLandscapeSwitchDemoVC: BaseVC {
         case portrait
     }
 
-    private let descriptors: [(String, String?, Action)] = [
-        ("检测当前屏幕方向", nil, .detect),
-        ("锁定横屏", "设备可以处于任意横屏（Landscape）模式，包括左横屏和右横屏", .lockLandscape),
-        ("解除锁定", "设备可以处于所有方向，包括竖屏、左横屏、右横屏和倒竖屏", .unlock),
-        ("设备左横屏", nil, .landscapeLeft),
-        ("设备右横屏", nil, .landscapeRight),
-        ("设备竖直向上", "Home 按钮在下方", .portrait)
-    ]
+    private let descriptors: [(String, String?, Action)] = [("检测当前屏幕方向", nil, .detect),
+                                                            ("锁定横屏", "设备可以处于任意横屏（Landscape）模式，包括左横屏和右横屏", .lockLandscape),
+                                                            ("解除锁定", "设备可以处于所有方向，包括竖屏、左横屏、右横屏和倒竖屏", .unlock),
+                                                            ("设备左横屏", nil, .landscapeLeft),
+                                                            ("设备右横屏", nil, .landscapeRight),
+                                                            ("设备竖直向上", "Home 按钮在下方", .portrait)]
 
     private var orientationMask: UIInterfaceOrientationMask = .all
 

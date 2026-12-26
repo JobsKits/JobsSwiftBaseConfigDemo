@@ -269,7 +269,9 @@ public final class JobsSideDrawerVC: UIViewController {
         mainContentView.byAddTo(contentContainerView)
         dimControl.byAddTo(contentContainerView)
         drawerContentView.byAddTo(drawerContainerView)
-        [mainContentView, drawerContentView, dimControl].forEach {
+        [mainContentView,
+         drawerContentView,
+         dimControl].forEach {
             $0.byAutoresizingMask([.flexibleWidth, .flexibleHeight])
         }
         mainVC?.didMove(toParent: self)
@@ -569,7 +571,9 @@ private extension JobsSideDrawerVC {
     func stopTransitionAtRenderedProgress() -> CGFloat {
         let progress = isAnimatingTransition ? renderedProgress() : currentProgress
         transitionGeneration += 1
-        [drawerContainerView, contentContainerView, dimControl].forEach {
+        [drawerContainerView,
+         contentContainerView,
+         dimControl].forEach {
             $0.layer.removeAllAnimations()
         }
         isAnimatingTransition = false

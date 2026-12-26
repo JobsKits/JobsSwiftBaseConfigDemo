@@ -16,14 +16,12 @@ enum JobsSwiftWidgetSharedStore {
     private static let updatedAtKey = "jobs.widget.updatedAt"
     private static let localizationKey = "jobs.widget.localization"
 
-    static let localizationKeys = [
-        "演武堂 · 小组件",
-        "今日进度 %d / 12",
-        "宿主 Demo 更新后，桌面时间线会同步刷新。",
-        "长按桌面可编辑或移除小组件",
-        "最近同步 %@",
-        "在手机桌面查看当前时间和 Demo 进度。"
-    ]
+    static let localizationKeys = ["演武堂 · 小组件",
+                                   "今日进度 %d / 12",
+                                   "宿主 Demo 更新后，桌面时间线会同步刷新。",
+                                   "长按桌面可编辑或移除小组件",
+                                   "最近同步 %@",
+                                   "在手机桌面查看当前时间和 Demo 进度。"]
 
     private static var defaults: UserDefaults {
         UserDefaults(suiteName: appGroupIdentifier) ?? .standard

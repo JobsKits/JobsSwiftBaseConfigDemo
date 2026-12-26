@@ -44,7 +44,8 @@ final class JobsLabBridgeHandler: NSObject,
     func handle(_ body: Any) -> (ok: Bool, message: String) {
         guard let envelope = body as? [String: Any],
               let action = envelope["action"] as? String,
-              Set(envelope.keys).isSubset(of: ["action", "payload"]) else {
+              Set(envelope.keys).isSubset(of: ["action",
+                                               "payload"]) else {
             return (false, "已拒绝 Bridge：消息格式不正确。".tr)
         }
         switch action {

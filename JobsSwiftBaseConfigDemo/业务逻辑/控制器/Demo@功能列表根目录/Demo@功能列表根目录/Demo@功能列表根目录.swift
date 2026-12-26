@@ -71,10 +71,8 @@ final class RootListVC: BaseVC {
         }
         let routeID = arguments[optionIndex + 1]
         let registry = RootListVC()
-        let items: [DemoItem] = registry.makeDemo2D().flatMap(\.items) + [
-            ("目录设置", RootListSettingsVC.self),
-            ("我的", JobsMeCenterVC.self)
-        ]
+        let items: [DemoItem] = registry.makeDemo2D().flatMap(\.items) + [("目录设置", RootListSettingsVC.self),
+                                                                          ("我的", JobsMeCenterVC.self)]
         print("[JobsCoverage] availableRoutes=\(items.map { String(describing: $0.vcType) }.sorted().joined(separator: ","))")
         let target: UIViewController
         if routeID == "RootListVC" {
@@ -95,7 +93,8 @@ final class RootListVC: BaseVC {
         }
         let navigationController = registry.jobsNav.jobsNavContainer
         if target !== registry {
-            navigationController.byViewControllers([registry, target])
+            navigationController.byViewControllers([registry,
+                                                    target])
         }
         return navigationController
     }
@@ -286,14 +285,12 @@ final class RootListVC: BaseVC {
         return type == JobsCoreDataDemoVC.self || type == JobsMobileDBDemoVC.self
     }
 
-    private static let databaseDemos: [DemoItem] = [
-        ("Core Data本地数据库示例", JobsCoreDataDemoVC.self),
-        ("JobsMobileDB", JobsMobileDBDemoVC.self),
-        ("FMDB示例", FMDBDemoVC.self),
-        ("Realm示例", JobsRealmDemoVC.self),
-        ("WCDB 示例", WCDBDemoVC.self),
-        ("ObjectBox", ObjectBoxDemoVC.self)
-    ]
+    private static let databaseDemos: [DemoItem] = [("Core Data本地数据库示例", JobsCoreDataDemoVC.self),
+                                                    ("JobsMobileDB", JobsMobileDBDemoVC.self),
+                                                    ("FMDB示例", FMDBDemoVC.self),
+                                                    ("Realm示例", JobsRealmDemoVC.self),
+                                                    ("WCDB 示例", WCDBDemoVC.self),
+                                                    ("ObjectBox", ObjectBoxDemoVC.self)]
     private var demoSearchKeyword = ""
     private var demoSearchSectionNumbers: [Int] = []
     private var isDemoSearchPresented = false
@@ -304,23 +301,21 @@ final class RootListVC: BaseVC {
     private var demoSearchHeaderWasHidden = false
     /// ✅ 唯一数据源：外层=一级目录；内层=二级目录列表
     private lazy var g0 : [DemoItem] = {
-        let temp: [DemoItem] = [
-            ("🔽 下拉三角小菜单", FSPopoverDemoVC.self),
-            ("🏞️ 利用第三方进行图片加载", PicLoadDemoVC.self),
-            ("🍚 选择器", BRPickerDemoVC.self),
-            ("🌛 朋友圈@GKPhotoBrowserByUIKit", GKPhotoBrowserByUIKitDemoVC.self),
-            ("🌛 朋友圈@GKPhotoBrowserByTexture", GKPhotoBrowserByTextureSwiftSupportDemoVC.self),
-            ("📖 Texture", ComponentKitLikeKitchenSinkVC.self),
-            ("JobsAsyncUIKit", JobsAsyncUIKitDemoVC.self),
-            ("📅 日历", LunarDemoVC.self),
-            ("📊 Excel", XLSXDemoVC.self),
-            ("🪵 PDF", PDFDemoVC.self),
-            ("😝 PromiseKit", PromiseKitDemoVC.self),
-            ("🧒 Lottie动画", LottieDemoVC.self),
-            ("☠️ 骨架屏", SkeletonViewDemoVC.self),
-            ("🌹 弹出方式", SwiftEntryKitDemoVC.self),
-            ("💬 LiveChat", LiveChatDemoVC.self)
-        ]
+        let temp: [DemoItem] = [("🔽 下拉三角小菜单", FSPopoverDemoVC.self),
+                                ("🏞️ 利用第三方进行图片加载", PicLoadDemoVC.self),
+                                ("🍚 选择器", BRPickerDemoVC.self),
+                                ("🌛 朋友圈@GKPhotoBrowserByUIKit", GKPhotoBrowserByUIKitDemoVC.self),
+                                ("🌛 朋友圈@GKPhotoBrowserByTexture", GKPhotoBrowserByTextureSwiftSupportDemoVC.self),
+                                ("📖 Texture", ComponentKitLikeKitchenSinkVC.self),
+                                ("JobsAsyncUIKit", JobsAsyncUIKitDemoVC.self),
+                                ("📅 日历", LunarDemoVC.self),
+                                ("📊 Excel", XLSXDemoVC.self),
+                                ("🪵 PDF", PDFDemoVC.self),
+                                ("😝 PromiseKit", PromiseKitDemoVC.self),
+                                ("🧒 Lottie动画", LottieDemoVC.self),
+                                ("☠️ 骨架屏", SkeletonViewDemoVC.self),
+                                ("🌹 弹出方式", SwiftEntryKitDemoVC.self),
+                                ("💬 LiveChat", LiveChatDemoVC.self)]
         return temp
     }()
 
@@ -346,168 +341,142 @@ final class RootListVC: BaseVC {
     }
 
     private func makeDemo2D() -> [DemoGroup] {
-        return [
-            (title: "微应用与容器技术学习".tr, items: [
-                    ("微应用 / 微程序：JS 与 Native 白名单桥接", JobsMicroApplicationDemoVC.self),
-                    ("应用多开：宿主内独立账号会话", JobsMultiSessionDemoVC.self),
-                    ("mPaaS：平台能力协议与本地适配器", JobsMPaaSDemoVC.self),
-                    ("沙箱环境：命名空间文件与越界拒绝", JobsSandboxDemoVC.self),
-                    ("PWA：原生离线包与 Service Worker", JobsPWADemoVC.self)
-                ]),
-            (title: "数据库".tr, items: Self.databaseDemos),
-            (title: "基础功能与导航容器".tr, items: [
+        return [(title: "微应用与容器技术学习".tr, items: [("微应用 / 微程序：JS 与 Native 白名单桥接", JobsMicroApplicationDemoVC.self),
+                                                 ("应用多开：宿主内独立账号会话", JobsMultiSessionDemoVC.self),
+                                                 ("mPaaS：平台能力协议与本地适配器", JobsMPaaSDemoVC.self),
+                                                 ("沙箱环境：命名空间文件与越界拒绝", JobsSandboxDemoVC.self),
+                                                 ("PWA：原生离线包与 Service Worker", JobsPWADemoVC.self)]),
+                (title: "数据库".tr, items: Self.databaseDemos),
+                (title: "基础功能与导航容器".tr, items: [
                     ("九宫格".tr, JobsMediaGridMenuVC.self)
                 ]),
-            (title: "系统能力与硬件通信".tr, items: [
-                    ("应用间跳转".tr, JobsAppJumpDemoVC.self),
-                    ("Rust OCR 离线识别", JobsRustOCRDemoVC.self),
-                    ("JobsRemoteKits", JobsRemoteDemoVC.self),
-                    ("ARKit · 空间实验室", JobsARKitDemoVC.self),
-                    ("Core Text 排版实验", CoreTextLearningDemoVC.self),
-                    ("设备越狱风险检测与业务门禁", JobsDeviceGuardDemoVC.self),
-                    ("本地录音与音频管理", JobsAudioRecorderDemoVC.self),
-                    ("语音消息与倍速播放", JobsVoicePlaybackDemoVC.self),
-                    ("📶 JobsBluetooth 全能力 Demo", JobsBluetoothDemoVC.self),
-                    ("🧭 CoreMotion DSL Demo", JobsCoreMotionDemoVC.self),
-                    ("🪟 SceneDelegate 多场景与窗口会话", JobsSceneDelegateDemoVC.self),
-                    ("📳 动作切换 App 图标", JobsMotionAppIconDemoVC.self),
-                    ("📸 截屏后 Tips 提示", JobsScreenshotTipsDemoVC.self),
-                    ("🙈 禁止截屏：敏感内容保护", JobsScreenshotProtectionDemoVC.self),
-                    ("📱 全局横竖屏切换", JobsLandscapeSwitchDemoVC.self),
-                    ("📋 系统剪贴板及粘贴提示", JobsClipboardCueDemoVC.self),
-                    ("📱 iOS Widget", JobsWidgetDemoVC.self)
-                ]),
-            (title: "JobsSwiftTimer系列衍生产品".tr, items: [
-                    ("🐯 节流防抖", JobsWorkerDemoVC.self),
-                    ("🧠 任务中枢@TaskCenter", TaskCenterComponentDemoVC.self),
-                    ("⏰ JobsSwiftTimer", TimerDemoVC.self),
-                    ("🛠️ Jobs时间管理大师", JobsTimerMgrDemoVC.self),
-                    ("🎲 时时彩@单页面管理多个Timer", JobsMultiTimerTableDemoVC.self),
-                    ("动态时钟图标｜顺/逆时针", JobsImageRotationDemoVC.self),
-                    ("🏷️ 动效数字按钮", AnimatedButtonNumberDemoVC.self),
-                    ("🐎 跑马灯 / 🛞 轮播图", JobsMarqueeDemoVC.self),
-                    ("下拉头像为轮播图", JobsAvatarHistoryDemoVC.self),
-                    ("💥 倒计时按钮", JobsCountdownDemoVC.self),
-                    ("时钟", ClockDemoVC.self),
-                    ("🎲 抽奖轮盘@仿系统减速曲线", LuckyWheelDemoVC.self),
-                    ("🧧 红包雨", RedPacketRainDemoVC.self),
-                    ("💣 任意UIView.layer@导火索倒计时效果", JobsCountdownLayerDemoVC.self),
-                    ("系统进度条", JobsSysProgressDemoVC.self),
-                    ("自定义进度条（进度值+前进方向）", JobsProgressDemoVC.self)
-                ]),
-            (title: "Label".tr, items: [
-                    ("🏷️ 动效数字标签", AnimationEffectLabelDemoVC.self),
-                    ("🏷️ UILabel+Scrolling｜四种定尺寸文字策略", UILabelScrollingDemoVC.self),
-                    ("🏷️ UILabel / UIButton.titleLabel 表现列表", JobsLabelBehaviorDemoVC.self),
-                    ("🏷️ 可交互自定义 Label", JobsInteractiveLabelDemoVC.self),
-                    ("• 带小圆点文本及对齐", JobsBulletTextDemoVC.self),
-                    ("🔄 UILabel 文字旋转", JobsLabelRotationDemoVC.self)
-                ]),
-            (title: "阿里巴巴矢量图标库".tr, items: [
+                (title: "系统能力与硬件通信".tr, items: [("应用间跳转".tr, JobsAppJumpDemoVC.self),
+                                                ("Rust OCR 离线识别", JobsRustOCRDemoVC.self),
+                                                ("JobsRemoteKits", JobsRemoteDemoVC.self),
+                                                ("ARKit · 空间实验室", JobsARKitDemoVC.self),
+                                                ("Core Text 排版实验", CoreTextLearningDemoVC.self),
+                                                ("设备越狱风险检测与业务门禁", JobsDeviceGuardDemoVC.self),
+                                                ("本地录音与音频管理", JobsAudioRecorderDemoVC.self),
+                                                ("语音消息与倍速播放", JobsVoicePlaybackDemoVC.self),
+                                                ("CallKit · PushKit", JobsCallKitDemoVC.self),
+                                                ("📶 JobsBluetooth 全能力 Demo", JobsBluetoothDemoVC.self),
+                                                ("🧭 CoreMotion DSL Demo", JobsCoreMotionDemoVC.self),
+                                                ("🪟 SceneDelegate 多场景与窗口会话", JobsSceneDelegateDemoVC.self),
+                                                ("📳 动作切换 App 图标", JobsMotionAppIconDemoVC.self),
+                                                ("📸 截屏后 Tips 提示", JobsScreenshotTipsDemoVC.self),
+                                                ("🙈 禁止截屏：敏感内容保护", JobsScreenshotProtectionDemoVC.self),
+                                                ("📱 全局横竖屏切换", JobsLandscapeSwitchDemoVC.self),
+                                                ("📋 系统剪贴板及粘贴提示", JobsClipboardCueDemoVC.self),
+                                                ("📱 iOS Widget", JobsWidgetDemoVC.self)]),
+                (title: "JobsSwiftTimer系列衍生产品".tr, items: [("🐯 节流防抖", JobsWorkerDemoVC.self),
+                                                           ("🧠 任务中枢@TaskCenter", TaskCenterComponentDemoVC.self),
+                                                           ("⏰ JobsSwiftTimer", TimerDemoVC.self),
+                                                           ("🛠️ Jobs时间管理大师", JobsTimerMgrDemoVC.self),
+                                                           ("🎲 时时彩@单页面管理多个Timer", JobsMultiTimerTableDemoVC.self),
+                                                           ("动态时钟图标｜顺/逆时针", JobsImageRotationDemoVC.self),
+                                                           ("🏷️ 动效数字按钮", AnimatedButtonNumberDemoVC.self),
+                                                           ("🐎 跑马灯 / 🛞 轮播图", JobsMarqueeDemoVC.self),
+                                                           ("下拉头像为轮播图", JobsAvatarHistoryDemoVC.self),
+                                                           ("💥 倒计时按钮", JobsCountdownDemoVC.self),
+                                                           ("时钟", ClockDemoVC.self),
+                                                           ("🎲 抽奖轮盘@仿系统减速曲线", LuckyWheelDemoVC.self),
+                                                           ("🧧 红包雨", RedPacketRainDemoVC.self),
+                                                           ("💣 任意UIView.layer@导火索倒计时效果", JobsCountdownLayerDemoVC.self),
+                                                           ("系统进度条", JobsSysProgressDemoVC.self),
+                                                           ("自定义进度条（进度值+前进方向）", JobsProgressDemoVC.self)]),
+                (title: "Label".tr, items: [("🏷️ 动效数字标签", AnimationEffectLabelDemoVC.self),
+                                            ("🏷️ UILabel+Scrolling｜四种定尺寸文字策略", UILabelScrollingDemoVC.self),
+                                            ("🏷️ UILabel / UIButton.titleLabel 表现列表", JobsLabelBehaviorDemoVC.self),
+                                            ("🏷️ 可交互自定义 Label", JobsInteractiveLabelDemoVC.self),
+                                            ("• 带小圆点文本及对齐", JobsBulletTextDemoVC.self),
+                                            ("🔄 UILabel 文字旋转", JobsLabelRotationDemoVC.self)]),
+                (title: "阿里巴巴矢量图标库".tr, items: [
                     ("JobsIconfont｜图片、图标字体与文字字体", JobsIconfontDemoListVC.self)
                 ]),
-            (title: "Pods集成@其他外源框架使用示例".tr, items: g0),
-            (title: "Pods集成@网络请求适用示例".tr, items: [
-                    ("🌍 JobsNetworking 公共网络接口", JobsNetworkingListDemoVC.self),
-                    ("🌍 JobsNetworking 本地模拟数据", JobsNetworkingDemoVC.self),
-                    ("🐒 猿题库网络请求框架@Objc", YTKNetworkDemoVC.self),
-                    ("↔️ WebSocket 双向通信", JobsWebSocketDemoVC.self),
-                    ("🛜 Moya网络请求框架", MoyaDemoVC.self),
-                    ("🛜 Alamofire网络请求框架", AFDemoVC.self),
-                ]),
-            (title: "3rd集成@区分设备条件编译".tr, items: g1),
-            (title: "直播项目相关".tr, items: [
-                    ("⏺️ 本地录制到系统相册", HKLocalRecordVC.self),
-                    ("🌘 直播间@滚动留言", LiveCommentDemoVC.self),
-                    ("📺 直播推流", HKLiveVC.self),
-                    ("📹 播放器@BMPlayer(🛜 网络流量监控)", BMPlayerDemoVC.self),
-                    ("📹 播放器@PNPlayer", PNPlayerDemoVC.self),
-                ]),
-            (title: "炫技特效".tr, items: [
-                    ("🗜️ UITableViewCell的折叠效果", FoldTableDemoVC.self),
-                    ("👛 钱包卡片效果", JobsWalletDemoVC.self),
-                    ("☁️ 镂空特效", TransparentRegionVC.self),
-                    ("🧩 打马赛克", MosaicDemoListVC.self),
-                    ("👍 长按点赞冒泡", JobsLongPressLikeDemoVC.self),
-                    ("🔴 抖音双球刷新动画", JobsDouyinRefreshDemoVC.self),
-                    ("🌍 球形特效（可拖动点选）", SphereDemoVC.self),
-                    ("🔘 不规则形状按钮", IrregularButtonDemoVC.self),
-                    ("🃏 GXCard 式滑动卡片堆", JobsCardStackDemoVC.self),
-                    ("↕️ 指定 Y 区间拖动并吸附", JobsDockingScrollDemoVC.self),
-                    ("🧭 苹果滑动开锁@带骨架屏的呼吸效果", SlideToUnlockDemoVC.self),
-                    ("🔒 手势解锁", GestureUnlockDemoVC.self),
-                    ("⏱️ 仪表盘", FTDashboadDemoVC.self),
-                ]),
-            (title: "实用UI@Sys".tr, items: [
-                    ("🔘 按钮的替代解决方案", JobsButtonDemoVC.self),
-                    ("🔘 按钮", UIButtonDemoVC.self),
-                    ("🔘 依据状态为按钮设置不同背景颜色", UIButtonBackgroundColorDemoVC.self),
-                    ("🌞 BaseWebView", BaseWebViewDemoVC.self),
-                    ("✍️ UITextField", UITextFieldDemoVC.self),
-                    ("✍️ UITextView", UITextViewDemoVC.self),
-                    ("✍️ 手写板｜本地保存与离开确认", JobsHandwritingDemoVC.self),
-                    ("🗄️ UITableView", EmptyTableViewDemoVC.self),
-                    ("联系人字母索引", JobsContactIndexDemoVC.self),
-                    ("🗄️ UITableView设置圆角和边距", UITableViewCellCornerDemoVC.self),
-                    ("🗄️ UICollectionView", EmptyCollectionViewDemoVC.self),
-                    ("💬 JobsSwiftComment", JobsSwiftCommentDemoVC.self),
-                    ("🔍 JobsSwiftSearcher", JobsSwiftSearcherDemoVC.self),
-                    ("👆 3D Touch / Context Menu", JobsContextMenuDemoVC.self),
-                    ("😂 按钮完全覆盖在 Cell 上", JobsButtonCoverCellDemoListVC.self),
-                    ("🧭 系统导航栏@富文本标题", JobsNavigationDemoVC.self),
-                ]),
-            (title: "实用工具集".tr, items: debugPanelDemoItems + [
-                    ("📢 本地通知", LocalNotificationDemoVC.self),
-                    ("🧹 JobsSwiftRefresher", JobsSwiftRefresherDemoVC.self),
-                    ("⌨️ 键盘", KeyboardDemoVC.self),
-                    ("📷 相机/相册/录像与照片滤镜", PhotoAlbumDemoVC.self),
-                    ("🔐 图片加盐后转字符串存取", JobsSaltedImageStoreDemoVC.self),
-                    ("🎲 随机数测试模块", JobsRandomNumberDemoVC.self),
-                    ("🌍 JobsSwiftCountryCodeCtrl", JobsSwiftCountryCodeCtrlDemoVC.self),
-                    ("📅 JobsSwiftCalendar", JobsSwiftCalendarDemoVC.self),
-                    ("📊 JobsSwiftExcel｜任意冻结列与四种文字策略", JobsSwiftExcelDemoVC.self),
-                    ("🔥 JobsSwiftPatch", JobsSwiftPatchDemoVC.self),
-                    ("🕹️ ControlEvents", JobsControlEventsDemoVC.self),
-                    ("➕ 数字步进输入", JobsSwiftNumberStepperDemoVC.self),
-                    ("图形验证码", JobsSwiftGraphicCaptchaDemoVC.self),
-                    ("🌍 JobsTabBarCtrl", TabBarDemoVC.self),
-                    ("🏷️ Toast", ToastDemoVC.self),
-                    ("⚠️ 系统的弹出框", UIAlertDemoVC.self),
-                    ("🐎 二维码/条形码", QRCodeDemoVC.self),
-                    ("👮 中国大陆公民身份证号码校验", CNIDDemoVC.self),
-                    ("🧧 TraitChange", TraitChangeDemoVC.self),
-                    ("🚀 JobsOpen", JobsOpenDemoVC.self),
-                    ("SnapKit 约束动画".tr, SnapKitAnimationDemoVC.self),
-                ]),
-            (title: "一些常见功能模块页面".tr, items: [
-                    ("消息", MessageListDemoVC.self),
-                    ("📝 图文发帖编辑与草稿存取", JobsPostDraftDemoVC.self),
-                    ("🔥 编辑个人资料", LGOEditProfileDemoVC.self),
-                    ("🏠 首页联动", HomeLinkageDemoListVC.self),
-                    ("🔑 JobsAppDoor｜双风格认证".tr, JobsAppDoorDemoVC.self),
-                ]),
-            (title: "JXSegmentedView", items: [
+                (title: "Pods集成@其他外源框架使用示例".tr, items: g0),
+                (title: "Pods集成@网络请求适用示例".tr, items: [("🌍 JobsNetworking 公共网络接口", JobsNetworkingListDemoVC.self),
+                                                      ("🌍 JobsNetworking 本地模拟数据", JobsNetworkingDemoVC.self),
+                                                      ("🐒 猿题库网络请求框架@Objc", YTKNetworkDemoVC.self),
+                                                      ("↔️ WebSocket 双向通信", JobsWebSocketDemoVC.self),
+                                                      ("🛜 Moya网络请求框架", MoyaDemoVC.self),
+                                                      ("🛜 Alamofire网络请求框架", AFDemoVC.self),]),
+                (title: "3rd集成@区分设备条件编译".tr, items: g1),
+                (title: "直播项目相关".tr, items: [("⏺️ 本地录制到系统相册", HKLocalRecordVC.self),
+                                             ("🌘 直播间@滚动留言", LiveCommentDemoVC.self),
+                                             ("📺 直播推流", HKLiveVC.self),
+                                             ("📹 播放器@BMPlayer(🛜 网络流量监控)", BMPlayerDemoVC.self),
+                                             ("📹 播放器@PNPlayer", PNPlayerDemoVC.self),]),
+                (title: "炫技特效".tr, items: [("🗜️ UITableViewCell的折叠效果", FoldTableDemoVC.self),
+                                           ("👛 钱包卡片效果", JobsWalletDemoVC.self),
+                                           ("☁️ 镂空特效", TransparentRegionVC.self),
+                                           ("🧩 打马赛克", MosaicDemoListVC.self),
+                                           ("👍 长按点赞冒泡", JobsLongPressLikeDemoVC.self),
+                                           ("🔴 抖音双球刷新动画", JobsDouyinRefreshDemoVC.self),
+                                           ("🌍 球形特效（可拖动点选）", SphereDemoVC.self),
+                                           ("🔘 不规则形状按钮", IrregularButtonDemoVC.self),
+                                           ("🃏 GXCard 式滑动卡片堆", JobsCardStackDemoVC.self),
+                                           ("↕️ 指定 Y 区间拖动并吸附", JobsDockingScrollDemoVC.self),
+                                           ("🧭 苹果滑动开锁@带骨架屏的呼吸效果", SlideToUnlockDemoVC.self),
+                                           ("🔒 手势解锁", GestureUnlockDemoVC.self),
+                                           ("⏱️ 仪表盘", FTDashboadDemoVC.self),]),
+                (title: "实用UI@Sys".tr, items: [("🔘 按钮的替代解决方案", JobsButtonDemoVC.self),
+                                               ("🔘 按钮", UIButtonDemoVC.self),
+                                               ("🔘 依据状态为按钮设置不同背景颜色", UIButtonBackgroundColorDemoVC.self),
+                                               ("🌞 BaseWebView", BaseWebViewDemoVC.self),
+                                               ("✍️ UITextField", UITextFieldDemoVC.self),
+                                               ("✍️ UITextView", UITextViewDemoVC.self),
+                                               ("✍️ 手写板｜本地保存与离开确认", JobsHandwritingDemoVC.self),
+                                               ("🗄️ UITableView", EmptyTableViewDemoVC.self),
+                                               ("联系人字母索引", JobsContactIndexDemoVC.self),
+                                               ("🗄️ UITableView设置圆角和边距", UITableViewCellCornerDemoVC.self),
+                                               ("🗄️ UICollectionView", EmptyCollectionViewDemoVC.self),
+                                               ("💬 JobsSwiftComment", JobsSwiftCommentDemoVC.self),
+                                               ("🔍 JobsSwiftSearcher", JobsSwiftSearcherDemoVC.self),
+                                               ("👆 3D Touch / Context Menu", JobsContextMenuDemoVC.self),
+                                               ("😂 按钮完全覆盖在 Cell 上", JobsButtonCoverCellDemoListVC.self),
+                                               ("🧭 系统导航栏@富文本标题", JobsNavigationDemoVC.self),]),
+                (title: "实用工具集".tr, items: debugPanelDemoItems + [("📢 本地通知", LocalNotificationDemoVC.self),
+                                                                  ("🧹 JobsSwiftRefresher", JobsSwiftRefresherDemoVC.self),
+                                                                  ("⌨️ 键盘", KeyboardDemoVC.self),
+                                                                  ("📷 相机/相册/录像与照片滤镜", PhotoAlbumDemoVC.self),
+                                                                  ("🔐 图片加盐后转字符串存取", JobsSaltedImageStoreDemoVC.self),
+                                                                  ("🎲 随机数测试模块", JobsRandomNumberDemoVC.self),
+                                                                  ("🌍 JobsSwiftCountryCodeCtrl", JobsSwiftCountryCodeCtrlDemoVC.self),
+                                                                  ("📅 JobsSwiftCalendar", JobsSwiftCalendarDemoVC.self),
+                                                                  ("📊 JobsSwiftExcel｜任意冻结列与四种文字策略", JobsSwiftExcelDemoVC.self),
+                                                                  ("🔥 JobsSwiftPatch", JobsSwiftPatchDemoVC.self),
+                                                                  ("🕹️ ControlEvents", JobsControlEventsDemoVC.self),
+                                                                  ("➕ 数字步进输入", JobsSwiftNumberStepperDemoVC.self),
+                                                                  ("图形验证码", JobsSwiftGraphicCaptchaDemoVC.self),
+                                                                  ("🌍 JobsTabBarCtrl", TabBarDemoVC.self),
+                                                                  ("🏷️ Toast", ToastDemoVC.self),
+                                                                  ("⚠️ 系统的弹出框", UIAlertDemoVC.self),
+                                                                  ("🐎 二维码/条形码", QRCodeDemoVC.self),
+                                                                  ("👮 中国大陆公民身份证号码校验", CNIDDemoVC.self),
+                                                                  ("🧧 TraitChange", TraitChangeDemoVC.self),
+                                                                  ("🚀 JobsOpen", JobsOpenDemoVC.self),
+                                                                  ("SnapKit 约束动画".tr, SnapKitAnimationDemoVC.self),]),
+                (title: "一些常见功能模块页面".tr, items: [("消息", MessageListDemoVC.self),
+                                                 ("📝 图文发帖编辑与草稿存取", JobsPostDraftDemoVC.self),
+                                                 ("🔥 编辑个人资料", LGOEditProfileDemoVC.self),
+                                                 ("🏠 首页联动", HomeLinkageDemoListVC.self),
+                                                 ("🔑 JobsAppDoor｜双风格认证".tr, JobsAppDoorDemoVC.self),]),
+                (title: "JXSegmentedView", items: [
                     ("首页联动".tr, CashbackRootVC.self),
                 ]),
-            (title: "富文本/普通文本处理".tr, items: [
-                    ("📚 Markdown 文档浏览器".tr, JobsMarkdownDocumentsDemoVC.self),
-                    ("🌋 富文本", RichTextDemoVC.self),
-                    ("🌋 普通文本和富文本的融合数据类型", JobsTextDemoVC.self),
-                    ("🗜️ 字符串压缩、解压", JobsStringCompressionDemoVC.self),
-                ]),
-            (title: "安全推页面（高度自定义）".tr, items: [
-                    ("🧩 UIView支持上下左右Push和原路返回", JobsViewPushDemoVC.self),
-                    ("🗂️ 侧滑抽屉：方向、比例与跟随模式", JobsSideDrawerDemoVC.self),
-                    ("⛑️ 支持上下左右安全Push和原路返回", SafetyPushDemoVC.self),
-                    ("⛑️ 安全Present", SafetyPresentDemoVC.self),
-                ]),
-            (title: "其他".tr, items: [
+                (title: "富文本/普通文本处理".tr, items: [("📚 Markdown 文档浏览器".tr, JobsMarkdownDocumentsDemoVC.self),
+                                                 ("🌋 富文本", RichTextDemoVC.self),
+                                                 ("🌋 普通文本和富文本的融合数据类型", JobsTextDemoVC.self),
+                                                 ("🗜️ 字符串压缩、解压", JobsStringCompressionDemoVC.self),]),
+                (title: "安全推页面（高度自定义）".tr, items: [("🧩 UIView支持上下左右Push和原路返回", JobsViewPushDemoVC.self),
+                                                   ("🗂️ 侧滑抽屉：方向、比例与跟随模式", JobsSideDrawerDemoVC.self),
+                                                   ("⛑️ 支持上下左右安全Push和原路返回", SafetyPushDemoVC.self),
+                                                   ("⛑️ 安全Present", SafetyPresentDemoVC.self),]),
+                (title: "其他".tr, items: [
                     //                ("📌 自定义注解", 自定义注解DemoVC.self),
                     ("📦 本地 SPM 综合能力", SwiftPackageManagerDemoVC.self),
                     ("🛢️ 解码", SafeCodableDemoVC.self),
-                    ("❄️ 雪花算法", SnowflakeDemoVC.self),
-                ])
-        ]
+                    ("❄️ 雪花算法", SnowflakeDemoVC.self),])]
     }
     private var suspendTimeAvailableArea: CGRect?
     private var suspendTimeLayoutSignature: String?
@@ -760,10 +729,8 @@ final class RootListVC: BaseVC {
             .byAxis(.horizontal)
             .byAlignment(.center)
             .bySpacing(5)
-            .byAddArrangedSubviews([
-                demoNavigationAppIcon,
-                demoNavigationTitleLabel
-            ])
+            .byAddArrangedSubviews([demoNavigationAppIcon,
+                                    demoNavigationTitleLabel])
     }()
 
     private lazy var demoNavigationTitleView: UIStackView = {
@@ -773,10 +740,8 @@ final class RootListVC: BaseVC {
             .byAlignment(.center)
             .byDistribution(.fill)
             .bySpacing(1)
-            .byAddArrangedSubviews([
-                demoNavigationTitleRow,
-                demoNavigationProjectLabel
-            ])
+            .byAddArrangedSubviews([demoNavigationTitleRow,
+                                    demoNavigationProjectLabel])
     }()
 
     private lazy var functionMenuButton: UIButton = {
@@ -1297,7 +1262,8 @@ extension RootListVC {
               area.height > 0 else {
             return
         }
-        for (button, right) in [(suspendSpinBtn, true), (suspendFuseBtn, false)] {
+        for (button, right) in [(suspendSpinBtn, true),
+                                (suspendFuseBtn, false)] {
             let center = RootFloatingClockLayout.actionCenter(size: button.bounds.size,
                                                               currentCenter: button.center,
                                                               previousArea: previousArea,

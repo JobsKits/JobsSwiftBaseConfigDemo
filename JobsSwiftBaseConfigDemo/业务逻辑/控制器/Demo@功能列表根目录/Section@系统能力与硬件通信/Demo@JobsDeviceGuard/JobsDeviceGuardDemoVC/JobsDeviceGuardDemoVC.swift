@@ -143,9 +143,9 @@ final class JobsDeviceGuardDemoVC: BaseVC {
     private func reportText(_ report: JobsDeviceGuardReport,
                             gate: Bool) -> String {
         var lines = ["结论：\(report.verdict.rawValue)",
-            "环境：\(report.platform)",
-            "独立命中：\(report.detectedCategories.count) / 阈值 \(report.minimumDetectedCategories)",
-            "检测时间：\(report.evaluatedAt)"]
+                     "环境：\(report.platform)",
+                     "独立命中：\(report.detectedCategories.count) / 阈值 \(report.minimumDetectedCategories)",
+                     "检测时间：\(report.evaluatedAt)"]
         if gate {
             lines.append(report.shouldRestrict
                 ? "门禁演示：限制本次敏感操作（未知及不支持环境也不放行）。"

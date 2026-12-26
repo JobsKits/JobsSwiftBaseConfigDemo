@@ -92,7 +92,8 @@ class JobsDatabaseUsersDemoVC: BaseVC, UITableViewDataSource, UITableViewDelegat
             make.top.equalTo(countLabel.snp.bottom).offset(4)
             make.left.right.bottom.equalTo(view.safeAreaLayoutGuide)
         }
-        tokens = [.JobsLanguageDidChange, .JobsThemeDidChange].map { notification in
+        tokens = [.JobsLanguageDidChange,
+                  .JobsThemeDidChange].map { notification in
             NotificationCenter.default.addObserver(forName: notification, object: nil, queue: .main) { [weak self] _ in
                 self?.configureAppearance()
             }

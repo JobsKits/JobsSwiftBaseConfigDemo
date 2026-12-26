@@ -34,17 +34,15 @@ final class JobsMediaGridTile: UIButton {
         addSubview(symbol)
         let symbolWidth = symbol.widthAnchor.constraint(equalTo: widthAnchor, multiplier: 0.34)
         symbolWidth.priority = .defaultHigh
-        NSLayoutConstraint.activate([
-            thumbnail.leadingAnchor.constraint(equalTo: leadingAnchor),
-            thumbnail.trailingAnchor.constraint(equalTo: trailingAnchor),
-            thumbnail.topAnchor.constraint(equalTo: topAnchor),
-            thumbnail.bottomAnchor.constraint(equalTo: bottomAnchor),
-            symbol.centerXAnchor.constraint(equalTo: centerXAnchor),
-            symbol.centerYAnchor.constraint(equalTo: centerYAnchor),
-            symbolWidth,
-            symbol.heightAnchor.constraint(equalTo: symbol.widthAnchor),
-            symbol.widthAnchor.constraint(lessThanOrEqualToConstant: 30),
-        ])
+        NSLayoutConstraint.activate([thumbnail.leadingAnchor.constraint(equalTo: leadingAnchor),
+                                     thumbnail.trailingAnchor.constraint(equalTo: trailingAnchor),
+                                     thumbnail.topAnchor.constraint(equalTo: topAnchor),
+                                     thumbnail.bottomAnchor.constraint(equalTo: bottomAnchor),
+                                     symbol.centerXAnchor.constraint(equalTo: centerXAnchor),
+                                     symbol.centerYAnchor.constraint(equalTo: centerYAnchor),
+                                     symbolWidth,
+                                     symbol.heightAnchor.constraint(equalTo: symbol.widthAnchor),
+                                     symbol.widthAnchor.constraint(lessThanOrEqualToConstant: 30),])
     }
 
     required init?(coder: NSCoder) {
@@ -104,7 +102,10 @@ final class JobsMediaGridTile: UIButton {
     func startJiggle() {
         let animation = CAKeyframeAnimation(keyPath: "transform.rotation.z")
         let tilt = Double.random(in: 0.02...0.035)
-        animation.values = [0, -tilt, tilt, 0]
+        animation.values = [0,
+                            -tilt,
+                            tilt,
+                            0]
         animation.duration = Double.random(in: 0.22...0.32)
         let phase = Double.random(in: 0..<animation.duration)
         animation.beginTime = layer.convertTime(CACurrentMediaTime(), from: nil) - phase
@@ -176,17 +177,18 @@ final class JobsMediaGridDrag {
         title.textColor = .white
         title.numberOfLines = 0
         title.text = deleteTitle
-        let content = UIStackView(arrangedSubviews: [icon, title])
+        let content = UIStackView(arrangedSubviews: [icon,
+                                                     title])
         content.alignment = .center
         content.spacing = 8
         content.translatesAutoresizingMaskIntoConstraints = false
         deleteZone.addSubview(content)
-        NSLayoutConstraint.activate([
-            content.centerXAnchor.constraint(equalTo: deleteZone.centerXAnchor),
-            content.centerYAnchor.constraint(equalTo: deleteZone.safeAreaLayoutGuide.centerYAnchor),
-            content.leadingAnchor.constraint(greaterThanOrEqualTo: deleteZone.leadingAnchor, constant: 12),
-            content.trailingAnchor.constraint(lessThanOrEqualTo: deleteZone.trailingAnchor, constant: -12),
-        ])
+        NSLayoutConstraint.activate([content.centerXAnchor.constraint(equalTo: deleteZone.centerXAnchor),
+                                     content.centerYAnchor.constraint(equalTo: deleteZone.safeAreaLayoutGuide.centerYAnchor),
+                                     content.leadingAnchor.constraint(greaterThanOrEqualTo: deleteZone.leadingAnchor,
+                                                                      constant: 12),
+                                     content.trailingAnchor.constraint(lessThanOrEqualTo: deleteZone.trailingAnchor,
+                                                                       constant: -12),])
 
         window.addSubview(deleteZone)
         window.addSubview(preview)

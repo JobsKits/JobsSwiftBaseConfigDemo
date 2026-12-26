@@ -21,7 +21,8 @@ extension JobsAsyncUIKitControllerSampleVC {
         let items = makePage("项目内容")
             .byTabBarItem(projects)
         let tabs = JobsAsyncUIKitControls.tabBarController()
-            .byViewControllers([overview, items])
+            .byViewControllers([overview,
+                                items])
             .bySelectedIndex(0)
             .byTabBarTintColor(JobsCor.systemIndigo)
         mountViewportChild(tabs)

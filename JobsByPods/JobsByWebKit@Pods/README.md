@@ -22,7 +22,63 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：58（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**网页视图配置**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+保留 WKWebView 配置的兼容导入路径。
+
+**适用环境**　`JobsByWebKit 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsByWebKit.podspec](./JobsByWebKit.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsByUIKit、JobsSwiftDSL。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsByWebKit', :path => 'JobsByPods/JobsByWebKit@Pods'
+```
+
+**调用示例**　configuration 是已有 WKWebViewConfiguration，创建 WKWebView 前设置。视频还需在网页端支持行内播放。
+
+```swift
+import WebKit
+import JobsByWebKit
+
+configuration.byAllowsInlineMediaPlayback(true)
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsByWebKit"]
+  P --> A["byAllowsInlineMediaPlayback"]
+  A --> B["构建网页视图"]
+  P -.-> D["JobsByUIKit · JobsSwiftDSL"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["WKWebViewConfiguration"] --> B["byAllowsInlineMediaPlayback"] --> C["构建网页视图"] --> D["允许页内播放"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 75/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsByWebKit.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsByWebKit.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsByWebKit@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 5 / 30 | 在 Tests/ 识别 1 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

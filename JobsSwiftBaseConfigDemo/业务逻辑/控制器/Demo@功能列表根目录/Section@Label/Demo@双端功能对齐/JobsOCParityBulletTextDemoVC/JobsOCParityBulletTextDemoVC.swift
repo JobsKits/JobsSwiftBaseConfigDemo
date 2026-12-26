@@ -91,11 +91,9 @@ final class JobsBulletTextDemoVC: BaseVC {
         paragraph.headIndent = 18
         paragraph.firstLineHeadIndent = 0
         paragraph.paragraphSpacing = 9
-        let lines = [
-            "Your deposit will be successfully credited to your wallet once the transaction completed.",
-            "In case you meet any problem in deposit, please contact our CS.",
-            "Additional information can be found on our website."
-        ]
+        let lines = ["Your deposit will be successfully credited to your wallet once the transaction completed.",
+                     "In case you meet any problem in deposit, please contact our CS.",
+                     "Additional information can be found on our website."]
         let attributedText = NSMutableAttributedString.jobsMake { _ in }
         lines.enumerated().forEach { index, line in
             if index > 0 {

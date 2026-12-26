@@ -93,8 +93,10 @@ final class JobsCoreDataUserStore {
             let request = NSFetchRequest<NSManagedObject>(entityName: "User")
             // 刷新已注册对象，使另一 Scene 的独立容器保存后，本页重载能读取最新字段。
             request.shouldRefreshRefetchedObjects = true
-            request.sortDescriptors = [NSSortDescriptor(key: "name", ascending: true),
-                                       NSSortDescriptor(key: "age", ascending: true)]
+            request.sortDescriptors = [NSSortDescriptor(key: "name",
+                                                        ascending: true),
+                                       NSSortDescriptor(key: "age",
+                                                        ascending: true)]
             return try container.viewContext.fetch(request).map { object in
                 guard let name = object.value(forKey: "name") as? String,
                       let age = object.value(forKey: "age") as? NSNumber else {

@@ -62,14 +62,12 @@ struct JobsAsyncUIKitMomentBodyLayout: Sendable {
         var direction = CTWritingDirection.leftToRight
         let paragraph = withUnsafePointer(to: &wrapping) { wrappingPointer in
             withUnsafePointer(to: &direction) { directionPointer in
-                CTParagraphStyleCreate([
-                    CTParagraphStyleSetting(spec: .lineBreakMode,
-                                            valueSize: MemoryLayout<CTLineBreakMode>.size,
-                                            value: wrappingPointer),
-                    CTParagraphStyleSetting(spec: .baseWritingDirection,
-                                            valueSize: MemoryLayout<CTWritingDirection>.size,
-                                            value: directionPointer)
-                ], 2)
+                CTParagraphStyleCreate([CTParagraphStyleSetting(spec: .lineBreakMode,
+                                                                valueSize: MemoryLayout<CTLineBreakMode>.size,
+                                                                value: wrappingPointer),
+                                        CTParagraphStyleSetting(spec: .baseWritingDirection,
+                                                                valueSize: MemoryLayout<CTWritingDirection>.size,
+                                                                value: directionPointer)], 2)
             }
         }
         let attributes = [

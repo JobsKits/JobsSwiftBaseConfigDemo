@@ -106,7 +106,8 @@ final class LiveInputBar: UIView {
         super.init(frame: frame)
         byBackgroundColor(JobsCor.systemBackground)
         isUserInteractionEnabled = true
-        autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        autoresizingMask = [.flexibleWidth,
+                            .flexibleHeight]
         topLine.byVisible(YES)
         sendButton.byVisible(YES)
         textView.byVisible(YES)

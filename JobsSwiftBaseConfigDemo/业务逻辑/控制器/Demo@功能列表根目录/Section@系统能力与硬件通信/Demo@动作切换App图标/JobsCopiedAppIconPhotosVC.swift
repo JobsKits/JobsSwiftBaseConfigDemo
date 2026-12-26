@@ -125,10 +125,8 @@ private extension JobsCopiedAppIconPhotosVC {
                        rightButtons: [deleteButton])
         if let backItem = gk_navLeftBarButtonItem {
             gk_navLeftBarButtonItem = nil
-            gk_navLeftBarButtonItems = [
-                backItem,
-                UIBarButtonItem.make(customView: editButton)
-            ]
+            gk_navLeftBarButtonItems = [backItem,
+                                        UIBarButtonItem.make(customView: editButton)]
         }
     }
 

@@ -40,10 +40,8 @@ final class DemoInnerPresentView: UIView {
     }()
 
     private lazy var contentStack: UIStackView = {
-        UIStackView(arrangedSubviews: [
-                titleLabel,
-                detailLabel
-            ])
+        UIStackView(arrangedSubviews: [titleLabel,
+                                       detailLabel])
             .byAxis(.vertical)
             .bySpacing(6)
             .byAlignment(.fill)

@@ -99,38 +99,34 @@ extension RichTextDemoVC: UITableViewDataSource,
                 $0.lineSpacing = 2
             }
             cell.configure(title: "右对齐示例（文本与附件均右对齐）".tr,
-                           runs: [
-                    JobsRichRun(.text("右对齐：如需帮助请联系 "))
+                           runs: [JobsRichRun(.text("右对齐：如需帮助请联系 "))
                         .font(JobsFont.systemFont(ofSize: 16))
                         .color(JobsCor.label),
-                    // 保留「专属客服」可点击（系统 link 样式）
-                    JobsRichRun(.text(customerText))
+                                  // 保留「专属客服」可点击（系统 link 样式）
+                                  JobsRichRun(.text(customerText))
                         .font(JobsFont.systemFont(ofSize: 16))
                         .link(customerURL),
-                    JobsRichRun(.text("  ")), // 间隔
-                    // 保留“电话”的自定义样式（红字+蓝线）
-                    JobsRichRun(.text(phoneText))
+                                  JobsRichRun(.text("  ")), // 间隔
+                                  // 保留“电话”的自定义样式（红字+蓝线）
+                                  JobsRichRun(.text(phoneText))
                         .font(JobsFont.systemFont(ofSize: 16))
                         .color(JobsCor.red)
                         .underline(.single,
-                                   color: JobsCor.blue)
-                ],
+                                   color: JobsCor.blue)],
                            paragraphStyle: rightPS,
                            phoneText: phoneText,
                            phoneURL: phoneURL,
-                           attachmentRuns: [
-                    JobsRichRun(.attachment(NSTextAttachment
-                        .jobsMake { _ in }
-                        .byImage(
+                           attachmentRuns: [JobsRichRun(.attachment(NSTextAttachment.jobsMake { _ in }
+                               .byImage(
                                 UIImage(systemName: "paperclip",
                                         withConfiguration: UIImage.SymbolConfiguration(pointSize: 16,
                                                                                        weight: .medium))!
                             ),
-                                            CGSize(width: 16, height: 16))),
-                    JobsRichRun(.text("  右侧说明文本"))
+                                                                    CGSize(width: 16,
+                                                                           height: 16))),
+                                            JobsRichRun(.text("  右侧说明文本"))
                         .font(JobsFont.systemFont(ofSize: 15))
-                        .color(JobsCor.secondaryLabel)
-                ],
+                        .color(JobsCor.secondaryLabel)],
                            attachmentParagraphStyle: rightAttachmentPS,
                            mode: mode,
                            vc: self)
@@ -139,20 +135,18 @@ extension RichTextDemoVC: UITableViewDataSource,
             cell.configure(title: (mode == .delegate)
                 ? "Delegate 方案（专属客服默认样式 + 电话红字蓝线）"
                 : "RAC 方案（专属客服默认样式 + 电话红字蓝线）",
-                           runs: [
-                    JobsRichRun(.text("如需帮助，请联系 "))
+                           runs: [JobsRichRun(.text("如需帮助，请联系 "))
                         .font(JobsFont.systemFont(ofSize: 16))
                         .color(JobsCor.label),
-                    JobsRichRun(.text(customerText))        // 系统默认蓝色
+                                  JobsRichRun(.text(customerText))        // 系统默认蓝色
                     .font(JobsFont.systemFont(ofSize: 16))
                         .link(customerURL),
-                    JobsRichRun(.text(" ")),                // 空格分隔
-                    JobsRichRun(.text(phoneText))           // 红字 + 蓝线（自定义动作，非系统 link）
+                                  JobsRichRun(.text(" ")),                // 空格分隔
+                                  JobsRichRun(.text(phoneText))           // 红字 + 蓝线（自定义动作，非系统 link）
                     .font(JobsFont.systemFont(ofSize: 16))
                         .color(JobsCor.red)
                         .underline(.single,
-                                   color: JobsCor.blue)
-                ],
+                                   color: JobsCor.blue)],
                            paragraphStyle: jobsMakeParagraphStyle {
                 $0.alignment = .center
                 $0.lineSpacing = 4
@@ -161,17 +155,15 @@ extension RichTextDemoVC: UITableViewDataSource,
                            phoneText: phoneText,
                            phoneURL: phoneURL,
                 // 附件示例
-                           attachmentRuns: [
-                    JobsRichRun(.attachment(NSTextAttachment
-                        .jobsMake { _ in }
-                        .byImage(UIImage(systemName: "paperclip",
-                                         withConfiguration: UIImage.SymbolConfiguration(pointSize: 16,
-                                                                                        weight: .medium))!),
-                                            CGSize(width: 16, height: 16))),
-                    JobsRichRun(.text("  附件说明"))
+                           attachmentRuns: [JobsRichRun(.attachment(NSTextAttachment.jobsMake { _ in }
+                               .byImage(UIImage(systemName: "paperclip",
+                                                withConfiguration: UIImage.SymbolConfiguration(pointSize: 16,
+                                                                                               weight: .medium))!),
+                                                                    CGSize(width: 16,
+                                                                           height: 16))),
+                                            JobsRichRun(.text("  附件说明"))
                         .font(JobsFont.systemFont(ofSize: 15))
-                        .color(JobsCor.secondaryLabel)
-                ],
+                        .color(JobsCor.secondaryLabel)],
                            attachmentParagraphStyle: jobsMakeParagraphStyle {
                 $0.alignment = .center
                 $0.lineSpacing = 2

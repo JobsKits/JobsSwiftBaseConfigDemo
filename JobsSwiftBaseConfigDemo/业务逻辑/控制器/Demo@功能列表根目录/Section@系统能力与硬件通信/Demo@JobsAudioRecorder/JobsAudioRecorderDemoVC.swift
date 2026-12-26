@@ -23,7 +23,8 @@ final class JobsAudioRecorderDemoVC: BaseVC {
     private var permissionGranted = false
 
     private lazy var modeControl: UISegmentedControl = {
-        let control = UISegmentedControl(items: ["短暂录音".tr, "长时间录音".tr])
+        let control = UISegmentedControl(items: ["短暂录音".tr,
+                                                 "长时间录音".tr])
         control.bySelectedSegmentIndex(0)
         control.addTarget(self,
                           action: #selector(modeChanged),
@@ -69,9 +70,14 @@ final class JobsAudioRecorderDemoVC: BaseVC {
     }()
     private lazy var durationSpacerView = UIView.jobsMake { _ in }
     private lazy var durationRow = UIStackView(
-        arrangedSubviews: [durationTitleLabel, durationSpacerView, durationField, durationUnitLabel]
+        arrangedSubviews: [durationTitleLabel,
+                           durationSpacerView,
+                           durationField,
+                           durationUnitLabel]
     )
-    private lazy var settingsStack = UIStackView(arrangedSubviews: [modeControl, durationRow, hintLabel])
+    private lazy var settingsStack = UIStackView(arrangedSubviews: [modeControl,
+                                                                    durationRow,
+                                                                    hintLabel])
     private lazy var settingsCard = UIView.jobsMake { _ in }
     private lazy var listTitleLabel: UILabel = {
         let label = UILabel.jobsMake { _ in }

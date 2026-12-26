@@ -34,7 +34,67 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：67（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：102（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**月历与周历**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+提供可切换月历与周历的日期选择视图。
+
+**适用环境**　`JobsSwiftCalendar 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsSwiftCalendar.podspec](./JobsSwiftCalendar.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsSwiftBaseDefines、JobsSwiftDSL。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftCalendar', :path => 'JobsByPods/JobsSwiftCalendar@Pods'
+```
+
+**调用示例**　本例的 Date.now 需要 iOS 15，低版本可传入已有的 Date 实例。容器尺寸变化后按需调用 jobsReloadDataSafely。
+
+```swift
+import Foundation
+import JobsSwiftCalendar
+
+let calendar = JobsSwiftCalendar()
+let today = Date.now
+calendar.setCurrentPage(today,
+                        animated: false)
+calendar.selectDate(today)
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftCalendar"]
+  P --> A["JobsSwiftCalendar"]
+  A --> B["切换至对应月份"]
+  P -.-> D["JobsSwiftBaseDefines · JobsSwiftDSL"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["目标日期"] --> B["JobsSwiftCalendar"] --> C["切换至对应月份"] --> D["选中日期"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftCalendar.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsSwiftCalendar.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftCalendar@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 `JobsSwiftCalendar` 是 Swift 侧对齐 `JobsOCCalendar` 的独立日历控件。它不包裹第三方日历视图，内部负责年月标题、星期栏、日期格、选中态、翻页、日期范围、节假日副标题和安全刷新。
 

@@ -269,23 +269,32 @@ public final class JobsTodayNewsRefreshView: UIView,
         jobs_removeAnimations()
         jobs_layoutMark()
         jobs_applyPullProgress(1)
-        let paths = [
-            jobs_bowtiePath(),
-            jobs_leftPointPath(),
-            jobs_rectanglePath(),
-            jobs_rectanglePath(),
-            jobs_rightPointPath(),
-            jobs_bowtiePath(),
-            jobs_bowtiePath()
-        ]
+        let paths = [jobs_bowtiePath(),
+                     jobs_leftPointPath(),
+                     jobs_rectanglePath(),
+                     jobs_rectanglePath(),
+                     jobs_rightPointPath(),
+                     jobs_bowtiePath(),
+                     jobs_bowtiePath()]
         let linear = CAMediaTimingFunction(name: .linear)
         let pathAnimation = CAKeyframeAnimation(keyPath: "path")
         pathAnimation
             .byValues(paths.map {
             $0.cgPath
         })
-            .byKeyTimes([0, 0.15, 0.38, 0.46, 0.69, 0.85, 1])
-            .byTimingFunctions([linear, linear, linear, linear, linear, linear])
+            .byKeyTimes([0,
+                         0.15,
+                         0.38,
+                         0.46,
+                         0.69,
+                         0.85,
+                         1])
+            .byTimingFunctions([linear,
+                                linear,
+                                linear,
+                                linear,
+                                linear,
+                                linear])
         pathAnimation.duration = config.cycleDuration
         pathAnimation.repeatCount = .infinity
         pathAnimation.byCalculationMode(.linear)
@@ -303,14 +312,15 @@ public final class JobsTodayNewsRefreshView: UIView,
         let height = markLayer.bounds.height
         let center = CGPoint(x: width / 2,
                              y: height / 2)
-        return jobs_path(with: [
-                .zero,
-                center,
-                CGPoint(x: width, y: 0),
-                CGPoint(x: width, y: height),
-                center,
-                CGPoint(x: 0, y: height)
-            ])
+        return jobs_path(with: [.zero,
+                                center,
+                                CGPoint(x: width,
+                                        y: 0),
+                                CGPoint(x: width,
+                                        y: height),
+                                center,
+                                CGPoint(x: 0,
+                                        y: height)])
     }
 
     private func jobs_leftPointPath() -> UIBezierPath {
@@ -318,14 +328,14 @@ public final class JobsTodayNewsRefreshView: UIView,
         let height = markLayer.bounds.height
         let leftPoint = CGPoint(x: 0,
                                 y: height / 2)
-        return jobs_path(with: [
-                leftPoint,
-                leftPoint,
-                CGPoint(x: width, y: 0),
-                CGPoint(x: width, y: height),
-                leftPoint,
-                leftPoint
-            ])
+        return jobs_path(with: [leftPoint,
+                                leftPoint,
+                                CGPoint(x: width,
+                                        y: 0),
+                                CGPoint(x: width,
+                                        y: height),
+                                leftPoint,
+                                leftPoint])
     }
 
     private func jobs_rectanglePath() -> UIBezierPath {
@@ -334,14 +344,14 @@ public final class JobsTodayNewsRefreshView: UIView,
         let leftTop = CGPoint.zero
         let leftBottom = CGPoint(x: 0,
                                  y: height)
-        return jobs_path(with: [
-                leftTop,
-                leftTop,
-                CGPoint(x: width, y: 0),
-                CGPoint(x: width, y: height),
-                leftBottom,
-                leftBottom
-            ])
+        return jobs_path(with: [leftTop,
+                                leftTop,
+                                CGPoint(x: width,
+                                        y: 0),
+                                CGPoint(x: width,
+                                        y: height),
+                                leftBottom,
+                                leftBottom])
     }
 
     private func jobs_rightPointPath() -> UIBezierPath {
@@ -352,14 +362,12 @@ public final class JobsTodayNewsRefreshView: UIView,
                                  y: height)
         let rightPoint = CGPoint(x: width,
                                  y: height / 2)
-        return jobs_path(with: [
-                leftTop,
-                leftTop,
-                rightPoint,
-                rightPoint,
-                leftBottom,
-                leftBottom
-            ])
+        return jobs_path(with: [leftTop,
+                                leftTop,
+                                rightPoint,
+                                rightPoint,
+                                leftBottom,
+                                leftBottom])
     }
 
     private func jobs_path(with points: [CGPoint]) -> UIBezierPath {

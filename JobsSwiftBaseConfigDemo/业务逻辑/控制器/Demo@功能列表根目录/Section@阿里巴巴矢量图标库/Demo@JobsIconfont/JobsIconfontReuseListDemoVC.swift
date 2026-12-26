@@ -16,7 +16,10 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsIconfontReuseListDemoVC: BaseVC {
 
-    private let assets: [JobsIconfontRemoteAsset] = [.logo, .fontBanner, .usageGuide, .invalidURL]
+    private let assets: [JobsIconfontRemoteAsset] = [.logo,
+                                                     .fontBanner,
+                                                     .usageGuide,
+                                                     .invalidURL]
 
     private lazy var tableView: UITableView = {
         UITableView(frame: .zero,

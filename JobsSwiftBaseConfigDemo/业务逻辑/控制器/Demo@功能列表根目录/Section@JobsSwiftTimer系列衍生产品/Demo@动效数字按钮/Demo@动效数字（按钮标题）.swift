@@ -239,11 +239,9 @@ final class AnimatedButtonNumberDemoVC: BaseVC {
     private lazy var btn_2: UIButton = {
         UIButton.sys()
         // 初始展示：你原来的 rich title 仍然可以保留（首次显示用）
-        .byRichTitle(JobsRichText.make([
-                    JobsRichRun(.text("¥99")).font(JobsFont.systemFont(ofSize: 18,
-                                                                       weight: .semibold)).color(JobsCor.systemRed),
-                    JobsRichRun(.text(" /月")).font(JobsFont.systemFont(ofSize: 16)).color(JobsCor.white)
-                ]))
+        .byRichTitle(JobsRichText.make([JobsRichRun(.text("¥99")).font(JobsFont.systemFont(ofSize: 18,
+                                                                                           weight: .semibold)).color(JobsCor.systemRed),
+                                        JobsRichRun(.text(" /月")).font(JobsFont.systemFont(ofSize: 16)).color(JobsCor.white)]))
             .byTitleColor(JobsCor.white,
                           for: .normal)
             .byImage("star.fill".sysImg,

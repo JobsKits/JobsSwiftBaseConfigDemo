@@ -19,27 +19,61 @@ final class JobsAsyncUIKitControlCatalogVC: BaseVC, UITableViewDataSource, UITab
         case containers, display, input, list, system
     }
 
-    private let sections: [(String, Destination, [JobsAsyncUIKitCatalogControl])] = [
-        ("容器与页面", .containers, [
-            .table, .scroll, .collection, .navigation, .controller, .tabController,
-            .splitController, .pageController, .stack, .tableController, .collectionController
-        ]),
-        ("文本与展示", .display, [
-            .view, .label, .image, .visualEffect, .activity, .progress, .pageControl,
-            .listContent, .unavailable, .backgroundExtension, .networkImage
-        ]),
-        ("输入与选择", .input, [
-            .control, .button, .toggle, .slider, .stepper, .segment, .textField, .textView,
-            .searchBar, .picker, .datePicker, .colorWell, .calendar, .paste, .inputView
-        ]),
-        ("列表组件", .list, [
-            .tableCell, .tableHeader, .collectionCell, .listCell, .collectionReusable, .refresh
-        ]),
-        ("条栏与系统面板", .system, [
-            .navigationBar, .tabBar, .toolbar, .barButton, .tabBarItem, .searchController,
-            .alert, .activityController, .colorPicker, .fontPicker, .imagePicker, .documentPicker
-        ])
-    ]
+    private let sections: [(String, Destination, [JobsAsyncUIKitCatalogControl])] = [("容器与页面", .containers, [.table,
+                                                                                                             .scroll,
+                                                                                                             .collection,
+                                                                                                             .navigation,
+                                                                                                             .controller,
+                                                                                                             .tabController,
+                                                                                                             .splitController,
+                                                                                                             .pageController,
+                                                                                                             .stack,
+                                                                                                             .tableController,
+                                                                                                             .collectionController]),
+                                                                                     ("文本与展示", .display, [.view,
+                                                                                                          .label,
+                                                                                                          .image,
+                                                                                                          .visualEffect,
+                                                                                                          .activity,
+                                                                                                          .progress,
+                                                                                                          .pageControl,
+                                                                                                          .listContent,
+                                                                                                          .unavailable,
+                                                                                                          .backgroundExtension,
+                                                                                                          .networkImage]),
+                                                                                     ("输入与选择", .input, [.control,
+                                                                                                        .button,
+                                                                                                        .toggle,
+                                                                                                        .slider,
+                                                                                                        .stepper,
+                                                                                                        .segment,
+                                                                                                        .textField,
+                                                                                                        .textView,
+                                                                                                        .searchBar,
+                                                                                                        .picker,
+                                                                                                        .datePicker,
+                                                                                                        .colorWell,
+                                                                                                        .calendar,
+                                                                                                        .paste,
+                                                                                                        .inputView]),
+                                                                                     ("列表组件", .list, [.tableCell,
+                                                                                                      .tableHeader,
+                                                                                                      .collectionCell,
+                                                                                                      .listCell,
+                                                                                                      .collectionReusable,
+                                                                                                      .refresh]),
+                                                                                     ("条栏与系统面板", .system, [.navigationBar,
+                                                                                                           .tabBar,
+                                                                                                           .toolbar,
+                                                                                                           .barButton,
+                                                                                                           .tabBarItem,
+                                                                                                           .searchController,
+                                                                                                           .alert,
+                                                                                                           .activityController,
+                                                                                                           .colorPicker,
+                                                                                                           .fontPicker,
+                                                                                                           .imagePicker,
+                                                                                                           .documentPicker])]
 
     private var collapsedSections: Set<Int> = []
     private var sectionHeaders: [Int: UIButton] = [:]

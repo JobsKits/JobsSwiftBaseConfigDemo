@@ -363,12 +363,26 @@ extension XLSXDemoVC {
 
     /// 示例：一键注入本地数据（可删）
     func loadLocalDemo() {
-        let rows: [[Any]] = [
-            ["编号", "姓名", "得分", "更新时间", "标签"],
-            [1, "Jobs", 100, Date(), "🟩📊"],
-            [2, "Alice", 97.5, Date().addingTimeInterval(-3600), "📈"],
-            [3, "Bob", true, Date().addingTimeInterval(-86400), "🧮"],
-        ]
+        let rows: [[Any]] = [["编号",
+                              "姓名",
+                              "得分",
+                              "更新时间",
+                              "标签"],
+                             [1,
+                              "Jobs",
+                              100,
+                              Date(),
+                              "🟩📊"],
+                             [2,
+                              "Alice",
+                              97.5,
+                              Date().addingTimeInterval(-3600),
+                              "📈"],
+                             [3,
+                              "Bob",
+                              true,
+                              Date().addingTimeInterval(-86400),
+                              "🧮"],]
         setLocalSheets([("本地示例", rows)])
     }
     /// 把 [[Any]] 变成 [[String]]，保留 emoji；Date 做人类可读格式

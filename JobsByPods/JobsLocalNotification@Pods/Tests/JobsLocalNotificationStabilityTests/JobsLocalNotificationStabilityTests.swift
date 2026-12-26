@@ -33,7 +33,11 @@ final class JobsLocalNotificationStabilityTests: XCTestCase {
 
     func testInvalidIntervalsFailBeforeContactingTheNotificationCenter() {
         let scheduler = JobsMakeLocalNotification.jobsMake { _ in }
-        let intervals: [TimeInterval] = [0, -1, .nan, .infinity, 59]
+        let intervals: [TimeInterval] = [0,
+                                         -1,
+                                         .nan,
+                                         .infinity,
+                                         59]
         let completed = intervals.map { interval in
             let completed = expectation(description: "interval \(interval)")
             let model = JobsLocalNotificationModel.jobsMake { _ in }

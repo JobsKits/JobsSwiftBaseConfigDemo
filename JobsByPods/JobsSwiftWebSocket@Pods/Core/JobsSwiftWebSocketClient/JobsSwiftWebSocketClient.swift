@@ -194,7 +194,8 @@ public final class JobsSwiftWebSocketClient: NSObject,
             guard let self else {
                 return
             }
-            guard ["ws", "wss"].contains(url.scheme?.lowercased() ?? ""), url.host != nil else {
+            guard ["ws",
+                   "wss"].contains(url.scheme?.lowercased() ?? ""), url.host != nil else {
                 manuallyDisconnected = true
                 cancelReconnect()
                 invalidateCurrentConnection()

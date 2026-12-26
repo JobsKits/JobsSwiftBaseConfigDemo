@@ -12,14 +12,19 @@ final class JobsCrashLogGroupsUITests: XCTestCase {
     func testSampleAndArchivedLogGroupsAndPersistentDeletion() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "CrashLogDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "CrashLogDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer {
             app.terminate()
         }
         let list = app.tables["jobs.advancedMessage.table"]
-        let sampleIDs = ["sample.1", "sample.2", "sample.3"]
+        let sampleIDs = ["sample.1",
+                         "sample.2",
+                         "sample.3"]
         let first = list.cells["jobs.advancedMessage.row.sample.1"]
         XCTAssertTrue(list.waitForExistence(timeout: 15) || app.staticTexts["jobs.advancedMessage.empty"].exists)
         try XCTSkipUnless(first.exists, "Run on a fresh simulator to verify the built-in records.")

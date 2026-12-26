@@ -34,7 +34,65 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：166（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：199（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**运行时语言切换**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+在运行时切换应用语言并刷新界面文案。
+
+**适用环境**　`Jobsl10n 0.1.14` · `iOS 12.0 及以上 · Swift 5.0`　[Jobsl10n.podspec](./Jobsl10n.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'Jobsl10n', :path => 'JobsByPods/Jobsl10n@Pods'
+```
+
+**调用示例**　宿主需提供越南语资源并包含对应翻译键。切换后更新现有控件，恢复系统偏好时调用 LanguageManager.shared.followSystemLanguage()。
+
+```swift
+import Jobsl10n
+
+LanguageManager.shared.switchTo("vi")
+let bundle = LanguageManager.shared.localizedBundle
+let title = bundle.localizedString(forKey: "首页",
+                                   value: nil,
+                                   table: nil)
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["Jobsl10n"]
+  P --> A["LanguageManager"]
+  A --> B["解析语言资源和回退项"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["用户语言偏好"] --> B["LanguageManager"] --> C["解析语言资源和回退项"] --> D["更新现有控件文案"]
+```
+
+**数据库与版本**　UserDefaults 保存跟随系统的模式或指定语言代码，翻译文本从应用资源包读取，不独立建业务库。
+
+**工程评分 · 接入就绪度 85/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | Jobsl10n.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | Jobsl10n.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/Jobsl10n@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 15 / 30 | 在 Tests/ 识别 3 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

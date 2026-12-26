@@ -102,10 +102,12 @@ final class LiveChatDemoVC: BaseVC,
         chatVC.modalPresentationStyle = .pageSheet
         if let sheet = chatVC.sheetPresentationController {
             if #available(iOS 16.0, *) {
-                sheet.detents = [.medium(), .large()]
+                sheet.detents = [.medium(),
+                                 .large()]
                 sheet.prefersGrabberVisible = true
             } else {
-                sheet.detents = [.medium(), .large()]
+                sheet.detents = [.medium(),
+                                 .large()]
             }
         }
         chatVC.view.byAccessibilityIdentifier("jobs.liveChat.page")

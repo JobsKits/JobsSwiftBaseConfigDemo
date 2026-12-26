@@ -229,11 +229,6 @@
 			path = JobsSwiftWidgetExtension;
 			sourceTree = "<group>";
 		};
-		F71515152026111500000001 /* .项目相关报告 */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ".项目相关报告";
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -481,7 +476,6 @@
 		C59C652D2F1BFB190060EEAD = {
 			isa = PBXGroup;
 			children = (
-				F71515152026111500000001 /* .项目相关报告 */,
 				C59C65382F1BFB1A0060EEAD /* JobsSwiftBaseConfigDemo */,
 				F10000082F22000100C0DE01 /* JobsSwiftWidgetExtension */,
 				C51D9D1330124DD800ACBEEE /* JobsSwiftWidgetShared */,

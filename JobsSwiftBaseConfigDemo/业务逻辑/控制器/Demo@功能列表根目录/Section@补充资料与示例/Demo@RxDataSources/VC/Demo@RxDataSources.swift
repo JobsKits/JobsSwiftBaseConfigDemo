@@ -37,7 +37,8 @@ final class RxDataSourcesDemoVC: BaseVC {
     private var rows: Int = 0
     // MARK: - UI
     private lazy var seg: UISegmentedControl = {
-        UISegmentedControl(items: ["Table".tr, "Collection".tr])
+        UISegmentedControl(items: ["Table".tr,
+                                   "Collection".tr])
             .bySelectedSegmentIndex(0)
     }()
 
@@ -286,13 +287,11 @@ final class RxDataSourcesDemoVC: BaseVC {
         let items = (1 ... count).map {
             "Row \($0)"
         }
-        let sections: [TVSection] = [
-            TVSection(model: "Section A",
-                      items: Array(items.prefix(count / 2))),
-            TVSection(model: "Section B",
-                      items: Array(items.suffix(max(0,
-                                                    count - count / 2))))
-        ]
+        let sections: [TVSection] = [TVSection(model: "Section A",
+                                               items: Array(items.prefix(count / 2))),
+                                     TVSection(model: "Section B",
+                                               items: Array(items.suffix(max(0,
+                                                                             count - count / 2))))]
         tableRelay.accept(sections)
         // ⚠️ 空态/刷新状态依赖 reload 的话就补这一句
         tableView.byReloadData()

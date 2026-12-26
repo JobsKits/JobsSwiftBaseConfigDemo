@@ -22,7 +22,64 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：29（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：61（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**图层与动画配置**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+把既有图层与动画扩展接到统一的 Swift DSL。
+
+**适用环境**　`JobsByQuartzCore 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsByQuartzCore.podspec](./JobsByQuartzCore.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsSwiftBlock、JobsSwiftBaseDefines、JobsSwiftDSL。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsByQuartzCore', :path => 'JobsByPods/JobsByQuartzCore@Pods'
+```
+
+**调用示例**　layer 是已有 CALayer。裁切会影响越界的阴影，需要外阴影时交给外层容器绘制。
+
+```swift
+import QuartzCore
+import JobsByQuartzCore
+
+layer.byCornerRadius(12)
+    .byMasksToBounds(true)
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsByQuartzCore"]
+  P --> A["byCornerRadius"]
+  A --> B["裁切越界内容"]
+  P -.-> D["JobsSwiftBlock · JobsSwiftBaseDefines 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["目标图层"] --> B["byCornerRadius"] --> C["裁切越界内容"] --> D["圆角图层"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 75/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsByQuartzCore.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsByQuartzCore.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsByQuartzCore@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 5 / 30 | 在 Tests/ 识别 1 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

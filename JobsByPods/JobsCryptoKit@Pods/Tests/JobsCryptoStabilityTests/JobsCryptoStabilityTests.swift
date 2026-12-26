@@ -32,7 +32,8 @@ final class JobsCryptoStabilityTests: XCTestCase {
     }
 
     func testInvalidDerivationAndRandomByteParametersThrow() {
-        for rounds in [-1, 0] {
+        for rounds in [-1,
+                       0] {
             XCTAssertThrowsError(try PBKDF2.deriveKey(password: "p",
                                                      salt: Data([1]),
                                                      rounds: rounds))

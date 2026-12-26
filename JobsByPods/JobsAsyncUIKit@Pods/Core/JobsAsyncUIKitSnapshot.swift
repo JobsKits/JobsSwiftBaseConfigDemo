@@ -123,17 +123,15 @@ struct RenderText: Sendable {
         let paragraph = withUnsafePointer(to: &alignment) { alignmentPointer in
             withUnsafePointer(to: &direction) { directionPointer in
                 withUnsafePointer(to: &wrapping) { wrappingPointer in
-                    CTParagraphStyleCreate([
-                        CTParagraphStyleSetting(spec: .alignment,
-                                                valueSize: MemoryLayout<CTTextAlignment>.size,
-                                                value: alignmentPointer),
-                        CTParagraphStyleSetting(spec: .baseWritingDirection,
-                                                valueSize: MemoryLayout<CTWritingDirection>.size,
-                                                value: directionPointer),
-                        CTParagraphStyleSetting(spec: .lineBreakMode,
-                                                valueSize: MemoryLayout<CTLineBreakMode>.size,
-                                                value: wrappingPointer),
-                    ], 3)
+                    CTParagraphStyleCreate([CTParagraphStyleSetting(spec: .alignment,
+                                                                    valueSize: MemoryLayout<CTTextAlignment>.size,
+                                                                    value: alignmentPointer),
+                                            CTParagraphStyleSetting(spec: .baseWritingDirection,
+                                                                    valueSize: MemoryLayout<CTWritingDirection>.size,
+                                                                    value: directionPointer),
+                                            CTParagraphStyleSetting(spec: .lineBreakMode,
+                                                                    valueSize: MemoryLayout<CTLineBreakMode>.size,
+                                                                    value: wrappingPointer),], 3)
                 }
             }
         }

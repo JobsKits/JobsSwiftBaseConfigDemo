@@ -290,7 +290,8 @@ final class JobsPostDraftDemoVC: BaseVC {
         if videoURL != nil {
             filter = .videos
         } else if images.isEmpty {
-            filter = .any(of: [.images, .videos])
+            filter = .any(of: [.images,
+                               .videos])
         } else {
             filter = .images
         }
@@ -537,7 +538,8 @@ final class JobsPostDraftDemoVC: BaseVC {
 #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
             // 只用随包素材安排触摸样本；不读用户草稿或照片库。
-            images = ["Ani".img, "唐老鸭".img]
+            images = ["Ani".img,
+                      "唐老鸭".img]
             snapshot = currentDraft()
             return
         }

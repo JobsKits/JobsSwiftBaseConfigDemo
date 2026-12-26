@@ -22,7 +22,8 @@ final class CoreTextLearningDemoVC: BaseVC {
     private lazy var content = UIStackView.jobsMake { _ in }
         .byAxis(.vertical)
         .bySpacing(14)
-    private lazy var exampleControl = UISegmentedControl(items: ["", ""])
+    private lazy var exampleControl = UISegmentedControl(items: ["",
+                                                                 ""])
         .bySelectedSegmentIndex(0)
         .byAccessibilityIdentifier("jobs.coreText.example")
     private lazy var widthSwitch = UISwitch()
@@ -45,17 +46,21 @@ final class CoreTextLearningDemoVC: BaseVC {
         assembleLesson()
         localizeLesson()
         let center = NotificationCenter.default
-        observers = [
-            center.addObserver(forName: .JobsThemeDidChange, object: nil, queue: .main) { [weak self] _ in
-                self?.updateAppearance()
-            },
-            center.addObserver(forName: .JobsLanguageDidChange, object: nil, queue: .main) { [weak self] _ in
-                self?.localizeLesson()
-            },
-            center.addObserver(forName: UIContentSizeCategory.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
-                self?.updateAppearance()
-            }
-        ]
+        observers = [center.addObserver(forName: .JobsThemeDidChange,
+                                        object: nil,
+                                        queue: .main) { [weak self] _ in
+            self?.updateAppearance()
+        },
+                     center.addObserver(forName: .JobsLanguageDidChange,
+                                        object: nil,
+                                        queue: .main) { [weak self] _ in
+                         self?.localizeLesson()
+                     },
+                     center.addObserver(forName: UIContentSizeCategory.didChangeNotification,
+                                        object: nil,
+                                        queue: .main) { [weak self] _ in
+                         self?.updateAppearance()
+                     }]
     }
 
     deinit {
@@ -77,7 +82,8 @@ final class CoreTextLearningDemoVC: BaseVC {
             .byAxis(.horizontal)
             .byAlignment(.center)
             .bySpacing(12)
-            .byAddArrangedSubviews([title, control])
+            .byAddArrangedSubviews([title,
+                                    control])
     }
 
     private func assembleLesson() {
@@ -89,16 +95,18 @@ final class CoreTextLearningDemoVC: BaseVC {
             make.edges.equalTo(scroll.contentLayoutGuide).inset(18)
             make.width.equalTo(scroll.frameLayoutGuide).offset(-36)
         }
-        content.byAddArrangedSubviews([
-            instruction,
-            exampleControl,
-            makeRow(title: widthTitle, control: widthSwitch),
-            makeRow(title: baselineTitle, control: baselinesSwitch),
-            sample,
-            explanationTitle,
-            explanation
-        ])
-        for control: UIControl in [exampleControl, widthSwitch, baselinesSwitch] {
+        content.byAddArrangedSubviews([instruction,
+                                       exampleControl,
+                                       makeRow(title: widthTitle,
+                                               control: widthSwitch),
+                                       makeRow(title: baselineTitle,
+                                               control: baselinesSwitch),
+                                       sample,
+                                       explanationTitle,
+                                       explanation])
+        for control: UIControl in [exampleControl,
+                                   widthSwitch,
+                                   baselinesSwitch] {
             control.addAction(UIAction { [weak self] _ in
                 self?.refreshExample()
             }, for: .valueChanged)
@@ -134,7 +142,11 @@ final class CoreTextLearningDemoVC: BaseVC {
         view.byBackgroundColor(center.resolvedColor(.backgroundPrimary))
         sample.byBackgroundColor(center.resolvedColor(.backgroundSecondary))
         let foreground = center.resolvedColor(.textPrimary)
-        for label in [instruction, widthTitle, baselineTitle, explanationTitle, explanation] {
+        for label in [instruction,
+                      widthTitle,
+                      baselineTitle,
+                      explanationTitle,
+                      explanation] {
             label.byTextColor(foreground)
         }
         let accent = UIColor(hex: center.isDarkMode ? "#77D8C4" : "#0D6259") ?? .systemTeal

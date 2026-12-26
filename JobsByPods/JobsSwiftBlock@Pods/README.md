@@ -27,7 +27,69 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：41（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：78（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**类型化闭包与对象工厂**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+共享强类型回调与保留原类型的对象工厂。
+
+**适用环境**　`JobsSwiftBlock 0.1.0` · `iOS 12.0 及以上 · Swift 5.0`　[JobsSwiftBlock.podspec](./JobsSwiftBlock.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　SnapKit、Kingfisher、Moya。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftBlock', :path => 'JobsByPods/JobsSwiftBlock@Pods'
+```
+
+**调用示例**　回调注册与调用须使用相同的名称和参数类型。捕获页面对象时注意引用周期。
+
+```swift
+import Foundation
+import JobsSwiftBlock
+
+let action: jobsByVoidBlock = {
+    print("已完成")
+}
+let owner = NSObject.jobsMake { object in
+    object.jobsBy("finished", action)
+}
+owner.jobsCall("finished")
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftBlock"]
+  P --> A["NSObject.jobsMake"]
+  A --> B["注册 jobsBy 回调"]
+  P -.-> D["SnapKit · Kingfisher 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["具名闭包"] --> B["NSObject.jobsMake"] --> C["注册 jobsBy 回调"] --> D["按名称 jobsCall"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftBlock.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsSwiftBlock.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftBlock@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 `JobsSwiftBlock` 集中提供 [**Swift**](https://www.swift.org/) Block / closure 类型别名，并承接不能放在高层 UI Pod 的最低层创建 closure。
 

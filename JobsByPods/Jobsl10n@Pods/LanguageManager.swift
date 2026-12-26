@@ -49,7 +49,8 @@ public final class LanguageManager {
     private static func bundle(for code: String,
                                in resourceBundle: Bundle) -> Bundle {
         let base = code.split(separator: "-").first.map(String.init) ?? code
-        for candidate in [code, base] {
+        for candidate in [code,
+                          base] {
             if let path = resourceBundle.path(forResource: candidate,
                                               ofType: "lproj"),
                let bundle = Bundle(path: path) {

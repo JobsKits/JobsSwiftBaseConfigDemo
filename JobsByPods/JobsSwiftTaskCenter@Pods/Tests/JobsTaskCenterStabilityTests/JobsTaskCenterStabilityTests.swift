@@ -11,7 +11,10 @@ import JobsSwiftTaskCenter  // 任务生命周期管理
 final class JobsTaskCenterStabilityTests: XCTestCase {
 
     func testPeriodsClampInvalidValuesAndArithmeticUnderflow() {
-        for invalid: Double in [-1, .nan, .infinity, -.infinity] {
+        for invalid: Double in [-1,
+                                .nan,
+                                .infinity,
+                                -.infinity] {
             XCTAssertEqual(JobsPeriod(invalid), .zero)
         }
         XCTAssertEqual(JobsPeriod(.greatestFiniteMagnitude).timeInterval, 1_000_000_000)
@@ -25,11 +28,19 @@ final class JobsTaskCenterStabilityTests: XCTestCase {
                                   initialDelay: JobsPeriod(5),
                                   repeatCount: 4,
                                   fireImmediately: true)
-        XCTAssertEqual(Array(plan).map(\.timeInterval), [0, 5, 2, 2])
-        XCTAssertEqual(Array(plan).map(\.timeInterval), [0, 5, 2, 2])
+        XCTAssertEqual(Array(plan).map(\.timeInterval), [0,
+                                                         5,
+                                                         2,
+                                                         2])
+        XCTAssertEqual(Array(plan).map(\.timeInterval), [0,
+                                                         5,
+                                                         2,
+                                                         2])
         XCTAssertTrue(Array(JobsPlan.every(.second, repeatCount: 0)).isEmpty)
         let combined = JobsPlan.after(JobsPeriod(3))
             .concat(.every(JobsPeriod(2), repeatCount: 2))
-        XCTAssertEqual(Array(combined).map(\.timeInterval), [3, 2, 2])
+        XCTAssertEqual(Array(combined).map(\.timeInterval), [3,
+                                                             2,
+                                                             2])
     }
 }

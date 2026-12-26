@@ -103,7 +103,9 @@ public final class JobsSwiftSearcherView: UIView {
             .byAxis(.horizontal)
             .byAlignment(.fill)
             .bySpacing(8)
-            .byAddArrangedSubviews([textField, searchButton, cancelButton])
+            .byAddArrangedSubviews([textField,
+                                    searchButton,
+                                    cancelButton])
             .byAddTo(self) { make in
                 make.top.equalToSuperview().offset(10)
                 make.left.right.equalToSuperview().inset(16)

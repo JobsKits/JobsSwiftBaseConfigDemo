@@ -17,7 +17,9 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsIconfontRemoteImageDemoVC: BaseVC {
 
-    private let assets: [JobsIconfontRemoteAsset] = [.logo, .usageGuide, .invalidURL]
+    private let assets: [JobsIconfontRemoteAsset] = [.logo,
+                                                     .usageGuide,
+                                                     .invalidURL]
 
     private lazy var segmentedControl: UISegmentedControl = {
         UISegmentedControl(items: assets.map(\.title))

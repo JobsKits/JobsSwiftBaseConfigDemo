@@ -58,7 +58,12 @@ extension BaseWebView: WKNavigationDelegate {
         let scheme = (url.scheme ?? "").lowercased()
         let isMain = (action.targetFrame?.isMainFrame == true)
         // 0) 外部 scheme（weixin:// 等）
-        let standardSchemes: Set<String> = ["http", "https", "file", "about", "data", "javascript"]
+        let standardSchemes: Set<String> = ["http",
+                                            "https",
+                                            "file",
+                                            "about",
+                                            "data",
+                                            "javascript"]
         if !standardSchemes.contains(scheme) || externalSchemes.contains(scheme) {
             if UIApplication.shared.canOpenURL(url) {
                 UIApplication.shared.open(url,

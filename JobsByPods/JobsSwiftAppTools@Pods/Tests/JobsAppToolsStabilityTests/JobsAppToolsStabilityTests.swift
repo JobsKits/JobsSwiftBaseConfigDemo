@@ -12,7 +12,10 @@ import JobsSwiftAppTools  // 应用层工具
 final class JobsAppToolsStabilityTests: XCTestCase {
 
     func testProjectionRejectsInvalidRatesAndNonfiniteVelocity() {
-        for rate: CGFloat in [-1, 1, .infinity, .nan] {
+        for rate: CGFloat in [-1,
+                              1,
+                              .infinity,
+                              .nan] {
             XCTAssertEqual(projectDistance(v0: 1000, decelerationRate: rate), 0)
         }
         XCTAssertEqual(projectDistance(v0: .nan, decelerationRate: 0.9), 0)

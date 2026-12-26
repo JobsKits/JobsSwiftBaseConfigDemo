@@ -249,12 +249,10 @@ open class JobsMediaGridView: UIView, UIGestureRecognizerDelegate {
     private func install() {
         columns.translatesAutoresizingMaskIntoConstraints = false
         addSubview(columns)
-        NSLayoutConstraint.activate([
-            columns.topAnchor.constraint(equalTo: topAnchor),
-            columns.leadingAnchor.constraint(equalTo: leadingAnchor),
-            columns.trailingAnchor.constraint(equalTo: trailingAnchor),
-            columns.bottomAnchor.constraint(equalTo: bottomAnchor),
-        ])
+        NSLayoutConstraint.activate([columns.topAnchor.constraint(equalTo: topAnchor),
+                                     columns.leadingAnchor.constraint(equalTo: leadingAnchor),
+                                     columns.trailingAnchor.constraint(equalTo: trailingAnchor),
+                                     columns.bottomAnchor.constraint(equalTo: bottomAnchor),])
 
         for _ in 0..<3 {
             let row = makeStack(axis: .horizontal)
@@ -308,12 +306,10 @@ open class JobsMediaGridView: UIView, UIGestureRecognizerDelegate {
             }
             NSLayoutConstraint.deactivate(current.anchors)
         }
-        let anchors = [
-            tile.topAnchor.constraint(equalTo: slot.topAnchor),
-            tile.leadingAnchor.constraint(equalTo: slot.leadingAnchor),
-            tile.trailingAnchor.constraint(equalTo: slot.trailingAnchor),
-            tile.bottomAnchor.constraint(equalTo: slot.bottomAnchor),
-        ]
+        let anchors = [tile.topAnchor.constraint(equalTo: slot.topAnchor),
+                       tile.leadingAnchor.constraint(equalTo: slot.leadingAnchor),
+                       tile.trailingAnchor.constraint(equalTo: slot.trailingAnchor),
+                       tile.bottomAnchor.constraint(equalTo: slot.bottomAnchor),]
         placements[identifier] = (slot, anchors)
         NSLayoutConstraint.activate(anchors)
     }

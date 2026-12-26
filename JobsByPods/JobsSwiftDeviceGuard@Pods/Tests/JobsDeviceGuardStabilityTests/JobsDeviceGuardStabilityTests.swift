@@ -13,10 +13,12 @@ final class JobsDeviceGuardStabilityTests: XCTestCase {
     func testRepeatedEvidenceWithinOneCategoryRemainsSuspicious() {
         let report = JobsDeviceGuardReport(platform: "fixture",
                                             supported: true,
-                                            checks: [
-                                                .init(category: .fileSystem, state: .detected, evidence: ["a"]),
-                                                .init(category: .fileSystem, state: .detected, evidence: ["b"])
-                                            ],
+                                            checks: [.init(category: .fileSystem,
+                                                           state: .detected,
+                                                           evidence: ["a"]),
+                                                     .init(category: .fileSystem,
+                                                           state: .detected,
+                                                           evidence: ["b"])],
                                             minimumDetectedCategories: 1)
         XCTAssertEqual(report.minimumDetectedCategories, 2)
         XCTAssertEqual(report.detectedCategories, [.fileSystem])
@@ -25,10 +27,10 @@ final class JobsDeviceGuardStabilityTests: XCTestCase {
     }
 
     func testIndependentCategoriesReachThresholdAndUnsupportedTakesPrecedence() {
-        let checks: [JobsDeviceGuardCheck] = [
-            .init(category: .fileSystem, state: .detected),
-            .init(category: .runtime, state: .detected)
-        ]
+        let checks: [JobsDeviceGuardCheck] = [.init(category: .fileSystem,
+                                                    state: .detected),
+                                              .init(category: .runtime,
+                                                    state: .detected)]
         let supported = JobsDeviceGuardReport(platform: "fixture",
                                                supported: true,
                                                checks: checks,

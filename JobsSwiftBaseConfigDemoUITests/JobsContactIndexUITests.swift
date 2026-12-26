@@ -12,7 +12,10 @@ final class JobsContactIndexUITests: XCTestCase {
     func testDraggingIndexLocatesContactGroupAndDismissesIndicator() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "JobsContactIndexDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "JobsContactIndexDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer { app.terminate() }

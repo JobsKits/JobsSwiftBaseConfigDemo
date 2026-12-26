@@ -20,14 +20,12 @@ final class JobsNetworkingDownloadDemoVC: JobsNetworkingMethodDemoVC {
     override func performRequest(triggerError: Bool) async throws {
         do {
             let renderData = try await service.downloadDemo(fileName: triggerError ? "not-found.txt" : "download-demo.txt")
-            let render = prettyPrint([
-                    "文件路径：\(renderData.fileURL.path)",
-                    "文件大小：\(renderData.fileSize) bytes",
-                    "content-type：\(renderData.mimeType ?? "--")",
-                    "content-disposition：\(renderData.contentDisposition ?? "--")",
-                    "内容预览：",
-                    renderData.content
-                ])
+            let render = prettyPrint(["文件路径：\(renderData.fileURL.path)",
+                                      "文件大小：\(renderData.fileSize) bytes",
+                                      "content-type：\(renderData.mimeType ?? "--")",
+                                      "content-disposition：\(renderData.contentDisposition ?? "--")",
+                                      "内容预览：",
+                                      renderData.content])
             onMainSync { [weak self] in
                 guard let self else {
                     return

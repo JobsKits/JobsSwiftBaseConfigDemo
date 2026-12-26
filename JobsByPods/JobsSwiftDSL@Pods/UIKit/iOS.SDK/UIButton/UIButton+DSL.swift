@@ -455,12 +455,10 @@ extension UIButton {
     public func byClearConfigurationBackground() -> Self {
         backgroundColor = JobsCor.clear
         jobs_cfgBgImage = nil
-        [
-            UIControl.State.normal,
-            .highlighted,
-            .selected,
-            .disabled
-        ].forEach {
+        [UIControl.State.normal,
+         .highlighted,
+         .selected,
+         .disabled].forEach {
             setBackgroundImage(nil,
                                for: $0)
         }
@@ -876,7 +874,10 @@ extension UIButton {
         // 1) 先把 titleLabel.font 设置上（你要的“肯定需要”就在这里）
         self.titleLabel?.font = font
         // 2) 用 attributedTitle 补齐常用状态，避免按下/选中/禁用时回系统字体
-        let syncStates: [UIControl.State] = [.normal, .highlighted, .selected, .disabled]
+        let syncStates: [UIControl.State] = [.normal,
+                                             .highlighted,
+                                             .selected,
+                                             .disabled]
         for st in syncStates {
             // 如果该状态你已经手动设置过 attributedTitle，就别覆盖
             if self.attributedTitle(for: st) != nil {

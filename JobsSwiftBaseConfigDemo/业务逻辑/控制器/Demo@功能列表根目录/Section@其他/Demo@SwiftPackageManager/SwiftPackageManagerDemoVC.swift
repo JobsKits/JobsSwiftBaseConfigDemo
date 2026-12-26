@@ -40,32 +40,30 @@ final class SwiftPackageManagerDemoVC: BaseVC {
     }()
 
     private lazy var buttonStack: UIStackView = {
-        UIStackView(arrangedSubviews: [
-                makeButton("① Package 信息",
-                           color: JobsCor.systemBlue) { [weak self] in
+        UIStackView(arrangedSubviews: [makeButton("① Package 信息",
+                                                  color: JobsCor.systemBlue) { [weak self] in
             self?.showPackageSummary()
         },
-                makeButton("② Bundle.module 资源",
-                           color: JobsCor.systemGreen) { [weak self] in
-            self?.showBundledResource()
-        },
-                makeButton("③ 泛型 Collection API",
-                           color: JobsCor.systemOrange) { [weak self] in
-            self?.showGenericFormatting()
-        },
-                makeButton("④ actor 异步查询",
-                           color: JobsCor.systemPurple) { [weak self] in
-            self?.runActorSearch()
-        },
-                makeButton("⑤ @EquatableBy Macro",
-                           color: JobsCor.systemPink) { [weak self] in
-            self?.showMacroBoundary()
-        },
-                makeButton("▶︎ 一键运行全部",
-                           color: JobsCor.systemIndigo) { [weak self] in
-            self?.runAllExamples()
-        }
-            ])
+                                       makeButton("② Bundle.module 资源",
+                                                  color: JobsCor.systemGreen) { [weak self] in
+                                           self?.showBundledResource()
+                                       },
+                                       makeButton("③ 泛型 Collection API",
+                                                  color: JobsCor.systemOrange) { [weak self] in
+                                           self?.showGenericFormatting()
+                                       },
+                                       makeButton("④ actor 异步查询",
+                                                  color: JobsCor.systemPurple) { [weak self] in
+                                           self?.runActorSearch()
+                                       },
+                                       makeButton("⑤ @EquatableBy Macro",
+                                                  color: JobsCor.systemPink) { [weak self] in
+                                           self?.showMacroBoundary()
+                                       },
+                                       makeButton("▶︎ 一键运行全部",
+                                                  color: JobsCor.systemIndigo) { [weak self] in
+                                           self?.runAllExamples()
+                                       }])
             .byAxis(.vertical)
             .bySpacing(10)
             .byDistribution(.fillEqually)

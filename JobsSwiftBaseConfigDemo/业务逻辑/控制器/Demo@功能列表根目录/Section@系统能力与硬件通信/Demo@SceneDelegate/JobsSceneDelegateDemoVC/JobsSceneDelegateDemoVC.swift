@@ -203,27 +203,29 @@ private extension JobsSceneDelegateDemoVC {
         let runtimeTitleLabel = makeSectionTitleLabel("当前运行环境")
         let stateTitleLabel = makeSectionTitleLabel("Scene 独立状态与恢复")
         let actionTitleLabel = makeSectionTitleLabel("场景会话操作")
-        contentStackView.byAddArrangedSubviews([
-                architectureTitleLabel,
-                introLabel,
-                runtimeTitleLabel,
-                supportLabel,
-                sessionLabel,
-                stateTitleLabel,
-                stateTipLabel,
-                counterLabel,
-                incrementButton,
-                actionTitleLabel,
-                actionTipLabel,
-                newSceneButton,
-                activateSceneButton,
-                refreshButton,
-                closeSceneButton,
-                logTitleLabel,
-                logLabel
-            ])
+        contentStackView.byAddArrangedSubviews([architectureTitleLabel,
+                                                introLabel,
+                                                runtimeTitleLabel,
+                                                supportLabel,
+                                                sessionLabel,
+                                                stateTitleLabel,
+                                                stateTipLabel,
+                                                counterLabel,
+                                                incrementButton,
+                                                actionTitleLabel,
+                                                actionTipLabel,
+                                                newSceneButton,
+                                                activateSceneButton,
+                                                refreshButton,
+                                                closeSceneButton,
+                                                logTitleLabel,
+                                                logLabel])
 
-        [incrementButton, newSceneButton, activateSceneButton, refreshButton, closeSceneButton]
+        [incrementButton,
+         newSceneButton,
+         activateSceneButton,
+         refreshButton,
+         closeSceneButton]
             .forEach {
                 $0.snp.makeConstraints {
                     $0.height.equalTo(44)

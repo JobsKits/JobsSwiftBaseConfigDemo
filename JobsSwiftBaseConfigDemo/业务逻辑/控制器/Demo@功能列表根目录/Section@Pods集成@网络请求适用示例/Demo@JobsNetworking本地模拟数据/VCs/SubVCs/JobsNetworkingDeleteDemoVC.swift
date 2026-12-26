@@ -25,11 +25,9 @@ final class JobsNetworkingDeleteDemoVC: JobsNetworkingMethodDemoVC {
         let raw = service.prettyJSONString(from: data)
         if triggerError, let error = service.decode(DioErrorResponse.self,
                                                     from: data) {
-            let render = prettyPrint([
-                    "状态码：\(error.status ?? 0)",
-                    "错误码：\(error.errorCode ?? "--")",
-                    "消息：\(error.message ?? "--")"
-                ])
+            let render = prettyPrint(["状态码：\(error.status ?? 0)",
+                                      "错误码：\(error.errorCode ?? "--")",
+                                      "消息：\(error.message ?? "--")"])
             await MainActor.run {
                 self.handleFailure(render + "\n\n" + raw)
             }
@@ -37,10 +35,8 @@ final class JobsNetworkingDeleteDemoVC: JobsNetworkingMethodDemoVC {
         }
         let response = service.decode(DioDELETEResponse.self,
                                       from: data)
-        let render = prettyPrint([
-                "已删除订单：\(response?.data?.deletedOrderId ?? "--")",
-                "删除结果：\((response?.data?.deleted ?? false) ? "true" : "false")"
-            ])
+        let render = prettyPrint(["已删除订单：\(response?.data?.deletedOrderId ?? "--")",
+                                  "删除结果：\((response?.data?.deleted ?? false) ? "true" : "false")"])
         onMainSync { [weak self] in
             guard let self else {
                 return

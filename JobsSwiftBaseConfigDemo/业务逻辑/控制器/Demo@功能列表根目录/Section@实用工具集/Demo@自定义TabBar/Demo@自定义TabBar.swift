@@ -61,7 +61,13 @@ final class TabBarDemoVC: BaseVC {
             .byAutoRelayoutForBoundsChange(true)
         // 首次构建回调（此处无需处理）
         .onButtonsBuilt { buttons in
-                let identifiers = ["home", "discount", "wallet", "friends", "activity", "service", "me"]
+                let identifiers = ["home",
+                                   "discount",
+                                   "wallet",
+                                   "friends",
+                                   "activity",
+                                   "service",
+                                   "me"]
                 for (index, button) in buttons.enumerated() where identifiers.indices.contains(index) {
                     button.byAccessibilityIdentifier("jobs.tabbar.\(identifiers[index])")
                 }
@@ -78,9 +84,9 @@ final class TabBarDemoVC: BaseVC {
             }
             .byDataSource(buttons: [
                 /// 普通按钮@（无副标题、不配置事件、无富文本）
-                UIButton.sys()
-                    .byNormalBgColor(JobsCor.clear)
-                    .tr_setTitle("首页".tr, for: .normal)
+                UIButton.sys().byNormalBgColor(JobsCor.clear)
+                    .tr_setTitle("首页".tr,
+                                 for: .normal)
                     .byTitleColor(JobsCor.label,
                                   for: .normal)
                     .byTitleColor(JobsCor.systemRed,
@@ -98,26 +104,25 @@ final class TabBarDemoVC: BaseVC {
                                                bottom: 6,
                                                right: 10))
                     .byCornerBadgeText("NEW".tr) { cfg in
-                cfg
-                    .byOffset(.init(horizontal: -4,
-                                    vertical: 4))
-                    .byInset(.init(top: 1,
-                                   left: 4,
-                                   bottom: 1,
-                                   right: 4))
-                    .byBackgroundColor(JobsCor.systemRed)
-                    .byFont(JobsFont.systemFont(ofSize: 11,
-                                                weight: .semibold))
-                    .byShadow(color: JobsCor.black.withAlphaComponent(0.25),
-                              radius: 1,
-                              opacity: 0.4,
-                              offset: .init(width: 0,
-                                            height: 1))
-            },
+                        cfg.byOffset(.init(horizontal: -4,
+                                           vertical: 4))
+                            .byInset(.init(top: 1,
+                                           left: 4,
+                                           bottom: 1,
+                                           right: 4))
+                            .byBackgroundColor(JobsCor.systemRed)
+                            .byFont(JobsFont.systemFont(ofSize: 11,
+                                                        weight: .semibold))
+                            .byShadow(color: JobsCor.black.withAlphaComponent(0.25),
+                                      radius: 1,
+                                      opacity: 0.4,
+                                      offset: .init(width: 0,
+                                                    height: 1))
+                    },
                 /// 普通按钮@（配置事件）
-                UIButton.sys()
-                    .byNormalBgColor(JobsCor.clear)
-                    .tr_setTitle("优惠".tr, for: .normal)
+                UIButton.sys().byNormalBgColor(JobsCor.clear)
+                    .tr_setTitle("优惠".tr,
+                                 for: .normal)
                     .byTitleColor(JobsCor.label,
                                   for: .normal)
                     .byTitleColor(JobsCor.systemRed,
@@ -137,24 +142,24 @@ final class TabBarDemoVC: BaseVC {
                     .byCornerDot(diameter: 10,
                                  offset: .init(horizontal: -4,
                                                vertical: 4))// 红点
-                /// 事件触发@点按
-                .onTap { [weak self] sender in
-                guard let self else {
+                    /// 事件触发@点按
+                    .onTap { [weak self] sender in
+                        guard let self else {
                     return
                 }
-                sender.byToggleSelected()
-                if sender.isSelected {
+                        sender.byToggleSelected()
+                        if sender.isSelected {
                     sender.byCornerDot(diameter: 10,
                                        offset: .init(horizontal: -4,
                                                      vertical: 4))
                 } else {
                     sender.removeCornerBadge()
                 }
-                "优惠@点按事件".tr.toast
-            }
+                        "优惠@点按事件".tr.toast
+                    }
                 /// 事件触发@长按
                 .onLongPress(minimumPressDuration: 0.8) { [weak self] btn, gr in
-                if gr.state == .began {
+                    if gr.state == .began {
                     #if DEBUG
                     self?.recordCoverageLongPress()
                     #endif
@@ -165,34 +170,29 @@ final class TabBarDemoVC: BaseVC {
                     btn.byAlpha(1.0)
                     print("长按结束")
                 }
-            },
+                },
                 /// 普通按钮@（富文本）
-                UIButton.sys()
-                    .byNormalBgColor(JobsCor.clear)
-                    .byRichTitle(JobsRichText.make([
-                            JobsRichRun(.text("¥99")).font(JobsFont.systemFont(ofSize: 10,
-                                                                               weight: .semibold)).color(JobsCor.systemRed),
-                            JobsRichRun(.text("/月")).font(JobsFont.systemFont(ofSize: 12)).color(JobsCor.green)
-                        ]))
-                    .byRichSubTitle(JobsRichText.make([
-                            JobsRichRun(.text("原价")).font(JobsFont.systemFont(ofSize: 10)).color(JobsCor.blue.withAlphaComponent(0.8)),
-                            JobsRichRun(.text("¥199")).font(JobsFont.systemFont(ofSize: 12,
-                                                                                weight: .medium)).color(JobsCor.systemYellow)
-                        ]))
+                UIButton.sys().byNormalBgColor(JobsCor.clear)
+                    .byRichTitle(JobsRichText.make([JobsRichRun(.text("¥99")).font(JobsFont.systemFont(ofSize: 10,
+                                                                                                       weight: .semibold)).color(JobsCor.systemRed),
+                                                    JobsRichRun(.text("/月")).font(JobsFont.systemFont(ofSize: 12)).color(JobsCor.green)]))
+                    .byRichSubTitle(JobsRichText.make([JobsRichRun(.text("原价")).font(JobsFont.systemFont(ofSize: 10)).color(JobsCor.blue.withAlphaComponent(0.8)),
+                                                       JobsRichRun(.text("¥199")).font(JobsFont.systemFont(ofSize: 12,
+                                                                                                           weight: .medium)).color(JobsCor.systemYellow)]))
                     .byImage("creditcard".sysImg,
                              for: .normal)
                     .byImage("creditcard.fill".sysImg,
                              for: .selected)
-                /// 窄等分按钮不保留多余空格和大内边距，避免价格折行后挤压图标。
-                .byImagePlacement(NSDirectionalRectEdge.top,
-                                  padding: 2)
+                    /// 窄等分按钮不保留多余空格和大内边距，避免价格折行后挤压图标。
+                    .byImagePlacement(NSDirectionalRectEdge.top,
+                                      padding: 2)
                     .byContentEdgeInsets(.init(top: 2,
                                                left: 2,
                                                bottom: 2,
                                                right: 2)),
-                UIButton.sys()
-                    .byNormalBgColor(JobsCor.clear)
-                    .tr_setTitle("好友".tr, for: .normal)
+                UIButton.sys().byNormalBgColor(JobsCor.clear)
+                    .tr_setTitle("好友".tr,
+                                 for: .normal)
                     .byTitleColor(JobsCor.label,
                                   for: .normal)
                     .byTitleColor(JobsCor.systemRed,
@@ -210,7 +210,8 @@ final class TabBarDemoVC: BaseVC {
                                                right: 10)),
                 /// ✅ 倒计时按钮@（点击触发）—— 适配新版 JobsSwiftTimer（替代旧 startTimer/onCountdownTick/onCountdownFinish）
                 UIButton.sys()
-                    .tr_setTitle("活动".tr, for: .normal)
+                    .tr_setTitle("活动".tr,
+                                 for: .normal)
                     .byTitleColor(JobsCor.label,
                                   for: .normal)
                     .byTitleColor(JobsCor.systemRed,
@@ -235,21 +236,21 @@ final class TabBarDemoVC: BaseVC {
                                                bottom: 6,
                                                right: 10))
                     .onTap { [weak self] btn in
-                guard let self else {
+                        guard let self else {
                     return
                 }
-                    // 点击以后倒计时：300s
-                    // 你原来写死 kind:.gcd，这里保持一致
-                onMainAsync(self) { vc in
-                    btn.jobs_countdownBinder.start(on: btn,
-                                                   total: 300,
-                                                   interval: 1.0,
-                                                   kind: .gcd)
-                }
-            },
-                UIButton.sys()
-                    .byNormalBgColor(JobsCor.clear)
-                    .tr_setTitle("客服".tr, for: .normal)
+                        // 点击以后倒计时：300s
+                        // 你原来写死 kind:.gcd，这里保持一致
+                        onMainAsync(self) { vc in
+                            btn.jobs_countdownBinder.start(on: btn,
+                                                           total: 300,
+                                                           interval: 1.0,
+                                                           kind: .gcd)
+                        }
+                    },
+                UIButton.sys().byNormalBgColor(JobsCor.clear)
+                    .tr_setTitle("客服".tr,
+                                 for: .normal)
                     .byTitleColor(JobsCor.label,
                                   for: .normal)
                     .byTitleColor(JobsCor.systemRed,
@@ -266,9 +267,9 @@ final class TabBarDemoVC: BaseVC {
                                                bottom: 6,
                                                right: 10)),
                 /// 普通按钮@（展示副标题）
-                UIButton.sys()
-                    .byNormalBgColor(JobsCor.clear)
-                    .tr_setTitle("我的".tr, for: .normal)
+                UIButton.sys().byNormalBgColor(JobsCor.clear)
+                    .tr_setTitle("我的".tr,
+                                 for: .normal)
                     .byTitleColor(JobsCor.label,
                                   for: .normal)
                     .byTitleColor(JobsCor.systemRed,
@@ -291,16 +292,13 @@ final class TabBarDemoVC: BaseVC {
                     .byContentEdgeInsets(.init(top: 6,
                                                left: 10,
                                                bottom: 6,
-                                               right: 10))
-            ],
-                          controllers: [
-                HomeVC(),
-                DiscountVC(),
-                WalletVC(),
-                FriendsVC(),
-                ActivityVC(),
-                ServiceVC()
-            ])
+                                               right: 10))],
+                          controllers: [HomeVC(),
+                                        DiscountVC(),
+                                        WalletVC(),
+                                        FriendsVC(),
+                                        ActivityVC(),
+                                        ServiceVC()])
     }()
 
     // MARK: - Lifecycle

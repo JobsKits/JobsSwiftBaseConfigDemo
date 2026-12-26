@@ -17,7 +17,8 @@ enum JobsDebugPanelResource {
                             in: .module)
         #else
         let frameworkBundle = Bundle(for: JobsDebugButtonVC.self)
-        let candidates = [frameworkBundle, Bundle.main]
+        let candidates = [frameworkBundle,
+                          Bundle.main]
         for candidate in candidates {
             guard let url = candidate.url(forResource: "JobsDebugPanelResources",
                                           withExtension: "bundle"),

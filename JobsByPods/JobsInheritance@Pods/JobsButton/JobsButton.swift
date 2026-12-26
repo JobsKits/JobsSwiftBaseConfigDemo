@@ -353,16 +353,24 @@ public final class JobsButton: UIImageView {
         switch mode {
         /// 处理 .imageTopTextBottom 分支
         case .imageTopTextBottom:
-            return compact([image, title, sub])
+            return compact([image,
+                            title,
+                            sub])
         /// 处理 .textTopImageBottom 分支
         case .textTopImageBottom:
-            return compact([title, sub, image])
+            return compact([title,
+                            sub,
+                            image])
         /// 处理 .imageLeftTextRight 分支
         case .imageLeftTextRight:
-            return compact([image, title, sub])
+            return compact([image,
+                            title,
+                            sub])
         /// 处理 .textLeftImageRight 分支
         case .textLeftImageRight:
-            return compact([title, sub, image])
+            return compact([title,
+                            sub,
+                            image])
         }
     }
 

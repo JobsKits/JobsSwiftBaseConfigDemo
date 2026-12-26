@@ -29,7 +29,67 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：111（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：146（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**按压与刷新动画**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+把按压进度和下拉刷新动画做成可替换的视图。
+
+**适用环境**　`JobsFuseAnimation 0.2.0` · `iOS 12.0 及以上 · Swift 5.0`　[JobsFuseAnimation.podspec](./JobsFuseAnimation.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　SnapKit、JobsSwiftTimer、JobsByUIKit、JobsSwiftDSL、JobsSwiftBaseDefines、lottie-ios。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsFuseAnimation', :path => 'JobsByPods/JobsFuseAnimation@Pods'
+```
+
+**调用示例**　仅在手势开始时将 isPressing 设为 true。结束、取消和识别失败时均传 false，清理目标 UIView 的动画。
+
+```swift
+import UIKit
+import JobsFuseAnimation
+
+if isPressing {
+    targetView.byFusePressStart(scale: 1.12)
+} else {
+    targetView.byFusePressStop()
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsFuseAnimation"]
+  P --> A["byFusePressStart"]
+  A --> B["绘制外圈与缩放"]
+  P -.-> D["SnapKit · JobsSwiftTimer 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["长按开始"] --> B["byFusePressStart"] --> C["绘制外圈与缩放"] --> D["byFusePressStop 复位"]
+```
+
+**数据库与版本**　GIF 刷新视图可读取本地文件，帧和动画进度由运行时管理，不独立建业务库。
+
+**工程评分 · 接入就绪度 75/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsFuseAnimation.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsFuseAnimation.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsFuseAnimation@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 5 / 30 | 在 Tests/ 识别 1 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 # <span id="前言">JobsFuseAnimation</span>
 

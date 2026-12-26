@@ -434,7 +434,8 @@ final class JobsARKitStageView: UIView,
                                    position: SCNVector3(0, 0.09, 0), color: "#38BFC6"))
                 .byARAddChild(part(SCNBox.make(width: 0.09, height: 0.055, length: 0.055),
                                    position: SCNVector3(0, 0.165, 0), color: "#FFBD59"))
-            for side: Float in [-1, 1] {
+            for side: Float in [-1,
+                                1] {
                 root.byARAddChild(part(SCNBox.make(width: 0.025, height: 0.06, length: 0.03),
                                        position: SCNVector3(side * 0.056, 0.09, 0), color: "#FFBD59"))
                     .byARAddChild(part(SCNBox.make(width: 0.026, height: 0.05, length: 0.04),

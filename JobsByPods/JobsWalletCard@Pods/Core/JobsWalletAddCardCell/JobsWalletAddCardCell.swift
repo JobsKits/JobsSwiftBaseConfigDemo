@@ -22,7 +22,8 @@ final class JobsWalletAddCardCell: UICollectionViewCell {
             .jobsMake { _ in }
             .byStrokeColor(JobsCor.systemGray3)
             .byFillColor(JobsCor.clear)
-            .byLineDashPattern([6, 4])
+            .byLineDashPattern([6,
+                                4])
             .byLineWidth(1)
             .byAddTo(layer)
     }()

@@ -157,6 +157,7 @@ def byJobs
     pod 'JobsGestureUnlock',                  :path => 'JobsByPods/JobsGestureUnlock@Pods',         :testspecs => ['Stability']
     pod 'JobsCryptoKit',                      :path => 'JobsByPods/JobsCryptoKit@Pods',             :testspecs => ['Stability']
     pod 'JobsLocalNotification',              :path => 'JobsByPods/JobsLocalNotification@Pods',     :testspecs => ['Stability']
+    pod 'JobsCallKit',                        :path => 'JobsByPods/JobsCallKit@Pods',               :testspecs => ['Stability']
     pod 'JobsScreenCapture',                  :path => 'JobsByPods/JobsScreenCapture@Pods',         :testspecs => ['Stability']
     pod 'JobsSwiftNumberStepper',             :path => 'JobsByPods/JobsSwiftNumberStepper@Pods',    :testspecs => ['Stability']
     pod 'JobsSwiftGraphicCaptcha',            :path => 'JobsByPods/JobsSwiftGraphicCaptcha@Pods',   :testspecs => ['Stability']

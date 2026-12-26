@@ -61,12 +61,15 @@ final class ManDB: JobsDatabaseUserStore {
                     throw JobsDatabaseUserStoreError.missingUser
                 }
                 try db.executeUpdate("UPDATE t_person SET name = ?, age = ? WHERE id = ?",
-                                     values: [name, age, rowID])
+                                     values: [name,
+                                              age,
+                                              rowID])
                 if db.changes == 0 {
                     throw JobsDatabaseUserStoreError.missingUser
                 }
             } else {
-                try db.executeUpdate("INSERT INTO t_person (name, age) VALUES (?, ?)", values: [name, age])
+                try db.executeUpdate("INSERT INTO t_person (name, age) VALUES (?, ?)", values: [name,
+                                                                                                age])
             }
         }
     }

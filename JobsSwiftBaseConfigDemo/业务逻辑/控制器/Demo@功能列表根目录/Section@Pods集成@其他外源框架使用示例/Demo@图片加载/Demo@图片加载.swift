@@ -337,7 +337,8 @@ final class PicLoadDemoVC: BaseVC {
             .bySubTitleColor(JobsCor.yellow)
             .sd_imageURL(JobsDemoImageURLProvider.common_400x300)
             .sd_placeholderImage("Ani".img)
-            .sd_options([.scaleDownLargeImages, .retryFailed])
+            .sd_options([.scaleDownLargeImages,
+                         .retryFailed])
             .sd_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
         .onTap { sender in
                 print("🔴 Kingfisher@背景图 2 tapped, selected=\(sender.isSelected)")
@@ -392,11 +393,9 @@ final class PicLoadDemoVC: BaseVC {
             .bySubTitleColor(JobsCor.green)
             .sd_imageURL(JobsDemoImageURLProvider.common_400x300)
             .sd_placeholderImage("Ani".img)
-            .sd_options([
-                .retryFailed,
-                .highPriority,
-                .scaleDownLargeImages
-            ])
+            .sd_options([.retryFailed,
+                         .highPriority,
+                         .scaleDownLargeImages])
             .sd_normalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
         .onTap { sender in
                 print("🔴 Kingfisher@背景图 2 tapped, selected=\(sender.isSelected)")
@@ -448,13 +447,12 @@ final class PicLoadDemoVC: BaseVC {
             .bySubTitleColor(JobsCor.yellow)
             .kf_imageURL(JobsDemoImageURLProvider.kfButtonFG)
             .kf_placeholderImage("Ani".img)
-            .kf_options([
-                .processor(DownsamplingImageProcessor(size: CGSize(width: 500, height: 200))),
-                .cacheOriginalImage,
-                .transition(.fade(0.25)),
-                .retryStrategy(DelayRetryStrategy(maxRetryCount: 2,
-                                                  retryInterval: .seconds(1)))
-            ])
+            .kf_options([.processor(DownsamplingImageProcessor(size: CGSize(width: 500,
+                                                                            height: 200))),
+                         .cacheOriginalImage,
+                         .transition(.fade(0.25)),
+                         .retryStrategy(DelayRetryStrategy(maxRetryCount: 2,
+                                                           retryInterval: .seconds(1)))])
             .kf_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
         .onTap { sender in
                 print("🔴 Kingfisher@背景图 2 tapped, selected=\(sender.isSelected)")
@@ -509,13 +507,12 @@ final class PicLoadDemoVC: BaseVC {
             .bySubTitleColor(JobsCor.green)
             .kf_imageURL(JobsDemoImageURLProvider.kfButtonFG)
             .kf_placeholderImage("Ani".img)
-            .kf_options([
-                .processor(DownsamplingImageProcessor(size: CGSize(width: 500, height: 200))),
-                .cacheOriginalImage,
-                .transition(.fade(0.25)),
-                .retryStrategy(DelayRetryStrategy(maxRetryCount: 2,
-                                                  retryInterval: .seconds(1)))
-            ])
+            .kf_options([.processor(DownsamplingImageProcessor(size: CGSize(width: 500,
+                                                                            height: 200))),
+                         .cacheOriginalImage,
+                         .transition(.fade(0.25)),
+                         .retryStrategy(DelayRetryStrategy(maxRetryCount: 2,
+                                                           retryInterval: .seconds(1)))])
             .kf_normalLoad() // 之前是配置项，这里才是真正决定渲染背景图/前景图
         .onTap { sender in
                 print("🔴 Kingfisher@背景图 2 tapped, selected=\(sender.isSelected)")
@@ -547,46 +544,42 @@ final class PicLoadDemoVC: BaseVC {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
         jobsSetupGKNav(title: "图片加载".tr,
-                       rightButtons: [
-                UIButton.sys()
-                    .byTitle("🧹",
-                             for: .normal)
-                    .onTap { _ in
-                JobsImageCacheCleaner.clearSDWebImageCache {
-                    print("清理SDWebImage缓存结束")
-                }
-                JobsImageCacheCleaner.clearKingfisherCache {
-                    print("清理Kingfisher缓存结束")
-                }
-            },
-                UIButton.sys()
-                    .byTitle("⬇️",
-                             for: .normal)
-                    .onTap { [weak self] _ in
-                guard let self else {
+                       rightButtons: [UIButton.sys().byTitle("🧹",
+                                                             for: .normal)
+                           .onTap { _ in
+                               JobsImageCacheCleaner.clearSDWebImageCache {
+                                   print("清理SDWebImage缓存结束")
+                               }
+                               JobsImageCacheCleaner.clearKingfisherCache {
+                                   print("清理Kingfisher缓存结束")
+                               }
+                           },
+                                      UIButton.sys().byTitle("⬇️",
+                                                             for: .normal)
+                                          .onTap { [weak self] _ in
+                                              guard let self else {
                     return
                 }
-                JobsImageCacheCleaner.clearAllCachesAndForceRedownload(in: self.view) {
-                    "清完并重下完成".tr.toast
-                }
-            },
-                UIButton.sys()
-                    .byTitle(JobsDemoImageURLSwitch.useBadURL ? "切可用URL" : "切不可达URL",
-                             for: .normal)
-                    .byTitleFont(JobsFont.systemFont(ofSize: 10,
-                                                     weight: .medium))
-                    .byNumberOfLines(1)
-                    .byAdd({ make in
-                make.size.equalTo(CGSize(width: 60, height: 44))
-            })
-                    .onTap { [weak self] sender in
-                guard let self else {
+                                              JobsImageCacheCleaner.clearAllCachesAndForceRedownload(in: self.view) {
+                                                  "清完并重下完成".tr.toast
+                                              }
+                                          },
+                                      UIButton.sys().byTitle(JobsDemoImageURLSwitch.useBadURL ? "切可用URL" : "切不可达URL",
+                                                             for: .normal)
+                                          .byTitleFont(JobsFont.systemFont(ofSize: 10,
+                                                                           weight: .medium))
+                                          .byNumberOfLines(1)
+                                          .byAdd({ make in
+                                              make.size.equalTo(CGSize(width: 60,
+                                                                       height: 44))
+                                          })
+                                          .onTap { [weak self] sender in
+                                              guard let self else {
                     return
                 }
-                JobsDemoImageURLSwitch.useBadURL.toggle()
-                goBack("") // 系统通用返回
-            }
-            ])
+                                              JobsDemoImageURLSwitch.useBadURL.toggle()
+                                              goBack("") // 系统通用返回
+                                          }])
         scrollView.byVisible(YES)
         localImgLabel.byVisible(YES)
         localImgView.byVisible(YES)     // UIImageView@字符串本地图

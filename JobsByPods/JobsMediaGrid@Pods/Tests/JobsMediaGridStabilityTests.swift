@@ -22,7 +22,8 @@ final class JobsMediaGridStabilityTests: XCTestCase {
         XCTAssertEqual(grid.height(for: 312), 312)
 
         grid.byRemovingItem(at: 2)
-        XCTAssertEqual(grid.items, [samples[0], samples[1]] + Array(samples[3..<9]))
+        XCTAssertEqual(grid.items, [samples[0],
+                                    samples[1]] + Array(samples[3..<9]))
         XCTAssertEqual(grid.visibleTileCount, 9)
         grid.byEditing(false)
         XCTAssertEqual(grid.visibleTileCount, 8)
@@ -61,13 +62,18 @@ final class JobsMediaGridStabilityTests: XCTestCase {
         let grid = JobsMediaGridView()
             .byEditing(true)
             .byOnItemsChange { edits.append($0) }
-            .byItems([first, repeated, second])
+            .byItems([first,
+                      repeated,
+                      second])
         XCTAssertEqual(edits.count, 0)
-        XCTAssertEqual(grid.items, [first, second])
+        XCTAssertEqual(grid.items, [first,
+                                    second])
 
         grid.bySwappingItem(at: 0, with: 1)
         grid.byRemovingItem(at: 1)
-        XCTAssertEqual(edits, [[second, first], [second]])
+        XCTAssertEqual(edits, [[second,
+                                first],
+                               [second]])
         XCTAssertTrue(grid.byItems([]).byEditing(false).items.isEmpty)
         XCTAssertEqual(grid.height(for: 312), 0)
     }

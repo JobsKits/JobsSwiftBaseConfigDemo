@@ -55,7 +55,10 @@ public struct JobsRetryPolicy: Sendable {
                 initialDelay: TimeInterval,
                 multiplier: Double,
                 jitter: ClosedRange<Double> = 0.8 ... 1.2,
-                retriableMethods: Set<HTTPMethod> = [.get, .head, .put, .delete],
+                retriableMethods: Set<HTTPMethod> = [.get,
+                                                     .head,
+                                                     .put,
+                                                     .delete],
                 retriableStatusCodes: Set<Int> = Set(500 ... 599),
                 customDecider: (@Sendable (JobsRetryContext) -> JobsRetryDecision)? = nil) {
         self.maxRetries = maxRetries

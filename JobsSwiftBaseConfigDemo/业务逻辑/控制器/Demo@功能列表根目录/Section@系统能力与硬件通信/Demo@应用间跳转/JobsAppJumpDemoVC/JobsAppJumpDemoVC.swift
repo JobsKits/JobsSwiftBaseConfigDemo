@@ -18,11 +18,9 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 final class JobsAppJumpDemoVC: BaseVC, UITableViewDataSource, UITableViewDelegate {
     private typealias Destination = (name: String, scheme: String)
 
-    private let destinations: [Destination] = [
-        ("OC", "jobsocdemo"),
-        ("SwiftUI", "jobsswiftuidemo"),
-        ("Flutter", "jobsflutterdemo")
-    ]
+    private let destinations: [Destination] = [("OC", "jobsocdemo"),
+                                               ("SwiftUI", "jobsswiftuidemo"),
+                                               ("Flutter", "jobsflutterdemo")]
 
     private lazy var tableView: UITableView = {
         UITableView.jobsMake { _ in }

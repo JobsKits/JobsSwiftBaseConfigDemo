@@ -113,7 +113,8 @@ final class JobsCoreTextSampleView: UIView {
             CTFrameGetLineOrigins(frame, CFRange(location: index, length: 1), &origin)
             let baseline = origin.y + area.minY
             if drawsBaselines {
-                context.setLineDash(phase: 0, lengths: [3, 3])
+                context.setLineDash(phase: 0, lengths: [3,
+                                                        3])
                 context.move(to: CGPoint(x: area.minX, y: baseline))
                 context.addLine(to: CGPoint(x: area.maxX, y: baseline))
                 context.strokePath()

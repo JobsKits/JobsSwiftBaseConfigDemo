@@ -55,75 +55,69 @@ struct DemoItemStruct {
 final class ComponentKitLikeKitchenSinkVC: BaseVC {
 
     private let rootNode = KitchenSinkNode(items: [])
-    private var items: [DemoItemStruct] = [
-        .item(.text,
-              "Text",
-              "ASTextNode"),
-        .item(.image,
-              "Image",
-              "ASImageNode",
-              "photo".sysImg),
-        .item(.flexRow,
-              "Flex Row",
-              "ASStackLayoutSpec(.horizontal)"),
-        .item(.flexColumn,
-              "Flex Column",
-              "ASStackLayoutSpec(.vertical)"),
-        .item(.insetCard,
-              "Inset",
-              "ASInsetLayoutSpec"),
-        .item(.backgroundOverlay,
-              "BG + Overlay",
-              "ASBackgroundLayoutSpec + ASOverlayLayoutSpec"),
-        .item(.center,
-              "Center",
-              "ASCenterLayoutSpec"),
-        .item(.ratio,
-              "Ratio 16:9",
-              "ASRatioLayoutSpec"),
-        .item(.zstack,
-              "ZStack",
-              "Overlay as stack"),
-        .item(.button,
-              "Button",
-              "ASButtonNode (action)"),
-    ]
+    private var items: [DemoItemStruct] = [.item(.text,
+                                                 "Text",
+                                                 "ASTextNode"),
+                                           .item(.image,
+                                                 "Image",
+                                                 "ASImageNode",
+                                                 "photo".sysImg),
+                                           .item(.flexRow,
+                                                 "Flex Row",
+                                                 "ASStackLayoutSpec(.horizontal)"),
+                                           .item(.flexColumn,
+                                                 "Flex Column",
+                                                 "ASStackLayoutSpec(.vertical)"),
+                                           .item(.insetCard,
+                                                 "Inset",
+                                                 "ASInsetLayoutSpec"),
+                                           .item(.backgroundOverlay,
+                                                 "BG + Overlay",
+                                                 "ASBackgroundLayoutSpec + ASOverlayLayoutSpec"),
+                                           .item(.center,
+                                                 "Center",
+                                                 "ASCenterLayoutSpec"),
+                                           .item(.ratio,
+                                                 "Ratio 16:9",
+                                                 "ASRatioLayoutSpec"),
+                                           .item(.zstack,
+                                                 "ZStack",
+                                                 "Overlay as stack"),
+                                           .item(.button,
+                                                 "Button",
+                                                 "ASButtonNode (action)"),]
     override func viewDidLoad() {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
         jobsSetupGKNav(title: "Kitchen-Sink (Swift+Texture)",
-                       rightButtons: [
-                UIButton.sys()
-                    .byImage("shuffle".sysImg,
-                             for: .normal)
-                    .byImage("shuffle".sysImg,
-                             for: .selected)
-                    .onTap { [weak self] sender in
-                guard let self else {
+                       rightButtons: [UIButton.sys().byImage("shuffle".sysImg,
+                                                             for: .normal)
+                           .byImage("shuffle".sysImg,
+                                    for: .selected)
+                           .onTap { [weak self] sender in
+                               guard let self else {
                     return
                 }
-                sender.byToggleSelected()
-                items.shuffle()
-                rootNode.update(items: items,
-                                animated: true)
-            },
-                UIButton.sys()
-                    .byImage("plus.circle".sysImg,
-                             for: .normal)
-                    .byImage("plus.circle.fill".sysImg,
-                             for: .selected)
-                    .onTap { [weak self] sender in
-                guard let self else {
+                               sender.byToggleSelected()
+                               items.shuffle()
+                               rootNode.update(items: items,
+                                               animated: true)
+                           },
+                                      UIButton.sys().byImage("plus.circle".sysImg,
+                                                             for: .normal)
+                                          .byImage("plus.circle.fill".sysImg,
+                                                   for: .selected)
+                                          .onTap { [weak self] sender in
+                                              guard let self else {
                     return
                 }
-                sender.byToggleSelected()
-                items.append(.item(.text,
-                                   "New Text",
-                                   "Append at \(items.count)"))
-                rootNode.update(items: items,
-                                animated: true)
-            }
-            ])
+                                              sender.byToggleSelected()
+                                              items.append(.item(.text,
+                                                                 "New Text",
+                                                                 "Append at \(items.count)"))
+                                              rootNode.update(items: items,
+                                                              animated: true)
+                                          }])
         rootNode.view.byAddTo(view) { [unowned self] make in
             make.left.right.equalTo(view.safeAreaLayoutGuide)
             make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom)

@@ -32,20 +32,18 @@ public final class JobsBluetoothMockTransport {
     }
 
     public func advertisements() -> [JobsBluetoothPeripheral] {
-        [
-            JobsBluetoothPeripheral(identifier: UUID(uuidString: "00000000-0000-0000-0000-000000000001")!,
-                                    name: "Jobs Sensor",
-                                    RSSI: -42,
-                                    advertisementData: ["mock": "true"]),
-            JobsBluetoothPeripheral(identifier: UUID(uuidString: "00000000-0000-0000-0000-000000000002")!,
-                                    name: "Jobs Light",
-                                    RSSI: -67,
-                                    advertisementData: ["mock": "true"]),
-            JobsBluetoothPeripheral(identifier: UUID(uuidString: "00000000-0000-0000-0000-000000000003")!,
-                                    name: "Jobs OTA",
-                                    RSSI: -81,
-                                    advertisementData: ["mock": "true"])
-        ]
+        [JobsBluetoothPeripheral(identifier: UUID(uuidString: "00000000-0000-0000-0000-000000000001")!,
+                                 name: "Jobs Sensor",
+                                 RSSI: -42,
+                                 advertisementData: ["mock": "true"]),
+         JobsBluetoothPeripheral(identifier: UUID(uuidString: "00000000-0000-0000-0000-000000000002")!,
+                                 name: "Jobs Light",
+                                 RSSI: -67,
+                                 advertisementData: ["mock": "true"]),
+         JobsBluetoothPeripheral(identifier: UUID(uuidString: "00000000-0000-0000-0000-000000000003")!,
+                                 name: "Jobs OTA",
+                                 RSSI: -81,
+                                 advertisementData: ["mock": "true"])]
     }
 
     public func echo(_ data: Data,

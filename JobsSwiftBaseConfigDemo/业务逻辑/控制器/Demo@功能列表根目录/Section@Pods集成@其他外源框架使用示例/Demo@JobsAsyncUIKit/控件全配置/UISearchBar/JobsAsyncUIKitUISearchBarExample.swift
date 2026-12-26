@@ -17,7 +17,8 @@ extension JobsAsyncUIKitInputControlVC: UISearchBarDelegate {
         let search = JobsAsyncUIKitControls.searchBar()
             .byPlaceholder("查找期间")
             .bySearchBarStyle(.minimal)
-            .byScopeButtonTitles(["全部", "精选"])
+            .byScopeButtonTitles(["全部",
+                                  "精选"])
             .byShowsScopeBar(true)
             .byShowsCancelButton(true)
             .byDelegate(self)

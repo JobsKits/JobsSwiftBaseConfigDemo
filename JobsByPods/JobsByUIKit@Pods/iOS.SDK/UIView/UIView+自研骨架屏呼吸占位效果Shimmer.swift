@@ -310,14 +310,16 @@ extension UIView {
         let end   = min(1,
                         mid + half)
         layer
-            .byColors([c1, c1, c2, c1, c1])
-            .byLocations([
-                0.0 as NSNumber,
-                NSNumber(value: start),
-                NSNumber(value: mid),
-                NSNumber(value: end),
-                1.0 as NSNumber
-            ])
+            .byColors([c1,
+                       c1,
+                       c2,
+                       c1,
+                       c1])
+            .byLocations([0.0 as NSNumber,
+                          NSNumber(value: start),
+                          NSNumber(value: mid),
+                          NSNumber(value: end),
+                          1.0 as NSNumber])
     }
 
     private func jobs_startShimmerAnimationIfNeeded(forceRestartIfWidthChanged: Bool = false) {
@@ -349,23 +351,17 @@ extension UIView {
         let cycleDuration = sweepDuration + pauseDuration
         let sweepProgress = sweepDuration / cycleDuration
         layer.add(CAKeyframeAnimation(keyPath: "transform.translation.x")
-            .byValues([
-                    NSNumber(value: Double(-w)),
-                    NSNumber(value: Double(w)),
-                    NSNumber(value: Double(w))
-                ])
-            .byKeyTimes([
-                    0.0 as NSNumber,
-                    NSNumber(value: sweepProgress),
-                    1.0 as NSNumber
-                ])
-            .byTimingFunctions([
-                    CAMediaTimingFunction(controlPoints: 0.4,
-                                          0,
-                                          0.2,
-                                          1),
-                    CAMediaTimingFunction(name: .linear)
-                ])
+            .byValues([NSNumber(value: Double(-w)),
+                       NSNumber(value: Double(w)),
+                       NSNumber(value: Double(w))])
+            .byKeyTimes([0.0 as NSNumber,
+                         NSNumber(value: sweepProgress),
+                         1.0 as NSNumber])
+            .byTimingFunctions([CAMediaTimingFunction(controlPoints: 0.4,
+                                                      0,
+                                                      0.2,
+                                                      1),
+                                CAMediaTimingFunction(name: .linear)])
             .byCalculationMode(.linear)
             .byDuration(cycleDuration)
             .byRepeatCount(.greatestFiniteMagnitude)

@@ -50,10 +50,8 @@ public final class JobsMediaPreviewViewController: UIViewController,
         let dot = UIImageView()
         dot.tintColor = .white
         dot.contentMode = .scaleAspectFit
-        NSLayoutConstraint.activate([
-            dot.widthAnchor.constraint(equalToConstant: 9),
-            dot.heightAnchor.constraint(equalToConstant: 9),
-        ])
+        NSLayoutConstraint.activate([dot.widthAnchor.constraint(equalToConstant: 9),
+                                     dot.heightAnchor.constraint(equalToConstant: 9),])
         return dot
     }
 
@@ -70,11 +68,11 @@ public final class JobsMediaPreviewViewController: UIViewController,
         row.semanticContentAttribute = .forceLeftToRight
         row.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(row)
-        NSLayoutConstraint.activate([
-            row.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 12),
-            row.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
-            row.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-        ])
+        NSLayoutConstraint.activate([row.leadingAnchor.constraint(equalTo: view.leadingAnchor,
+                                                                  constant: 12),
+                                     row.trailingAnchor.constraint(equalTo: view.trailingAnchor,
+                                                                   constant: -12),
+                                     row.centerYAnchor.constraint(equalTo: view.centerYAnchor),])
         return view
     }()
 
@@ -137,29 +135,37 @@ public final class JobsMediaPreviewViewController: UIViewController,
         view.accessibilityViewIsModal = true
         view.addGestureRecognizer(dismissPan)
 
-        for child in [backdrop, pager, indicator, closeButton, muteButton, playbackButton] {
+        for child in [backdrop,
+                      pager,
+                      indicator,
+                      closeButton,
+                      muteButton,
+                      playbackButton] {
             child.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(child)
         }
-        NSLayoutConstraint.activate([
-            backdrop.topAnchor.constraint(equalTo: view.topAnchor),
-            backdrop.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            backdrop.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            backdrop.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            pager.topAnchor.constraint(equalTo: view.topAnchor),
-            pager.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            pager.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            pager.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 12),
-            closeButton.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
-            muteButton.topAnchor.constraint(equalTo: closeButton.topAnchor),
-            muteButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
-            playbackButton.topAnchor.constraint(equalTo: closeButton.topAnchor),
-            playbackButton.trailingAnchor.constraint(equalTo: muteButton.leadingAnchor, constant: -8),
-            indicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            indicator.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -14),
-            indicator.heightAnchor.constraint(equalToConstant: 32),
-        ])
+        NSLayoutConstraint.activate([backdrop.topAnchor.constraint(equalTo: view.topAnchor),
+                                     backdrop.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+                                     backdrop.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                                     backdrop.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                                     pager.topAnchor.constraint(equalTo: view.topAnchor),
+                                     pager.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+                                     pager.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                                     pager.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                                     closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor,
+                                                                      constant: 12),
+                                     closeButton.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor,
+                                                                          constant: 16),
+                                     muteButton.topAnchor.constraint(equalTo: closeButton.topAnchor),
+                                     muteButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor,
+                                                                          constant: -16),
+                                     playbackButton.topAnchor.constraint(equalTo: closeButton.topAnchor),
+                                     playbackButton.trailingAnchor.constraint(equalTo: muteButton.leadingAnchor,
+                                                                              constant: -8),
+                                     indicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+                                     indicator.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor,
+                                                                       constant: -14),
+                                     indicator.heightAnchor.constraint(equalToConstant: 32),])
         updateIndicator()
         updateVideoButtons()
         NotificationCenter.default.addObserver(
@@ -465,7 +471,10 @@ public final class JobsMediaPreviewViewController: UIViewController,
         pager.transform = CGAffineTransform(translationX: 0, y: offset)
             .scaledBy(x: 1 - progress * 0.14, y: 1 - progress * 0.14)
         backdrop.alpha = 1 - progress
-        for control in [closeButton, muteButton, playbackButton, indicator] {
+        for control in [closeButton,
+                        muteButton,
+                        playbackButton,
+                        indicator] {
             control.alpha = 1 - min(1, progress * 2.5)
         }
     }

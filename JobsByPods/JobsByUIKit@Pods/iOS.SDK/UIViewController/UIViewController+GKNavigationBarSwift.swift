@@ -215,11 +215,9 @@ extension UIViewController {
             titleAttributes[.foregroundColor] = textColor
             navigationBar.byTitleTextAttributes(titleAttributes)
             if #available(iOS 13.0, tvOS 13.0, *) {
-                let appearances = [
-                    navigationBar.standardAppearance,
-                    navigationBar.scrollEdgeAppearance,
-                    navigationBar.compactAppearance
-                ].compactMap {
+                let appearances = [navigationBar.standardAppearance,
+                                   navigationBar.scrollEdgeAppearance,
+                                   navigationBar.compactAppearance].compactMap {
                     $0
                 }
                 appearances.forEach {
@@ -260,7 +258,8 @@ extension UIViewController {
             if let titleView = navigationItem.titleView {
                 gk_navTitleView = titleView
             } else {
-                let defaultTitle = [title, navigationItem.title]
+                let defaultTitle = [title,
+                                    navigationItem.title]
                     .compactMap {
                         $0?.trimmingCharacters(in: .whitespacesAndNewlines)
                     }
@@ -542,11 +541,9 @@ extension UIViewController {
             jobsShowDemoActionMenu(false)
         }
         jobsDemoActionMenuOverlay = overlay
-        let modes: [(JobsThemeMode, String, String, String)] = [
-            (.light, "白天".tr, "sun.max", "light"),
-            (.dark, "黑夜".tr, "moon", "dark"),
-            (.system, "跟随系统".tr, "circle.lefthalf.filled", "system")
-        ]
+        let modes: [(JobsThemeMode, String, String, String)] = [(.light, "白天".tr, "sun.max", "light"),
+                                                                (.dark, "黑夜".tr, "moon", "dark"),
+                                                                (.system, "跟随系统".tr, "circle.lefthalf.filled", "system")]
         for (index, option) in modes.enumerated() {
             let selected = JobsThemeCenter.shared.currentMode == option.0
             jobsAddDemoActionMenuRow(to: menuContent,
@@ -579,11 +576,9 @@ extension UIViewController {
     /// 优先展示页面显式声明的语义标题，纯图标按钮则给出稳定的操作序号。
     private func jobsDemoActionTitle(for sourceButton: UIButton,
                                      index: Int) -> String {
-        let candidates = [
-            sourceButton.accessibilityLabel,
-            sourceButton.jobs_title(for: sourceButton.jobs_effectiveState),
-            sourceButton.jobs_title(for: .normal)
-        ]
+        let candidates = [sourceButton.accessibilityLabel,
+                          sourceButton.jobs_title(for: sourceButton.jobs_effectiveState),
+                          sourceButton.jobs_title(for: .normal)]
         if let title = candidates
             .compactMap({
                 $0?.trimmingCharacters(in: .whitespacesAndNewlines)

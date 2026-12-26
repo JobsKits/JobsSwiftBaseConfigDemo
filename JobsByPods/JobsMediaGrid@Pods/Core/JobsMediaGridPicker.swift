@@ -67,7 +67,8 @@ final class JobsMediaGridPicker: NSObject, PHPickerViewControllerDelegate, UIIma
 
     func openAlbum(from presenter: UIViewController, limit: Int) {
         var configuration = PHPickerConfiguration()
-        configuration.filter = .any(of: [.images, .videos])
+        configuration.filter = .any(of: [.images,
+                                         .videos])
         configuration.selection = .ordered
         configuration.selectionLimit = limit
         configuration.preferredAssetRepresentationMode = .current

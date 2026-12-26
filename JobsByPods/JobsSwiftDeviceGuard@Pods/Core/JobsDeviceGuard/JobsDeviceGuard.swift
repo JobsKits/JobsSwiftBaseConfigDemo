@@ -28,9 +28,10 @@ public enum JobsDeviceGuard {
         return JobsDeviceGuardReport(platform: platform.name,
                                      supported: true,
                                      checks: [checkFeaturePaths(configuration.featurePaths),
-                checkLoadedImages(configuration.suspiciousImageNames),
-                configuration.enablesSandboxWriteProbe
-                    ? checkSandboxWrites(["/private", "/private/var/lib"])
+                                              checkLoadedImages(configuration.suspiciousImageNames),
+                                              configuration.enablesSandboxWriteProbe
+                    ? checkSandboxWrites(["/private",
+                                          "/private/var/lib"])
                     : JobsDeviceGuardCheck(category: .sandbox,
                                            state: .skipped)],
                                      minimumDetectedCategories: configuration.minimumDetectedCategories)

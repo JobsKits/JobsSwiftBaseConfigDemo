@@ -19,7 +19,8 @@ final class JobsTimerManagerStabilityTests: XCTestCase {
 
     func testRegistrationRejectsMissingIdentifiers() {
         let manager = JobsSwiftTimerMgr(managesAppState: false)
-        for identifier: String? in [nil, ""] {
+        for identifier: String? in [nil,
+                                    ""] {
             XCTAssertThrowsError(try manager.create(kind: .gcd,
                                                      identifier: identifier,
                                                      config: configuration) {}) { error in

@@ -50,7 +50,11 @@ final class JobsVoicePlaybackStabilityTests: XCTestCase {
         waveform.accessibilityDecrement()
         waveform.accessibilityIncrement()
 
-        XCTAssertEqual(positions, [0.35, 0.1, 0, 0.9, 1])
+        XCTAssertEqual(positions, [0.35,
+                                   0.1,
+                                   0,
+                                   0.9,
+                                   1])
         waveform.onSeek = nil
         XCTAssertFalse(waveform.isAccessibilityElement)
     }
@@ -116,7 +120,9 @@ final class JobsVoicePlaybackStabilityTests: XCTestCase {
         try button(in: bar, identifiedBy: "voice.playback.rate").performTap()
         try button(in: bar, identifiedBy: "voice.playback.close").performTap()
 
-        XCTAssertEqual(actions, ["toggle", "rate", "close"])
+        XCTAssertEqual(actions, ["toggle",
+                                 "rate",
+                                 "close"])
     }
 
     @MainActor
@@ -159,13 +165,52 @@ final class JobsVoicePlaybackStabilityTests: XCTestCase {
 
     private func writeWaveformFixture(to url: URL) throws {
         // RIFF PCM, mono, 16-bit, 8 kHz. Each half occupies exactly 24 waveform bars.
-        var data = Data([
-            0x52, 0x49, 0x46, 0x46, 0xA4, 0x25, 0x00, 0x00, 0x57, 0x41, 0x56, 0x45,
-            0x66, 0x6D, 0x74, 0x20, 0x10, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00,
-            0x40, 0x1F, 0x00, 0x00, 0x80, 0x3E, 0x00, 0x00, 0x02, 0x00, 0x10, 0x00,
-            0x64, 0x61, 0x74, 0x61, 0x80, 0x25, 0x00, 0x00,
-        ])
-        for highByte: UInt8 in [0x10, 0x40] {
+        var data = Data([0x52,
+                         0x49,
+                         0x46,
+                         0x46,
+                         0xA4,
+                         0x25,
+                         0x00,
+                         0x00,
+                         0x57,
+                         0x41,
+                         0x56,
+                         0x45,
+                         0x66,
+                         0x6D,
+                         0x74,
+                         0x20,
+                         0x10,
+                         0x00,
+                         0x00,
+                         0x00,
+                         0x01,
+                         0x00,
+                         0x01,
+                         0x00,
+                         0x40,
+                         0x1F,
+                         0x00,
+                         0x00,
+                         0x80,
+                         0x3E,
+                         0x00,
+                         0x00,
+                         0x02,
+                         0x00,
+                         0x10,
+                         0x00,
+                         0x64,
+                         0x61,
+                         0x74,
+                         0x61,
+                         0x80,
+                         0x25,
+                         0x00,
+                         0x00,])
+        for highByte: UInt8 in [0x10,
+                                0x40] {
             for _ in 0..<2_400 {
                 data.append(0)
                 data.append(highByte)

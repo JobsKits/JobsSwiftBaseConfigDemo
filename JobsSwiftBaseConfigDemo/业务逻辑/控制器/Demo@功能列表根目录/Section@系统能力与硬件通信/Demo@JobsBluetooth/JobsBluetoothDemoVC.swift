@@ -21,14 +21,34 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 /// JobsBluetooth 全能力目录。真实设备和 Mock 设备共用同一套上层调用。
 final class JobsBluetoothDemoVC: BaseVC {
 
-    private let features = [
-        "蓝牙状态与权限", "扫描配置", "扫描过滤与去重", "实时 RSSI", "单设备连接", "多设备并发连接",
-        "Service / Characteristic / Descriptor 浏览", "Read", "Write With Response", "Write Without Response",
-        "Notify 开启与关闭", "MTU 与自动分包", "命令队列", "超时与重试", "自动重连", "主动断开与异常断开",
-        "前后台与状态恢复", "Device Profile", "协议 Encoder / Decoder", "CRC 校验策略", "初始化握手",
-        "Mock 蓝牙设备", "数据录制与回放", "错误与诊断日志", "Swift DSL", "Objective-C Facade 设计",
-        "OTA 扩展接口", "未知协议占位接入"
-    ]
+    private let features = ["蓝牙状态与权限",
+                            "扫描配置",
+                            "扫描过滤与去重",
+                            "实时 RSSI",
+                            "单设备连接",
+                            "多设备并发连接",
+                            "Service / Characteristic / Descriptor 浏览",
+                            "Read",
+                            "Write With Response",
+                            "Write Without Response",
+                            "Notify 开启与关闭",
+                            "MTU 与自动分包",
+                            "命令队列",
+                            "超时与重试",
+                            "自动重连",
+                            "主动断开与异常断开",
+                            "前后台与状态恢复",
+                            "Device Profile",
+                            "协议 Encoder / Decoder",
+                            "CRC 校验策略",
+                            "初始化握手",
+                            "Mock 蓝牙设备",
+                            "数据录制与回放",
+                            "错误与诊断日志",
+                            "Swift DSL",
+                            "Objective-C Facade 设计",
+                            "OTA 扩展接口",
+                            "未知协议占位接入"]
     private lazy var tableView: UITableView = {
         UITableView(frame: .zero,
                     style: .insetGrouped)

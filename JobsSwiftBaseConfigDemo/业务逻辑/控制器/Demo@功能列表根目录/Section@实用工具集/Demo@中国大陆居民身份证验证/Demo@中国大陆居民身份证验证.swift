@@ -135,7 +135,8 @@ final class CNIDDemoVC: BaseVC {
             true)
         // 2) JSON：自动识别 String/Data/字典/数组（默认 pretty + 中文还原）
         log(#"{"key":"\u7231\u60c5"}"#)                 // String JSON
-        log(["user": "张三", "tags": ["iOS", "Swift"]])  // 字典/数组
+        log(["user": "张三", "tags": ["iOS",
+                                    "Swift"]])  // 字典/数组
         log(DataFromNetwork(statusCode: 200,
                             message: "OK",
                             url: URL(string: "https://api.example.com/users")!,
@@ -161,7 +162,8 @@ final class CNIDDemoVC: BaseVC {
             level: .warn)
         log(["err": "timeout"],
             level: .error)
-        log(["arr": ["\\u7231\\u60c5", 1]],
+        log(["arr": ["\\u7231\\u60c5",
+                     1]],
             level: .debug)
     }
 }

@@ -23,7 +23,10 @@ final class JobsViewPushDemoVC: BaseVC {
 
     private lazy var demoPanel = JobsViewPushDemoPanel()
     private lazy var directionControl: UISegmentedControl = {
-        UISegmentedControl(items: ["上".tr, "下".tr, "左".tr, "右".tr])
+        UISegmentedControl(items: ["上".tr,
+                                   "下".tr,
+                                   "左".tr,
+                                   "右".tr])
             .bySelectedSegmentIndex(3)
             .byAddTo(view) { [unowned self] make in
                 if view.jobs_hasVisibleTopBar() {

@@ -113,7 +113,8 @@ final class JobsRustOCRDemoVC: BaseVC {
             .byAxis(.horizontal)
             .byDistribution(.fillEqually)
             .bySpacing(8)
-            .byAddArrangedSubviews([recognizeButton, cancelButton])
+            .byAddArrangedSubviews([recognizeButton,
+                                    cancelButton])
             .byAddTo(contentView) { [unowned self] make in
                 make.top.equalTo(sampleButton.snp.bottom).offset(12)
                 make.left.right.equalToSuperview().inset(16)
@@ -255,7 +256,9 @@ final class JobsRustOCRDemoVC: BaseVC {
     }
 
     deinit {
-        [languageToken, themeToken, backgroundToken].compactMap { $0 }.forEach {
+        [languageToken,
+         themeToken,
+         backgroundToken].compactMap { $0 }.forEach {
             NotificationCenter.default.removeObserver($0)
         }
     }

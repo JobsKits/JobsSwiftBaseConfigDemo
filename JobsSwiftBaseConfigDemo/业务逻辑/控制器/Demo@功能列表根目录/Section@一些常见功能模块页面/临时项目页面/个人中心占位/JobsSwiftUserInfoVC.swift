@@ -30,7 +30,8 @@ final class JobsSwiftUserInfoVC: BaseVC {
     private static let bottomCorners: CACornerMask = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
     private var userFields: [JobsUserInfoField] = []
     private var deviceFields: [JobsUserInfoField] = []
-    private var expandedSections = [true, true]
+    private var expandedSections = [true,
+                                    true]
     private var collectionClient = JobsDeviceCollectionClient()
     private var collectionSession: JobsDeviceCollectionSession?
     private var pairingURL: URL?
@@ -265,7 +266,10 @@ final class JobsSwiftUserInfoVC: BaseVC {
 
     private func configureCollection() {
         collectionStatusLabel.byVisible(YES)
-        for button in [collectButton, refreshCollectionButton, resumeCollectionButton, clearCollectionButton] {
+        for button in [collectButton,
+                       refreshCollectionButton,
+                       resumeCollectionButton,
+                       clearCollectionButton] {
             JobsThemeCenter.shared.bind(button,
                                         slot: "JobsDeviceCollection.action") { object, center in
                 guard let button = object as? UIButton else {

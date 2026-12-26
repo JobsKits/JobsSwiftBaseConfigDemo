@@ -63,42 +63,38 @@ final class SkeletonViewDemoVC: BaseVC {
     override func viewDidLoad() {
         super.viewDidLoad()
         jobsSetupGKNav(title: "Demo@骨架屏视图".tr,
-                       rightButtons: [
-                UIButton.sys()
-                .byAccessibilityIdentifier("jobs.skeleton.reload")
-                /// 按钮图片@图文关系
-                .byImage("arrow.clockwise.circle".sysImg,
-                         for: .normal)
-                    .byImage("arrow.clockwise.circle.fill".sysImg,
-                             for: .selected)
-                /// 事件触发@点按
-                .onTap { [weak self] sender in
-                guard let self else {
+                       rightButtons: [UIButton.sys().byAccessibilityIdentifier("jobs.skeleton.reload")
+                           /// 按钮图片@图文关系
+                           .byImage("arrow.clockwise.circle".sysImg,
+                                    for: .normal)
+                           .byImage("arrow.clockwise.circle.fill".sysImg,
+                                    for: .selected)
+                           /// 事件触发@点按
+                           .onTap { [weak self] sender in
+                               guard let self else {
                     return
                 }
-                sender.byToggleSelected()
-                simulateFetch()
-            },
-                UIButton.sys()
-                .byAccessibilityIdentifier("jobs.skeleton.animation")
-                /// 按钮图片@图文关系
-                .byImage("waveform.path.ecg".sysImg,
-                         for: .normal)
-                    .byImage("waveform.path.ecg".sysImg,
-                             for: .selected)
-                /// 事件触发@点按
-                .onTap { [weak self] sender in
-                guard let self else {
+                               sender.byToggleSelected()
+                               simulateFetch()
+                           },
+                                      UIButton.sys().byAccessibilityIdentifier("jobs.skeleton.animation")
+                                          /// 按钮图片@图文关系
+                                          .byImage("waveform.path.ecg".sysImg,
+                                                   for: .normal)
+                                          .byImage("waveform.path.ecg".sysImg,
+                                                   for: .selected)
+                                          /// 事件触发@点按
+                                          .onTap { [weak self] sender in
+                                              guard let self else {
                     return
                 }
-                sender.byToggleSelected()
-                    // 动画模式在渐变滑动 & 脉冲之间切换
-                useGradient.toggle()
-                if isLoading {
+                                              sender.byToggleSelected()
+                                              // 动画模式在渐变滑动 & 脉冲之间切换
+                                              useGradient.toggle()
+                                              if isLoading {
                     refreshSkeletonAppearance()
                 }
-            }
-            ])
+                                          }])
         view
             .byBackgroundColor(JobsCor.systemBackground)
             .bySkeletonable(YES) // 容器也打标，避免传导问题
@@ -201,14 +197,38 @@ extension SkeletonViewDemoVC {
     }
 
     private static func mockUsers(count: Int) -> [User] {
-        let names = ["Alice", "Bob", "Cindy", "David", "Eva", "Frank", "Grace", "Henry", "Iris", "Jack", "Kate", "Leo", "Mia", "Nina", "Owen", "Paul", "Quinn", "Ruby", "Sam", "Tina"]
-        let descs = [
-            "这是一段较短的简介。",
-            "这里是两行简介，展示骨架文本的多行效果。第二行用来填充视觉。",
-            "偏长的描述，目的是让 subtitleLabel 在骨架时出现 2 行以上，从而看到 lastLineFillPercent。"
-        ]
+        let names = ["Alice",
+                     "Bob",
+                     "Cindy",
+                     "David",
+                     "Eva",
+                     "Frank",
+                     "Grace",
+                     "Henry",
+                     "Iris",
+                     "Jack",
+                     "Kate",
+                     "Leo",
+                     "Mia",
+                     "Nina",
+                     "Owen",
+                     "Paul",
+                     "Quinn",
+                     "Ruby",
+                     "Sam",
+                     "Tina"]
+        let descs = ["这是一段较短的简介。",
+                     "这里是两行简介，展示骨架文本的多行效果。第二行用来填充视觉。",
+                     "偏长的描述，目的是让 subtitleLabel 在骨架时出现 2 行以上，从而看到 lastLineFillPercent。"]
         func randColor() -> UIColor {
-            let all: [UIColor] = [JobsCor.systemBlue, JobsCor.systemTeal, JobsCor.systemPink, JobsCor.systemOrange, JobsCor.systemPurple, JobsCor.systemGreen, JobsCor.systemIndigo, JobsCor.systemRed]
+            let all: [UIColor] = [JobsCor.systemBlue,
+                                  JobsCor.systemTeal,
+                                  JobsCor.systemPink,
+                                  JobsCor.systemOrange,
+                                  JobsCor.systemPurple,
+                                  JobsCor.systemGreen,
+                                  JobsCor.systemIndigo,
+                                  JobsCor.systemRed]
             return all.randomElement() ?? JobsCor.systemGray
         }
         return (0 ..< count).map { i in

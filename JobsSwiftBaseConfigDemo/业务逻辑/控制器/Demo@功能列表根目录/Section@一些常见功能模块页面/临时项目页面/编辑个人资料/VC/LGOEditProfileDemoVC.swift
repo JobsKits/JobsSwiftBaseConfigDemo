@@ -75,17 +75,15 @@ private enum EditProfileRow: CaseIterable {
             return nil
         /// 处理 .nickname 分支
         case .nickname:
-            return JobsText(JobsRichText.make([
-                        JobsRichRun(
+            return JobsText(JobsRichText.make([JobsRichRun(
                             .text("等级达到2级才能修改昵称"))
                             .font(JobsFont.systemFont(ofSize: 14))
                             .color(JobsCor.systemRed),
-                        JobsRichRun(
+                                               JobsRichRun(
                             .text("Eric"))
                             .font(JobsFont.systemFont(ofSize: 14,
                                                       weight: .semibold))
-                            .color(JobsCor.secondaryLabel)
-                    ]))
+                            .color(JobsCor.secondaryLabel)]))
         /// 处理 .gender 分支
         case .gender:
             return "female"
@@ -110,10 +108,14 @@ private enum EditProfileRow: CaseIterable {
 
 final class LGOEditProfileDemoVC: BaseVC {
 
-    private let sections: [[EditProfileRow]] = [
-        [.avatar, .nickname, .gender, .sign],
-        [.birthday, .emotion, .hometown, .profession]
-    ]
+    private let sections: [[EditProfileRow]] = [[.avatar,
+                                                 .nickname,
+                                                 .gender,
+                                                 .sign],
+                                                [.birthday,
+                                                 .emotion,
+                                                 .hometown,
+                                                 .profession]]
     private static let birthdayKey = "LGOEditProfileDemoVC.Birthday"
     private let birthdayIndexPath = IndexPath(row: 0, section: 1)
     private let avatarIndexPath = IndexPath(row: 0, section: 0)
@@ -173,7 +175,9 @@ final class LGOEditProfileDemoVC: BaseVC {
     /// 文本：单列（性别）
     private lazy var eduPicker: BRStringPicker = { [unowned self] in
         BRStringPicker()
-            .byDataSource(["女", "男", "不想透露"])
+            .byDataSource(["女",
+                           "男",
+                           "不想透露"])
             .bySelectedIndex(2)
             .byTheme { theme in
                 Self.applyAdaptivePickerTheme(theme)
@@ -185,14 +189,18 @@ final class LGOEditProfileDemoVC: BaseVC {
                     .byConfirmText("完成")
             }
             .byResult { value in
-                let idx = ["女", "男", "不想透露"].firstIndex(of: value) ?? -1
+                let idx = ["女",
+                           "男",
+                           "不想透露"].firstIndex(of: value) ?? -1
                 ("单列：\(value)（index=\(idx)）").toast
             }
     }()
     /// 文本：单列（情感状态）
     private lazy var emotionPicker: BRStringPicker = { [unowned self] in
         BRStringPicker()
-            .byDataSource(["已婚", "单身", "不想透露"])
+            .byDataSource(["已婚",
+                           "单身",
+                           "不想透露"])
             .bySelectedIndex(2)
             .byTheme { theme in
                 Self.applyAdaptivePickerTheme(theme)

@@ -12,7 +12,8 @@ final class JobsAsyncUIKitUITests: XCTestCase {
     private func openDemo(search query: String = "JobsAsyncUIKit", title: String = "JobsAsyncUIKit") -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
 
@@ -47,7 +48,11 @@ final class JobsAsyncUIKitUITests: XCTestCase {
         let catalog = app.tables["jobs.asyncUIKit.controlsPage"]
         XCTAssertTrue(catalog.waitForExistence(timeout: 8))
         keepScreenshot("JobsAsyncUIKit 控件全配置目录", app: app)
-        let featured = ["UITableView", "UIScrollView", "UICollectionView", "UINavigationController", "UIViewController"]
+        let featured = ["UITableView",
+                        "UIScrollView",
+                        "UICollectionView",
+                        "UINavigationController",
+                        "UIViewController"]
         for (index, name) in featured.enumerated() {
             let row = catalog.cells.element(boundBy: index)
             XCTAssertEqual(row.identifier, "jobs.asyncUIKit.controls.item.\(name)")
@@ -311,7 +316,9 @@ final class JobsAsyncUIKitUITests: XCTestCase {
         defer { app.terminate() }
 
         let feed = openMoments(in: app)
-        for (postID, initial) in [(1, "林"), (2, "A"), (3, "🪴")] {
+        for (postID, initial) in [(1, "林"),
+                                  (2, "A"),
+                                  (3, "🪴")] {
             let avatar = app.staticTexts["jobs.asyncUIKit.moments.avatar.\(postID)"]
             for _ in 0..<6 where !avatar.exists {
                 feed.swipeUp()
@@ -511,7 +518,8 @@ final class JobsAsyncUIKitUITests: XCTestCase {
         let feed = openMoments(in: app)
         let avatar = feed.staticTexts["jobs.asyncUIKit.moments.avatar.5"]
         let firstMedia = feed.buttons["jobs.asyncUIKit.moments.media.5.0"]
-        reveal([avatar, firstMedia], in: feed)
+        reveal([avatar,
+                firstMedia], in: feed)
         XCTAssertFalse(app.staticTexts["jobs.asyncUIKit.moments.text.5"].exists)
         XCTAssertGreaterThanOrEqual(firstMedia.frame.minY, avatar.frame.maxY)
         XCTAssertLessThan(firstMedia.frame.minY - avatar.frame.maxY, 22)
@@ -522,7 +530,8 @@ final class JobsAsyncUIKitUITests: XCTestCase {
     private func openGridMenu() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
 

@@ -18,7 +18,68 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：25（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：61（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**本地通知**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+把提醒模型提交给本地通知中心。
+
+**适用环境**　`JobsLocalNotification 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsLocalNotification.podspec](./JobsLocalNotification.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsSwiftTools、JobsByUIKit。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsLocalNotification', :path => 'JobsByPods/JobsLocalNotification@Pods'
+```
+
+**调用示例**　先由宿主申请授权。给 JobsLocalNotificationModel 设置唯一标识、标题和触发间隔，调用 JobsMakeLocalNotification().triggerLocalNotification，前台展示由代理决定。
+
+```swift
+import JobsLocalNotification
+
+let reminder = JobsLocalNotificationModel().byIdentifier("reminder.order.123")
+    .byTitle("订单提醒")
+    .byTriggerWithTimeInterval(60)
+    .byRepeats(false)
+JobsMakeLocalNotification().triggerLocalNotification(reminder) { result in
+    print(result)
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsLocalNotification"]
+  P --> A["JobsLocalNotificationModel"]
+  A --> B["提交通知中心"]
+  P -.-> D["JobsSwiftTools · JobsByUIKit"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["提醒标识和触发时间"] --> B["JobsLocalNotificationModel"] --> C["提交通知中心"] --> D["返回调度结果"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsLocalNotification.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsLocalNotification.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsLocalNotification@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 基于 [**UserNotifications**](https://developer.apple.com/documentation/usernotifications) 将模型提交为本地通知。授权申请、前台展示和业务路由由宿主实现。
 

@@ -352,7 +352,9 @@ final class JobsCoreMotionDemoVC: BaseVC {
             .byAlignment(.fill)
             .byDistribution(.fillEqually)
             .bySpacing(10)
-            .byAddArrangedSubviews([rollMetricView, pitchMetricView, yawMetricView])
+            .byAddArrangedSubviews([rollMetricView,
+                                    pitchMetricView,
+                                    yawMetricView])
             .byAddTo(contentView) { [unowned self] make in
                 make.top.equalTo(self.motionCardView.snp.bottom).offset(14)
                 make.left.right.equalToSuperview().inset(16)
@@ -452,36 +454,34 @@ final class JobsCoreMotionDemoVC: BaseVC {
 private extension JobsCoreMotionDemoVC {
 
     func setupUI() {
-        [
-            scrollView,
-            contentView,
-            introTitleLabel,
-            introDetailLabel,
-            motionCardView,
-            stateIconLabel,
-            stateTitleLabel,
-            stateDetailLabel,
-            attitudeRingView,
-            horizontalGuideView,
-            verticalGuideView,
-            leftDirectionLabel,
-            rightDirectionLabel,
-            topDirectionLabel,
-            bottomDirectionLabel,
-            phoneView,
-            phoneNotchView,
-            avatarImageView,
-            avatarCaptionLabel,
-            balanceDotView,
-            compassArrowLabel,
-            intensityTitleLabel,
-            intensityProgressView,
-            metricsStackView,
-            rawDataCardView,
-            rawDataTitleLabel,
-            rawDataLabel,
-            recalibrateButton
-        ].forEach {
+        [scrollView,
+         contentView,
+         introTitleLabel,
+         introDetailLabel,
+         motionCardView,
+         stateIconLabel,
+         stateTitleLabel,
+         stateDetailLabel,
+         attitudeRingView,
+         horizontalGuideView,
+         verticalGuideView,
+         leftDirectionLabel,
+         rightDirectionLabel,
+         topDirectionLabel,
+         bottomDirectionLabel,
+         phoneView,
+         phoneNotchView,
+         avatarImageView,
+         avatarCaptionLabel,
+         balanceDotView,
+         compassArrowLabel,
+         intensityTitleLabel,
+         intensityProgressView,
+         metricsStackView,
+         rawDataCardView,
+         rawDataTitleLabel,
+         rawDataLabel,
+         recalibrateButton].forEach {
             $0.byVisible(YES)
         }
     }

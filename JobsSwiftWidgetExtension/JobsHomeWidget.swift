@@ -17,10 +17,8 @@ struct JobsHomeWidget: Widget {
         }
         .configurationDisplayName("演武堂小组件")
         .description(Text(verbatim: JobsSwiftWidgetSharedStore.localizedText("在手机桌面查看当前时间和 Demo 进度。")))
-        .supportedFamilies([
-            .systemSmall,
-            .systemMedium,
-            .systemLarge
-        ])
+        .supportedFamilies([.systemSmall,
+                            .systemMedium,
+                            .systemLarge])
     }
 }

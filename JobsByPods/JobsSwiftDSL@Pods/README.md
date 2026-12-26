@@ -30,7 +30,65 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：126（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：159（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**链式控件配置**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+让不同 Apple 框架的配置操作沿同一对象连续书写。
+
+**适用环境**　`JobsSwiftDSL 0.1.0` · `iOS 12.0 及以上 · Swift 5.0`　[JobsSwiftDSL.podspec](./JobsSwiftDSL.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsGetWindow、JobsSwiftBlock、JobsSwiftBaseDefines、JobsTextTools、RxSwift、RxCocoa、SnapKit、BMPlayer、GKNavigationBarSwift。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftDSL', :path => 'JobsByPods/JobsSwiftDSL@Pods'
+```
+
+**调用示例**　titleLabel 是已有 UILabel。各步骤继续返回同一标签，值类型的配置链则需要保存返回结果。
+
+```swift
+import UIKit
+import JobsSwiftDSL
+
+titleLabel.byText("订单详情")
+    .byNumberOfLines(2)
+    .byTextAlignment(.center)
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftDSL"]
+  P --> A["UILabel.byText"]
+  A --> B["连续设置行数与对齐"]
+  P -.-> D["JobsGetWindow · JobsSwiftBlock 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["已有标签"] --> B["UILabel.byText"] --> C["连续设置行数与对齐"] --> D["返回同一标签"]
+```
+
+**数据库与版本**　按钮图片使用进程内缓存，网页的持久化范围由传入的 WebKit 数据存储决定，不独立建业务库。
+
+**工程评分 · 接入就绪度 75/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftDSL.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | JobsSwiftDSL.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftDSL@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 `JobsSwiftDSL` 用于集中管理 Swift 工程里的点语法 / 链式语法糖，例如 `byTitle(...)`、`byFrame(...)`、`dsl { ... }`。
 

@@ -34,7 +34,8 @@ final class AFLogger: EventMonitor {
     func requestDidResume(_ request: Request) {
         let head = "➡️ [AF] \(request.description)"
         let curl = request.cURLDescription()
-        emit?([head, curl].joined(separator: "\n"))
+        emit?([head,
+               curl].joined(separator: "\n"))
     }
 
     func request(_ request: DataRequest,

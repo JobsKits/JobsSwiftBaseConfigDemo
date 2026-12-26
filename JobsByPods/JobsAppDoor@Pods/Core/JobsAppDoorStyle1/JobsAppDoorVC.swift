@@ -95,7 +95,9 @@ public final class JobsAppDoorVC: JobsAppDoorBaseVC {
             return
         }
         hasRunEntranceAnimation = true
-        runEntrancePop(views: [logoView, panelView, customerServiceButton])
+        runEntrancePop(views: [logoView,
+                               panelView,
+                               customerServiceButton])
     }
 
     override func handleKeyboardOffset(_ offset: CGFloat,

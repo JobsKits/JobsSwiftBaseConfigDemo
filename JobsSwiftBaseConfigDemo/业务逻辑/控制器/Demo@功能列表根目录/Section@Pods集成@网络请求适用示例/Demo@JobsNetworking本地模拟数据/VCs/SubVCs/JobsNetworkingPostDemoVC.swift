@@ -17,7 +17,8 @@ final class JobsNetworkingPostDemoVC: JobsNetworkingMethodDemoVC {
             "pageNo": .init(1),
             "pageSize": .init(10),
             "filters": .init([
-                        "status": ["paid", "shipped"],
+                        "status": ["paid",
+                                   "shipped"],
                         "keyword": "demo",
                         "priceRange": ["min": 100, "max": 5000]
                     ]),
@@ -59,11 +60,9 @@ final class JobsNetworkingPostDemoVC: JobsNetworkingMethodDemoVC {
         let raw = service.prettyJSONString(from: data)
         if triggerError, let error = service.decode(DioErrorResponse.self,
                                                     from: data) {
-            let render = prettyPrint([
-                    "状态码：\(error.status ?? 0)",
-                    "错误码：\(error.errorCode ?? "--")",
-                    "消息：\(error.message ?? "--")"
-                ])
+            let render = prettyPrint(["状态码：\(error.status ?? 0)",
+                                      "错误码：\(error.errorCode ?? "--")",
+                                      "消息：\(error.message ?? "--")"])
             await MainActor.run {
                 self.handleFailure(render + "\n\n" + raw)
             }

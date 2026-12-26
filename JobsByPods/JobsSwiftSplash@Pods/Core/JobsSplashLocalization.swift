@@ -81,13 +81,19 @@ enum JobsSplashLocalization {
                                                 with: "-")
         let lowercasedCode = code.lowercased()
         if lowercasedCode.hasPrefix("zh-hant") || lowercasedCode.hasPrefix("zh-tw") || lowercasedCode.hasPrefix("zh-hk") {
-            return ["zh-Hant", "zh-Hans", "en"]
+            return ["zh-Hant",
+                    "zh-Hans",
+                    "en"]
         }
         if lowercasedCode.hasPrefix("zh") {
-            return ["zh-Hans", "zh-Hant", "en"]
+            return ["zh-Hans",
+                    "zh-Hant",
+                    "en"]
         }
         let language = code.split(separator: "-").first.map(String.init) ?? "en"
-        return [code, language, "en"]
+        return [code,
+                language,
+                "en"]
     }
 }
 

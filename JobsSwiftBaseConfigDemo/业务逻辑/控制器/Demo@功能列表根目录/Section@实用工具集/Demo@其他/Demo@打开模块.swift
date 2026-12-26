@@ -64,10 +64,13 @@ final class JobsOpenDemoVC: BaseVC {
     }
 
     private func installURLControls() {
-        let row = UIStackView(arrangedSubviews: [urlField, openButton])
+        let row = UIStackView(arrangedSubviews: [urlField,
+                                                 openButton])
             .byAxis(.horizontal)
             .bySpacing(8)
-        let stack = UIStackView(arrangedSubviews: [introLabel, appleButton, row])
+        let stack = UIStackView(arrangedSubviews: [introLabel,
+                                                   appleButton,
+                                                   row])
             .byAxis(.vertical)
             .bySpacing(14)
         stack.byAddTo(view) { [unowned self] make in

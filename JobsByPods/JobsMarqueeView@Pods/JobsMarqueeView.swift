@@ -734,7 +734,10 @@ public final class JobsMarqueeView: UIView {
                 .byImageEdgeInsets(source.imageEdgeInsets)
         }
         // 1) 复制常用状态下的 title / attributedTitle / color / image / backgroundImage
-        let states: [UIControl.State] = [.normal, .highlighted, .selected, .disabled]
+        let states: [UIControl.State] = [.normal,
+                                         .highlighted,
+                                         .selected,
+                                         .disabled]
         for st in states {
             if let title = source.title(for: st) {
                 button.byTitle(title,
@@ -816,14 +819,12 @@ public final class JobsMarqueeView: UIView {
         button.byUpdateConfig()
         var hasTapTarget = false
         for target in source.allTargets {
-            for event in [
-                UIControl.Event.touchUpInside,
-                .touchDown,
-                .touchUpOutside,
-                .touchCancel,
-                .valueChanged,
-                .primaryActionTriggered
-            ] {
+            for event in [UIControl.Event.touchUpInside,
+                          .touchDown,
+                          .touchUpOutside,
+                          .touchCancel,
+                          .valueChanged,
+                          .primaryActionTriggered] {
                 guard let actions = source.actions(forTarget: target,
                                                    forControlEvent: event) else {
                     continue

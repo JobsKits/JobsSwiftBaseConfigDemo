@@ -143,8 +143,16 @@ public struct SafeCodableConfig {
     /// 空字符串当作“无值”（非 Optional 时会落默认值）
     public var treatEmptyStringAsNilForURL: Bool = true
     // 布尔字面量
-    public var boolTrueLiterals: Set<String>  = ["true", "yes", "y", "on", "1"]
-    public var boolFalseLiterals: Set<String> = ["false", "no", "n", "off", "0"]
+    public var boolTrueLiterals: Set<String>  = ["true",
+                                                 "yes",
+                                                 "y",
+                                                 "on",
+                                                 "1"]
+    public var boolFalseLiterals: Set<String> = ["false",
+                                                 "no",
+                                                 "n",
+                                                 "off",
+                                                 "0"]
     // 上报
     public var reporter: SafeCodableReporting? {
         get {

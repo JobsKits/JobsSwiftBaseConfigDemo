@@ -29,13 +29,11 @@ final class JobsNetworkingGetDemoVC: JobsNetworkingMethodDemoVC {
         let raw = service.prettyJSONString(from: data)
         if triggerError, let error = service.decode(DioErrorResponse.self,
                                                     from: data) {
-            let render = prettyPrint([
-                    "状态码：\(error.status ?? 0)",
-                    "错误码：\(error.errorCode ?? "--")",
-                    "消息：\(error.message ?? "--")",
-                    "方法：\(error.method ?? "--")",
-                    "路径：\(error.path ?? "--")"
-                ])
+            let render = prettyPrint(["状态码：\(error.status ?? 0)",
+                                      "错误码：\(error.errorCode ?? "--")",
+                                      "消息：\(error.message ?? "--")",
+                                      "方法：\(error.method ?? "--")",
+                                      "路径：\(error.path ?? "--")"])
             await MainActor.run {
                 self.handleFailure(render + "\n\n" + raw)
             }
@@ -43,15 +41,13 @@ final class JobsNetworkingGetDemoVC: JobsNetworkingMethodDemoVC {
         }
         let resp = service.decode(DioGETResponse.self,
                                   from: data)
-        let render = prettyPrint([
-                "页面标题：\(resp?.data?.pageTitle ?? "--")",
-                "欢迎语：\(resp?.data?.welcomeText ?? "--")",
-                "昵称：\(resp?.data?.profile?.nickname ?? "--")",
-                "城市：\(resp?.data?.profile?.city ?? "--")",
-                "会员等级：\(resp?.data?.profile?.membership?.level ?? "--")",
-                "统计：订单 \(resp?.data?.stats?.orderCount ?? 0)，待支付 \(resp?.data?.stats?.pendingCount ?? 0)，总金额 \(resp?.data?.stats?.totalAmount ?? 0)",
-                "快捷入口：\((resp?.data?.quickActions ?? []).joined(separator: "、"))"
-            ])
+        let render = prettyPrint(["页面标题：\(resp?.data?.pageTitle ?? "--")",
+                                  "欢迎语：\(resp?.data?.welcomeText ?? "--")",
+                                  "昵称：\(resp?.data?.profile?.nickname ?? "--")",
+                                  "城市：\(resp?.data?.profile?.city ?? "--")",
+                                  "会员等级：\(resp?.data?.profile?.membership?.level ?? "--")",
+                                  "统计：订单 \(resp?.data?.stats?.orderCount ?? 0)，待支付 \(resp?.data?.stats?.pendingCount ?? 0)，总金额 \(resp?.data?.stats?.totalAmount ?? 0)",
+                                  "快捷入口：\((resp?.data?.quickActions ?? []).joined(separator: "、"))"])
         onMainSync { [weak self] in
             guard let self else {
                 return

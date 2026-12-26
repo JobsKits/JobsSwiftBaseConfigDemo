@@ -34,12 +34,10 @@ private final class AsyncMediaGridThumbnailView: UIView {
         render.translatesAutoresizingMaskIntoConstraints = false
         render.accessibilityElementsHidden = true
         addSubview(render)
-        NSLayoutConstraint.activate([
-            render.leadingAnchor.constraint(equalTo: leadingAnchor),
-            render.trailingAnchor.constraint(equalTo: trailingAnchor),
-            render.topAnchor.constraint(equalTo: topAnchor),
-            render.bottomAnchor.constraint(equalTo: bottomAnchor),
-        ])
+        NSLayoutConstraint.activate([render.leadingAnchor.constraint(equalTo: leadingAnchor),
+                                     render.trailingAnchor.constraint(equalTo: trailingAnchor),
+                                     render.topAnchor.constraint(equalTo: topAnchor),
+                                     render.bottomAnchor.constraint(equalTo: bottomAnchor),])
     }
 
     required init?(coder: NSCoder) {

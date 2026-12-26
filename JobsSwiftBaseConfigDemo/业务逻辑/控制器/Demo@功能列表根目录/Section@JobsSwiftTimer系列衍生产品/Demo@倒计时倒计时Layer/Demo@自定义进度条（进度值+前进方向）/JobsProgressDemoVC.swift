@@ -66,7 +66,10 @@ final class JobsProgressDemoVC: BaseVC {
     /// 2: 下 -> 上
     /// 3: 上 -> 下
     private lazy var directionSegment: UISegmentedControl = {
-        UISegmentedControl(items: ["→", "←", "↑", "↓"])
+        UISegmentedControl(items: ["→",
+                                   "←",
+                                   "↑",
+                                   "↓"])
             .bySelectedSegmentIndex(0)
             .onJobsChange { [weak self] (seg: UISegmentedControl) in
                 guard let self else {

@@ -176,7 +176,9 @@ extension LinkCell {
                 element.accessibilityIdentifier = "jobs.richText.\(mode).customer"
                 element.accessibilityTraits = .link
                 element.isAccessibilityElement = true
-                contentView.accessibilityElements = [titleLabel, element, attachmentLabel]
+                contentView.accessibilityElements = [titleLabel,
+                                                     element,
+                                                     attachmentLabel]
                 coverageCustomerLink = element
             }
         }

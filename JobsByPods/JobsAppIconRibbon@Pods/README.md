@@ -42,7 +42,62 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：116（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：147（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**构建环境图标绶带**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+构建时给桌面图标加上可辨认的环境绶带。
+
+**适用环境**　`JobsAppIconRibbon 1.0.0` · `iOS 12.0 及以上`　[JobsAppIconRibbon.podspec](./JobsAppIconRibbon.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsAppIconRibbon', :path => 'JobsByPods/JobsAppIconRibbon@Pods'
+```
+
+**调用示例**　编辑工程根目录 JobsAppIconRibbon.config 的 SOURCE_APPICONSET，核对各配置的 ASSETCATALOG_COMPILER_APPICON_NAME 与派生图标集同名。无须 Swift import。
+
+```bash
+SOURCE_APPICONSET=JobsSwiftBaseConfigDemo/其他/Resources/xcassets/Assets.xcassets/AppIcon@Host.appiconset
+OUTPUT_NAME_PREFIX=JobsAppIconRibbon
+DEBUG_TEXT=DEBUG
+RELEASE_TEXT=RELEASE
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsAppIconRibbon"]
+  P --> A["JobsAppIconRibbon.sh"]
+  A --> B["Swift 绘制绶带"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["源图标与构建配置"] --> B["JobsAppIconRibbon.sh"] --> C["Swift 绘制绶带"] --> D["派生图标集"]
+```
+
+**数据库与版本**　构建时读取图标源文件和配置，将派生图标写入资源目录，应用运行时无此步骤，不独立建业务库。
+
+**工程评分 · 接入就绪度 65/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsAppIconRibbon.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | JobsAppIconRibbon.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsAppIconRibbon@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 0 / 30 | 在 Tests/ 识别 0 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > `JobsAppIconRibbon` 是一个构建期 App 图标环境绶带生成器。它会在原始 AppIcon 的右上角绘制 `DEBUG`、`RELEASE` 或自定义文案，方便从桌面图标直接识别安装包环境。
 

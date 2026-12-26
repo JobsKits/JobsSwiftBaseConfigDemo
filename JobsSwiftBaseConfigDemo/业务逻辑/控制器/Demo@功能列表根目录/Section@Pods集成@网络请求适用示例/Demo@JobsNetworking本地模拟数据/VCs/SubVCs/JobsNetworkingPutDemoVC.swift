@@ -39,11 +39,9 @@ final class JobsNetworkingPutDemoVC: JobsNetworkingMethodDemoVC {
         let raw = service.prettyJSONString(from: data)
         if triggerError, let error = service.decode(DioErrorResponse.self,
                                                     from: data) {
-            let render = prettyPrint([
-                    "状态码：\(error.status ?? 0)",
-                    "错误码：\(error.errorCode ?? "--")",
-                    "消息：\(error.message ?? "--")"
-                ])
+            let render = prettyPrint(["状态码：\(error.status ?? 0)",
+                                      "错误码：\(error.errorCode ?? "--")",
+                                      "消息：\(error.message ?? "--")"])
             await MainActor.run {
                 self.handleFailure(render + "\n\n" + raw)
             }
@@ -51,11 +49,9 @@ final class JobsNetworkingPutDemoVC: JobsNetworkingMethodDemoVC {
         }
         let response = service.decode(DioPUTResponse.self,
                                       from: data)
-        let render = prettyPrint([
-                "昵称：\(response?.data?.profile?.nickname ?? "--")",
-                "城市：\(response?.data?.profile?.city ?? "--")",
-                "邮箱：\(response?.data?.profile?.email ?? "--")"
-            ])
+        let render = prettyPrint(["昵称：\(response?.data?.profile?.nickname ?? "--")",
+                                  "城市：\(response?.data?.profile?.city ?? "--")",
+                                  "邮箱：\(response?.data?.profile?.email ?? "--")"])
         onMainSync { [weak self] in
             guard let self else {
                 return

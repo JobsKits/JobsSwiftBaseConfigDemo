@@ -115,12 +115,15 @@ public enum JobsFormatters {
             } else if c <= 7 {
                 let p1 = String(digits.prefix(3))
                 let p2 = String(digits.dropFirst(3))
-                parts = [p1, p2]
+                parts = [p1,
+                         p2]
             } else {
                 let p1 = String(digits.prefix(3))
                 let p2 = String(digits.dropFirst(3).prefix(4))
                 let p3 = String(digits.dropFirst(7).prefix(4))
-                parts = [p1, p2, p3].filter {
+                parts = [p1,
+                         p2,
+                         p3].filter {
                     !$0.isEmpty
                 }
             }

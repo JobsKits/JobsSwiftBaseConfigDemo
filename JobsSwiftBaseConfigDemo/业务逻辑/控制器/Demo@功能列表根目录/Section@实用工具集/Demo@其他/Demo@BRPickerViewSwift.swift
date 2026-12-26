@@ -43,7 +43,12 @@ final class BRPickerDemoVC: BaseVC {
     /// 文本：单列（学历）
     private lazy var textSinglePicker: BRStringPicker = { [unowned self] in
         BRStringPicker()
-            .byDataSource(["大专以下".tr, "大专".tr, "本科".tr, "硕士".tr, "博士".tr, "博士后".tr])
+            .byDataSource(["大专以下".tr,
+                           "大专".tr,
+                           "本科".tr,
+                           "硕士".tr,
+                           "博士".tr,
+                           "博士后".tr])
             .bySelectedIndex(2)
             .byTheme { theme in
                 Self.applyAdaptiveTheme(theme,
@@ -64,11 +69,16 @@ final class BRPickerDemoVC: BaseVC {
     /// 文本：多列（尺码/颜色）
     private lazy var textMultiPicker: BRMultiColumnPicker = { [unowned self] in
         BRMultiColumnPicker()
-            .byColumns([
-                ["S".tr, "M".tr, "L".tr, "XL"],
-                ["黑".tr, "白".tr, "蓝".tr, "粉".tr]
-            ])
-            .bySelectedRows([1, 2])
+            .byColumns([["S".tr,
+                         "M".tr,
+                         "L".tr,
+                         "XL"],
+                        ["黑".tr,
+                         "白".tr,
+                         "蓝".tr,
+                         "粉".tr]])
+            .bySelectedRows([1,
+                             2])
             .byTheme { theme in
                 Self.applyAdaptiveTheme(theme,
                                         accentColor: JobsCor.systemBlue)
@@ -87,30 +97,20 @@ final class BRPickerDemoVC: BaseVC {
     /// 文本：三级联动（省/市/区）
     private lazy var textCascadePicker: BRAreaPicker = { [unowned self] in
         BRAreaPicker()
-            .byDataSource([
-                .init(name: "浙江省".tr,
-                      children: [
-                        .init(name: "杭州市".tr,
-                              children: [
-                                .init(name: "西湖区".tr),
-                                .init(name: "滨江区".tr),
-                                .init(name: "拱墅区".tr)
-                            ]),
-                        .init(name: "宁波市".tr,
-                              children: [
-                                .init(name: "鄞州区".tr),
-                                .init(name: "海曙区".tr)
-                            ])
-                    ]),
-                .init(name: "江苏省".tr,
-                      children: [
+            .byDataSource([.init(name: "浙江省".tr,
+                                 children: [.init(name: "杭州市".tr,
+                                                  children: [.init(name: "西湖区".tr),
+                                                             .init(name: "滨江区".tr),
+                                                             .init(name: "拱墅区".tr)]),
+                                            .init(name: "宁波市".tr,
+                                                  children: [.init(name: "鄞州区".tr),
+                                                             .init(name: "海曙区".tr)])]),
+                           .init(name: "江苏省".tr,
+                                 children: [
                         .init(name: "南京市".tr,
-                              children: [
-                                .init(name: "玄武区".tr),
-                                .init(name: "鼓楼区".tr)
-                            ])
-                    ])
-            ])
+                              children: [.init(name: "玄武区".tr),
+                                         .init(name: "鼓楼区".tr)])
+                    ])])
             .bySelect(.init(province: "浙江省".tr,
                             city: "杭州市".tr,
                             district: "滨江区".tr))
@@ -127,7 +127,9 @@ final class BRPickerDemoVC: BaseVC {
             }
             .byAnimation(.spring)
             .byResult { sel in
-                let text = [sel.province, sel.city, sel.district].compactMap {
+                let text = [sel.province,
+                            sel.city,
+                            sel.district].compactMap {
                     $0
                 }
                     .joined(separator: " / ")
@@ -755,10 +757,23 @@ final class BRPickerDemoVC: BaseVC {
 
     override func loadView() {
         super.loadView()
-        _ = [scrollView, contentView,
-            secText, btnSingle, btnMulti, btnCascade,
-            secSys, btnSysDate, btnSysDateTime, btnSysTime, btnSysCount,
-            secCustom, btnYMD, btnYM, btnY, btnMD, btnHM]
+        _ = [scrollView,
+             contentView,
+             secText,
+             btnSingle,
+             btnMulti,
+             btnCascade,
+             secSys,
+             btnSysDate,
+             btnSysDateTime,
+             btnSysTime,
+             btnSysCount,
+             secCustom,
+             btnYMD,
+             btnYM,
+             btnY,
+             btnMD,
+             btnHM]
     }
 
     override func viewDidLoad() {

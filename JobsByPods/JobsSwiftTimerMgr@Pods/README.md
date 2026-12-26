@@ -39,7 +39,70 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：144（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：182（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**计时器注册与去重**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+按业务标识集中管理多个计时器。
+
+**适用环境**　`JobsSwiftTimerMgr 0.1.0` · `iOS 12.0 及以上 · Swift 5.0`　[JobsSwiftTimerMgr.podspec](./JobsSwiftTimerMgr.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsSwiftTimer。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftTimerMgr', :path => 'JobsByPods/JobsSwiftTimerMgr@Pods'
+```
+
+**调用示例**　在主线程可抛错上下文中执行。相同标识按替换策略处理，业务结束时调用 JobsSwiftTimerMgr.shared.stopAndRemove(identifier: id)。
+
+```swift
+import JobsSwiftTimer
+import JobsSwiftTimerMgr
+
+let id = "home.countdown"
+let timer = try JobsSwiftTimerMgr.shared.create(kind: .foundation,
+                                                identifier: id,
+                                                config: JobsSwiftTimerConfig(interval: 1),
+                                                dedupPolicy: .replace) {
+    print("更新倒计时")
+}
+timer.start()
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftTimerMgr"]
+  P --> A["JobsSwiftTimerMgr"]
+  A --> B["按冲突策略注册"]
+  P -.-> D["JobsSwiftTimer"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["计时标识与配置"] --> B["JobsSwiftTimerMgr"] --> C["按冲突策略注册"] --> D["按标识停止并移除"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftTimerMgr.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | JobsSwiftTimerMgr.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftTimerMgr@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 15 / 30 | 在 Tests/ 识别 3 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > `JobsSwiftTimerMgr` 负责 identifier 注册、受管生命周期句柄、去重和应用状态策略。
 

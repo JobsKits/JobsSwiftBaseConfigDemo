@@ -24,7 +24,63 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：63（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：94（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**UIKit 控件扩展**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+集中提供 UIKit 控件工厂、事件与图片处理扩展。
+
+**适用环境**　`JobsByUIKit 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsByUIKit.podspec](./JobsByUIKit.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　Kingfisher、GKNavigationBarSwift、SnapKit、SVGKit、ESPullToRefresh、RxSwift、RxCocoa、RxRelay、NSObject+Rx、SkeletonView、lottie-ios、Jobsl10n、JobsScale、JobsNavBar、JobsTextTools、JobsSwiftTimer、JobsSwiftBlock、JobsImageTools、JobsByQuartzCore、JobsSwiftBaseDefines、JobsViewPush、JobsSwiftDSL、JobsGetWindow。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsByUIKit', :path => 'JobsByPods/JobsByUIKit@Pods'
+```
+
+**调用示例**　在 UITableView 开启独立空态前调用。此设置影响当前滚动视图，空态内容与重试行为由页面维护。
+
+```swift
+import UIKit
+import JobsByUIKit
+
+tableView.byEmptyAutoDisabled(true)
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsByUIKit"]
+  P --> A["byEmptyAutoDisabled"]
+  A --> B["停用自动空态"]
+  P -.-> D["Kingfisher · GKNavigationBarSwift 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["滚动列表"] --> B["byEmptyAutoDisabled"] --> C["停用自动空态"] --> D["页面自行管理占位"]
+```
+
+**数据库与版本**　UserDefaults 保存刷新时间和过期间隔，远程图片缓存交由所选的 SDWebImage 或 Kingfisher 管理，不独立建业务库。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsByUIKit.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsByUIKit.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsByUIKit@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

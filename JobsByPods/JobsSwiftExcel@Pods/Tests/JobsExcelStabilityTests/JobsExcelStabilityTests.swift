@@ -12,8 +12,12 @@ import JobsSwiftExcel  // 电子表格工具
 final class JobsExcelStabilityTests: XCTestCase {
 
     func testRowsPreserveEmptyAndUnicodeCellsInOrder() {
-        let row = JobsSwiftExcelRow(values: ["", "藏文 བོད་", "42"])
-        XCTAssertEqual(row.cells.map(\.text), ["", "藏文 བོད་", "42"])
+        let row = JobsSwiftExcelRow(values: ["",
+                                             "藏文 བོད་",
+                                             "42"])
+        XCTAssertEqual(row.cells.map(\.text), ["",
+                                               "藏文 བོད་",
+                                               "42"])
         XCTAssertTrue(JobsSwiftExcelRow(values: []).cells.isEmpty)
     }
 
@@ -30,11 +34,12 @@ final class JobsExcelStabilityTests: XCTestCase {
 
     @MainActor
     func testFrozenColumnsKeepTheScrollBoundaryAttached() throws {
-        let columns = [
-            JobsSwiftExcelColumn(title: "冻结列", width: 80),
-            JobsSwiftExcelColumn(title: "滚动列", width: 320)
-        ]
-        let rows = [JobsSwiftExcelRow(values: ["A", "B"])]
+        let columns = [JobsSwiftExcelColumn(title: "冻结列",
+                                            width: 80),
+                       JobsSwiftExcelColumn(title: "滚动列",
+                                            width: 320)]
+        let rows = [JobsSwiftExcelRow(values: ["A",
+                                               "B"])]
         let style = JobsSwiftExcelStyle(bouncesHorizontally: true)
         let excel = JobsSwiftExcelView(frame: CGRect(x: 0, y: 0, width: 200, height: 160))
 

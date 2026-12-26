@@ -448,16 +448,14 @@ extension UIView {
                                                  y: b.maxY - h)
         /// 合并处理 .nearestCorner、.auto 分支
         case .nearestCorner, .auto:
-            let corners: [CGPoint] = [
-                CGPoint(x: b.minX,
-                        y: b.minY),
-                CGPoint(x: b.maxX - w,
-                        y: b.minY),
-                CGPoint(x: b.minX,
-                        y: b.maxY - h),
-                CGPoint(x: b.maxX - w,
-                        y: b.maxY - h)
-            ]
+            let corners: [CGPoint] = [CGPoint(x: b.minX,
+                                              y: b.minY),
+                                      CGPoint(x: b.maxX - w,
+                                              y: b.minY),
+                                      CGPoint(x: b.minX,
+                                              y: b.maxY - h),
+                                      CGPoint(x: b.maxX - w,
+                                              y: b.maxY - h)]
             var best = corners.first!
             var bestD = CGFloat.greatestFiniteMagnitude
             for c in corners {

@@ -22,7 +22,10 @@ final class JobsMPaaSDemoVC: JobsMicroAppLabBaseVC {
         "本地教学适配器，未接商用 mPaaS SDK。先尝试打开未登录的应用，再登录、查询目录并进入同一个微应用容器。"
     }
     override var lessonActions: [UIButton] {
-        return [loginButton, catalogButton, openButton, invalidButton]
+        return [loginButton,
+                catalogButton,
+                openButton,
+                invalidButton]
     }
     private let adapter: JobsMiniPlatformAdapter = JobsLocalMiniPlatformAdapter()
 

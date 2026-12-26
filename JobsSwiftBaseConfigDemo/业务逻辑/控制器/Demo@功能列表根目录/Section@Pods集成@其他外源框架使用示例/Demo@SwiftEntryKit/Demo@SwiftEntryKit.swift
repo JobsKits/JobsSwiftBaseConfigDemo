@@ -333,13 +333,13 @@ final class SwiftEntryKitDemoVC: BaseVC {
         view.byBackgroundColor(JobsCor.systemBackground)
         jobsSetupGKNav(title: "SwiftEntryKit 全展示".tr)
         [btnTopBanner,
-            btnCenterToast,
-            btnBottomSheet,
-            btnFullscreen,
-            btnCenterConfirmToast,
-            btnQueue,
-            btnStatusBar,
-            btnDismissAll].forEach {
+         btnCenterToast,
+         btnBottomSheet,
+         btnFullscreen,
+         btnCenterConfirmToast,
+         btnQueue,
+         btnStatusBar,
+         btnDismissAll].forEach {
             stack.addArrangedSubview($0)
         }
     }

@@ -226,21 +226,19 @@ extension UIButtonDemoVC {
                                                   bottom: 10,
                                                   right: 12))
             if #available(iOS 14.0, *) {
-                let items: [UIAction] = [
-                    UIAction.make(title: "复制".tr,
-                                  image: "doc.on.doc".sysImg) { _ in
+                let items: [UIAction] = [UIAction.make(title: "复制".tr,
+                                                       image: "doc.on.doc".sysImg) { _ in
                     print("复制")
                 },
-                    UIAction.make(title: "分享".tr,
-                                  image: "square.and.arrow.up".sysImg) { _ in
-                    print("分享")
-                },
-                    UIAction.make(title: "删除".tr,
-                                  image: "trash".sysImg,
-                                  attributes: .destructive) { _ in
-                    print("删除")
-                }
-                ]
+                                         UIAction.make(title: "分享".tr,
+                                                       image: "square.and.arrow.up".sysImg) { _ in
+                                             print("分享")
+                                         },
+                                         UIAction.make(title: "删除".tr,
+                                                       image: "trash".sysImg,
+                                                       attributes: .destructive) { _ in
+                                             print("删除")
+                                         }]
                 _ = btnMenu
                     .byMenu(UIMenu.make(title: "操作".tr,
                                         children: items))
@@ -453,16 +451,12 @@ extension UIButtonDemoVC {
                                                   left: 14,
                                                   bottom: 10,
                                                   right: 14))
-                .byRichTitle(JobsRichText.make([
-                        JobsRichRun(.text("⑯ ¥99")).font(JobsFont.systemFont(ofSize: 18,
-                                                                           weight: .semibold)).color(JobsCor.systemRed),
-                        JobsRichRun(.text(" /月")).font(JobsFont.systemFont(ofSize: 16)).color(JobsCor.white)
-                    ]))         // ✅ 主标题富文本：一个入参
-            .byRichSubTitle(JobsRichText.make([
-                        JobsRichRun(.text("原价 ")).font(JobsFont.systemFont(ofSize: 12)).color(JobsCor.white.withAlphaComponent(0.8)),
-                        JobsRichRun(.text("¥199")).font(JobsFont.systemFont(ofSize: 12,
-                                                                            weight: .medium)).color(JobsCor.systemYellow)
-                    ]))        // ✅ 副标题富文本：一个入参
+                .byRichTitle(JobsRichText.make([JobsRichRun(.text("⑯ ¥99")).font(JobsFont.systemFont(ofSize: 18,
+                                                                                                     weight: .semibold)).color(JobsCor.systemRed),
+                                                JobsRichRun(.text(" /月")).font(JobsFont.systemFont(ofSize: 16)).color(JobsCor.white)]))         // ✅ 主标题富文本：一个入参
+            .byRichSubTitle(JobsRichText.make([JobsRichRun(.text("原价 ")).font(JobsFont.systemFont(ofSize: 12)).color(JobsCor.white.withAlphaComponent(0.8)),
+                                               JobsRichRun(.text("¥199")).font(JobsFont.systemFont(ofSize: 12,
+                                                                                                   weight: .medium)).color(JobsCor.systemYellow)]))        // ✅ 副标题富文本：一个入参
             .onTap { _ in
                     print("富文本主/副 tapped")
                 }
@@ -471,7 +465,22 @@ extension UIButtonDemoVC {
     }
 
     private func numbered(_ number: Int, _ localizedTitle: String) -> String {
-        let prefixes = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭", "⑮", "⑯"]
+        let prefixes = ["①",
+                        "②",
+                        "③",
+                        "④",
+                        "⑤",
+                        "⑥",
+                        "⑦",
+                        "⑧",
+                        "⑨",
+                        "⑩",
+                        "⑪",
+                        "⑫",
+                        "⑬",
+                        "⑭",
+                        "⑮",
+                        "⑯"]
         let oldPrefix = "\(number)) "
         let title = localizedTitle.hasPrefix(oldPrefix)
             ? String(localizedTitle.dropFirst(oldPrefix.count))

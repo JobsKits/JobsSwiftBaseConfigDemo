@@ -37,7 +37,9 @@ public enum JobsImageSource {
         guard let raw = string?.trimmingCharacters(in: .whitespacesAndNewlines), raw.isEmpty == false else {
             return nil
         }
-        if let url = URL(string: raw), let scheme = url.scheme?.lowercased(), ["http", "https", "file"].contains(scheme) {
+        if let url = URL(string: raw), let scheme = url.scheme?.lowercased(), ["http",
+                                                                               "https",
+                                                                               "file"].contains(scheme) {
             self = .remote(url)
         } else {
             self = .local(raw)

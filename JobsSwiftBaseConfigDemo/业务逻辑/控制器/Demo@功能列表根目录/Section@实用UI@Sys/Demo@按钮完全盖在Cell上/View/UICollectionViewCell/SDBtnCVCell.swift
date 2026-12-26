@@ -92,11 +92,9 @@ extension SDBtnCVCell {
                               padding: model.padding)
             .sd_imageURL(model.imageURL)
             .sd_placeholderImage(model.imagePlaceholder)
-            .sd_options([
-                .retryFailed,
-                .highPriority,
-                .scaleDownLargeImages
-            ])
+            .sd_options([.retryFailed,
+                         .highPriority,
+                         .scaleDownLargeImages])
             .sd_normalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
         /// 背景图
         .byBackgroundColor(model.bgCor,
@@ -105,7 +103,8 @@ extension SDBtnCVCell {
                                for: .selected)
             .sd_imageURL(model.bgImageURL)
             .sd_placeholderImage(model.bgImagePlaceholder)
-            .sd_options([.scaleDownLargeImages, .retryFailed])
+            .sd_options([.scaleDownLargeImages,
+                         .retryFailed])
             .sd_bgNormalLoad()// 之前是配置项，这里才是真正决定渲染背景图/前景图
         /// 其他
         .byContentEdgeInsets(model.edgeInsets)

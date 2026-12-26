@@ -18,11 +18,13 @@ final class JobsAsyncUIKitUIToolbarExampleVC: JobsAsyncUIKitSystemControlVC {
     }
 
     private func mountToolbar() {
-        let toolbar = JobsAsyncUIKitControls.toolbar().byItems([
-            JobsAsyncUIKitControls.barButtonItem(systemItem: .rewind).onTap { [weak self] _ in self?.showOutput("工具条：上一项") },
-            JobsAsyncUIKitControls.barButtonItem(systemItem: .flexibleSpace),
-            JobsAsyncUIKitControls.barButtonItem(systemItem: .fastForward).onTap { [weak self] _ in self?.showOutput("工具条：下一项") },
-        ])
+        let toolbar = JobsAsyncUIKitControls.toolbar().byItems([JobsAsyncUIKitControls.barButtonItem(systemItem: .rewind).onTap { [weak self] _ in
+            self?.showOutput("工具条：上一项")
+        },
+                                                                JobsAsyncUIKitControls.barButtonItem(systemItem: .flexibleSpace),
+                                                                JobsAsyncUIKitControls.barButtonItem(systemItem: .fastForward).onTap { [weak self] _ in
+                                                                    self?.showOutput("工具条：下一项")
+                                                                },])
         mount(toolbar, height: 44)
     }
 }

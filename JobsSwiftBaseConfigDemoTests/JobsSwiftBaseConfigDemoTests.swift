@@ -135,7 +135,10 @@ final class JobsSwiftBaseConfigDemoTests: XCTestCase {
     }
 
     func testAllTimerEnginesCanStartAndStop() {
-        [JobsTimerKind.gcd, .foundation, .displayLink, .runLoop].forEach { kind in
+        [JobsTimerKind.gcd,
+         .foundation,
+         .displayLink,
+         .runLoop].forEach { kind in
             let timer = JobsTimer(kind: kind,
                                   config: JobsSwiftTimerConfig(interval: 60,
                                                                queue: .main,
@@ -178,7 +181,8 @@ final class JobsSwiftBaseConfigDemoTests: XCTestCase {
         let deliveredEvents = events
         lock.unlock()
         XCTAssertEqual(deliveredEvents,
-                       ["tick", "finish"])
+                       ["tick",
+                        "finish"])
         XCTAssertFalse(timer.isRunning)
     }
 

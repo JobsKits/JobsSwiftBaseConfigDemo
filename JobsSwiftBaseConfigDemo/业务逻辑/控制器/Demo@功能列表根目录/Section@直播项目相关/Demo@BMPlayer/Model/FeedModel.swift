@@ -37,11 +37,9 @@ private struct _CommentListResponse: Decodable {
 enum FeedModel {
 
     // 稳定公开示例视频（可替换为业务直链）
-    private static let samples: [URL] = [
-        URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")!,
-        URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4")!,
-        URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4")!,
-    ]
+    private static let samples: [URL] = [URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")!,
+                                         URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4")!,
+                                         URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4")!,]
 
     static func loadAll() -> [FeedItem] {
         guard

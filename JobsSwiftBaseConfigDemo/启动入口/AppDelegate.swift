@@ -259,7 +259,10 @@ extension AppDelegate {
         #if canImport(Flutter)
         _ = flutterEngine
         #endif
-        if let (minV, maxV) = [3, 1, 9, 7].minMax() {
+        if let (minV, maxV) = [3,
+                               1,
+                               9,
+                               7].minMax() {
             print(minV,
                   maxV)   // 1 9
         }
@@ -390,7 +393,9 @@ extension AppDelegate {
     }
 
     func Subscript_Array() {
-        let arr = [10, 20, 30]
+        let arr = [10,
+                   20,
+                   30]
         let a = arr[safe: 1]              // Optional(20)
         let b = arr[safe: 99]             // nil
         print(a as Any)   // Optional(20)
@@ -555,14 +560,18 @@ extension AppDelegate {
             "fg": .string("2"),
             "pi": .double(3.14159),
             "flag": .bool(true),
-            "list": .array([.int(1), .int(2)]),
+            "list": .array([.int(1),
+                            .int(2)]),
             "config": .object([
                         "debug": .bool(false),
                         "threshold": .double(0.75)
                     ]),
             "nothing": .null
         ]
-        let d2 = [1, 2, 3, 4]
+        let d2 = [1,
+                  2,
+                  3,
+                  4]
         let d3 = [
             "sd": "1",
             "ff": "2",

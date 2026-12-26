@@ -49,10 +49,12 @@ enum JobsDatabaseActionArtwork {
     private static func backdrop(from start: UIColor, to end: UIColor) -> UIImage? {
         let size = CGSize(width: 256, height: 64)
         return JobsGraphics.image(size: size, opaque: true) { context in
-            let colors = [start.cgColor, end.cgColor]
+            let colors = [start.cgColor,
+                          end.cgColor]
             guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
                                             colors: colors as CFArray,
-                                            locations: [0, 1]) else {
+                                            locations: [0,
+                                                        1]) else {
                 context.setFillColor(start.cgColor)
                 context.fill(CGRect(origin: .zero, size: size))
                 return

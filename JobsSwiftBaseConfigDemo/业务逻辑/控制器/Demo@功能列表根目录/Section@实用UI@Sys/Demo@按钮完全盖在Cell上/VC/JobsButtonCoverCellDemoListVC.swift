@@ -83,19 +83,19 @@ final class JobsButtonCoverCellDemoListVC: BaseVC {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
         jobsSetupGKNav(title: "按钮完全覆盖".tr)
-        gk_navTitleView = UIStackView(arrangedSubviews: [
-            UILabel.jobsMake { _ in }
-                .tr_setText("按钮完全覆盖".tr)
-                .byFont(JobsFont.systemFont(ofSize: 17, weight: .semibold))
-                .byThemeTextColor(.textPrimary),
-            UILabel.jobsMake { _ in }
-                .byText("UITableViewCell / UICollectionViewCell")
-                .byTextAlignment(.center)
-                .byFont(JobsFont.systemFont(ofSize: 11, weight: .medium))
-                .byAdjustsFontSizeToFitWidth(true)
-                .byMinimumScaleFactor(0.65)
-                .byThemeTextColor(.textSecondary),
-        ])
+        gk_navTitleView = UIStackView(arrangedSubviews: [UILabel.jobsMake { _ in }
+            .tr_setText("按钮完全覆盖".tr)
+                .byFont(JobsFont.systemFont(ofSize: 17,
+                                            weight: .semibold))
+            .byThemeTextColor(.textPrimary),
+                                                         UILabel.jobsMake { _ in }
+                                                             .byText("UITableViewCell / UICollectionViewCell")
+                                                             .byTextAlignment(.center)
+                                                             .byFont(JobsFont.systemFont(ofSize: 11,
+                                                                                         weight: .medium))
+                                                             .byAdjustsFontSizeToFitWidth(true)
+                                                             .byMinimumScaleFactor(0.65)
+                                                             .byThemeTextColor(.textSecondary),])
         .byAxis(.vertical)
         .byAlignment(.center)
         .bySpacing(1)

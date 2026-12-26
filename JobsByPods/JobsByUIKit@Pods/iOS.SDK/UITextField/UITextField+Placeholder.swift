@@ -42,7 +42,8 @@ extension UITextField {
     /// 更接近 OC 的方式：通过 runtime 取 ivar，再 object_getIvar
     fileprivate func jobs_placeholderLabel_byRuntime() -> UILabel? {
         // 有的系统叫 _placeholderLabel，有的可能叫 placeholderLabel（通常是前者）
-        for name in ["_placeholderLabel", "placeholderLabel"] {
+        for name in ["_placeholderLabel",
+                     "placeholderLabel"] {
             if let ivar = class_getInstanceVariable(UITextField.self,
                                                     name) {
                 return object_getIvar(self,

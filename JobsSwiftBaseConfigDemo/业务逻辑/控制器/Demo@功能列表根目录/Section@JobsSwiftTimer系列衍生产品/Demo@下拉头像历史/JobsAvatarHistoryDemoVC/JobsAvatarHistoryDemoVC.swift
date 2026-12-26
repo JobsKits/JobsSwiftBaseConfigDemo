@@ -20,7 +20,9 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 
 final class JobsAvatarHistoryDemoVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
     private var current: String? = "sun.max.fill"
-    private var history = ["leaf.fill", "moon.stars.fill", "paperplane.fill"]
+    private var history = ["leaf.fill",
+                           "moon.stars.fill",
+                           "paperplane.fill"]
     private var pickedImages: [String: UIImage] = [:]
     private var pickedVideos: [String: URL] = [:]
     private let mediaDirectory = FileManager.default.temporaryDirectory
@@ -69,7 +71,8 @@ final class JobsAvatarHistoryDemoVC: UIViewController, UITableViewDataSource, UI
             }
             let poster = self.previewImage(id)
             let tinted = poster?.withTintColor(.systemGreen, renderingMode: .alwaysOriginal)
-            let frames = id == "paperplane.fill" ? [poster, tinted].compactMap { $0 } : []
+            let frames = id == "paperplane.fill" ? [poster,
+                                                    tinted].compactMap { $0 } : []
             let movie = id.flatMap { self.pickedVideos[$0] } ?? (id == "moon.stars.fill"
                 ? Bundle.main.url(forResource: "JobsAvatarHistorySample", withExtension: "mp4") : nil)
             page.byContentMode(.scaleAspectFill)

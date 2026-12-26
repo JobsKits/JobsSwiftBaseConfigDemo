@@ -76,10 +76,10 @@ final class VIPERMockRepo: VIPERUserRepository {
         try await Task.sleep(nanoseconds: 300_000_000)
         return [.init(id: "1",
                       name: "Alice"),
-            .init(id: "2",
-                  name: "Bob"),
-            .init(id: "3",
-                  name: "Charlie")]
+                .init(id: "2",
+                      name: "Bob"),
+                .init(id: "3",
+                      name: "Charlie")]
     }
 }
 

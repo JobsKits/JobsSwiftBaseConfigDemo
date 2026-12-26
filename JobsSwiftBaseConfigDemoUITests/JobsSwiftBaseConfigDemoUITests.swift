@@ -44,7 +44,10 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     @MainActor
     func testHomeSearchKeepsGroupNumberAndNormalContactProfileRow() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer { app.terminate() }
@@ -77,7 +80,10 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     @MainActor
     func testHomeSearchShowsTheTwoProgressEntries() async throws {
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer { app.terminate() }
@@ -110,7 +116,10 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     func testSearchHistoryClearRequiresConfirmation() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "RootListVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "RootListVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer { app.terminate() }
@@ -156,7 +165,10 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     func testRefresherUsesOneCollapsibleAnimationSection() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "JobsSwiftRefresherDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "JobsSwiftRefresherDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer { app.terminate() }
@@ -185,7 +197,10 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     func testButtonDemosUseCompleteNavigationTitles() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "JobsButtonCoverCellDemoListVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "JobsButtonCoverCellDemoListVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
 
@@ -198,7 +213,10 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
         XCTAssertLessThan(first.frame.height, 75)
         app.terminate()
 
-        app.launchArguments = ["--jobs-coverage-route", "UIButtonDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "UIButtonDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launch()
         defer { app.terminate() }
         XCTAssertTrue(app.staticTexts["语法糖 Demo"].waitForExistence(timeout: 15))
@@ -210,7 +228,10 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     @MainActor
     func testHomeLinkageKeepsBothDestinationsAndFitsLabels() {
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "HomeLinkageDemoListVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "HomeLinkageDemoListVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer { app.terminate() }
@@ -275,7 +296,10 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     func testMessageMenuAndAdvancedEditing() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "MessageListDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "MessageListDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer { app.terminate() }
@@ -384,7 +408,8 @@ final class JobsSwiftBaseConfigDemoUITests: XCTestCase {
     func testDrawerCrashLogOpensRecord() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["-AppleLanguages",
+                               "(zh-Hans)"]
         app.launchEnvironment["JOBS_HOSTED_TESTS"] = "1"
         app.launch()
         defer { app.terminate() }

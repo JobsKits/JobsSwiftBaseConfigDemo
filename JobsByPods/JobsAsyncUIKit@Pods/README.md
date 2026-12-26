@@ -2,7 +2,63 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：29（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：60（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**异步图文渲染**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+在原生 UIView 中异步准备文字和图片。
+
+**适用环境**　`JobsAsyncUIKit 0.1.0` · `iOS 15.6 及以上 · Swift 5.0`　[JobsAsyncUIKit.podspec](./JobsAsyncUIKit.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsAsyncUIKit', :path => 'JobsByPods/JobsAsyncUIKit@Pods'
+```
+
+**调用示例**　调用 JobsAsyncUIKitControls.renderView()，设置 byPlaceholderColor 和 byContent，再挂到容器并约束尺寸。已缩放的字体应关闭自动缩放。
+
+```swift
+import JobsAsyncUIKit
+
+let text = JobsAsyncUIKitText(text: "消息摘要",
+                              numberOfLines: 2)
+let host = JobsAsyncUIKitControls.renderView().byContent(.text(text))
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsAsyncUIKit"]
+  P --> A["JobsAsyncUIKitControls"]
+  A --> B["后台排版与绘制"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["文字与排版参数"] --> B["JobsAsyncUIKitControls"] --> C["后台排版与绘制"] --> D["更新渲染视图"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 85/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsAsyncUIKit.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | JobsAsyncUIKit.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsAsyncUIKit@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 20 / 30 | 在 Tests/ 识别 9 个测试声明，每项 5 分，上限 20 分。 **缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 JobsAsyncUIKit 为 [**UIKit**](https://developer.apple.com/documentation/uikit) 提供标准 `UIView` 宿主。接入本地 `JobsAsyncUIKit` Pod，最低 iOS 15.6。应用可用 [**SnapKit**](https://github.com/SnapKit/SnapKit) 或系统约束指定大小。
 

@@ -151,7 +151,9 @@ final class JobsDeviceBlockedVC: UIViewController {
 
     private func assembleViews() {
         contentStack.byVisible(true)
-        for label in [titleLabel, messageLabel, statusLabel] {
+        for label in [titleLabel,
+                      messageLabel,
+                      statusLabel] {
             label.snp.makeConstraints { [unowned self] make in
                 make.width.equalTo(contentStack)
             }

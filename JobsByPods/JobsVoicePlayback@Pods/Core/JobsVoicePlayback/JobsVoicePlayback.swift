@@ -27,7 +27,10 @@ public final class JobsVoicePlayback: NSObject {
         return self
     }
 
-    private static let rates: [Float] = [1, 2, 3, 5]
+    private static let rates: [Float] = [1,
+                                         2,
+                                         3,
+                                         5]
     private var rateIndex = 0
     private var playbackRequest: PlaybackRequest?
 

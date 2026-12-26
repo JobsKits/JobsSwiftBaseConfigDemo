@@ -12,7 +12,10 @@ final class JobsVoicePlaybackUITests: XCTestCase {
     func testPlayPauseRatesAndCloseInVoiceDemo() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "JobsVoicePlaybackDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "JobsVoicePlaybackDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launch()
         let voice = app.buttons["voice.demo.message"]
         XCTAssertTrue(voice.waitForExistence(timeout: 20))
@@ -32,7 +35,10 @@ final class JobsVoicePlaybackUITests: XCTestCase {
 
         let rate = app.buttons["voice.playback.rate"]
         XCTAssertEqual(rate.value as? String, "1×")
-        for value in ["2×", "3×", "5×", "1×"] {
+        for value in ["2×",
+                      "3×",
+                      "5×",
+                      "1×"] {
             rate.tap()
             XCTAssertEqual(rate.value as? String, value)
         }
@@ -51,13 +57,19 @@ final class JobsVoicePlaybackUITests: XCTestCase {
     func testRecordPlayAndSwipeToDeleteTemporaryVoice() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--jobs-coverage-route", "JobsVoicePlaybackDemoVC", "-AppleLanguages", "(zh-Hans)"]
+        app.launchArguments = ["--jobs-coverage-route",
+                               "JobsVoicePlaybackDemoVC",
+                               "-AppleLanguages",
+                               "(zh-Hans)"]
         app.launch()
         let record = app.buttons["voice.demo.record"]
         XCTAssertTrue(record.waitForExistence(timeout: 20))
         record.tap()
         let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let permission = board.alerts.buttons.matching(NSPredicate(format: "label IN %@", ["Allow", "OK", "允许", "好"])).firstMatch
+        let permission = board.alerts.buttons.matching(NSPredicate(format: "label IN %@", ["Allow",
+                                                                                           "OK",
+                                                                                           "允许",
+                                                                                           "好"])).firstMatch
         if permission.waitForExistence(timeout: 3) {
             permission.tap()
         }

@@ -35,7 +35,9 @@ final class JobsSysProgressDemoVC: BaseVC {
     /// 默认用“累积”语义：0 → 100
     private var progressMode: JobsSwiftTimerCountdown.ProgressMode = .countUp
     /// 可选时长（秒）—— 唯一真相源
-    private lazy var durationOptions: [Int] = [5, 10, 20]
+    private lazy var durationOptions: [Int] = [5,
+                                               10,
+                                               20]
     /// SegmentedControl 展示文案
     private lazy var durationSegmentTitles: [String] = {
         durationOptions.map {

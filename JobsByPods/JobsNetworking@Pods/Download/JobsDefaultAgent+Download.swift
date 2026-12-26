@@ -25,7 +25,8 @@ extension JobsDefaultAgent: JobsDownloadCapable {
             }
         }
         let timeout = request.timeout ?? config.timeout
-        guard ["http", "https"].contains(request.absoluteURL.scheme?.lowercased() ?? ""),
+        guard ["http",
+               "https"].contains(request.absoluteURL.scheme?.lowercased() ?? ""),
               request.absoluteURL.host != nil, request.destinationURL.isFileURL,
               timeout.isFinite, timeout > 0 else {
             token.finish {

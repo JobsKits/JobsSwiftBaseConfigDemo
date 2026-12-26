@@ -18,7 +18,8 @@ final class JobsGetWindowStabilityTests: XCTestCase {
         let last = UIViewController.jobsMake { _ in }
         let navigation = UINavigationController.jobsMake { controller in
             // 独立夹具只设置本地导航栈，不接入 UIApplication 或窗口。
-            controller.setViewControllers([first, last], animated: false)
+            controller.setViewControllers([first,
+                                           last], animated: false)
         }
 
         XCTAssertTrue(UIApplication.jobsTopMostVC(from: navigation) === last)

@@ -19,7 +19,68 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：25（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：61（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**本地数据加密**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+为本地数据提供带版本标识的认证加密封装。
+
+**适用环境**　`JobsCryptoKit 0.0.1` · `iOS 12.0 及以上 · Swift 5.0`　[JobsCryptoKit.podspec](./JobsCryptoKit.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsCryptoKit', :path => 'JobsByPods/JobsCryptoKit@Pods'
+```
+
+**调用示例**　将安全存储中取出的密钥交给 JobsAES，加密与解密均处理抛错路径。由宿主管理密钥生命周期，避免在源码或日志保留密钥。
+
+```swift
+import Foundation
+import JobsCryptoKit
+
+func protect(
+    _ text: String,
+    key: Data
+) throws -> String {
+    return try JobsAES.encrypt(plaintext: text,
+                               key: key)
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsCryptoKit"]
+  P --> A["JobsAES.encrypt"]
+  A --> B["认证加密与版本标记"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["明文与密钥"] --> B["JobsAES.encrypt"] --> C["认证加密与版本标记"] --> D["Base64 字符串"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 85/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsCryptoKit.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsCryptoKit.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsCryptoKit@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 15 / 30 | 在 Tests/ 识别 3 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 基于 [**CommonCrypto**](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/CCCrypt.3cc.html) 与 [**CryptoKit**](https://developer.apple.com/documentation/cryptokit) 提供编码、摘要、认证加密、密钥派生与 RSA。同步接口会抛出错误；密钥管理由宿主负责。
 

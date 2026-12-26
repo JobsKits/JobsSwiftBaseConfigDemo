@@ -12,7 +12,9 @@ import JobsBluetooth  // 蓝牙操作封装
 final class JobsBluetoothStabilityTests: XCTestCase {
 
     func testCommandChainClampsRetryAndTimeoutAndKeepsMatcher() {
-        let payload = Data([1, 2, 3])
+        let payload = Data([1,
+                            2,
+                            3])
         let command = JobsBluetoothCommand()
         let result = command
             .byPayload(payload)
@@ -38,7 +40,9 @@ final class JobsBluetoothStabilityTests: XCTestCase {
             manager.disconnect()
         }
         XCTAssertEqual(manager.state, .ready)
-        let payload = Data([4, 5, 6])
+        let payload = Data([4,
+                            5,
+                            6])
         let completed = expectation(description: "mock application response")
         completed.assertForOverFulfill = true
         manager.sendReliably(JobsBluetoothCommand().byPayload(payload).byTimeout(1)) { result in

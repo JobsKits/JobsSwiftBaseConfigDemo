@@ -25,7 +25,11 @@ final class JobsSandboxDemoVC: JobsMicroAppLabBaseVC {
         "同一 App 容器中的 module-a / module-b 各有一份草稿。写入后切换读取，测试 ../ 越界与清空当前模块。"
     }
     override var lessonActions: [UIButton] {
-        return [switchButton, writeButton, readButton, escapeButton, resetButton]
+        return [switchButton,
+                writeButton,
+                readButton,
+                escapeButton,
+                resetButton]
     }
     private var namespace = "module-a"
     private var sequence = 0

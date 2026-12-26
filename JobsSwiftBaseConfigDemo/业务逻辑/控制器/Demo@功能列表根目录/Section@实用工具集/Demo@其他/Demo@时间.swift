@@ -52,9 +52,9 @@ final class TimerDemoVC: BaseVC {
     private var countdownRemaining: TimeInterval = 0
     // MARK: - Segmented（选择计时器内核）
     private lazy var kindSelector = UISegmentedControl(items: ["NSTimer".tr,
-            "GCD".tr,
-            "DisplayLink".tr,
-            "RunLoop".tr])
+                                                               "GCD".tr,
+                                                               "DisplayLink".tr,
+                                                               "RunLoop".tr])
         .bySelectedSegmentIndex(1) // 默认 GCD
     .byTitleTextAttributes([
             .font: JobsFont.systemFont(ofSize: 12,
@@ -71,7 +71,10 @@ final class TimerDemoVC: BaseVC {
                 return
             }
             onMainAsync(self) { vc in
-                let mapping: [JobsTimerKind] = [.foundation, .gcd, .displayLink, .runLoop]
+                let mapping: [JobsTimerKind] = [.foundation,
+                                                .gcd,
+                                                .displayLink,
+                                                .runLoop]
                 let idx = max(0,
                               min(seg.selectedSegmentIndex,
                                   mapping.count - 1))
@@ -307,7 +310,10 @@ extension TimerDemoVC {
     private func layoutButtons() {
         startButton.byAlpha(1)
         var previousButton = startButton
-        for btn in [pauseButton, resumeButton, fireButton, stopButton] {
+        for btn in [pauseButton,
+                    resumeButton,
+                    fireButton,
+                    stopButton] {
             let upperButton = previousButton
             btn.byAddTo(view) { [unowned self] make in
                 make.top.equalTo(upperButton.snp.bottom).offset(spacing)

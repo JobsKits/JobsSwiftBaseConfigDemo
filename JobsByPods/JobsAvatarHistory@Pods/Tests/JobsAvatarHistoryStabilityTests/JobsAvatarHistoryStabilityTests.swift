@@ -22,24 +22,33 @@ final class JobsAvatarHistoryStabilityTests: XCTestCase {
             configuredIDs.append(id)
         }
 
-        header.setContent(currentID: "current", historyIDs: ["older", "", "current", "older", "oldest"])
+        header.setContent(currentID: "current", historyIDs: ["older",
+                                                             "",
+                                                             "current",
+                                                             "older",
+                                                             "oldest"])
 
         XCTAssertEqual(pages.numberOfPages, 3)
         XCTAssertTrue(gallery.isScrollEnabled)
         XCTAssertEqual(configuredIDs, ["current"])
 
         header.includesCurrentInGallery = false
-        header.setContent(currentID: "current", historyIDs: ["older", "older", ""])
+        header.setContent(currentID: "current", historyIDs: ["older",
+                                                             "older",
+                                                             ""])
 
         XCTAssertEqual(pages.numberOfPages, 1)
         XCTAssertFalse(gallery.isScrollEnabled)
-        XCTAssertEqual(configuredIDs, ["current", "current"])
+        XCTAssertEqual(configuredIDs, ["current",
+                                       "current"])
 
         header.setContent(currentID: nil, historyIDs: [])
 
         XCTAssertEqual(pages.numberOfPages, 0)
         XCTAssertEqual(header.collectionView(gallery, numberOfItemsInSection: 0), 1)
-        XCTAssertEqual(configuredIDs, ["current", "current", nil])
+        XCTAssertEqual(configuredIDs, ["current",
+                                       "current",
+                                       nil])
     }
 
     @MainActor
@@ -47,7 +56,8 @@ final class JobsAvatarHistoryStabilityTests: XCTestCase {
         let header = JobsAvatarHistoryHeader()
         let pages = try XCTUnwrap(header.subviews.compactMap { $0 as? UIPageControl }.first)
         let table = makeTable()
-        header.setContent(currentID: "current", historyIDs: ["selected", "older"])
+        header.setContent(currentID: "current", historyIDs: ["selected",
+                                                             "older"])
 
         header.showHistory(itemID: "selected")
         XCTAssertFalse(header.isExpanded)
@@ -62,7 +72,8 @@ final class JobsAvatarHistoryStabilityTests: XCTestCase {
         XCTAssertGreaterThan(header.frame.height, JobsAvatarHistoryHeader.collapsedHeight)
         XCTAssertEqual(pages.currentPage, 1)
 
-        header.setContent(currentID: "current", historyIDs: ["older", "selected"])
+        header.setContent(currentID: "current", historyIDs: ["older",
+                                                             "selected"])
         XCTAssertEqual(pages.currentPage, 2)
 
         header.setContent(currentID: "current", historyIDs: ["older"])

@@ -119,8 +119,8 @@ public final class JobsSplashMediaCache {
 
     private func videoFileVersion(at url: URL) -> VideoFileVersion? {
         guard let values = try? url.resourceValues(forKeys: [.fileResourceIdentifierKey,
-                                                            .fileSizeKey,
-                                                            .contentModificationDateKey]) else {
+                                                             .fileSizeKey,
+                                                             .contentModificationDateKey]) else {
             return nil
         }
         return VideoFileVersion(identifier: values.fileResourceIdentifier as? NSObject,
@@ -390,14 +390,16 @@ public final class JobsSplashMediaCache {
 
     private func trimCache(preserving current: URL) {
         guard let files = try? fileManager.contentsOfDirectory(at: directoryURL,
-                                                               includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey]) else {
+                                                               includingPropertiesForKeys: [.fileSizeKey,
+                                                                                            .contentModificationDateKey]) else {
             return
         }
         let entries = files.filter {
             $0.pathExtension != "tmp"
         }
             .compactMap { url -> (URL, Int, Date)? in
-                guard let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey]) else {
+                guard let values = try? url.resourceValues(forKeys: [.fileSizeKey,
+                                                                     .contentModificationDateKey]) else {
                     return nil
                 }
                 return (url, values.fileSize ?? 0, values.contentModificationDate ?? .distantPast)

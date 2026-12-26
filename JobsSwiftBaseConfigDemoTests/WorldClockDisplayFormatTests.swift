@@ -21,7 +21,16 @@ final class WorldClockDisplayFormatTests: XCTestCase {
 
     func testMidnightAndNoonHaveExplicitUppercaseAMPM() throws {
         let zone = try XCTUnwrap(TimeZone(secondsFromGMT: 0))
-        for locale in ["zh-Hans", "zh-Hant", "en", "ja", "fr", "es", "de", "ru", "ko", "bo"] {
+        for locale in ["zh-Hans",
+                       "zh-Hant",
+                       "en",
+                       "ja",
+                       "fr",
+                       "es",
+                       "de",
+                       "ru",
+                       "ko",
+                       "bo"] {
             let formatter = DateFormatter.jobsMake { _ in }
                 .byLocale(Locale(identifier: locale))
                 .byTimeZone(zone)

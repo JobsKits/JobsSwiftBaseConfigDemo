@@ -225,7 +225,9 @@ public final class JobsDiskCache: JobsCacheStore,
         var result: JobsCachedValue?
         if FileManager.default.fileExists(atPath: url.path) {
             do {
-                let info = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+                let info = try url.resourceValues(forKeys: [.isRegularFileKey,
+                                                            .isSymbolicLinkKey,
+                                                            .fileSizeKey])
                 guard info.isRegularFile == true, info.isSymbolicLink != true else {
                     throw ReadError.invalidFile
                 }
@@ -327,12 +329,14 @@ public final class JobsDiskCache: JobsCacheStore,
 
     private func trim() throws {
         let files = try FileManager.default.contentsOfDirectory(at: dir,
-                                                                includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey])
+                                                                includingPropertiesForKeys: [.contentModificationDateKey,
+                                                                                             .fileSizeKey])
             .filter {
                 $0.pathExtension == "cache"
             }
         let entries = try files.map { url -> (URL, Date, Int) in
-            let info = try url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
+            let info = try url.resourceValues(forKeys: [.contentModificationDateKey,
+                                                        .fileSizeKey])
             return (url, info.contentModificationDate ?? .distantPast, info.fileSize ?? 0)
         }
             .sorted {

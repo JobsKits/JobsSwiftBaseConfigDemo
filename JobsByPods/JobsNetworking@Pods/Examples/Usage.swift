@@ -27,13 +27,11 @@ func example(agent: JobsDefaultAgent) async throws {
     }
 
     let finalState = try await JobsWorkflow.chain(initial: 1,
-                                                  steps: [
-            { state in
-        state + 1
-    },
-            { state in
-        state * 10
-    }
-        ])
+                                                  steps: [{ state in
+                                                      state + 1
+                                                  },
+                                                          { state in
+                                                              state * 10
+                                                          }])
     print(finalState)
 }

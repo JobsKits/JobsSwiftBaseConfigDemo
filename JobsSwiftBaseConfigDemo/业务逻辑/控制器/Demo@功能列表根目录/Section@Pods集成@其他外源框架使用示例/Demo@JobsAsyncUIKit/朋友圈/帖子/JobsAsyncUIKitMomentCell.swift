@@ -243,8 +243,12 @@ final class JobsAsyncUIKitMomentCell: UITableViewCell {
         }
         actionStrip.byHidden(!visible)
         footer.accessibilityElements = visible
-            ? [timeLabel, likeButton, commentButton, moreButton]
-            : [timeLabel, moreButton]
+            ? [timeLabel,
+               likeButton,
+               commentButton,
+               moreButton]
+            : [timeLabel,
+               moreButton]
         UIAccessibility.post(notification: .layoutChanged, argument: visible ? likeButton : moreButton)
     }
 
@@ -361,7 +365,8 @@ final class JobsAsyncUIKitMomentCell: UITableViewCell {
         moreButton.byAddTo(footer) { make in
             make.trailing.centerY.equalToSuperview()
         }
-        footer.accessibilityElements = [timeLabel, moreButton]
+        footer.accessibilityElements = [timeLabel,
+                                        moreButton]
         actionStrip.byAddTo(footer) { make in
             make.top.bottom.equalTo(self.moreButton)
             make.trailing.equalTo(self.moreButton.snp.leading).offset(-6)

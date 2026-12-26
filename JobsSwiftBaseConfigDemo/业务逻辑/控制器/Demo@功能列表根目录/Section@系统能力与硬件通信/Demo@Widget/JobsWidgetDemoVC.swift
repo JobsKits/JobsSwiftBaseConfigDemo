@@ -86,7 +86,9 @@ final class JobsWidgetDemoVC: BaseVC {
     }()
 
     private lazy var familyControl: UISegmentedControl = {
-        UISegmentedControl(items: ["小号".tr, "中号".tr, "大号".tr])
+        UISegmentedControl(items: ["小号".tr,
+                                   "中号".tr,
+                                   "大号".tr])
             .bySelectedSegmentIndex(WidgetFamily.medium.rawValue)
             .onJobsChange { [weak self] (control: UISegmentedControl) in
                 guard let self,
@@ -265,22 +267,20 @@ final class JobsWidgetDemoVC: BaseVC {
 private extension JobsWidgetDemoVC {
 
     private func setupUI() {
-        [
-            scrollView,
-            contentView,
-            introLabel,
-            familyControl,
-            previewCard,
-            previewEyebrowLabel,
-            previewTitleLabel,
-            previewTimeLabel,
-            previewCounterLabel,
-            previewDescriptionLabel,
-            increaseButton,
-            refreshButton,
-            timelineLabel,
-            footnoteLabel
-        ].forEach {
+        [scrollView,
+         contentView,
+         introLabel,
+         familyControl,
+         previewCard,
+         previewEyebrowLabel,
+         previewTitleLabel,
+         previewTimeLabel,
+         previewCounterLabel,
+         previewDescriptionLabel,
+         increaseButton,
+         refreshButton,
+         timelineLabel,
+         footnoteLabel].forEach {
             $0.byVisible(YES)
         }
     }

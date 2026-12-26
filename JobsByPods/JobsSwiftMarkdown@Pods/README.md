@@ -26,7 +26,67 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：67（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：102（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**离线 Markdown 阅读**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+
+在应用内阅读带目录和锚点的 Markdown 文档。
+
+**适用环境**　`JobsSwiftMarkdown 1.0.0` · `iOS 15.0 及以上 · Swift 5.9`　[JobsSwiftMarkdown.podspec](./JobsSwiftMarkdown.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　JobsSwiftDSL、JobsSwiftBaseDefines、SnapKit。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftMarkdown', :path => 'JobsByPods/JobsSwiftMarkdown@Pods'
+```
+
+**调用示例**　将 JobsMarkdownDocuments 资源打入宿主，在抛错上下文中读取。markdownView 为页面里的 JobsMarkdownView，示例已禁用远端内容。
+
+```swift
+import JobsSwiftMarkdown
+
+let catalog = try JobsMarkdownCatalog.bundled()
+if let document = catalog.documents.first {
+    let config = JobsMarkdownConfiguration(allowsRemoteContent: false)
+    markdownView.load(document,
+                      configuration: config)
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftMarkdown"]
+  P --> A["JobsMarkdownCatalog"]
+  A --> B["读取本地文档目录"]
+  P -.-> D["JobsSwiftDSL · JobsSwiftBaseDefines 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["随包文档"] --> B["JobsMarkdownCatalog"] --> C["读取本地文档目录"] --> D["JobsMarkdownView 展示"]
+```
+
+**数据库与版本**　读取本地目录清单和 Markdown 文档，渲染结果仅供当前页面展示，不独立建业务库。
+
+**工程评分 · 接入就绪度 80/100**　按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftMarkdown.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsSwiftMarkdown.podspec 与 LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftMarkdown@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 测试证据 | 10 / 30 | 在 Tests/ 识别 2 个测试声明，每项 5 分，上限 20 分。 **声明不足 4 项。缺少本次运行与设备验证记录，预留 10 分。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

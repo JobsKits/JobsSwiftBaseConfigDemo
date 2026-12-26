@@ -237,7 +237,9 @@ extension JobsClockView {
                                    width: 2,
                                    height: secondLen))
         // 以底部为 anchor，position 放在表盘中心，这样旋转就是绕表心转
-        [hourHand, minuteHand, secondHand].forEach { hand in
+        [hourHand,
+         minuteHand,
+         secondHand].forEach { hand in
             hand.anchorPoint = CGPoint(x: 0.5,
                                        y: 1.0)
             hand.position = center
@@ -281,7 +283,9 @@ extension JobsClockView {
     private func updateHands(animated: Bool) {
         let date = Date()
         let cal = Calendar.current
-        let comps = cal.dateComponents([.hour, .minute, .second],
+        let comps = cal.dateComponents([.hour,
+                                        .minute,
+                                        .second],
                                        from: date)
         let hour   = CGFloat(comps.hour ?? 0)   // 0...23
         let minute = CGFloat(comps.minute ?? 0) // 0...59

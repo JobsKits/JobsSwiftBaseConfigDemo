@@ -17,10 +17,8 @@ final class JobsMediaGridMenuVC: BaseVC,
                                  UITableViewDataSource,
                                  UITableViewDelegate {
 
-    private let entries: [(title: String, identifier: String, page: JobsMediaGridDemoVC.Type)] = [
-        ("UIKit 九宫格", "jobs.mediaGrid.menu.native", JobsMediaGridDemoVC.self),
-        ("JobsAsyncUIKit 九宫格", "jobs.mediaGrid.menu.async", JobsAsyncMediaGridDemoVC.self),
-    ]
+    private let entries: [(title: String, identifier: String, page: JobsMediaGridDemoVC.Type)] = [("UIKit 九宫格", "jobs.mediaGrid.menu.native", JobsMediaGridDemoVC.self),
+                                                                                                  ("JobsAsyncUIKit 九宫格", "jobs.mediaGrid.menu.async", JobsAsyncMediaGridDemoVC.self),]
 
     private lazy var list = JobsAsyncUIKitControls.tableView(style: .insetGrouped)
         .byDataSource(self)

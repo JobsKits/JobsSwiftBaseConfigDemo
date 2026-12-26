@@ -18,12 +18,14 @@ final class RootFoldDemoItemCellTests: XCTestCase {
         let title = "手写板｜本地保存编码、字迹恢复与未保存离开确认"
         let group = RootFoldTableCell(style: .default, reuseIdentifier: nil)
         group.configure(groupTitle: "功能", sectionNumber: 1,
-                        items: [("👩🏽‍💻 " + title, LGOEditProfileDemoVC.self), (title, JobsAsyncUIKitDemoVC.self)],
+                        items: [("👩🏽‍💻 " + title, LGOEditProfileDemoVC.self),
+                                (title, JobsAsyncUIKitDemoVC.self)],
                         expanded: true, searchKeyword: "", onSelectItem: { _ in }, pinItem: { _ in })
         let table = UITableView()
         let emojiCell = try XCTUnwrap(group.tableView(table, cellForRowAt: IndexPath(row: 0, section: 0)) as? RootFoldDemoItemCell)
         let symbolCell = try XCTUnwrap(group.tableView(table, cellForRowAt: IndexPath(row: 1, section: 0)) as? RootFoldDemoItemCell)
-        for cell in [emojiCell, symbolCell] {
+        for cell in [emojiCell,
+                     symbolCell] {
             cell.frame = CGRect(x: 0, y: 0, width: 320, height: 56)
             cell.layoutIfNeeded()
             cell.titleLabel.byStopTextScroll()
@@ -86,7 +88,10 @@ final class RootFoldDemoItemCellTests: XCTestCase {
             XCTAssertEqual(charging.subviews.count, 3)
             XCTAssertTrue(charging.subviews.allSatisfy { charging.bounds.contains($0.frame) })
 
-            for (phase, expected) in [(0, 1), (1, 2), (2, 3), (0, 1)] {
+            for (phase, expected) in [(0, 1),
+                                      (1, 2),
+                                      (2, 3),
+                                      (0, 1)] {
                 charging.update(phase: phase)
                 let active = charging.subviews.filter { ($0.backgroundColor?.cgColor.alpha ?? 0) > 0.9 }
                 XCTAssertEqual(active.count, expected)

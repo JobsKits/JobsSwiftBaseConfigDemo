@@ -38,10 +38,24 @@ final class SphereDemoVC: BaseVC {
         .byAllowSimultaneousGestures(true)           // 是否允许同时识别（比如按钮点击 + 轻微拖动）
         .byAutoRotating(true)                        // 自动旋转开关
         .byAutoRotateSpeed(0.8)                      // 自动旋转速度（弧度/秒）
-        .byItems(["1", "2", "3", "4", "5", "6",
-                "7", "8", "9", "10", "11", "12",
-                "13", "14", "15", "16", "17", "18"
-            ].map {
+        .byItems(["1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18"].map {
             makeTagButton(title: $0)
         }) // 数据源
         .byAddTo(view) { [unowned self] make in

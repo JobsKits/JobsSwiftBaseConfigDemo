@@ -22,7 +22,10 @@ import JobsSwiftBaseDefines  // 基础常量与系统工具
 // MARK: - UITableViewCellCornerDemoVC
 final class UITableViewCellCornerDemoVC: BaseVC {
 
-    private let rowsPerSection: [Int] = [1, 3, 5, 2] // 用来演示 single/first/middle/last
+    private let rowsPerSection: [Int] = [1,
+                                         3,
+                                         5,
+                                         2] // 用来演示 single/first/middle/last
 
     private lazy var tableView: UITableView = {
         UITableView(frame: .zero,

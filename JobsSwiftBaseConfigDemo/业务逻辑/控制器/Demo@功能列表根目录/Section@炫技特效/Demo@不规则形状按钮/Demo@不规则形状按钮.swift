@@ -37,16 +37,14 @@ final class IrregularButtonDemoVC: BaseVC {
             .byBackgroundColor(JobsCor.orange,
                                for: .normal)
             .tr_setTitle("按钮".tr, for: .normal)
-            .byPoints([
-                .init(x: 0,
-                      y: 0),
-                .init(x: 120,
-                      y: 0),
-                .init(x: 120 * 3 / 4,
-                      y: 50),
-                .init(x: 0,
-                      y: 120)
-            ],
+            .byPoints([.init(x: 0,
+                             y: 0),
+                       .init(x: 120,
+                             y: 0),
+                       .init(x: 120 * 3 / 4,
+                             y: 50),
+                       .init(x: 0,
+                             y: 120)],
                       designSize: CGSize(width: 120, height: 120))
             .byStroke(JobsCor.clear,
                       0)
@@ -71,16 +69,14 @@ final class IrregularButtonDemoVC: BaseVC {
             .byBackgroundColor(JobsCor.green,
                                for: .normal)
             .tr_setTitle("按钮".tr, for: .normal)
-            .byPoints([
-                .init(x: 0,
-                      y: 50),
-                .init(x: 120 / 4,
-                      y: 0),
-                .init(x: 120,
-                      y: 0),
-                .init(x: 120 * 3 / 4,
-                      y: 50)
-            ],
+            .byPoints([.init(x: 0,
+                             y: 50),
+                       .init(x: 120 / 4,
+                             y: 0),
+                       .init(x: 120,
+                             y: 0),
+                       .init(x: 120 * 3 / 4,
+                             y: 50)],
                       designSize: CGSize(width: 120, height: 50))
             .onTap { [weak self] sender in
                 sender.byBackgroundColor(.randomColor,
@@ -103,16 +99,14 @@ final class IrregularButtonDemoVC: BaseVC {
             .byBackgroundColor(JobsCor.cyan,
                                for: .normal)
             .tr_setTitle("按钮".tr, for: .normal)
-            .byPoints([
-                .init(x: 120 / 4,
-                      y: 50),
-                .init(x: 120,
-                      y: 0),
-                .init(x: 120,
-                      y: 50),
-                .init(x: 0,
-                      y: 50)
-            ],
+            .byPoints([.init(x: 120 / 4,
+                             y: 50),
+                       .init(x: 120,
+                             y: 0),
+                       .init(x: 120,
+                             y: 50),
+                       .init(x: 0,
+                             y: 50)],
                       designSize: CGSize(width: 120, height: 50))
             .onTap { [weak self] sender in
                 sender.byBackgroundColor(.randomColor,
@@ -137,20 +131,18 @@ final class IrregularButtonDemoVC: BaseVC {
             .byBackgroundColor(JobsCor.purple,
                                for: .normal)
             .tr_setTitle("按钮".tr, for: .normal)
-            .byPoints([
-                .init(x: a,
-                      y: w / 4),
-                .init(x: w / 2,
-                      y: 0),
-                .init(x: w - a,
-                      y: w / 4),
-                .init(x: w - a,
-                      y: w * 3 / 4),
-                .init(x: w / 2,
-                      y: w),
-                .init(x: a,
-                      y: w * 3 / 4)
-            ],
+            .byPoints([.init(x: a,
+                             y: w / 4),
+                       .init(x: w / 2,
+                             y: 0),
+                       .init(x: w - a,
+                             y: w / 4),
+                       .init(x: w - a,
+                             y: w * 3 / 4),
+                       .init(x: w / 2,
+                             y: w),
+                       .init(x: a,
+                             y: w * 3 / 4)],
                       designSize: CGSize(width: 150, height: 150))
             .onTap { [weak self] sender in
                 sender.byBackgroundColor(.randomColor,
@@ -173,16 +165,14 @@ final class IrregularButtonDemoVC: BaseVC {
             .byBackgroundColor(JobsCor.brown,
                                for: .normal)
             .tr_setTitle("按钮".tr, for: .normal)
-            .byPoints([
-                .init(x: 0,
-                      y: 0),
-                .init(x: 150,
-                      y: 0),
-                .init(x: 0,
-                      y: 150),
-                .init(x: 150,
-                      y: 150)
-            ],
+            .byPoints([.init(x: 0,
+                             y: 0),
+                       .init(x: 150,
+                             y: 0),
+                       .init(x: 0,
+                             y: 150),
+                       .init(x: 150,
+                             y: 150)],
                       designSize: CGSize(width: 150, height: 150))
             .onTap { [weak self] sender in
                 sender.byBackgroundColor(.randomColor,
@@ -205,22 +195,20 @@ final class IrregularButtonDemoVC: BaseVC {
             .byBackgroundColor(JobsCor.magenta,
                                for: .normal)
             .tr_setTitle("按钮".tr, for: .normal)
-            .byPoints([
-                .init(x: 0,
-                      y: 150),
-                .init(x: 330 * 2 / 3,
-                      y: 150 / 3),
-                .init(x: 330 * 2 / 3,
-                      y: 0),
-                .init(x: 330,
-                      y: 150 / 2),
-                .init(x: 330 * 2 / 3,
-                      y: 150),
-                .init(x: 330 * 2 / 3,
-                      y: 150 * 2 / 3),
-                .init(x: 0,
-                      y: 150 * 2 / 3)
-            ],
+            .byPoints([.init(x: 0,
+                             y: 150),
+                       .init(x: 330 * 2 / 3,
+                             y: 150 / 3),
+                       .init(x: 330 * 2 / 3,
+                             y: 0),
+                       .init(x: 330,
+                             y: 150 / 2),
+                       .init(x: 330 * 2 / 3,
+                             y: 150),
+                       .init(x: 330 * 2 / 3,
+                             y: 150 * 2 / 3),
+                       .init(x: 0,
+                             y: 150 * 2 / 3)],
                       designSize: CGSize(width: 330, height: 150))
             .onTap { [weak self] sender in
                 sender.byBackgroundColor(.randomColor,

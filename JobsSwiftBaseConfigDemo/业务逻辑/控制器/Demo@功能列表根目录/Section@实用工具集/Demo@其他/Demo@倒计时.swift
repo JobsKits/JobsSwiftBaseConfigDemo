@@ -69,12 +69,14 @@ final class JobsCountdownDemoVC: BaseVC {
                                                        value: 0,
                                                        identifier: "jobs.countdown.end-value")
 
-    private lazy var settingsStack = UIStackView(arrangedSubviews: [
-        makeSettingsLabel("前缀".tr), prefixField,
-        makeSettingsLabel("后缀".tr), suffixField,
-        makeSecondsRow(title: "起始秒数".tr, stepper: startStepper),
-        makeSecondsRow(title: "结束秒数".tr, stepper: endStepper)
-    ])
+    private lazy var settingsStack = UIStackView(arrangedSubviews: [makeSettingsLabel("前缀".tr),
+                                                                    prefixField,
+                                                                    makeSettingsLabel("后缀".tr),
+                                                                    suffixField,
+                                                                    makeSecondsRow(title: "起始秒数".tr,
+                                                                                   stepper: startStepper),
+                                                                    makeSecondsRow(title: "结束秒数".tr,
+                                                                                   stepper: endStepper)])
     .byAxis(.vertical)
     .bySpacing(10)
     .byAddTo(contentView) { [unowned self] make in
@@ -156,7 +158,8 @@ final class JobsCountdownDemoVC: BaseVC {
     }
 
     private func makeSecondsRow(title: String, stepper: JobsSwiftNumberStepper) -> UIStackView {
-        UIStackView(arrangedSubviews: [makeSettingsLabel(title), stepper])
+        UIStackView(arrangedSubviews: [makeSettingsLabel(title),
+                                       stepper])
             .byAxis(.horizontal)
             .byAlignment(.center)
             .bySpacing(8)
@@ -210,8 +213,13 @@ final class JobsCountdownDemoVC: BaseVC {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         if #available(iOS 15.0, *) {
-            let buttons = [button1Basic, button2Flash, button3Up, button4RenderOnInit,
-                           button5RichText, button6Attachment, button7Locked]
+            let buttons = [button1Basic,
+                           button2Flash,
+                           button3Up,
+                           button4RenderOnInit,
+                           button5RichText,
+                           button6Attachment,
+                           button7Locked]
             for button in buttons {
                 if let controller = button.jobsCountdownController, controller.isRunning {
                     controller.stop()
@@ -403,21 +411,19 @@ final class JobsCountdownDemoVC: BaseVC {
                         $0.alignment = .center
                         $0.lineSpacing = 1.5
                     }
-                    let runs: [JobsRichRun] = [
-                    JobsRichRun(.text("剩余 "))
+                    let runs: [JobsRichRun] = [JobsRichRun(.text("剩余 "))
                         .font(JobsFont.systemFont(ofSize: 16,
                                                   weight: .semibold))
                         .color(JobsCor.systemBlue),
-                    JobsRichRun(.text("\(sec)"))
+                                               JobsRichRun(.text("\(sec)"))
                         .font(JobsFont.monospacedDigitSystemFont(ofSize: 16,
                                                                  weight: .bold))
                         .color(JobsCor.systemBlue)
                         .underline(.single,
                                    color: JobsCor.systemBlue),
-                    JobsRichRun(.text(" s"))
+                                               JobsRichRun(.text(" s"))
                         .font(JobsFont.systemFont(ofSize: 16))
-                        .color(JobsCor.systemBlue)
-                ]
+                        .color(JobsCor.systemBlue)]
                     let ns = JobsRichText.make(runs,
                                                paragraphStyle: ps)
                     c.title = nil
@@ -470,13 +476,12 @@ final class JobsCountdownDemoVC: BaseVC {
                         $0.image = "paperclip".sysImg(UIImage.SymbolConfiguration(pointSize: 14,
                                                                                   weight: .medium))
                     }
-                    let runs: [JobsRichRun] = [
-                    JobsRichRun(.attachment(att,
-                                            CGSize(width: 14, height: 14))),
-                    JobsRichRun(.text(" 附件 \(sec)s"))
+                    let runs: [JobsRichRun] = [JobsRichRun(.attachment(att,
+                                                                       CGSize(width: 14,
+                                                                              height: 14))),
+                                               JobsRichRun(.text(" 附件 \(sec)s"))
                         .font(JobsFont.systemFont(ofSize: 14))
-                        .color(JobsCor.white)
-                ]
+                        .color(JobsCor.white)]
                     let ps = jobsMakeParagraphStyle {
                         $0.alignment = .center
                     }

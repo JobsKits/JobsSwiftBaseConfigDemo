@@ -78,7 +78,9 @@ open class PlayerControlsView: UIView {
                 self?.isUserDragging = true
             }
         // 松手 / 取消：发起 seek，稍后退出拖动态
-        .onJobsEvent([.touchUpInside, .touchUpOutside, .touchCancel]) { [weak self] (s: UISlider) in
+        .onJobsEvent([.touchUpInside,
+                      .touchUpOutside,
+                      .touchCancel]) { [weak self] (s: UISlider) in
                 guard let self else {
                     return
                 }
@@ -148,7 +150,10 @@ open class PlayerControlsView: UIView {
         byCornerRadius(8)
         byMasksToBounds(true)
         // 先把 arrangedSubviews 塞进去，避免懒加载循环引用
-        _ = controlsStackView.byAddArrangedSubviews([playPauseButton, currentTimeLabel, progressSlider, durationLabel])
+        _ = controlsStackView.byAddArrangedSubviews([playPauseButton,
+                                                     currentTimeLabel,
+                                                     progressSlider,
+                                                     durationLabel])
         // 再把 stack 加到自己身上并约束
         _ = controlsStackView.byAddTo(self) { make in
             make.edges.equalToSuperview().inset(UIEdgeInsets(top: 12,

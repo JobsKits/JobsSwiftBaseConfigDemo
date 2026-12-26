@@ -69,7 +69,8 @@ public final class JobsAudioRecorderEngine: NSObject {
         } else {
             interruptionNotification = AVAudioSession.interruptionNotification
         }
-        for name in [interruptionNotification, AVAudioSession.mediaServicesWereResetNotification] {
+        for name in [interruptionNotification,
+                     AVAudioSession.mediaServicesWereResetNotification] {
             observations.append(NotificationCenter.default.addObserver(forName: name,
                                                                        object: nil,
                                                                        queue: .main) { [weak self] note in

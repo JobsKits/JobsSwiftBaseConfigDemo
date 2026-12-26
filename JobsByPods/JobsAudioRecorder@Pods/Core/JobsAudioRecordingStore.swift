@@ -43,7 +43,8 @@ public final class JobsAudioRecordingStore {
     }
 
     public func recordingsThrowing() throws -> [JobsAudioRecording] {
-        let keys: Set<URLResourceKey> = [.creationDateKey, .fileSizeKey]
+        let keys: Set<URLResourceKey> = [.creationDateKey,
+                                         .fileSizeKey]
         let urls = try fileManager.contentsOfDirectory(at: directoryURL,
                                                        includingPropertiesForKeys: Array(keys),
                                                        options: [.skipsHiddenFiles])

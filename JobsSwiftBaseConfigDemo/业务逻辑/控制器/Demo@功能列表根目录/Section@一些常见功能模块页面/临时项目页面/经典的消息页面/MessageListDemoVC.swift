@@ -762,7 +762,8 @@ private final class MessageDetailDemoVC: BaseVC {
             .byAdjustsFontForContentSizeCategory()
             .byNumberOfLines(0)
             .byAccessibilityIdentifier("jobs.message.detail.body")
-        UIStackView(arrangedSubviews: [time, content])
+        UIStackView(arrangedSubviews: [time,
+                                       content])
             .byAxis(.vertical)
             .bySpacing(12)
             .byAddTo(card) { make in

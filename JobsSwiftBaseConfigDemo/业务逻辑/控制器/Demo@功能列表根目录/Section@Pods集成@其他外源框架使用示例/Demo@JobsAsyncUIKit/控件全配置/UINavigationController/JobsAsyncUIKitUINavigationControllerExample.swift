@@ -41,7 +41,8 @@ extension JobsAsyncUIKitControllerSampleVC {
                 guard let navigation, let first else {
                     return
                 }
-                navigation.byViewControllersByAnimated([first, detail])
+                navigation.byViewControllersByAnimated([first,
+                                                        detail])
             })
         first.byNavigationItems(left: closeNavigationItem(for: navigation), right: next)
         present(navigation, animated: true)

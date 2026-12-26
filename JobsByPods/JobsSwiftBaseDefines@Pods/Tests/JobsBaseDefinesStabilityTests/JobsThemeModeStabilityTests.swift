@@ -113,7 +113,9 @@ final class JobsThemeModeStabilityTests: XCTestCase {
     }
 
     func testLegacySystemAndPrefixIdentifiersRemainConcreteStylesAcrossReloads() throws {
-        for identifier in ["system", "style:system", "system:dark"] {
+        for identifier in ["system",
+                           "style:system",
+                           "system:dark"] {
             let fixture = try ThemeFixture()
             defer {
                 fixture.remove()

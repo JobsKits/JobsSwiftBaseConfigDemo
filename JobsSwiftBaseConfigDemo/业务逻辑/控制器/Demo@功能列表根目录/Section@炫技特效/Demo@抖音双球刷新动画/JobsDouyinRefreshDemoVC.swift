@@ -128,7 +128,9 @@ final class JobsDouyinRefreshDemoVC: BaseVC {
             .byAlignment(.fill)
             .byDistribution(.fillEqually)
             .bySpacing(12)
-            .byAddArrangedSubviews([startButton, pauseButton, stopButton])
+            .byAddArrangedSubviews([startButton,
+                                    pauseButton,
+                                    stopButton])
             .byAddTo(view) { [unowned self] make in
                 make.top.equalTo(animationCardView.snp.bottom).offset(32)
                 make.left.right.equalToSuperview().inset(28)

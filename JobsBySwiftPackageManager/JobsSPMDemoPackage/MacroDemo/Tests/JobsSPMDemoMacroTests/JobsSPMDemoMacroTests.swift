@@ -23,5 +23,6 @@ func macroUsesSelectedProperty() {
     let lhs = TestUser(id: 7, name: "Jobs")
     let rhs = TestUser(id: 7, name: "Codex")
     #expect(lhs == rhs)
-    #expect(Set([lhs, rhs]).count == 1)
+    #expect(Set([lhs,
+                 rhs]).count == 1)
 }

@@ -190,7 +190,9 @@ final class TaskCenterComponentDemoVC: BaseVC {
     }()
 
     private lazy var heartbeatButtonsRow1: UIStackView = {
-        UIStackView(arrangedSubviews: [heartbeatStartBtn, heartbeatPauseBtn, heartbeatFireBtn])
+        UIStackView(arrangedSubviews: [heartbeatStartBtn,
+                                       heartbeatPauseBtn,
+                                       heartbeatFireBtn])
             .byAxis(.horizontal)
             .bySpacing(8)
             .byDistribution(.fillEqually)
@@ -201,7 +203,9 @@ final class TaskCenterComponentDemoVC: BaseVC {
     }()
 
     private lazy var heartbeatButtonsRow2: UIStackView = {
-        UIStackView(arrangedSubviews: [heartbeatAsyncFireBtn, heartbeatResetBtn, heartbeatRemoveBtn])
+        UIStackView(arrangedSubviews: [heartbeatAsyncFireBtn,
+                                       heartbeatResetBtn,
+                                       heartbeatRemoveBtn])
             .byAxis(.horizontal)
             .bySpacing(8)
             .byDistribution(.fillEqually)
@@ -317,7 +321,9 @@ final class TaskCenterComponentDemoVC: BaseVC {
     }()
 
     private lazy var burstButtonsStack: UIStackView = { [unowned self] in
-        UIStackView(arrangedSubviews: [burstStartBtn, burstCancelBtn, burstRebuildBtn])
+        UIStackView(arrangedSubviews: [burstStartBtn,
+                                       burstCancelBtn,
+                                       burstRebuildBtn])
             .byAxis(.horizontal)
             .bySpacing(8)
             .byDistribution(.fillEqually)
@@ -405,7 +411,9 @@ final class TaskCenterComponentDemoVC: BaseVC {
     }()
 
     private lazy var observerButtonsStack: UIStackView = { [unowned self] in
-        UIStackView(arrangedSubviews: [startObserveBtn, stopObserveBtn, clearLogBtn])
+        UIStackView(arrangedSubviews: [startObserveBtn,
+                                       stopObserveBtn,
+                                       clearLogBtn])
             .byAxis(.horizontal)
             .bySpacing(8)
             .byDistribution(.fillEqually)
@@ -483,12 +491,31 @@ final class TaskCenterComponentDemoVC: BaseVC {
         super.viewDidLoad()
         view.byBackgroundColor(JobsCor.systemBackground)
         jobsSetupGKNav(title: "任务中枢组件演示".tr)
-        [scrollView, contentView, introLabel,
-            conceptCard, conceptTitleLabel, conceptDetailLabel,
-            heartbeatCard, heartbeatTitleLabel, heartbeatExplainLabel, heartbeatStateLabel, heartbeatMetricsLabel, heartbeatButtonsRow1, heartbeatButtonsRow2,
-            burstCard, burstTitleLabel, burstExplainLabel, burstStateLabel, burstButtonsStack,
-            observerCard, observerTitleLabel, observerExplainLabel, observerStateLabel, observerButtonsStack,
-            logTitleLabel, logTextView].forEach {
+        [scrollView,
+         contentView,
+         introLabel,
+         conceptCard,
+         conceptTitleLabel,
+         conceptDetailLabel,
+         heartbeatCard,
+         heartbeatTitleLabel,
+         heartbeatExplainLabel,
+         heartbeatStateLabel,
+         heartbeatMetricsLabel,
+         heartbeatButtonsRow1,
+         heartbeatButtonsRow2,
+         burstCard,
+         burstTitleLabel,
+         burstExplainLabel,
+         burstStateLabel,
+         burstButtonsStack,
+         observerCard,
+         observerTitleLabel,
+         observerExplainLabel,
+         observerStateLabel,
+         observerButtonsStack,
+         logTitleLabel,
+         logTextView].forEach {
             $0.byVisible(YES)
         }
         TRBind.bind(heartbeatMetricsLabel,
@@ -671,13 +698,11 @@ private extension TaskCenterComponentDemoVC {
         let nextText = component.nextFireDate.map {
             timestampFormatter.string(from: $0)
         } ?? "--"
-        var rows = [
-            "Component.lifecycle: \(lifecycle)",
-            "Manager.status: \(managerStatus)",
-            "剩余次数：\(remaining) / \(burstPlannedCount)",
-            "nextFireDate: \(nextText)",
-            "attach tag：\(DemoTag.burst)"
-        ]
+        var rows = ["Component.lifecycle: \(lifecycle)",
+                    "Manager.status: \(managerStatus)",
+                    "剩余次数：\(remaining) / \(burstPlannedCount)",
+                    "nextFireDate: \(nextText)",
+                    "attach tag：\(DemoTag.burst)"]
         if let extra {
             rows.append(extra)
         }

@@ -21,6 +21,7 @@ final class JobsAsyncUIKitUIBarButtonItemExampleVC: JobsAsyncUIKitSystemControlV
         let item = JobsAsyncUIKitControls.barButtonItem(title: "保存", style: .done).onTap { [weak self] _ in
             self?.showOutput("保存操作已触发")
         }
-        mount(JobsAsyncUIKitControls.toolbar().byItems([JobsAsyncUIKitControls.barButtonItem(systemItem: .flexibleSpace), item]), height: 44)
+        mount(JobsAsyncUIKitControls.toolbar().byItems([JobsAsyncUIKitControls.barButtonItem(systemItem: .flexibleSpace),
+                                                        item]), height: 44)
     }
 }

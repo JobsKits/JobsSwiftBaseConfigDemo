@@ -26,58 +26,56 @@ final class JobsRandomNumberDemoVC: BaseVC {
         let generator: () -> Int
     }
 
-    private let items: [RandomDemoItem] = [
-        .init(title: "JobsBaseRandomNoContainBorderValue(20)",
-              range: "0 ≤ n < 20",
-              generator: {
-            Int.random(in: 0 ..< 20)
-        }),
-        .init(title: "JobsBaseRandomContainBorderValue(30)",
-              range: "0 ≤ n ≤ 30",
-              generator: {
-            Int.random(in: 0 ... 30)
-        }),
-        .init(title: "JobsBaseRandomOffsetValueWithNoContainBorderValue(4, 9)",
-              range: "4 ≤ n < 9",
-              generator: {
-            Int.random(in: 4 ..< 9)
-        }),
-        .init(title: "JobsBaseRandomOffsetValueWithContainBorderValue(4, 9)",
-              range: "4 ≤ n ≤ 9",
-              generator: {
-            Int.random(in: 4 ... 9)
-        }),
-        .init(title: "JobsRandomNumber(2, 9)",
-              range: "2 ≤ n ≤ 9",
-              generator: {
-            Int.random(in: 2 ... 9)
-        }),
-        .init(title: "JobsRandomXY(3, 7)",
-              range: "3 ≤ n ≤ 7",
-              generator: {
-            Int.random(in: 3 ... 7)
-        }),
-        .init(title: "JobsRandom0_100()",
-              range: "0 ≤ n < 100",
-              generator: {
-            Int.random(in: 0 ..< 100)
-        }),
-        .init(title: "JobsRandom0__100()",
-              range: "0 ≤ n ≤ 100",
-              generator: {
-            Int.random(in: 0 ... 100)
-        }),
-        .init(title: "JobsRandom100_200()",
-              range: "100 ≤ n < 200",
-              generator: {
-            Int.random(in: 100 ..< 200)
-        }),
-        .init(title: "JobsRandom100__200()",
-              range: "100 ≤ n ≤ 200",
-              generator: {
-            Int.random(in: 100 ... 200)
-        })
-    ]
+    private let items: [RandomDemoItem] = [.init(title: "JobsBaseRandomNoContainBorderValue(20)",
+                                                 range: "0 ≤ n < 20",
+                                                 generator: {
+                                                     Int.random(in: 0 ..< 20)
+                                                 }),
+                                           .init(title: "JobsBaseRandomContainBorderValue(30)",
+                                                 range: "0 ≤ n ≤ 30",
+                                                 generator: {
+                                                     Int.random(in: 0 ... 30)
+                                                 }),
+                                           .init(title: "JobsBaseRandomOffsetValueWithNoContainBorderValue(4, 9)",
+                                                 range: "4 ≤ n < 9",
+                                                 generator: {
+                                                     Int.random(in: 4 ..< 9)
+                                                 }),
+                                           .init(title: "JobsBaseRandomOffsetValueWithContainBorderValue(4, 9)",
+                                                 range: "4 ≤ n ≤ 9",
+                                                 generator: {
+                                                     Int.random(in: 4 ... 9)
+                                                 }),
+                                           .init(title: "JobsRandomNumber(2, 9)",
+                                                 range: "2 ≤ n ≤ 9",
+                                                 generator: {
+                                                     Int.random(in: 2 ... 9)
+                                                 }),
+                                           .init(title: "JobsRandomXY(3, 7)",
+                                                 range: "3 ≤ n ≤ 7",
+                                                 generator: {
+                                                     Int.random(in: 3 ... 7)
+                                                 }),
+                                           .init(title: "JobsRandom0_100()",
+                                                 range: "0 ≤ n < 100",
+                                                 generator: {
+                                                     Int.random(in: 0 ..< 100)
+                                                 }),
+                                           .init(title: "JobsRandom0__100()",
+                                                 range: "0 ≤ n ≤ 100",
+                                                 generator: {
+                                                     Int.random(in: 0 ... 100)
+                                                 }),
+                                           .init(title: "JobsRandom100_200()",
+                                                 range: "100 ≤ n < 200",
+                                                 generator: {
+                                                     Int.random(in: 100 ..< 200)
+                                                 }),
+                                           .init(title: "JobsRandom100__200()",
+                                                 range: "100 ≤ n ≤ 200",
+                                                 generator: {
+                                                     Int.random(in: 100 ... 200)
+                                                 })]
 
     private var values: [Int] = []
 
