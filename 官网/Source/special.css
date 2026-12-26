@@ -1,0 +1,772 @@
+.jss-lab {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  font:
+    400 16px/1.22 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+  user-select: none;
+  color-scheme: light;
+  color: #111;
+}
+.jss-lab * {
+  box-sizing: border-box;
+}
+.jss-lab .jss-box {
+  position: absolute;
+  pointer-events: auto;
+}
+.jss-lab button,
+.jss-lab input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  color: #007aff;
+  background: transparent;
+  appearance: none;
+}
+.jss-lab button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.jss-lab button:disabled {
+  cursor: default;
+}
+.jss-lab button:active {
+  filter: brightness(0.8);
+}
+.jss-lab :focus-visible {
+  outline: 2px solid #055cc6;
+  outline-offset: 1px;
+}
+.jss-lab canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+.jss-lab .jss-toast,
+.jss-lab .jss-hint,
+.jss-lab .jss-center,
+.jss-lab .jss-counter,
+.jss-lab .jss-rain,
+.jss-lab .jss-thumb,
+.jss-lab .jss-month,
+.jss-lab .jss-date-output,
+.jss-lab .jss-value,
+.jss-lab .jss-pattern {
+  display: grid;
+  place-content: center;
+  white-space: pre-line;
+  text-align: center;
+}
+.jss-lab .jss-toast {
+  pointer-events: none;
+  border-radius: 13px;
+  background: #15151aea;
+  color: white;
+  z-index: 8;
+}
+.jss-lab .jss-list {
+  overflow: auto;
+  background: white;
+  text-align: left;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.jss-lab .jss-list h4 {
+  margin: 0;
+  padding: 26px 0 0 16px;
+  color: #88888e;
+  font-size: 16px;
+  font-weight: 600;
+  height: 50px;
+}
+.jss-lab .jss-list button {
+  width: 348px;
+  height: 57px;
+  margin-left: 20px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  color: black;
+  border-bottom: 1px solid #e6e6e9;
+}
+.jss-lab .jss-list button:active {
+  background: #eee;
+}
+.jss-lab .jss-list b {
+  margin-left: -4px;
+  display: grid;
+  place-content: center;
+  font-weight: 500;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  color: white;
+}
+.jss-lab .jss-letters button {
+  font-size: 10px;
+  display: block;
+  width: 100%;
+  height: 14px;
+  line-height: 14px;
+  pointer-events: none;
+}
+.jss-lab .jss-letters {
+  cursor: pointer;
+}
+.jss-lab .jss-letters[data-active]::after {
+  content: attr(data-active);
+  position: absolute;
+  right: 159px;
+  top: 150px;
+  background: #1119;
+  color: white;
+  width: 70px;
+  height: 70px;
+  font: 500 38px/70px sans-serif;
+  text-align: center;
+  border-radius: 14px;
+  pointer-events: none;
+}
+.jss-lab .jss-center {
+  background: #34c759;
+  color: white;
+  font-weight: 600;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.jss-lab .jss-counter {
+  background: #999;
+  color: white;
+  font-size: 18px;
+}
+.jss-lab .jss-rain {
+  background: #34c759;
+  color: white;
+  border-radius: 10px;
+}
+.jss-lab .jss-gift {
+  font-size: 46px;
+  line-height: 1;
+}
+.jss-lab .jss-hint,
+.jss-lab .jss-score,
+.jss-lab .jss-value,
+.jss-lab .jss-month,
+.jss-lab .jss-dates,
+.jss-lab .jss-date-output {
+  background: #f2f2f7;
+}
+.jss-lab .jss-hint {
+  font-size: 14px;
+  text-align: left;
+  color: #656570;
+}
+.jss-lab .jss-value {
+  font-size: 20px;
+  font-weight: 600;
+}
+.jss-lab .jss-score {
+  white-space: pre;
+  font-size: 14px;
+}
+.jss-lab .jss-zero {
+  background: #e3edfe;
+  border-radius: 12px;
+  color: #146fe8;
+}
+.jss-lab .jss-track {
+  border-radius: 30px;
+  color: #66666c;
+}
+.jss-lab .jss-thumb {
+  border-radius: 50%;
+  pointer-events: none;
+  background: #f2f2f7;
+  color: #007aff;
+  font-size: 34px;
+}
+.jss-lab .jss-mode {
+  font-size: 13px;
+  background: #e5e5ea;
+  color: black;
+  border-radius: 17px;
+}
+.jss-lab .jss-mode[aria-pressed='true'] {
+  color: white;
+  background: #195eab;
+}
+.jss-lab .jss-pattern {
+  background: white;
+  font-size: 15px;
+}
+.jss-lab .jss-range {
+  background: white;
+  touch-action: none;
+  cursor: pointer;
+}
+.jss-lab .jss-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #008aff var(--level), #e5e5e5 0);
+}
+.jss-lab .jss-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 37px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 20px;
+  box-shadow: 0 1px 12px #0002;
+  background: white;
+}
+.jss-lab .jss-range::-moz-range-track {
+  height: 6px;
+  border-radius: 8px;
+  background: #e5e5e5;
+}
+.jss-lab .jss-range::-moz-range-progress {
+  height: 6px;
+  background: #008aff;
+}
+.jss-lab .jss-range::-moz-range-thumb {
+  width: 37px;
+  height: 24px;
+  border-radius: 20px;
+  background: white;
+}
+.jss-lab .jss-action {
+  border-radius: 17px;
+  color: white;
+}
+.jss-lab .jss-action:hover {
+  background: #ffffff20;
+}
+.jss-lab .jss-action:active {
+  background: #0003;
+}
+.jss-lab .jss-action span {
+  position: absolute;
+  left: 73px;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.jss-lab .jss-rotating span {
+  animation: jss-spin 1s linear infinite;
+}
+@keyframes jss-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.jss-lab .jss-actions {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #0003;
+}
+.jss-lab .jss-actions button {
+  height: 46px;
+  width: 100%;
+  display: block;
+  color: black;
+  border-bottom: 1px solid #ddd;
+}
+.jss-lab .jss-actions button:last-child {
+  color: #ff3b30;
+}
+.jss-lab .jss-month {
+  font-size: 20px;
+}
+.jss-lab .jss-month-toggle {
+  font-size: 25px;
+}
+.jss-lab .jss-month-toggle:disabled {
+  opacity: 0.35;
+}
+.jss-lab .jss-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  padding-inline: 6px;
+  touch-action: pan-y;
+}
+.jss-lab .jss-dates button {
+  font-size: 17px;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.jss-lab .jss-dates .jss-adjacent {
+  color: #aaa;
+}
+.jss-lab .jss-dates small {
+  font-size: 10px;
+  color: #74747a;
+  white-space: nowrap;
+  width: 48px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.jss-lab .jss-dates span {
+  width: 31px;
+  height: 31px;
+  line-height: 31px;
+  border-radius: 50%;
+}
+.jss-lab .jss-dates .jss-today span,
+.jss-lab .jss-dates button[aria-pressed='true'] span {
+  background: #008aff;
+  color: white;
+}
+.jss-lab .jss-dates .jss-holiday[aria-pressed='true'] span {
+  background: #ff9500;
+}
+.jss-lab .jss-dates .jss-holiday::after {
+  content: '';
+  display: block;
+  border-radius: 50%;
+  background: #007aff;
+  width: 4px;
+  height: 4px;
+}
+.jss-lab .jss-date-output {
+  font-size: 14px;
+  color: #76767b;
+}
+.jss-lab .jss-step {
+  background: #e0e0e5;
+  color: black;
+  border-radius: 8px;
+  font-size: 25px;
+}
+.jss-lab .jss-step:disabled {
+  background: #ececf1;
+  color: #d9d9de;
+}
+.jss-lab .jss-number,
+.jss-lab .jss-output {
+  background: #f2f2f7;
+  font-size: 17px;
+  text-align: center;
+  color: black;
+  font-weight: 500;
+}
+.jss-lab .jss-output {
+  line-height: 44px;
+  font-size: 15px;
+  color: #007aff;
+  font-weight: 400;
+  text-align: left;
+  padding-left: 3px;
+}
+.jss-lab .jss-text {
+  font-size: 16px;
+  color: black;
+  background: #f2f2f7;
+  padding: 0 12px;
+  border: 1px solid #19e6ff;
+  border-radius: 9px;
+}
+.jss-lab .jss-text::placeholder {
+  color: #444;
+}
+.jss-lab .jss-note {
+  font-size: 13px;
+  color: #74747c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jss-lab .jss-rotating span {
+    animation: none;
+  }
+}
+.jss-lab .jss-save {
+  background: white;
+  color: #007aff;
+}
+.jss-lab .jss-dates button {
+  gap: 0;
+}
+.jss-lab .jss-letters button {
+  opacity: 1;
+}
+.jss-lab .jss-score {
+  text-align: left;
+}
+.jss-lab button:disabled {
+  opacity: 1;
+}
+.jss-lab .jss-veil {
+  display: grid;
+  place-content: center;
+  z-index: 11;
+  background: #0004;
+  border: none;
+}
+.jss-lab .jss-veil section {
+  background: #fafafa;
+  padding-top: 22px;
+  border-radius: 23px;
+  width: 286px;
+  overflow: auto;
+  max-height: 650px;
+  color: #131313;
+  box-shadow: 0 8px 40px #0002;
+}
+.jss-lab .jss-veil section p {
+  padding: 6px 16px 15px;
+  font-size: 14px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.jss-lab .jss-veil section button {
+  display: block;
+  height: 48px;
+  width: 100%;
+  color: #007aff;
+  border-top: 1px solid #ddd;
+}
+.jss-lab .jss-veil section input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  background: white;
+  width: 246px;
+  border-radius: 9px;
+  margin: 4px 0 20px;
+  color: black;
+}
+.jss-lab .jss-segments {
+  display: flex;
+  align-items: stretch;
+  padding: 2px;
+  gap: 1px;
+  background: #eeeef1;
+  border-radius: 26px;
+}
+.jss-lab .jss-segments button {
+  flex: 1;
+  font-size: 14px;
+  color: #161616;
+  border-radius: 24px;
+}
+.jss-lab .jss-segments button[aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 4px #0001;
+}
+.jss-lab .jss-local,
+.jss-lab .jss-text-view {
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  background: white;
+  padding: 5px 9px;
+  color: #161616;
+  font:
+    400 16px -apple-system,
+    sans-serif;
+}
+.jss-lab .jss-text-view {
+  background: #f2f2f7;
+  padding: 9px 13px;
+  resize: none;
+  text-align: left;
+}
+.jss-lab .jss-count {
+  z-index: 1;
+  font-size: 12px;
+  color: #f00;
+  text-align: right;
+  pointer-events: none;
+}
+.jss-lab .jss-center-text,
+.jss-lab .jss-total,
+.jss-lab .jss-note,
+.jss-lab .jss-db,
+.jss-lab .jss-summary,
+.jss-lab .jss-ratio {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  font-size: 15px;
+}
+.jss-lab .jss-total {
+  background: #f2f2f7;
+  border-radius: 8px;
+  color: #111;
+  font-size: 17px;
+}
+.jss-lab .jss-mode-captcha {
+  background: #f2f2f7;
+  font-size: 13px;
+  color: #717179;
+  border-radius: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.jss-lab .jss-mode-captcha[aria-pressed='true'] {
+  color: white;
+  background: #008aff;
+}
+.jss-lab .jss-preview {
+  background: #f2f2f7;
+  border-radius: 12px;
+  padding: 12px;
+  color: #60606a;
+}
+.jss-lab .jss-preview button {
+  display: block;
+  width: 100%;
+  height: 275px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 0 12px;
+}
+.jss-lab .jss-preview button span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.jss-lab .jss-log {
+  white-space: pre-wrap;
+  padding: 12px;
+  text-align: left;
+  font:
+    13px/1.48 ui-monospace,
+    monospace;
+  background: #f2f2f7;
+  border-radius: 9px;
+}
+.jss-lab .jss-keyboard {
+  background: #d4d7dc;
+  padding-bottom: 12px;
+}
+.jss-lab .jss-keyboard p {
+  padding: 20px 4px;
+  background: #f2f2f7;
+  color: #888;
+}
+.jss-lab .jss-keyboard div {
+  display: flex;
+  margin: 12px 9px;
+  gap: 5px;
+}
+.jss-lab .jss-keyboard button {
+  flex: 1;
+  height: 43px;
+  max-width: 120px;
+  border-radius: 7px;
+  background: white;
+  color: black;
+  box-shadow: 0 2px 1px #0003;
+}
+.jss-lab .jss-user {
+  background: white;
+  text-align: left;
+  white-space: pre-line;
+  line-height: 22px;
+}
+.jss-lab .jss-db,
+.jss-lab .jss-summary,
+.jss-lab .jss-ratio {
+  justify-content: start;
+  font-size: 15px;
+  text-align: left;
+}
+.jss-lab .jss-summary {
+  background: #f2f2f7;
+  font-size: 13px;
+}
+.jss-lab .jss-selection {
+  justify-content: end;
+  padding-right: 16px;
+  color: #ff3b30;
+  background: linear-gradient(90deg, transparent 87%, white 87%);
+  font-size: 22px;
+}
+.jss-lab .jss-switch {
+  border-radius: 21px;
+  background: #ccc;
+  padding: 2px;
+  justify-content: start;
+}
+.jss-lab .jss-switch::before {
+  content: '';
+  width: 34px;
+  height: 25px;
+  border-radius: 19px;
+  background: white;
+}
+.jss-lab .jss-switch[aria-pressed='true'] {
+  background: #34c759;
+  justify-content: end;
+}
+.jss-lab .jss-widget {
+  white-space: pre-line;
+  text-align: left;
+  line-height: 1.45;
+  color: white;
+  background: #6154f8;
+  padding: 18px;
+  border-radius: 22px;
+}
+.jss-lab .jss-grid-cell {
+  border-radius: 10px;
+  font-size: 39px;
+  color: #888;
+}
+.jss-lab .jss-grid-cell:not(:empty) {
+  border: 1px solid #ddd;
+}
+.jss-lab .jss-record {
+  border-radius: 50%;
+}
+.jss-lab .jss-record[aria-pressed='true'] {
+  background: #ff3b30;
+  border: 5px solid white;
+}
+.jss-lab .jss-play {
+  color: white;
+  background: #008aff;
+  border-radius: 50%;
+}
+.jss-lab .jss-messages {
+  text-align: left;
+  overflow: auto;
+}
+.jss-lab .jss-messages p {
+  margin: 0 0 12px;
+  padding: 10px;
+  width: fit-content;
+  background: #f2f2f7;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.jss-lab .jss-sample {
+  white-space: pre-line;
+  background: white;
+  text-align: center;
+  overflow: auto;
+}
+.jss-lab .jss-enable:disabled {
+  background: #dadade;
+  border-radius: 12px;
+  color: #717179;
+}
+.jss-lab [hidden] {
+  display: none;
+}
+.jss-lab .jss-device-heading {
+  text-align: left;
+  line-height: 44px;
+  color: #192741;
+  font-size: 24px;
+  background: #f4f6fa;
+  margin: 0;
+}
+.jss-lab .jss-share {
+  border-radius: 10px;
+  background: #2955cc;
+  color: white;
+  font-weight: 600;
+}
+.jss-lab .jss-arrow {
+  pointer-events: none;
+  color: orange;
+  font-size: 24px;
+}
+.jss-lab .jss-model {
+  background: linear-gradient(135deg, #159fa8, #5b61e8);
+  border-radius: 4px;
+  box-shadow: 1px 2px 8px #0002;
+  pointer-events: none;
+  font-size: 39px;
+}
+.jss-lab .jss-paragraph {
+  background: #f2f2f7;
+  padding: 13px;
+  border-radius: 14px;
+  text-align: left;
+}
+.jss-lab .jss-paragraph p {
+  font-size: 16px;
+  line-height: 26px;
+  margin: 0;
+  padding: 0 4px;
+  overflow: auto;
+  height: 128px;
+  border: 1px solid #bfd6dd;
+}
+.jss-lab .jss-bt {
+  background: #f2f2f7;
+  overflow: auto;
+  padding: 35px 16px;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.jss-lab .jss-bt button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  text-align: left;
+  background: white;
+  width: 100%;
+  height: 76px;
+  padding: 2px 20px;
+  border-bottom: 1px solid #eee;
+  color: #111;
+}
+.jss-lab .jss-bt button:first-child {
+  border-radius: 25px 25px 0 0;
+}
+.jss-lab .jss-bt strong {
+  max-width: 318px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.jss-lab .jss-bt small {
+  color: #777;
+}
+.jss-lab .jss-scene {
+  font-weight: 600;
+  color: #008aff;
+  font-size: 26px;
+  background: white;
+  line-height: 43px;
+}
+.jss-lab .jss-icon-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #354557;
+  background: #f2f2f7;
+}
+.jss-lab .jss-choice {
+  border-radius: 13px;
+}
+.jss-lab .jss-phone {
+  border: 4px solid #36495e;
+  border-radius: 14px;
+  display: grid;
+  place-content: center;
+  color: #007aff;
+  font-size: 40px;
+}
+.jss-lab .jss-paste {
+  text-align: left;
+  align-items: start;
+  justify-content: start;
+  padding: 12px;
+  border-radius: 9px;
+}

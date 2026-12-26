@@ -1,0 +1,790 @@
+.jw {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  color-scheme: light;
+  font:
+    400 16px/1.24 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+  color: #111;
+  user-select: none;
+  text-align: left;
+}
+.jw * {
+  box-sizing: border-box;
+}
+.jw [hidden] {
+  display: none !important;
+}
+.jw:has(.jw-subpage) {
+  z-index: 6;
+}
+.screen .jw :is(.jw-action, .jw-wallet, .jw-tag, .jw-shape):hover {
+  color: white;
+}
+.jw .jw-box {
+  position: absolute;
+  margin: 0;
+  white-space: pre-line;
+}
+.jw :is(button, input) {
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  border-radius: 0;
+  appearance: none;
+}
+.jw button {
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+}
+.jw button:disabled {
+  cursor: default;
+}
+.jw button:active {
+  filter: brightness(0.88);
+}
+.jw input {
+  border: 1px solid #ebebed;
+  background: #fff;
+  border-radius: 5px;
+  padding: 0 7px;
+  font-size: 17px;
+  user-select: text;
+}
+.jw input::placeholder {
+  color: #bcbcc3;
+  opacity: 1;
+}
+.jw :focus-visible {
+  outline: 2px solid #065db3;
+  outline-offset: 1px;
+}
+.jw .jw-scroll,
+.jw .jw-log {
+  overflow: auto;
+  pointer-events: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.jw .jw-scroll {
+  overflow-x: hidden;
+}
+.jw .jw-static {
+  background-size: 402px 874px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.jw .jw-page {
+  pointer-events: auto;
+  background: inherit;
+}
+.jw .jw-toast {
+  display: grid;
+  place-items: center;
+  z-index: 12;
+  background: #1c1c1eee;
+  color: white;
+  font-size: 15px;
+  border-radius: 15px;
+  text-align: center;
+}
+.jw .jw-caption,
+.jw .jw-note,
+.jw .jw-kind-text {
+  display: flex;
+  align-items: center;
+}
+.jw .jw-caption {
+  font-size: 15px;
+}
+.jw .jw-note {
+  font-size: 13px;
+  color: #838387;
+}
+.jw .jw-action {
+  border-radius: 16px;
+  font-weight: 500;
+  background: #0088ff;
+  color: white;
+  overflow: hidden;
+}
+.jw .jw-get {
+  background: #1a56a4;
+  font-size: 16px;
+  padding: 0 12px;
+  overflow-wrap: anywhere;
+}
+.jw .jw-step,
+.jw .jw-count {
+  background: #ebebed;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  border: 0;
+}
+.jw .jw-count {
+  font-size: 17px;
+  background: #f2f2f7;
+}
+.jw .jw-step:disabled,
+.jw input:disabled {
+  opacity: 0.26;
+}
+.jw .jw-status {
+  font-size: 13px;
+  color: #be321d;
+  text-align: center;
+  line-height: 22px;
+}
+.jw .jw-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  border-bottom: 1px solid #e5e5e5;
+  white-space: pre;
+}
+.jw .jw-row b {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ff3b30;
+}
+.jw .jw-help {
+  background: white;
+  padding: 15px;
+  border-radius: 16px;
+  font-size: 15px;
+  pointer-events: auto;
+  box-shadow:
+    0 0 0 200px #0004,
+    0 10px 50px #0002;
+}
+.jw .jw-help button,
+.jw .jw-engine[aria-pressed='true'] {
+  background: white;
+  border-radius: 18px;
+}
+.jw .jw-help button {
+  color: #007aff;
+}
+.jw .jw-clock {
+  background: white;
+}
+.jw .jw-clock canvas {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.jw .jw-kind {
+  background: white;
+  border-radius: 0 0 16px 16px;
+}
+.jw .jw-segment {
+  background: #f1f1f2;
+  border-radius: 20px;
+}
+.jw .jw-engine {
+  font-weight: 500;
+  font-size: 13px;
+}
+.jw .jw-kind-text {
+  font-size: 12px;
+  color: #0088ff;
+}
+.jw .jw-group {
+  background: white;
+  border-radius: 16px;
+}
+.jw .jw-heading {
+  font-size: 15px;
+}
+.jw .jw-detail {
+  font-size: 12px;
+  color: #848489;
+  line-height: 15px;
+}
+.jw .jw-metric {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #f5f5fa;
+  border-radius: 12px;
+  font:
+    500 13px/16px -apple-system,
+    sans-serif;
+}
+.jw .jw-log {
+  font:
+    13px/20px ui-monospace,
+    monospace;
+  color: #18181a;
+  padding: 10px;
+  background: white;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.jw .jw-clear {
+  font-size: 13px;
+  color: #ff3b30;
+}
+.jw .jw-panel {
+  border-radius: 0 0 16px 16px;
+}
+.jw .jw-panel,
+.jw .jw-soft {
+  background: #f2f2f7;
+}
+.jw .jw-summary {
+  font-size: 15px;
+  font-weight: 500;
+  color: #0088ff;
+}
+.jw .jw-clipped,
+.jw .jw-summary {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jw .jw-clipped {
+  font-size: 14px;
+  font-weight: 600;
+}
+.jw .jw-worker {
+  background: #dce9f9;
+  color: #0088ff;
+  border-radius: 12px;
+}
+.jw .jw-head {
+  font-weight: 650;
+  font-size: 18px;
+}
+.jw .jw-rules {
+  font-size: 14px;
+  line-height: 19px;
+}
+.jw .jw-number {
+  background: #f2f2f7;
+  color: #000;
+  font-size: 52px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 76px;
+  overflow: hidden;
+}
+.jw .jw-digits {
+  font-size: 12px;
+  padding: 0 11px;
+}
+.jw .jw-digits::placeholder {
+  color: #888;
+}
+.jw .jw-pause {
+  background: #f2f2f7;
+  color: #111;
+}
+.jw .jw-price-field {
+  font-size: 14px;
+  background: #f2f2f7;
+}
+.jw .jw-price {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19px;
+  border-radius: 16px;
+  background: transparent;
+}
+.jw .jw-price:not(:empty) {
+  background: var(--fill);
+}
+.jw .jw-rotate {
+  background: #e5f4ff;
+  border: 1px solid #a4d6f9;
+  border-radius: 12px;
+  color: #0088ff;
+  font:
+    bold 22px -apple-system,
+    sans-serif;
+  transform: rotate(-90deg);
+  transition: transform 0.3s;
+}
+.jw .jw-direction {
+  font-size: 13px;
+  color: #888;
+  background: white;
+  text-align: center;
+  line-height: 30px;
+}
+.jw .jw-white {
+  background: white;
+}
+.jw .jw-card {
+  border-radius: 16px;
+  background: #ffcc00;
+  color: #ff3b30;
+  font-size: 72px;
+  font-weight: bold;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 20px #0003;
+  border: 2px solid #fffc;
+  pointer-events: none;
+}
+.jw .jw-swipe {
+  z-index: 8;
+  cursor: grab;
+  touch-action: none;
+}
+.jw .jw-swipe:active {
+  cursor: grabbing;
+}
+.jw .jw-stamp {
+  border: 3px solid;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 36px;
+  text-align: center;
+  transform: rotate(-15deg);
+  color: #0088ff;
+}
+.jw .jw-right {
+  left: auto !important;
+  right: 25px;
+  transform: rotate(15deg);
+  color: #ff3b30;
+}
+.jw .jw-like {
+  border-radius: 50%;
+  color: #8e8e93;
+  background: #f2f2f7;
+  touch-action: none;
+  transition: transform 0.14s;
+  display: grid;
+  place-items: center;
+}
+.jw .jw-like svg {
+  width: 23px;
+  height: 23px;
+  pointer-events: none;
+}
+.jw .jw-press {
+  transform: scale(1.08);
+}
+.jw .jw-like[aria-pressed='true'],
+.jw .jw-bubble {
+  color: #ff3b30;
+}
+.jw .jw-bubble {
+  pointer-events: none;
+}
+.hints .jw :is(button, input) {
+  outline: 2px dashed #ff793a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jw * {
+    transition: none !important;
+  }
+}
+
+.jw .jw-link {
+  font-size: 15px;
+  color: #0088ff;
+}
+.jw .jw-task-bg {
+  background: #f5f5f9;
+  border-radius: 0 0 16px 16px;
+}
+.jw .jw-task {
+  background: #f5f5f9;
+  font:
+    12.5px/15.8px ui-monospace,
+    monospace;
+  padding: 2px 5px;
+}
+.jw .jw-metrics {
+  color: #8e8e93;
+}
+.jw .jw-task-control {
+  background: #f5f5f9;
+}
+.jw .jw-task-logs {
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+}
+.jw .jw-banner {
+  overflow: hidden;
+  background: #f2f2f7;
+}
+.jw .jw-banner-item {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.jw .jw-banner-item b {
+  font-size: 22px;
+}
+.jw .jw-banner-item small {
+  display: block;
+  font-size: 11px;
+  color: #8e8e93;
+}
+.jw .jw-template {
+  background: #fff7ce;
+  border-radius: 17px;
+  font-size: 14px;
+  box-shadow: 0 0 7px #0001;
+}
+.jw .jw-toolbar {
+  background: #e8e8e8;
+  border-radius: 16px;
+}
+.jw .jw-inspect {
+  font-size: 14px;
+}
+.jw .jw-drag {
+  touch-action: none;
+  cursor: grab;
+}
+.jw .jw-avatar {
+  background: #f2f2f7;
+  border-radius: 20%;
+  font-size: 74px;
+  text-align: center;
+  line-height: 1.1;
+}
+.jw button.jw-avatar {
+  font-size: 230px;
+}
+.jw .jw-avatar-dots {
+  font-size: 12px;
+  text-align: center;
+}
+.jw .jw-bullets {
+  text-align: left;
+  font-size: 12px;
+  line-height: 14px;
+}
+.jw .jw-bullets:not(:empty) {
+  background: #d6d4fa;
+}
+.jw .jw-bullets span {
+  display: block;
+  margin-bottom: 5px;
+}
+.jw .jw-english:not(:empty) {
+  background: #baf2f6;
+}
+.jw .jw-english span::before {
+  content: '● ';
+  color: #ff3b30;
+}
+.jw .jw-fold {
+  text-align: left;
+  background: #f2f2f7;
+  border-radius: 14px;
+  overflow: hidden;
+  transition:
+    top 0.34s,
+    height 0.34s;
+}
+.jw .jw-fold > * {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+}
+.jw .jw-fold b {
+  top: 16px;
+  font-size: 17px;
+}
+.jw .jw-fold small {
+  top: 43px;
+  color: #8e8e93;
+  font-size: 13px;
+}
+.jw .jw-fold span {
+  top: 88px;
+  border-top: 1px solid #c7c7cc;
+  padding-top: 20px;
+  transition: transform 0.34s;
+  transform-origin: top;
+  transform: perspective(480px) rotateX(-85deg);
+}
+.jw .jw-fold::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  right: 21px;
+  width: 8px;
+  height: 8px;
+  border: solid #8e8e93;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  transition: transform 0.34s;
+}
+.jw .jw-fold[aria-expanded='true']::after {
+  transform: rotate(225deg);
+}
+.jw .jw-fold[aria-expanded='true'] span {
+  transform: none;
+}
+
+.jw .jw-subpage {
+  pointer-events: auto;
+  background: #fff;
+  z-index: 5;
+}
+.jw .jw-subtitle {
+  line-height: 45px;
+  text-align: center;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jw .jw-wallet {
+  border-radius: 18px;
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 -2px 5px #0001;
+  transition: top 0.36s;
+}
+.jw .jw-brand {
+  text-align: right;
+  font-size: 14px;
+}
+.jw .jw-masked {
+  font-size: 21px;
+  word-spacing: 18px;
+}
+.jw .jw-cutout {
+  background: rgb(0 0 0 / 50%);
+}
+.jw .jw-shadow {
+  background: #ffcc00;
+  box-shadow: 0 0 18px #0088ffcf;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.jw .jw-refresh {
+  background: #f2f2f7;
+}
+.jw .jw-refresh-label {
+  text-align: center;
+  line-height: 22px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.jw .jw-orb {
+  border-radius: 50%;
+}
+.jw .jw-cloud {
+  touch-action: none;
+  pointer-events: auto;
+  background: white;
+  overflow: hidden;
+  cursor: grab;
+}
+.jw .jw-tag {
+  color: white;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  touch-action: none;
+}
+.jw .jw-tag[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 3px white,
+    0 0 0 2px #0088ff;
+}
+.jw .jw-shape {
+  border-radius: 15px;
+  color: white;
+}
+.jw .jw-dock-mask {
+  overflow: hidden;
+}
+.jw .jw-dock {
+  background-size: 402px 874px;
+  background-position: center -437px;
+  background-repeat: no-repeat;
+  background-color: #46c96d;
+}
+
+.jw .jw-pull,
+.jw .jw-pull button {
+  touch-action: none;
+}
+.jw .jw-list-row {
+  font-size: 16px;
+  text-align: left;
+  padding: 0 16px;
+  background: white;
+  border-bottom: 1px solid #e8e8ed;
+}
+.jw .jw-list-row small,
+.jw .jw-corner small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  font-size: 13px;
+  color: #8e8e93;
+}
+.jw .jw-section {
+  color: #76767a;
+  font-size: 17px;
+  line-height: 44px;
+  padding-left: 16px;
+  background: #f2f2f7;
+}
+.jw .jw-corner {
+  background: white;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+  padding-left: 24px;
+}
+.jw .jw-corner.jw-first {
+  border-radius: 18px 18px 0 0;
+}
+.jw .jw-corner.jw-last {
+  border-radius: 0 0 18px 18px;
+}
+.jw .jw-corner.jw-single {
+  border-radius: 18px;
+}
+.jw .jw-horizontal {
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.jw .jw-tile {
+  border-radius: 10px;
+  background: #f2f2f7;
+  font-size: 16px;
+  font-weight: 500;
+}
+.jw .jw-sheet {
+  top: 333px !important;
+  height: 541px !important;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -30px 0 400px #0003;
+  overflow: hidden;
+  transition:
+    top 0.25s,
+    height 0.25s;
+}
+.jw .jw-sheet .jw-scroll {
+  height: 496px !important;
+}
+.jw .jw-sheet.jw-full {
+  top: 56px !important;
+  height: 818px !important;
+}
+.jw .jw-sheet.jw-full .jw-scroll {
+  height: 773px !important;
+}
+.jw .jw-grabber {
+  touch-action: none;
+  background: white;
+  font-weight: 600;
+}
+.jw .jw-grabber::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  width: 36px;
+  left: 78px;
+  height: 4px;
+  border-radius: 4px;
+  background: #c7c7cc;
+}
+.jw .jw-comment {
+  background: white;
+  text-align: left;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 22px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.jw .jw-comment b {
+  color: #4670a5;
+  font-size: 14px;
+}
+.jw .jw-nav-title {
+  padding: 5px 0;
+  background: white;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 600;
+  line-height: 18px;
+}
+.jw .jw-nav-title div:only-child {
+  line-height: 36px;
+}
+.jw .jw-nav-title div + div {
+  font-size: 11px;
+  font-weight: 400;
+}
+.jw .jw-plugin {
+  background: white;
+  font-size: 17px;
+  font-weight: 600;
+  padding-left: 9px;
+  text-align: left;
+}
+.jw .jw-picker {
+  border: 1px solid #ebebed;
+  border-radius: 12px;
+  background: white;
+}
+.jw .jw-picker [aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: #0088ff;
+}
+.jw .jw-refresh-row {
+  text-align: left;
+  background: white;
+  border-bottom: 1px solid #ebebed;
+  padding-left: 20px;
+}
+.jw .jw-refresh-row:first-child {
+  border-radius: 22px 22px 0 0;
+}
+.jw .jw-loader {
+  background: #f2f2f7;
+  border-radius: 13px;
+}
+.jw .jw-glyph {
+  font-size: 32px;
+  color: #ff3b30;
+  line-height: 44px;
+  text-align: center;
+}
+.jw .jw-double {
+  font-size: 22px;
+  background: linear-gradient(90deg, #ff375f 50%, #21d6e3 50%);
+  color: transparent;
+  background-clip: text;
+}

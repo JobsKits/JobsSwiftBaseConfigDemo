@@ -1,0 +1,428 @@
+.graph-shell {
+  container-type: inline-size;
+  --graph-edge: color-mix(in srgb, var(--ink) 47%, var(--paper));
+  --graph-blue: #17699a;
+}
+html[data-theme='night'] .graph-shell {
+  --graph-blue: #80c9fc;
+}
+.graph-shell :is(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+.graph-shell button {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.graph-shell :is(input, select, button, a, [tabindex]):focus-visible {
+  outline: solid 2px var(--accent);
+  outline-offset: -2px;
+}
+.graph-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin: 20px 0 14px;
+}
+.graph-shell .graph-query,
+.graph-shell select {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 0 12px;
+}
+.graph-shell .graph-query {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.graph-query > svg {
+  flex: none;
+  color: var(--muted);
+}
+.graph-query:focus-within {
+  border-color: var(--accent);
+}
+.graph-shell .graph-query input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  outline: none;
+}
+.graph-shell .graph-query input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.graph-results {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 6px);
+  left: -1px;
+  right: -1px;
+  max-height: 296px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 12px 30px #10090014;
+}
+.graph-results a {
+  min-height: 41px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.graph-results small,
+.graph-results p {
+  color: var(--muted);
+}
+.graph-results small {
+  flex-shrink: 0;
+}
+.graph-results a:is(:hover, :focus, [aria-current]) {
+  background: var(--soft);
+}
+.graph-tabs {
+  background: var(--soft);
+  display: flex;
+  padding: 4px;
+  border-radius: 10px;
+}
+.graph-tabs button {
+  padding: 0 13px;
+  min-height: 34px;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.graph-tabs button[aria-pressed='true'] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #18090016;
+  font-weight: 600;
+}
+.graph-frame {
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--line) 65%, transparent) 0.85px,
+    transparent 0.95px
+  );
+  background-size: 16px 16px;
+  background-position: center;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.graph-bar,
+.graph-tools,
+.graph-legend,
+.graph-legend span,
+.graph-name,
+.graph-name a {
+  display: flex;
+  align-items: center;
+}
+.graph-bar,
+.graph-name {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.graph-bar {
+  padding: 12px 14px 0 19px;
+}
+.graph-legend {
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.graph-legend span {
+  gap: 7px;
+}
+.graph-legend span::before,
+.graph-neighbors a::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.graph-legend span + span::before,
+.graph-neighbors a.graph-ext::before {
+  background: var(--graph-blue);
+}
+.graph-tools {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 9px;
+  padding: 1px;
+}
+.graph-tools button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 34px;
+  border-radius: 6px;
+}
+.graph-tools button:hover {
+  background: var(--soft);
+}
+.graph-tools output {
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.graph-legend,
+.graph-tools output,
+.graph-caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+.graph-viewport {
+  width: 100%;
+  aspect-ratio: 822 / 368;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.graph-viewport:active {
+  cursor: grabbing;
+}
+.graph-viewport.graph-global {
+  height: min(92cqw, 680px);
+}
+.graph-surface {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+}
+.graph-surface svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+.graph-surface svg.graph-portrait {
+  display: none;
+}
+.graph-node rect {
+  fill: var(--panel);
+  stroke: color-mix(in srgb, var(--ink) 26%, var(--panel));
+  stroke-width: 1.2;
+}
+.graph-node text {
+  font-weight: 540;
+  fill: var(--ink);
+}
+.graph-node.graph-outside text {
+  fill: var(--graph-blue);
+}
+.graph-node.graph-outside rect {
+  stroke: var(--graph-blue);
+  stroke-dasharray: 5 3;
+}
+.graph-node.graph-current rect {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.graph-node.graph-current text {
+  fill: var(--paper);
+  font-weight: 660;
+}
+.graph-extra rect {
+  fill: var(--soft);
+}
+.graph-surface a {
+  cursor: pointer;
+  text-decoration: none;
+}
+.graph-surface a:hover .graph-node rect {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.graph-surface a:hover .graph-node:not(.graph-current) text {
+  fill: var(--accent);
+}
+.graph-network path[data-from] {
+  stroke: var(--graph-edge);
+  stroke-width: 1.3;
+  opacity: 0.33;
+}
+.graph-network path.graph-highlight {
+  opacity: 1;
+  stroke: var(--accent);
+  stroke-width: 3;
+  marker-end: url(#graph-net-tip);
+}
+.graph-network text {
+  font-size: 15px;
+  fill: var(--ink);
+  font-weight: 550;
+}
+.graph-network .graph-highlight :is(circle, text) {
+  fill: var(--accent);
+  font-weight: 750;
+}
+.graph-network .graph-selected circle {
+  r: 12px;
+}
+.graph-caption {
+  min-height: 33px;
+  padding: 3px 14px 13px;
+  text-align: center;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.graph-name {
+  margin: 26px 0 14px;
+}
+.graph-shell .graph-name h3,
+.graph-shell .graph-sources h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+}
+.graph-name a {
+  color: var(--accent);
+  font-size: 14px;
+  gap: 4px;
+}
+.graph-neighbors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.graph-neighbors div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: start;
+}
+.graph-neighbors b {
+  display: block;
+  width: 100%;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.graph-neighbors a {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.graph-neighbors a::before {
+  margin: 0 7px 1px 0;
+  width: 6px;
+  height: 6px;
+}
+.graph-neighbors a:hover,
+.graph-name a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.graph-sources {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.graph-shell .graph-sources p {
+  margin: 9px 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+@container (width < 610px) {
+  .graph-filters {
+    flex-wrap: wrap;
+  }
+  .graph-shell .graph-query {
+    flex-basis: 100%;
+  }
+  .graph-query input {
+    font-size: 16px;
+  }
+  .graph-shell select {
+    flex: auto;
+    padding: 0 6px;
+  }
+  .graph-tabs {
+    flex: auto;
+  }
+  .graph-tabs button {
+    flex: auto;
+    padding: 0 6px;
+  }
+  .graph-bar {
+    padding: 9px;
+  }
+  .graph-surface svg.graph-portrait {
+    display: block;
+  }
+  .graph-surface svg.graph-wide {
+    display: none;
+  }
+  .graph-viewport:not(.graph-global) {
+    aspect-ratio: auto;
+    height: min(107cqw, 440px);
+  }
+  .graph-neighbors {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .graph-legend {
+    gap: 8px;
+  }
+  .graph-tools button {
+    height: 38px;
+  }
+  .graph-tools {
+    margin-left: auto;
+  }
+  .graph-neighbors a {
+    padding: 10px;
+  }
+}
+@container (width < 360px) {
+  .graph-tools button {
+    width: 30px;
+  }
+  .graph-tools output {
+    min-width: 35px;
+    font-size: 11px;
+  }
+  .graph-legend {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  .graph-filters {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,1475 @@
+{
+  "chapters": [
+    {
+      "id": "architecture",
+      "title": "Project architecture",
+      "intro": "Follow a cold launch through the UIKit host, feature demos, embedded engines and home screen widget. The Xcode project has separate targets for the app, unit tests, UI tests and the widget.",
+      "sections": [
+        {
+          "title": "From launch to navigation",
+          "text": "AppDelegate checks the device once. SceneDelegate creates a window for each scene. A regular launch opens the demo list or restores a scene. Debug runs can supply a route to open a specific screen.",
+          "diagram": "flowchart TD\n  A[\"AppDelegate · launch\"] --> G{\"Device allowed?\"}\n  G -->|No| X[\"Show the blocking screen\"]\n  G -->|Yes| B[\"Crash monitoring · theme · language\"]\n  B --> S[\"SceneDelegate · one window per scene\"]\n  S -->|Restore or debug| R[\"Restore scene or open route\"]\n  S -->|Normal| C[\"RootListPreferences\"]\n  C -->|Default| D[\"Drawer and demo list\"]\n  C -->|Tabs on| T[\"Demo · Messages · Profile\"]\n  T -->|Demo| D\n  D --> M[\"RootListVC · groups and search\"]\n  M --> U[\"UIKit and local Pods\"]\n  M --> F[\"Flutter / Unity\"]\n  M --> DB[\"Local stores\"]\n  M --> W[\"App Group storage\"]\n  W --> E[\"WidgetKit timeline\"]",
+          "items": [
+            {
+              "name": "AppDelegate",
+              "detail": "The process reuses the launch decision. When allowed, it starts CrashLogCenter and initializes app services. The termination callback records a safe exit.",
+              "path": "JobsSwiftBaseConfigDemo/启动入口/AppDelegate.swift"
+            },
+            {
+              "name": "SceneDelegate",
+              "detail": "Connects the window, follows appearance changes and restores scenes. With Flutter installed, each scene has its own lifecycle delegate.",
+              "path": "JobsSwiftBaseConfigDemo/启动入口/SceneDelegate.swift"
+            },
+            {
+              "name": "RootListPreferences",
+              "detail": "A left drawer wraps the navigation controller by default. The profile occupies half the screen when open. The tab bar setting persists in UserDefaults and rebuilds the root controller.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift"
+            },
+            {
+              "name": "RootListVC",
+              "detail": "Registers demos by group, tracks expanded sections and refreshes the list. Search and recent history provide shortcuts to individual controllers.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift"
+            },
+            {
+              "name": "JobsSwiftWidgetSharedStore",
+              "detail": "The app and widget share a counter, timestamp and localized strings through App Group preferences. The counter defaults to 8 when no valid value exists.",
+              "path": "JobsSwiftWidgetShared/JobsSwiftWidgetSharedStore.swift"
+            }
+          ]
+        },
+        {
+          "title": "Bringing modules into the host",
+          "text": "The workspace brings together local Pods, third-party libraries and JobsSPMDemoKit. In a separate consumer app, consult the generated package report to choose an individual module or the aggregate product. Link each module only once per target.",
+          "items": [
+            {
+              "name": "CocoaPods and SwiftPM",
+              "detail": "Each podspec declares source files, resources and subspecs. For supported dependencies, the generator writes Package.swift files and uses local paths to assemble JobsAllPods.",
+              "path": "Package.swift"
+            },
+            {
+              "name": "Swift → Flutter",
+              "detail": "The module lives in my_flutter. The Ruby helper declares iOS dependencies, FlutterBridge connects the engine to the host, and Xcode builds, embeds and thins the output.",
+              "path": "JobsByPods/JobsSwiftTools@Pods/FlutterBridge.swift"
+            },
+            {
+              "name": "Swift → Unity",
+              "detail": "The exported project lives in Unity/xcode_effectTest. Device builds require both UnityFramework and its Data directory. Simulator builds skip both engine phases.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Unity/Demo@Unity.swift"
+            }
+          ]
+        },
+        {
+          "title": "Six local storage examples",
+          "text": "Versions come from Podfile.lock at 3ce81d24. Core Data ships with iOS. JobsMobileDB embeds a separate SQLite library.",
+          "items": [
+            {
+              "name": "Core Data",
+              "detail": "Stores names and ages using the User model and keeps Users.sqlite in the app’s private directory.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@CoreData/JobsCoreDataUserStore.swift"
+            },
+            {
+              "name": "FMDB 2.7.12",
+              "detail": "ManDB demonstrates SQL operations. FMDB links the system SQLite library separately to isolate it from the host’s SQLCipher symbols.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@FMDB/ManDB.swift"
+            },
+            {
+              "name": "WCDB 2.1.16",
+              "detail": "Uses DemoMessage to work with message records. WCDBOptimizedSQLCipher is locked to 1.4.8.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@WCDB/DemoDB.swift"
+            },
+            {
+              "name": "Realm 20.0.6",
+              "detail": "A Swift store persists an Objective-C user model.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@Realm/JobsRealmUserStore.swift"
+            },
+            {
+              "name": "ObjectBox 5.3.0",
+              "detail": "Sourcery updates the model description and Swift bindings for the Human entity before compilation.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@ObjectBox/ObjectBoxManager.swift"
+            },
+            {
+              "name": "JobsMobileDB 0.1.0-dev",
+              "detail": "Available via CocoaPods as JobsMobileDBKit, with SQLite 3.53.0. Try offline sending, duplicate acknowledgements, paging, rollback and account isolation. Samples are stored in plain text. Use test data only.",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@JobsMobileDB/JobsMobileDBDemoStore.swift"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "podfile",
+      "title": "Podfile and dependencies",
+      "intro": "Edit Podfile.deps to replace a library. Use Podfile for hook timing, build settings and prompts. The two files share the CocoaPods DSL.",
+      "sections": [
+        {
+          "title": "Podfile.deps declares dependencies",
+          "text": "At 3ce81d24 there are 135 uncommented pod declarations across four methods. That total includes subspecs and conditional entries. See the graph for distinct libraries.",
+          "code": "pod 'JobsNetworking',       :path => 'JobsByPods/JobsNetworking@Pods', :testspecs => ['Stability']\npod 'JobsNetworking/Async', :path => 'JobsByPods/JobsNetworking@Pods'\npod 'JobsNetworking/AF5',   :path => 'JobsByPods/JobsNetworking@Pods'",
+          "items": [
+            {
+              "name": "debugPods · 2 declarations",
+              "detail": "JobsDebugPanel and the Swift subspec of LookinServer are Debug-only dependencies. The panel has a dedicated Stability target."
+            },
+            {
+              "name": "testPods · 1 declaration",
+              "detail": "Declares Plan. The main target calls this group, so Plan is also available outside the test target."
+            },
+            {
+              "name": "swiftAppCommon · 51 declarations",
+              "detail": "Networking, storage, UI, media and reactive libraries. Texture/Core and TextureSwiftSupport point to locally maintained third-party directories."
+            },
+            {
+              "name": "byJobs · 81 declarations",
+              "detail": "Uses :path for local modules and selects subspecs for Networking and Refresher. JobsRustOCR also requires its podspec and an XCFramework Info.plist.",
+              "path": "Podfile.deps"
+            }
+          ]
+        },
+        {
+          "title": "Podfile coordinates installation",
+          "text": "The loader looks for Podfile.deps first, then the legacy Podfile.deps.rb. It uses instance_eval inside the DSL to keep target scoping. If neither file exists, it warns and skips this block, including the main target.",
+          "code": "instance_eval(File.read(deps_path), deps_path, 1)\n\n# Call order in the main target\ndebugPods\ntestPods\nswiftAppCommon\nbyJobs",
+          "items": [
+            {
+              "name": "Application and tests",
+              "detail": "The app targets iOS 15.6 with static frameworks. It also declares YTKNetwork and AFNetworking directly. Hosted tests inherit the app’s search paths via inherit! :search_paths.",
+              "path": "Podfile"
+            },
+            {
+              "name": "pre_install and post_install",
+              "detail": "FMDB builds as a dynamic framework. The host drops the redundant sqlite3 linker entry, letting WCDB use its SQLCipher library. Hooks align deployment and script sandbox settings and exclude accidentally captured Package.swift files from compilation."
+            },
+            {
+              "name": "post_integrate",
+              "detail": "Places both files at the top of the Pods root group as Ruby references. It removes duplicates, saves, then reopens the project to check its root object and reference counts. On error, it attempts to restore the original project text and issues a warning."
+            }
+          ]
+        },
+        {
+          "title": "Swift Package generation during install",
+          "text": "A first pass reads the existing sandbox before dependency resolution. On successful exit a second pass reads the new lockfile. Generator failures produce warnings. Quick installs still run both passes. Updates skip them.",
+          "items": [
+            {
+              "name": "Individual libraries",
+              "detail": "Choose a component directory and add the Package.swift next to its podspec. JobsMobileDB remains exclusive to CocoaPods.",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb"
+            },
+            {
+              "name": "Combined product",
+              "detail": "Choose JobsAllPods at the project root. Third-party adapters are cached under SPMSupport/Dependencies. Flutter binaries require separate preparation.",
+              "path": "SPMSupport/README.md"
+            },
+            {
+              "name": "Check what was generated",
+              "detail": "The report lists generated products and omissions for each component. Verify manifest generation, compilation and host execution separately.",
+              "path": ".项目相关报告/本地 Swift Package 生成清单.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "Install and update workflows",
+      "intro": "In either Xcode Behavior, type exactly YES for the full workflow or press Return for the quick workflow. Other input, Ctrl+C or end of input cancels. Running pod directly in a terminal bypasses this mode selection.",
+      "sections": [
+        {
+          "title": "YES · Full workflow",
+          "text": "The launcher checks pod --version before handing control to the project Podfile. Existing environment flags and individual choices remain in effect, including Flutter and Unity setup, SDK upgrades, cache cleanup and test execution.",
+          "diagram": "flowchart TD\n  A[\"Type YES · check CocoaPods\"] --> B{\"Command\"}\n  B -->|install| I[\"Optional report · generate manifests\"]\n  B -->|update| N[\"Network · download fallback · Specs\"]\n  I --> N\n  N --> D{\"Flutter / Unity helpers?\"}\n  D -->|Return| F[\"Prepare Flutter · pub get if needed\"]\n  D -->|Skip| H[\"Check existing helpers and paths\"]\n  F --> H\n  H --> P[\"Load modules · resolve and download\"]\n  P --> V{\"pre_install · SwiftPM checks\"}\n  V -->|Failed| X[\"Stop integration\"]\n  V -->|Passed or skipped| U[\"Handle Unity if enabled and detected\"]\n  U --> K[\"post_install · build settings\"]\n  K --> L[\"post_integrate · restore references\"]\n  L -->|install| R{\"Automatic PIF recovery and check\"}\n  R -->|Failed| E[\"Install exits nonzero\"]\n  R -->|Passed| Z[\"Optional CodeGraph · project Skills\"]\n  Z --> Y[\"Refresh manifests on success\"]\n  L -->|update| Q[\"Optional PIF and CodeGraph\"]",
+          "items": [
+            {
+              "name": "Install preparation",
+              "detail": "The foreground --preflight step offers to generate PodspecDependencyReport before dependency resolution. It reads the available podspecs before this run writes its lockfile.",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/【MacOS】📦Pod Install离线保护.command"
+            },
+            {
+              "name": "Update scope",
+              "detail": "The launcher names no individual Pod, so all eligible dependencies can change. Review the lockfile diff. Update skips the initial report, both manifest passes and project Skills installation.",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command"
+            },
+            {
+              "name": "Failure handling",
+              "detail": "Most optional tasks log a warning and continue. A failed opt-in SwiftPM check stops integration. Mandatory PIF recovery can return a nonzero install result even after the workspace has been written."
+            }
+          ]
+        },
+        {
+          "title": "Return · Quick workflow",
+          "text": "The launcher runs pod install or pod update directly. It disables extra network probes, source archive fallback, interactive Flutter and Unity maintenance, SwiftPM compilation checks, dependency reporting, CodeGraph and Skills. CocoaPods can still download dependencies.",
+          "diagram": "flowchart TD\n  A[\"Return · skip version check\"] --> B{\"Command\"}\n  B -->|install| I[\"Read sandbox and generate manifests\"]\n  B -->|update| U[\"Update all eligible dependencies\"]\n  I --> H{\"Healthy Flutter configuration?\"}\n  U --> H\n  H -->|Yes| F[\"Load Flutter Pods\"]\n  H -->|No| S[\"In-memory stubs · skip Flutter\"]\n  F --> P[\"Resolve and download\"]\n  S --> P\n  P --> K[\"FMDB and host settings · integrate\"]\n  K --> L[\"Restore both Podfile references\"]\n  L -->|install| R{\"Automatic PIF recovery and check\"}\n  R -->|Failed| E[\"Install exits nonzero\"]\n  R -->|Passed| Y[\"Refresh manifests on success\"]\n  L -->|update| Q[\"Finish without PIF recovery\"]",
+          "code": "JOBS_POD_INSTALL_PURE=1\nJOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1\nJOBS_POD_NETWORK_ADAPT=0\nJOBS_POD_GITHUB_ARCHIVE_FALLBACK=0",
+          "items": [
+            {
+              "name": "Four environment flags",
+              "detail": "The launcher passes these variables to the pod child process. It retains public source configuration and lockfile handling. Ordinary dependency errors still fail the command.",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command"
+            },
+            {
+              "name": "Steps that remain",
+              "detail": "Both commands process dependencies, load healthy Flutter Ruby helpers, adjust FMDB linkage and restore project references. Only install also runs the two manifest passes and mandatory PIF recovery."
+            }
+          ]
+        },
+        {
+          "title": "Separate Flutter, Unity and SwiftPM decisions",
+          "text": "At the Flutter and Unity prompt, press Return to continue or type any character to skip. SwiftPM uses the opposite convention. Press Return to skip or type a regular character to run. Without an interactive terminal these optional writes are skipped by default.",
+          "items": [
+            {
+              "name": "Flutter environment and module",
+              "detail": "After FVM, Dart and the iOS engine cache are ready, check the module and SDK podhelper.rb files, Generated.xcconfig and exported paths. At the existing stable SDK prompt, Return upgrades Flutter and selects it globally in FVM.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】配置Flutter环境.sh"
+            },
+            {
+              "name": "Migrated paths",
+              "detail": "For stale settings, the script tries pub get, rechecks, and backs up the old configuration before rebuilding if needed. If health checks still fail, in-memory compatibility methods skip Flutter Pods. Verify Flutter screens separately.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/【MacOS】拉取Flutter侧三方资源.sh"
+            },
+            {
+              "name": "Unity caches",
+              "detail": "Runs only with Unity markers such as .DerivedDataUnity, Unity-iPhone.xcodeproj or ProjectVersion.txt. Intermediate and Library paths are presented separately. Return clears the listed caches, any text skips them.",
+              "path": "Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/【MacOS】清理Unity缓存.sh"
+            },
+            {
+              "name": "Large Unity assets",
+              "detail": "Looks for the split-file merger under Unity/xcode_effectTest/Libraries. Target selection, merging and file operations retain their own prompts. Failures appear as warnings.",
+              "path": "Scripts/ScriptsByPods/【MacOS】解压Unity大资源.sh/【MacOS】解压Unity大资源.sh"
+            },
+            {
+              "name": "Swift Package checks",
+              "detail": "An optional pre_install step resolves, builds and tests the package, then validates the Client. Logging begins after opt-in. Any failure in this check stops integration.",
+              "path": "Scripts/【MacOS】🧠编译通过方可集成进SPM.command/【MacOS】🧠编译通过方可集成进SPM.command"
+            }
+          ]
+        },
+        {
+          "title": "After dependency integration",
+          "text": "post_install updates project settings. Once CocoaPods has written the workspace, post_integrate restores file references and runs the final scripts. Tasks run in the foreground. Check each log to see which steps actually ran.",
+          "items": [
+            {
+              "name": "01 / Restore the PIF session",
+              "detail": "Install calls --pod-install-hook automatically. It waits up to 30 seconds for active builds, safely recycles the relevant idle service and validates the workspace with xcodebuild -list. Update offers recovery only as an optional prompt.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/【MacOS】🧹恢复Xcode PIF构建会话.command"
+            },
+            {
+              "name": "02 / Refresh the code graph",
+              "detail": "The runner skips PIF when already complete. You can choose to update .codegraph and export Markdown. JOBS_SKIP_CODEGRAPH=1 skips the task. Tool or indexing failures issue warnings.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command"
+            },
+            {
+              "name": "03 / Sync project Skills",
+              "detail": "A regular install invokes ScriptsByAI with --yes. Set JOBS_SKIP_AI_SKILLS=1 to opt out. Pure mode and the external-script skip flag also prevent the sync. Integration is preserved if sync fails.",
+              "path": "Scripts/ScriptsByAI.command/ScriptsByAI.command"
+            },
+            {
+              "name": "04 / Refresh SwiftPM manifests",
+              "detail": "A final successful-exit pass regenerates component and aggregate manifests using the new lockfile. If installation fails the callback skips regeneration.",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb"
+            },
+            {
+              "name": "Logs and controls",
+              "detail": "The Xcode launchers write jobs-xcode-pod-install.log.* or jobs-xcode-pod-update.log.* to the temporary directory. JOBS_POD_INSTALL_INTERACTION=check-only only affects supported helper tasks. CocoaPods can still modify the project.",
+              "path": "Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb"
+            }
+          ]
+        },
+        {
+          "title": "How sources and versions are selected",
+          "text": "Full mode checks the source download connection before choosing a public Specs source. These checks are separate because access to a spec does not guarantee access to its Git repository. Project declarations and the lockfile control versions.",
+          "items": [
+            {
+              "name": "Process-local network settings",
+              "detail": "The adapter checks explicit proxies and the current route. When applicable, it probes enabled system candidates. Verified settings are limited to this process and its children.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_network.rb/jobs_cocoapods_network.rb"
+            },
+            {
+              "name": "Limited download fallback",
+              "detail": "Certain network failures for Cache permit another connection to the same repository. AMPopTip 4.12.0 can use its verified official archive. Authentication, certificate and reference errors retain the original failure.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_download_fallback.rb/jobs_cocoapods_download_fallback.rb"
+            },
+            {
+              "name": "Public sources and retries",
+              "detail": "Automatic selection checks an actual podspec and Git connectivity. JOBS_SPECS_SOURCE=cdn or git pins a source for one run. Both modes retain request-level fallback for specific HTTP/2 errors on the official CDN.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scripts",
+      "title": "Scripts directory",
+      "intro": "The snapshot at 3ce81d24 tracks 177 files under Scripts. These include 106 scripts, configurations and test resources, plus 71 README files. Keep the directory structure intact when copying tools.",
+      "sections": [
+        {
+          "title": "Pod installation and maintenance",
+          "text": "Xcode Behaviors, installation hooks, standalone generators and diagnostics.",
+          "items": [
+            {
+              "name": "jobs_pod_output.rb",
+              "detail": "Formats prompts, progress, skips and exit status for terminals and pipelines. Redirected logs use plain text.",
+              "path": "Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb"
+            },
+            {
+              "name": "jobs_podspec_to_spm.rb",
+              "detail": "Builds component Package.swift files and the JobsAllPods aggregate from local podspecs and installed dependencies. Records unsupported features.",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb"
+            },
+            {
+              "name": "jobs_spm_dependencies.json",
+              "detail": "Maps third-party Swift Package products, local paths and remote versions for the generator.",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_spm_dependencies.json"
+            },
+            {
+              "name": "jobs_spm_flutter.rb",
+              "detail": "Adapts Flutter, App, plugin frameworks and registration sources for SwiftPM. Supply binaries built for the intended configuration.",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_spm_flutter.rb"
+            },
+            {
+              "name": "jobs_spm_vendor_adapters.rb",
+              "detail": "Packages third-party sources, resources and licenses from the sandbox for local SwiftPM use.",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_spm_vendor_adapters.rb"
+            },
+            {
+              "name": "jobs_swift_pods_tests.rb",
+              "detail": "Audits local test targets and sources. Builds and tests in a temporary workspace and inspects xcresult.",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb"
+            },
+            {
+              "name": "【MacOS@Xcode】🫘当前工程Pod Install.command",
+              "detail": "Finds the current Xcode project and Podfile. Return starts quick install, YES starts full mode. Each run gets its own log.",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command"
+            },
+            {
+              "name": "【MacOS@Xcode】🫘当前工程Pod Update.command",
+              "detail": "Runs an unrestricted pod update in the current project. All eligible dependencies and the lockfile may change.",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command"
+            },
+            {
+              "name": "【MacOS】codegraph_export_md.command",
+              "detail": "Exports the code graph from .codegraph/codegraph.db as Markdown for exploring symbols and calls.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_export_md.command/【MacOS】codegraph_export_md.command"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command",
+              "detail": "Checks Node, npm and CodeGraph. Offers to create, update or export the index. A project lock prevents concurrent changes.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command"
+            },
+            {
+              "name": "jobs_cocoapods_source.rb",
+              "detail": "Selects public Specs before dependency resolution and handles process-local lockfile mapping and specific CDN retries.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command",
+              "detail": "Compares public sources via actual spec requests and Git connectivity, returning the selected URL for automatic or manual use.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/【MacOS】🌐CocoaPods源自动选择.command"
+            },
+            {
+              "name": "jobs_cocoapods_download_fallback.rb",
+              "detail": "Limits fallback to a new connection for Cache or a verified AMPopTip archive, preserving locked source information.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_download_fallback.rb/jobs_cocoapods_download_fallback.rb"
+            },
+            {
+              "name": "jobs_cocoapods_network.rb",
+              "detail": "Probes a real Git connection and applies verified network settings only to the current installation and its children.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_network.rb/jobs_cocoapods_network.rb"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command",
+              "detail": "Runs standalone source-download diagnostics. The Podfile loads Ruby modules from this package for actual installation.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/【MacOS】🌐CocoaPods网络适配.command"
+            },
+            {
+              "name": "jobs_pod_install_offline_guard.rb",
+              "detail": "Recognizes install, handles preflight tasks and forwards the interaction mode. Update checks brew after the helper prompt.",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb"
+            },
+            {
+              "name": "【MacOS】📦Pod Install离线保护.command",
+              "detail": "Runs the report during --preflight and pending PIF or CodeGraph work during --post-integrate. Supports --check-only.",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/【MacOS】📦Pod Install离线保护.command"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command",
+              "detail": "Scans podspecs and produces PodspecDependencyReport with analysis, Mermaid, Graphviz and an interactive HTML graph.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/【MacOS】🔍查询Xcode工程依赖关系.command"
+            },
+            {
+              "name": "【MacOS】🧹恢复Xcode PIF构建会话.command",
+              "detail": "Checks active builds and Xcode services, restores PIF and validates the workspace. The mandatory install hook fails on recovery errors.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/【MacOS】🧹恢复Xcode PIF构建会话.command"
+            },
+            {
+              "name": "ScriptsByPods / README.md",
+              "detail": "Maps Xcode Behaviors, Podfile hooks and test entry points. Keep each script package intact when moving it.",
+              "path": "Scripts/ScriptsByPods/README.md"
+            },
+            {
+              "name": "jobs_pod_output.rb / README.md",
+              "detail": "Usage and prerequisites. Formats prompts, progress, skips and exit status for terminals and pipelines. Redirected logs use plain text.",
+              "path": "Scripts/ScriptsByPods/jobs_pod_output.rb/README.md"
+            },
+            {
+              "name": "jobs_podspec_to_spm.rb / README.md",
+              "detail": "Usage and prerequisites. Builds component Package.swift files and the JobsAllPods aggregate from local podspecs and installed dependencies. Records unsupported features.",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/README.md"
+            },
+            {
+              "name": "jobs_swift_pods_tests.rb / README.md",
+              "detail": "Usage and prerequisites. Audits local test targets and sources. Builds and tests in a temporary workspace and inspects xcresult.",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/README.md"
+            },
+            {
+              "name": "【MacOS@Xcode】🫘当前工程Pod Install.command / README.md",
+              "detail": "Usage and prerequisites. Finds the current Xcode project and Podfile. Return starts quick install, YES starts full mode. Each run gets its own log.",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/README.md"
+            },
+            {
+              "name": "【MacOS@Xcode】🫘当前工程Pod Update.command / README.md",
+              "detail": "Usage and prerequisites. Runs an unrestricted pod update in the current project. All eligible dependencies and the lockfile may change.",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_export_md.command / README.md",
+              "detail": "Usage and prerequisites. Exports the code graph from .codegraph/codegraph.db as Markdown for exploring symbols and calls.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_export_md.command/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / README.md",
+              "detail": "Usage and prerequisites. Checks Node, npm and CodeGraph. Offers to create, update or export the index. A project lock prevents concurrent changes.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command / README.md",
+              "detail": "Usage and prerequisites. Compares public sources via actual spec requests and Git connectivity, returning the selected URL for automatic or manual use.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command / jobs_cocoapods_source.rb / README.md",
+              "detail": "Usage and prerequisites. Selects public Specs before dependency resolution and handles process-local lockfile mapping and specific CDN retries.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / README.md",
+              "detail": "Usage and prerequisites. Runs standalone source-download diagnostics. The Podfile loads Ruby modules from this package for actual installation.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / jobs_cocoapods_download_fallback.rb / README.md",
+              "detail": "Usage and prerequisites. Limits fallback to a new connection for Cache or a verified AMPopTip archive, preserving locked source information.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_download_fallback.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / jobs_cocoapods_network.rb / README.md",
+              "detail": "Usage and prerequisites. Probes a real Git connection and applies verified network settings only to the current installation and its children.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_network.rb/README.md"
+            },
+            {
+              "name": "【MacOS】📦Pod Install离线保护.command / README.md",
+              "detail": "Usage and prerequisites. Runs the report during --preflight and pending PIF or CodeGraph work during --post-integrate. Supports --check-only.",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/README.md"
+            },
+            {
+              "name": "【MacOS】📦Pod Install离线保护.command / jobs_pod_install_offline_guard.rb / README.md",
+              "detail": "Usage and prerequisites. Recognizes install, handles preflight tasks and forwards the interaction mode. Update checks brew after the helper prompt.",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / README.md",
+              "detail": "Usage and prerequisites. Scans podspecs and produces PodspecDependencyReport with analysis, Mermaid, Graphviz and an interactive HTML graph.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/README.md"
+            },
+            {
+              "name": "【MacOS】🧹恢复Xcode PIF构建会话.command / README.md",
+              "detail": "Usage and prerequisites. Checks active builds and Xcode services, restores PIF and validates the workspace. The mandatory install hook fails on recovery errors.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Flutter and Unity",
+          "text": "Environment setup, module path repair, asset merging and cleanup. The packages also contain shared network and retry functions.",
+          "items": [
+            {
+              "name": "【MacOS】FlutterSDK命令适配.sh",
+              "detail": "Invokes SDK commands while preserving the interpreter, stdin and arguments. Network choices stay within the child process.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】FlutterSDK命令适配.sh/【MacOS】FlutterSDK命令适配.sh"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】FlutterSDK网络选路.zsh",
+              "detail": "Selects an available SDK download route while restoring the Flutter module.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh"
+            },
+            {
+              "name": "【MacOS】SDK获取重试.zsh",
+              "detail": "Provides interruptible retry functions for SDK downloads, including task and log tracking.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】SDK获取重试.zsh/【MacOS】SDK获取重试.zsh"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh",
+              "detail": "Locates the Flutter module, runs pub get and rechecks helper and export paths. Also supports --xcode-offline during builds.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/【MacOS】拉取Flutter侧三方资源.sh"
+            },
+            {
+              "name": "【MacOS】清理Unity缓存.sh",
+              "detail": "Clears confirmed, regenerable Unity Library caches separately from Podfile intermediate-directory cleanup.",
+              "path": "Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/【MacOS】清理Unity缓存.sh"
+            },
+            {
+              "name": "【MacOS】解压Unity大资源.sh",
+              "detail": "Finds the Unity resource merger. Preserves destination and file operation prompts, and warns on failure.",
+              "path": "Scripts/ScriptsByPods/【MacOS】解压Unity大资源.sh/【MacOS】解压Unity大资源.sh"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / 【MacOS】FlutterSDK网络选路.zsh",
+              "detail": "Chooses an SDK download route for Flutter setup and isolates the selected environment in child processes.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh",
+              "detail": "Checks FVM, Flutter, Dart, iOS engine caches and module dependencies, prompting for installs and upgrades.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】配置Flutter环境.sh"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / README.md",
+              "detail": "Usage and prerequisites. Locates the Flutter module, runs pub get and rechecks helper and export paths. Also supports --xcode-offline during builds.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】FlutterSDK命令适配.sh / README.md",
+              "detail": "Usage and prerequisites. Invokes SDK commands while preserving the interpreter, stdin and arguments. Network choices stay within the child process.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】FlutterSDK命令适配.sh/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】FlutterSDK网络选路.zsh / README.md",
+              "detail": "Usage and prerequisites. Selects an available SDK download route while restoring the Flutter module.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】FlutterSDK网络选路.zsh/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】SDK获取重试.zsh / README.md",
+              "detail": "Usage and prerequisites. Provides interruptible retry functions for SDK downloads, including task and log tracking.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】SDK获取重试.zsh/README.md"
+            },
+            {
+              "name": "【MacOS】清理Unity缓存.sh / README.md",
+              "detail": "Usage and prerequisites. Clears confirmed, regenerable Unity Library caches separately from Podfile intermediate-directory cleanup.",
+              "path": "Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/README.md"
+            },
+            {
+              "name": "【MacOS】解压Unity大资源.sh / README.md",
+              "detail": "Usage and prerequisites. Finds the Unity resource merger. Preserves destination and file operation prompts, and warns on failure.",
+              "path": "Scripts/ScriptsByPods/【MacOS】解压Unity大资源.sh/README.md"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / README.md",
+              "detail": "Usage and prerequisites. Checks FVM, Flutter, Dart, iOS engine caches and module dependencies, prompting for installs and upgrades.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/README.md"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / 【MacOS】FlutterSDK网络选路.zsh / README.md",
+              "detail": "Usage and prerequisites. Chooses an SDK download route for Flutter setup and isolates the selected environment in child processes.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】FlutterSDK网络选路.zsh/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Installation script tests",
+          "text": "Use the complete path to distinguish similarly named tests. Many run in temporary directories with test doubles or pseudo-terminals.",
+          "items": [
+            {
+              "name": "jobs_swift_pods_tests.rb / run_regression.rb",
+              "detail": "Uses stand-in commands to check runner timeouts, child cleanup and interpretation of official test results.",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/Tests/run_regression.rb/run_regression.rb"
+            },
+            {
+              "name": "init_workflow_test.rb",
+              "detail": "Simulates missing tools, installation, indexing and export in a temporary project without actually installing tools.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/init_workflow_test.rb/init_workflow_test.rb"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / interaction_test.rb",
+              "detail": "Uses a pseudo-terminal to check update, rebuild, export and cancellation prompts alongside plain-text logs.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/interaction_test.rb/interaction_test.rb"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / network_regression.rb",
+              "detail": "Isolates the CodeGraph package’s Homebrew network functions with simulated routes and failures.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/network_regression.rb/network_regression.rb"
+            },
+            {
+              "name": "podfile_readiness.rb",
+              "detail": "Simulates missing helpers and migrated SDK paths in a temporary directory. Can also check real project settings.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/podfile_readiness.rb/podfile_readiness.rb"
+            },
+            {
+              "name": "test_sdk_network.py",
+              "detail": "Uses local stand-ins to test SDK network probes and command adaptation without downloading an SDK.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/test_sdk_network.py/test_sdk_network.py"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】run_regression.zsh",
+              "detail": "Simulates Flutter discovery, prompts, dependency resolution and recovery from failed configuration regeneration.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/【MacOS】run_regression.zsh/【MacOS】run_regression.zsh"
+            },
+            {
+              "name": "interaction_regression.rb",
+              "detail": "Uses a pseudo-terminal and a temporary repository to verify configuration prompts, cancellation and fallback.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / 【MacOS】run_regression.zsh",
+              "detail": "Uses test doubles for FVM discovery, SDK startup, platform caches, upgrades and pub failure handling.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/【MacOS】run_regression.zsh/【MacOS】run_regression.zsh"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command / run_regression.rb",
+              "detail": "Uses isolated fixtures for public source selection, lockfile mapping and fallback without a real installation.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/Tests/run_regression.rb/run_regression.rb"
+            },
+            {
+              "name": "download_fallback_test.rb",
+              "detail": "Tests source fallback eligibility, retry bounds and error preservation to avoid substituting other versions or repositories.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/download_fallback_test.rb/download_fallback_test.rb"
+            },
+            {
+              "name": "network_test.rb",
+              "detail": "Simulates explicit proxies, the original route, system candidates and timeout handling.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/network_test.rb/network_test.rb"
+            },
+            {
+              "name": "podfile_integration_test.rb",
+              "detail": "Checks the order, entry points and fallback behavior of Podfile networking and Specs selection.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/podfile_integration_test.rb/podfile_integration_test.rb"
+            },
+            {
+              "name": "interaction_workflow_test.rb",
+              "detail": "Tests report, PIF and CodeGraph execution, read-only checks, interactive skips and failure handling.",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/Tests/interaction_workflow_test.rb/interaction_workflow_test.rb"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / interaction_test.rb",
+              "detail": "Checks dependency graph prompts, cancellation and returning to the parent menu in a pseudo-terminal.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/interaction_test.rb/interaction_test.rb"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / network_regression.rb",
+              "detail": "Isolates Homebrew network probes and failures encountered when generating the dependency report.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/network_regression.rb/network_regression.rb"
+            },
+            {
+              "name": "jobs_swift_pods_tests.rb / run_regression.rb / README.md",
+              "detail": "Usage and prerequisites. Uses stand-in commands to check runner timeouts, child cleanup and interpretation of official test results.",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/Tests/run_regression.rb/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / init_workflow_test.rb / README.md",
+              "detail": "Usage and prerequisites. Simulates missing tools, installation, indexing and export in a temporary project without actually installing tools.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/init_workflow_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / interaction_test.rb / README.md",
+              "detail": "Usage and prerequisites. Uses a pseudo-terminal to check update, rebuild, export and cancellation prompts alongside plain-text logs.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/interaction_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / network_regression.rb / README.md",
+              "detail": "Usage and prerequisites. Isolates the CodeGraph package’s Homebrew network functions with simulated routes and failures.",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/network_regression.rb/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / podfile_readiness.rb / README.md",
+              "detail": "Usage and prerequisites. Simulates missing helpers and migrated SDK paths in a temporary directory. Can also check real project settings.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/podfile_readiness.rb/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / test_sdk_network.py / README.md",
+              "detail": "Usage and prerequisites. Uses local stand-ins to test SDK network probes and command adaptation without downloading an SDK.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/test_sdk_network.py/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】run_regression.zsh / README.md",
+              "detail": "Usage and prerequisites. Simulates Flutter discovery, prompts, dependency resolution and recovery from failed configuration regeneration.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/【MacOS】run_regression.zsh/README.md"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / interaction_regression.rb / README.md",
+              "detail": "Usage and prerequisites. Uses a pseudo-terminal and a temporary repository to verify configuration prompts, cancellation and fallback.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/README.md"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / 【MacOS】run_regression.zsh / README.md",
+              "detail": "Usage and prerequisites. Uses test doubles for FVM discovery, SDK startup, platform caches, upgrades and pub failure handling.",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/【MacOS】run_regression.zsh/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command / run_regression.rb / README.md",
+              "detail": "Usage and prerequisites. Uses isolated fixtures for public source selection, lockfile mapping and fallback without a real installation.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/Tests/run_regression.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / download_fallback_test.rb / README.md",
+              "detail": "Usage and prerequisites. Tests source fallback eligibility, retry bounds and error preservation to avoid substituting other versions or repositories.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/download_fallback_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / network_test.rb / README.md",
+              "detail": "Usage and prerequisites. Simulates explicit proxies, the original route, system candidates and timeout handling.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/network_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / podfile_integration_test.rb / README.md",
+              "detail": "Usage and prerequisites. Checks the order, entry points and fallback behavior of Podfile networking and Specs selection.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/podfile_integration_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】📦Pod Install离线保护.command / interaction_workflow_test.rb / README.md",
+              "detail": "Usage and prerequisites. Tests report, PIF and CodeGraph execution, read-only checks, interactive skips and failure handling.",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/Tests/interaction_workflow_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / interaction_test.rb / README.md",
+              "detail": "Usage and prerequisites. Checks dependency graph prompts, cancellation and returning to the parent menu in a pseudo-terminal.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/interaction_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / network_regression.rb / README.md",
+              "detail": "Usage and prerequisites. Isolates Homebrew network probes and failures encountered when generating the dependency report.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/network_regression.rb/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Development and packaging",
+          "text": "Xcode automatically runs save_device_ipa_after_build.command. The remaining downloads, tool installers, sandbox changes and standalone packaging tools are manual. Check the affected paths first.",
+          "items": [
+            {
+              "name": "save_device_ipa_after_build.command",
+              "detail": "Packages the current app in a temporary directory. After validation succeeds it clears build and saves this one IPA.",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Hammerspoon热键配置.command",
+              "detail": "Downloads Hammerspoon hotkeys into HotKey@Hammerspoon beside the script. Check for local edits before replacing them.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Hammerspoon热键配置.command/【MacOS】⏬双击下载Hammerspoon热键配置.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs@Info.plist.command",
+              "detail": "Fetches the Info.plist template repository for new projects.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs@Info.plist.command/【MacOS】⏬双击下载Jobs@Info.plist.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs支持软件.command",
+              "detail": "Gets the JobsSoftware.MacOS software list and resources for workstation setup.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs支持软件.command/【MacOS】⏬双击下载Jobs支持软件.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs系统环境配置.command",
+              "detail": "Downloads shell configuration for a new computer or a restore.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs系统环境配置.command/【MacOS】⏬双击下载Jobs系统环境配置.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载SourceTree效率脚本.command",
+              "detail": "Clones the Sourcetree action library into the home directory for later registration.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载SourceTree效率脚本.command/【MacOS】⏬双击下载SourceTree效率脚本.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载iOS效率脚本.command",
+              "detail": "Fetches JobsCommand-iOS helpers to copy into the target project.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载iOS效率脚本.command/【MacOS】⏬双击下载iOS效率脚本.command"
+            },
+            {
+              "name": "【MacOS】⏬命令行下载Xcode模拟器配件.command",
+              "detail": "Clears selected Xcode caches, then downloads the simulator platform with xcodebuild -downloadPlatform iOS. Requires network access and disk space.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬命令行下载Xcode模拟器配件.command/【MacOS】⏬命令行下载Xcode模拟器配件.command"
+            },
+            {
+              "name": "【MacOS】⚙️双击安装Cocoapods.command",
+              "detail": "Checks command-line tools, Ruby and the package environment, preferring Homebrew for CocoaPods with a Gem fallback.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击安装Cocoapods.command/【MacOS】⚙️双击安装Cocoapods.command"
+            },
+            {
+              "name": "【MacOS】⚙️双击安装Homebrew.command",
+              "detail": "Runs the official Homebrew installer and installs several development tools. This changes the local system.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击安装Homebrew.command/【MacOS】⚙️双击安装Homebrew.command"
+            },
+            {
+              "name": "【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command",
+              "detail": "Sets ENABLE_USER_SCRIPT_SANDBOXING to NO in selected projects. Review affected files before running.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command/【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command"
+            },
+            {
+              "name": "【MacOS】💉修复新版本Xcode缺失 libarclite.command",
+              "detail": "Retrieves legacy ARC libraries and writes them into the active Xcode toolchain. Administrator privileges may be required.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】💉修复新版本Xcode缺失 libarclite.command/【MacOS】💉修复新版本Xcode缺失 libarclite.command"
+            },
+            {
+              "name": "【MacOS】📦双击自动生成ipa文件.command",
+              "detail": "Selects a project and scheme, runs a device build and exports an IPA to the desktop or chosen destination. Separate from the automatic final phase.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】📦双击自动生成ipa文件.command/【MacOS】📦双击自动生成ipa文件.command"
+            },
+            {
+              "name": "CodeX+UnderstandAnything.command",
+              "detail": "Checks Codex and Understand Anything, locates Xcode projects and suggests a command for a Chinese knowledge graph. Installation, upgrades and launch require separate confirmation.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧑‍⚕️CodeX+UnderstandAnything.command/CodeX+UnderstandAnything.command"
+            },
+            {
+              "name": "ScriptsByDevTools / README.md",
+              "detail": "Manual packaging, automated inspection and the build-time IPA snapshot tool.",
+              "path": "Scripts/ScriptsByDevTools/README.md"
+            },
+            {
+              "name": "save_device_ipa_after_build.command / README.md",
+              "detail": "Usage and prerequisites. Packages the current app in a temporary directory. After validation succeeds it clears build and saves this one IPA.",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Hammerspoon热键配置.command / README.md",
+              "detail": "Usage and prerequisites. Downloads Hammerspoon hotkeys into HotKey@Hammerspoon beside the script. Check for local edits before replacing them.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Hammerspoon热键配置.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs@Info.plist.command / README.md",
+              "detail": "Usage and prerequisites. Fetches the Info.plist template repository for new projects.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs@Info.plist.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs支持软件.command / README.md",
+              "detail": "Usage and prerequisites. Gets the JobsSoftware.MacOS software list and resources for workstation setup.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs支持软件.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs系统环境配置.command / README.md",
+              "detail": "Usage and prerequisites. Downloads shell configuration for a new computer or a restore.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs系统环境配置.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载SourceTree效率脚本.command / README.md",
+              "detail": "Usage and prerequisites. Clones the Sourcetree action library into the home directory for later registration.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载SourceTree效率脚本.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载iOS效率脚本.command / README.md",
+              "detail": "Usage and prerequisites. Fetches JobsCommand-iOS helpers to copy into the target project.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载iOS效率脚本.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬命令行下载Xcode模拟器配件.command / README.md",
+              "detail": "Usage and prerequisites. Clears selected Xcode caches, then downloads the simulator platform with xcodebuild -downloadPlatform iOS. Requires network access and disk space.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬命令行下载Xcode模拟器配件.command/README.md"
+            },
+            {
+              "name": "【MacOS】⚙️双击安装Cocoapods.command / README.md",
+              "detail": "Usage and prerequisites. Checks command-line tools, Ruby and the package environment, preferring Homebrew for CocoaPods with a Gem fallback.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击安装Cocoapods.command/README.md"
+            },
+            {
+              "name": "【MacOS】⚙️双击安装Homebrew.command / README.md",
+              "detail": "Usage and prerequisites. Runs the official Homebrew installer and installs several development tools. This changes the local system.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击安装Homebrew.command/README.md"
+            },
+            {
+              "name": "【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command / README.md",
+              "detail": "Usage and prerequisites. Sets ENABLE_USER_SCRIPT_SANDBOXING to NO in selected projects. Review affected files before running.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command/README.md"
+            },
+            {
+              "name": "【MacOS】💉修复新版本Xcode缺失 libarclite.command / README.md",
+              "detail": "Usage and prerequisites. Retrieves legacy ARC libraries and writes them into the active Xcode toolchain. Administrator privileges may be required.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】💉修复新版本Xcode缺失 libarclite.command/README.md"
+            },
+            {
+              "name": "【MacOS】📦双击自动生成ipa文件.command / README.md",
+              "detail": "Usage and prerequisites. Selects a project and scheme, runs a device build and exports an IPA to the desktop or chosen destination. Separate from the automatic final phase.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】📦双击自动生成ipa文件.command/README.md"
+            },
+            {
+              "name": "【MacOS】🧑‍⚕️CodeX+UnderstandAnything.command / README.md",
+              "detail": "Usage and prerequisites. Checks Codex and Understand Anything, locates Xcode projects and suggests a command for a Chinese knowledge graph. Installation, upgrades and launch require separate confirmation.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧑‍⚕️CodeX+UnderstandAnything.command/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Automated iOS inspection",
+          "text": "Target settings, coverage plans and a standalone test runner. Reports stay on the local machine. Plans list intended coverage only.",
+          "items": [
+            {
+              "name": ".gitignore",
+              "detail": "Ignores local Reports and retains the shared scheme required by the test runner.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/.gitignore"
+            },
+            {
+              "name": "CoverageTool.swift",
+              "detail": "Validates plans and source fingerprints, generates XCTest methods and consolidates events, reports and unexecuted scenarios.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/CoverageTool.swift/CoverageTool.swift"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / Flows.json",
+              "detail": "Defines actions and expected results for 206 login, navigation, gesture and component scenarios.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/Flows.json"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / SourceAudit.json",
+              "detail": "Maps static navigation and gesture scans, classifications and known gaps to the coverage plan.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/SourceAudit.json"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / routes.json",
+              "detail": "Records 398 page or parameterized routes and source locations. Recheck migrated paths and fingerprints before running.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/routes.json"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / project.pbxproj",
+              "detail": "Defines the independent JobsCrashCrawler project and test target, separate from the host app.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Runner/JobsCrashCrawler.xcodeproj/project.pbxproj"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / JobsCrashCrawler.xcscheme",
+              "detail": "Shares build and test settings so the command line can select the same runner scheme.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Runner/JobsCrashCrawler.xcodeproj/xcshareddata/xcschemes/JobsCrashCrawler.xcscheme"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / JobsCrashCrawlerTests.swift",
+              "detail": "Uses XCUITest to open the target app, interact with controls, verify arrival and foreground state, and save evidence.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Runner/JobsCrashCrawlerTests.swift"
+            },
+            {
+              "name": "Target.plist",
+              "detail": "Provides host identity and project settings so the runner can find the installed Debug app.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Target.plist"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command",
+              "detail": "Selects a device or simulator and runs the inspection. The complete plan requires Debug support and a matching source revision.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/【MacOS】🧪iOS自动巡检.command"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / CoverageTool.swift / README.md",
+              "detail": "Usage and prerequisites. Validates plans and source fingerprints, generates XCTest methods and consolidates events, reports and unexecuted scenarios.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/CoverageTool.swift/README.md"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / Coverage / README.md",
+              "detail": "Explains coverage rules for pages, flows, gestures, components and unexecuted scenarios.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/README.md"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / README.md",
+              "detail": "Usage and prerequisites. Selects a device or simulator and runs the inspection. The complete plan requires Debug support and a matching source revision.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Project tests and evidence",
+          "text": "Test runners, fixtures, runtime probes and dated validation records.",
+          "items": [
+            {
+              "name": "main.swift",
+              "detail": "Runs Core Data user-store tests against isolated data to check reads, writes and persistence.",
+              "path": "Scripts/Tests/JobsCoreDataUserStoreTests/main.swift"
+            },
+            {
+              "name": "Acceptance-2026-10-05.json",
+              "detail": "Preserves the component inventory, builds, hosted tests, privacy resources and supporting evidence from 2026-10-05.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Acceptance-2026-10-05.json"
+            },
+            {
+              "name": "ByUIKitFixture.swift",
+              "detail": "Supplies an ISO8601DateFormatter factory for command-line numeric tests without depending on UIKit.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/Fixtures/ByUIKitFixture.swift"
+            },
+            {
+              "name": "DSLFixture.swift",
+              "detail": "Re-exports required modules for the CLI fixture. Production DSL factories need separate tests.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/Fixtures/DSLFixture.swift"
+            },
+            {
+              "name": "TimerFixture.swift",
+              "detail": "Provides a GCD timer substitute for isolated Worker tests.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift"
+            },
+            {
+              "name": "JobsBlockStorageRegression.swift",
+              "detail": "Exercises cleanup, replacement, reentrant destruction and release of callbacks on NSObject and pure Swift hosts.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift"
+            },
+            {
+              "name": "JobsL10nRegression.swift",
+              "detail": "Uses isolated preferences to test language switching, Bundle overrides, rebinding and release.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift"
+            },
+            {
+              "name": "JobsMarkdownWebKitRegression.swift",
+              "detail": "Loads bundled documents in WKWebView and verifies content rules, anchors and network permissions.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift"
+            },
+            {
+              "name": "JobsNumericRegression.swift",
+              "detail": "Tests boundaries in SafeCodable, Snowflake, UserDefaults, array construction and integer utilities.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsNumericRegression.swift"
+            },
+            {
+              "name": "JobsPatchRegression.swift",
+              "detail": "Covers runtime patch inheritance isolation, signature compatibility, snapshots, out-of-order rollback and concurrent installation.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsPatchRegression.swift"
+            },
+            {
+              "name": "JobsWorkerTaskRegression.swift",
+              "detail": "Covers cross-queue tasks, cancellation, final events, replacement under the same key and resource recovery.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift"
+            },
+            {
+              "name": "Core / run_regressions.rb / run_regressions.rb",
+              "detail": "Compiles and executes core tests, keeping separate logs and an aggregated result.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/run_regressions.rb"
+            },
+            {
+              "name": "BluetoothRegression.swift",
+              "detail": "Combines CoreBluetooth types and controlled events to verify scan expiry, queuing, packet sizes, retries and reentrant callbacks.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/BluetoothRegression.swift"
+            },
+            {
+              "name": "CryptoRegression.swift",
+              "detail": "Exercises system cryptographic APIs for parameter validation, authentication error handling and format compatibility.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/CryptoRegression.swift"
+            },
+            {
+              "name": "LockReleaseRegression.swift",
+              "detail": "Uses separate processes to detect reentrant cleanup deadlocks in tokens, caches and connections.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/LockReleaseRegression.swift"
+            },
+            {
+              "name": "NativeDSLFactoryFixture.swift",
+              "detail": "Provides JSONDecoder and URLSessionConfiguration factories for CLI tests while preserving the real transport.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/NativeDSLFactoryFixture.swift"
+            },
+            {
+              "name": "NetworkHTTPRegression.swift",
+              "detail": "Uses local HTTP to verify request bodies, status codes, truncated responses, uploads and file protection.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/NetworkHTTPRegression.swift"
+            },
+            {
+              "name": "NetworkRegression.swift",
+              "detail": "Uses a controlled client to test completion, cancellation, caching, upload and download timing.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/NetworkRegression.swift"
+            },
+            {
+              "name": "WebSocketRegression.swift",
+              "detail": "Verifies URLSessionWebSocketTask with a local handshake, echo, heartbeat and reconnect scenarios.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/WebSocketRegression.swift"
+            },
+            {
+              "name": "Network / run_regressions.rb / run_regressions.rb",
+              "detail": "Runs network and Bluetooth groups, recording each step’s results, process status and failure logs.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/run_regressions.rb"
+            },
+            {
+              "name": "StaticValidation-2026-10-05.json",
+              "detail": "Records historical static checks for podspecs, READMEs, privacy manifests, subspecs and local links.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/StaticValidation-2026-10-05.json"
+            },
+            {
+              "name": "JobsUIKitRegression.swift",
+              "detail": "Runs hosted XCTest cases for color conversion, window lookup, picker cancellation, WebKit, calendar, comments, scaling and CAPTCHA.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift"
+            },
+            {
+              "name": "validate_builds.rb / validate_builds.rb",
+              "detail": "Discovers local Pods and builds their actual Xcode targets and host. Supports batch builds and skipping the host.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/validate_builds.rb"
+            },
+            {
+              "name": "validate_builds_test.rb / validate_builds_test.rb",
+              "detail": "Uses fixtures to test the build validator’s target selection, command construction and result handling.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/validate_builds_test.rb"
+            },
+            {
+              "name": "JobsSwiftBlockRegression.swift",
+              "detail": "Compiles real NSObject factory and callback code to test creation, binding and execution.",
+              "path": "Scripts/Tests/JobsSwiftBlockRegression.swift"
+            },
+            {
+              "name": "RootRecentDemoStoreTests.swift",
+              "detail": "Tests recent demo history, deduplication and persistence.",
+              "path": "Scripts/Tests/RootRecentDemoStoreTests.swift"
+            },
+            {
+              "name": "WebKitRuntimeProbe.swift",
+              "detail": "Loads WebKit in the chosen simulator to detect missing runtime components before business tests.",
+              "path": "Scripts/Tests/SimulatorRuntime/WebKitRuntimeProbe.swift"
+            },
+            {
+              "name": "select_simulator.rb / select_simulator.rb",
+              "detail": "Selects a simulator from available devices and runtimes and provides a shared CI destination.",
+              "path": "Scripts/Tests/SimulatorRuntime/select_simulator.rb"
+            },
+            {
+              "name": "selection_regression.rb / selection_regression.rb",
+              "detail": "Uses device fixtures to verify runtime selection, device filtering and WebKit probe integration.",
+              "path": "Scripts/Tests/SimulatorRuntime/selection_regression.rb"
+            },
+            {
+              "name": "Core / README.md",
+              "detail": "Explains where the suite uses production code, CLI fixtures or optional WebKit tests.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/README.md"
+            },
+            {
+              "name": "Network / README.md",
+              "detail": "Describes local HTTP, WebSocket, controlled transport and simulated Bluetooth coverage.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/README.md"
+            },
+            {
+              "name": "Tests / README.md",
+              "detail": "Entry points and boundaries for core, network, host, simulator and CI checks.",
+              "path": "Scripts/Tests/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Project tools and local services",
+          "text": "Sync Skills, run local services, fetch documents and macro dependencies, or build binary packages. Local services end with the tool process.",
+          "items": [
+            {
+              "name": "ScriptsByAI.command",
+              "detail": "Syncs four shared Skills and project-specific rules into .agents/skills. Records the source revision in skills-lock.json. A regular install calls this script with --yes.",
+              "path": "Scripts/ScriptsByAI.command/ScriptsByAI.command"
+            },
+            {
+              "name": "Skills.list",
+              "detail": "Lists only jobs-swift and jobs-podspec. The installer adds the shared rules.",
+              "path": "Scripts/ScriptsByAI.command/Skills.list"
+            },
+            {
+              "name": "websocket_chat.dart",
+              "detail": "Implements a LAN WebSocket service on port 8765 by default. The phone and terminal can exchange text.",
+              "path": "Scripts/tools/【MacOS】websocket_chat.command/websocket_chat.dart"
+            },
+            {
+              "name": "【MacOS】websocket_chat.command",
+              "detail": "Checks the Dart SDK and launches the bundled chat tool. Downloading a missing SDK needs separate approval.",
+              "path": "Scripts/tools/【MacOS】websocket_chat.command/【MacOS】websocket_chat.command"
+            },
+            {
+              "name": "【MacOS】Mock.command",
+              "detail": "Starts a local mock service from the project’s sample JSON directory for API debugging.",
+              "path": "Scripts/【MacOS】Mock.command/【MacOS】Mock.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs支持文档.command",
+              "detail": "Clones JobsDocs into SwiftDoc.md/JobsDocs.md and opens the folder in Finder.",
+              "path": "Scripts/【MacOS】⏬双击下载Jobs支持文档.command/【MacOS】⏬双击下载Jobs支持文档.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载swift-syntax.command",
+              "detail": "Resolves the Macro demo’s swift-syntax dependency in JobsBySwiftPackageManager.",
+              "path": "Scripts/【MacOS】⏬双击下载swift-syntax.command/【MacOS】⏬双击下载swift-syntax.command"
+            },
+            {
+              "name": "【MacOS】⚙️双击运行本地直播服务器.command",
+              "detail": "Checks Node, npm and media tools, then starts NodeMediaServer for the streaming example.",
+              "path": "Scripts/【MacOS】⚙️双击运行本地直播服务器.command/【MacOS】⚙️双击运行本地直播服务器.command"
+            },
+            {
+              "name": "【MacOS】📦生成JobsTextTools.xcframework.command",
+              "detail": "Archives device and simulator slices and checks module imports before exporting the JobsTextTools XCFramework, ZIP and checksum.",
+              "path": "Scripts/【MacOS】📦生成JobsTextTools.xcframework.command/【MacOS】📦生成JobsTextTools.xcframework.command"
+            },
+            {
+              "name": "【MacOS】🧠编译通过方可集成进SPM.command",
+              "detail": "Resolves, builds and tests the local Swift Package, then verifies the Client. Available manually or as a blocking opt-in pre_install check.",
+              "path": "Scripts/【MacOS】🧠编译通过方可集成进SPM.command/【MacOS】🧠编译通过方可集成进SPM.command"
+            },
+            {
+              "name": "Scripts / README.md",
+              "detail": "Index of development, installation and validation tools arranged by when to use each one.",
+              "path": "Scripts/README.md"
+            },
+            {
+              "name": "ScriptsByAI.command / README.md",
+              "detail": "Shared Skills and project rules, dependencies, sync location, lockfile and opt-out flags.",
+              "path": "Scripts/ScriptsByAI.command/README.md"
+            },
+            {
+              "name": "【MacOS】websocket_chat.command / README.md",
+              "detail": "Usage and prerequisites. Checks the Dart SDK and launches the bundled chat tool. Downloading a missing SDK needs separate approval.",
+              "path": "Scripts/tools/【MacOS】websocket_chat.command/README.md"
+            },
+            {
+              "name": "【MacOS】Mock.command / README.md",
+              "detail": "Usage and prerequisites. Starts a local mock service from the project’s sample JSON directory for API debugging.",
+              "path": "Scripts/【MacOS】Mock.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs支持文档.command / README.md",
+              "detail": "Usage and prerequisites. Clones JobsDocs into SwiftDoc.md/JobsDocs.md and opens the folder in Finder.",
+              "path": "Scripts/【MacOS】⏬双击下载Jobs支持文档.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载swift-syntax.command / README.md",
+              "detail": "Usage and prerequisites. Resolves the Macro demo’s swift-syntax dependency in JobsBySwiftPackageManager.",
+              "path": "Scripts/【MacOS】⏬双击下载swift-syntax.command/README.md"
+            },
+            {
+              "name": "【MacOS】⚙️双击运行本地直播服务器.command / README.md",
+              "detail": "Usage and prerequisites. Checks Node, npm and media tools, then starts NodeMediaServer for the streaming example.",
+              "path": "Scripts/【MacOS】⚙️双击运行本地直播服务器.command/README.md"
+            },
+            {
+              "name": "【MacOS】📦生成JobsTextTools.xcframework.command / README.md",
+              "detail": "Usage and prerequisites. Archives device and simulator slices and checks module imports before exporting the JobsTextTools XCFramework, ZIP and checksum.",
+              "path": "Scripts/【MacOS】📦生成JobsTextTools.xcframework.command/README.md"
+            },
+            {
+              "name": "【MacOS】🧠编译通过方可集成进SPM.command / README.md",
+              "detail": "Usage and prerequisites. Resolves, builds and tests the local Swift Package, then verifies the Client. Available manually or as a blocking opt-in pre_install check.",
+              "path": "Scripts/【MacOS】🧠编译通过方可集成进SPM.command/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Xcode build phases",
+      "intro": "The main target lists 17 phases in order. Thirteen run shell scripts, and four handle compilation, linking, resources and extensions. A local Pod generates icons separately. The shared scheme adds timing hooks.",
+      "sections": [
+        {
+          "title": "Build order in the main target",
+          "text": "Check Build Phases under JobsSwiftBaseConfigDemo for the exact order. The diagram combines adjacent steps and preserves the distinction between devices and simulators.",
+          "diagram": "flowchart TD\n  A[\"Compare lockfiles\"] --> B{\"Physical device?\"}\n  B -->|Yes| C[\"Build UnityFramework\"]\n  B -->|No| D[\"Prepare Flutter · build\"]\n  C --> D\n  D --> E[\"Generate ObjectBox bindings\"]\n  E --> F[\"Compile Swift · link frameworks\"]\n  F --> G[\"Embed Unity and Data on devices\"]\n  G --> H[\"Copy app and Pod resources\"]\n  H --> J[\"Package docs · rebuild assets\"]\n  J --> K[\"Embed Flutter, Pods and widget\"]\n  K --> L[\"Save Build IPA\"]",
+          "items": [
+            {
+              "name": "01 / [CP] Check Pods Manifest.lock",
+              "detail": "Compares Podfile.lock with Pods/Manifest.lock and fails if the sandbox is out of sync. Hosted tests run their own check.",
+              "path": "JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj"
+            },
+            {
+              "name": "02 / Build UnityFramework",
+              "detail": "Skipped on simulators. Device builds invoke xcodebuild under Unity/xcode_effectTest and map Debug to Unity Release. The framework is staged in .DerivedDataUnity, then copied to the active products directory."
+            },
+            {
+              "name": "03–04 / Prepare Flutter · Run Flutter Build",
+              "detail": "With Flutter integrated, a missing, empty or unreadable package_config.json triggers --xcode-offline recovery from local caches. The next step loads Flutter’s environment and calls xcode_backend.sh build.",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/【MacOS】拉取Flutter侧三方资源.sh"
+            },
+            {
+              "name": "05 / [OBX] Update Sourcery Generated Files",
+              "detail": "ObjectBox runs Sourcery against the app sources, generating Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift and updating the model JSON.",
+              "path": "model-JobsSwiftBaseConfigDemo.json"
+            },
+            {
+              "name": "06–08 / Sources · Frameworks · Embed Unity",
+              "detail": "After compilation and linking, device builds verify UnityFramework and Data/boot.config, copy both into the app, and sign the embedded framework when signing is available."
+            },
+            {
+              "name": "09–11 / Resources · ShellScript · Copy Pods Resources",
+              "detail": "Copies app resources, passes an empty script placeholder, then runs the CocoaPods-generated resources.sh."
+            },
+            {
+              "name": "12 / Package Markdown Documents",
+              "detail": "A Ruby packager scans project documents, resolves relative references and skips third-party and generated directories. It packages documents and resources into JobsMarkdownDocuments.bundle for offline reading.",
+              "path": "JobsByPods/JobsSwiftMarkdown@Pods/Support/JobsMarkdownPackager.rb"
+            },
+            {
+              "name": "13 / Recompile Assets with Alternate Icons",
+              "detail": "After Pods resources are copied, actool combines app and Pod catalogs with Icon Composer icons using the device families and alternative icon names to produce the final Assets.car."
+            },
+            {
+              "name": "14–16 / Embed Flutter · Pods · App Extensions",
+              "detail": "Runs Flutter embed_and_thin, embeds the Pod frameworks, then adds the widget extension to the app."
+            },
+            {
+              "name": "17 / Save Build IPA",
+              "detail": "The last app phase automatically saves a build snapshot. Set JOBS_SKIP_BUILD_IPA=YES to skip it.",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command"
+            }
+          ]
+        },
+        {
+          "title": "How the build/ directory is created",
+          "text": "Keep only disposable outputs here. Once packaging succeeds, the script clears the entire directory, including hidden files, subdirectories and the other platform’s IPA. Keep source files, documentation and DerivedData elsewhere.",
+          "diagram": "flowchart TD\n  S[\"Save Build IPA\"] --> Q{\"Eligible iOS app build?\"}\n  Q -->|No| Z[\"Skip and keep existing output\"]\n  Q -->|Yes| B[\"Validate app and paths\"]\n  B --> C[\"Temporary Payload / App.app\"]\n  C -->|iphoneos| D[\"Check signature and re-sign if needed\"]\n  C -->|iphonesimulator| E[\"Compress temporary IPA\"]\n  D --> E\n  E -->|Success| H[\"Create or clear build\"]\n  H --> I[\"Keep only this platform's IPA\"]\n  B -->|Invalid| X[\"Fail and preserve old output\"]\n  D -->|Invalid| X\n  E -->|Error| X",
+          "items": [
+            {
+              "name": "Stage before replacing",
+              "detail": "TARGET_BUILD_DIR and WRAPPER_NAME identify the source. The script rejects a symlinked destination and any active build path under the output directory. Missing app, signing or compression errors leave previous contents intact.",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command"
+            },
+            {
+              "name": "build/真机.ipa",
+              "detail": "Requires a valid Xcode signing identity. Device eligibility depends on the signature and provisioning profile. Use Archive and a distribution export for formal releases."
+            },
+            {
+              "name": "build/模拟器.ipa",
+              "detail": "A Payload snapshot for simulators. Extract the .app and install it in a compatible simulator. It cannot be installed on a physical device or submitted to the store."
+            },
+            {
+              "name": "Triggers and logs",
+              "detail": "Clean, non-iOS builds and independent widget or test targets produce no package. A test rebuilding the host can replace it. Xcode runs automatically. Manual use requires YES. See the Xcode log and save_device_ipa_after_build.log in the temporary directory.",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Two additional hooks",
+          "text": "A workspace build or test can fail after the final app phase. Use the final Xcode or CI exit status to determine the overall outcome.",
+          "items": [
+            {
+              "name": "Pod · Environment ribbon",
+              "detail": "Before the local Pod compiles, JobsAppIconRibbon.sh reads the root configuration and derives a DEBUG, RELEASE or custom icon ribbon from the read-only source icon.",
+              "path": "JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec"
+            },
+            {
+              "name": "Scheme · XBT timing",
+              "detail": "Build pre-actions and post-actions call xbt-build-hook.sh start and end outside the repository. Check the workstation-specific path after migration. CI substitutes a script that skips local timing.",
+              "path": "JobsSwiftBaseConfigDemo.xcodeproj/xcshareddata/xcschemes/JobsSwiftBaseConfigDemo.xcscheme"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "Automated tests and evidence",
+      "intro": "Read results by revision and environment. Historical runs, current source counts and planned inspections measure different things. Figures below come from checked-in reports and source files.",
+      "sections": [
+        {
+          "title": "Recorded outcomes",
+          "text": "Each result applies to the specified build and device. Building this website does not rerun these native tests.",
+          "items": [
+            {
+              "name": "134 passed · Pod Stability",
+              "detail": "The RustOCR verification manifest records GitHub Actions run 44004349559 at 95cd833c. It lists 134 passes, zero failures and zero skips, including six appearance tests. The review used that simulator app. Physical camera capture remains unverified.",
+              "path": ".项目相关报告/RustOCR接入盘点/assets/验收manifest.json"
+            },
+            {
+              "name": "49 passed · 2 skipped · Hosted tests",
+              "detail": "On 2026-12-15, Xcode 27.2 and an iPhone 17 Pro simulator ran 51 host cases with zero failures. Two required a dedicated blocking configuration. The same record audited 77 Stability targets and ran two JobsMobileDB component tests, both passing.",
+              "path": ".项目相关报告/JobsMobileDB/CocoaPods.json"
+            },
+            {
+              "name": "1,001 messages · Offline recovery",
+              "detail": "After generating 1,000 messages and sending one offline, a restart retained the pending entry. Repeated confirmation left 1,001 messages, zero pending and one sent. The record also covers pagination, rollback and account switching.",
+              "path": ".项目相关报告/JobsMobileDB/实测记录.tsv"
+            },
+            {
+              "name": "65 component builds · Historical baseline",
+              "detail": "The 2026-10-05 snapshot covers the 65 Pod units present then, Debug and native Release simulator builds and 27 hosted tests. The Release simulator build embedded Flutter in Debug mode. Device distribution was outside this run.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Acceptance-2026-10-05.json"
+            }
+          ]
+        },
+        {
+          "title": "Build Simulator App CI",
+          "text": "Pushes to main, pull requests targeting main and manual dispatch trigger the app build on xcode-27. A separate workflow publishes the site.",
+          "diagram": "flowchart TD\n  A[\"Select Xcode · prepare Flutter\"] --> B[\"Simulator and WebKit probes\"]\n  B --> C[\"Block tests · build Rust OCR\"]\n  C --> D[\"Install Pods · core and network tests\"]\n  D --> E[\"Build components · run Stability\"]\n  E -->|Evidence| T[\"Logs and xcresult\"]\n  E -->|Pass| F[\"Host build-for-testing\"]\n  F --> G[\"Host test-without-building\"]\n  G -->|Pass| H[\"Upload simulator app\"]\n  G -->|Failure| J[\"Save diagnostics\"]",
+          "items": [
+            {
+              "name": "Component tests",
+              "detail": "Selects installed test targets in a temporary workspace. Each target must have at least one pass, zero failures, skips or expected failures, and unchanged source fingerprints. CI attempts to retain Stability artifacts for seven days.",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb"
+            },
+            {
+              "name": "Host and UI",
+              "detail": "The workflow explicitly selects JobsSwiftBaseConfigDemoTests, including JobsUIKitRegression.swift from outside the app directory. The UI test target and standalone inspection runner require separate runs.",
+              "path": ".github/workflows/build_simulator_app.yml"
+            },
+            {
+              "name": "Local audit",
+              "detail": "After installing dependencies, use this command to inspect targets and source configuration. To run actual tests, omit --audit-only and specify the simulator destination.",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/README.md"
+            }
+          ],
+          "code": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --audit-only"
+        },
+        {
+          "title": "Source inventory and open checks",
+          "text": "Static counts below refer to Swift test method declarations at 3ce81d24. Runtime conditions, test discovery and repeated runs may alter the number of tests executed.",
+          "items": [
+            {
+              "name": "181 component methods",
+              "detail": "Tests directories in JobsByPods contain 181 methods after excluding manually bundled third-party code. Podfile.deps declares 77 Stability entries, including JobsRustOCR when its binary is ready.",
+              "path": "Podfile.deps"
+            },
+            {
+              "name": "53 hosted methods",
+              "detail": "The main test directory contains 40 methods, with 13 additional UIKit cases. They cover launch decisions, timers, floating clocks, themes, media resources, window lookup, pickers and CAPTCHA.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift"
+            },
+            {
+              "name": "36 UI methods",
+              "detail": "Covers search, drawers, message editing, avatar history, contacts, media grids, embedded Flutter, voice playback and world clocks.",
+              "path": "JobsSwiftBaseConfigDemoUITests/JobsSwiftBaseConfigDemoUITests.swift"
+            },
+            {
+              "name": "398 routes · 206 scenarios",
+              "detail": "The plan records routes and actions separately. For 249 routes the original source path no longer matches a file at this revision. Check migrated paths and fingerprints, then use the run’s CoverageReport and xcresult for actual outcomes.",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/routes.json"
+            },
+            {
+              "name": "Device checks",
+              "detail": "Controlled Bluetooth events, local HTTP and WebSocket tests reproduce specific timing issues. Physical peripherals, camera capture, haptics, device Unity integration and signed distribution need their corresponding environments.",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "title": "Git filters and publishing",
+      "intro": "Two independent rules support documentation and site delivery. Markdown is transformed during staging and checkout. Git attributes select site files, and GitHub Actions deploys after a push to main.",
+      "sections": [
+        {
+          "title": "Filter inventory",
+          "text": "The Swift repository manages its own attributes and tools. With the site included, its Markdown manifest registers 209 exact paths, with 188 dynamic tables of contents and 21 files using line counts only.",
+          "items": [
+            {
+              "name": "jobs-markdown-toc / clean",
+              "detail": "Staging a whole file turns a standalone [toc] into a collapsed table of contents with nested headings, links and anchors. The generated form goes into the index. The editor keeps the original marker.",
+              "path": ".jobs-markdown-toc/MarkdownToc.mjs"
+            },
+            {
+              "name": "jobs-markdown-toc / smudge",
+              "detail": "On checkout, removes generated markup and restores the local marker. New machines need a matching filter registration or an installation in the trusted repository.",
+              "path": ".jobs-markdown-toc/README.md"
+            },
+            {
+              "name": "Line counting and countOnly",
+              "detail": "Counts lines in the local form, excluding blanks, lines starting with # and code fences. Code content follows the same rules. Files under countOnly receive just the line count.",
+              "path": ".jobs-markdown-toc/manifest.json"
+            },
+            {
+              "name": "jobs-pages / Site scope",
+              "detail": "The .gitattributes file marks approved site files. The build uses those attributes to keep the rest of the Swift project, local test logs and build artifacts out of the published site.",
+              "path": ".gitattributes"
+            },
+            {
+              "name": "website-pages.yml / Publish trigger",
+              "detail": "Every push to main starts the workflow. It validates, builds and publishes through Pages. Saving, staging or committing locally does not trigger deployment.",
+              "path": ".github/workflows/website-pages.yml"
+            }
+          ]
+        },
+        {
+          "title": "From a local edit to Pages",
+          "text": "Content conversion and deployment run at different points. There is no need for a permanent local push script. After pushing, check the Actions result for the same revision and inspect the live page.",
+          "diagram": "flowchart TD\n  A[\"Local Markdown\"] -->|Stage file · clean| B[\"Collapsed table of contents in index\"]\n  B -->|Checkout · smudge| A\n  B --> C[\"Git commit\"]\n  S[\"Site source and data\"] --> C\n  C -->|Push main| W[\"website-pages.yml\"]\n  W --> F[\"Select jobs-pages files and validate\"]\n  F -->|Pass| P[\"Upload artifact · deploy Pages\"]\n  F -->|Failure| E[\"Inspect Actions log for this revision\"]",
+          "code": "git check-attr filter -- README.md\ngit check-attr jobs-pages -- 官网/index.html\nnode .jobs-markdown-toc/MarkdownToc.mjs status\nnode .jobs-markdown-toc/MarkdownToc.mjs verify\nnode .jobs-markdown-toc/MarkdownToc.mjs check",
+          "items": [
+            {
+              "name": "verify · Working tree",
+              "detail": "Checks the expected local document form and stable conversion round trips. Run in the Swift repository root with Git and Node.js available."
+            },
+            {
+              "name": "check · Raw Git index",
+              "detail": "Checks that staged tables of contents match their headings. Stage entire documents to avoid partial mismatches. Browser edits and clients without the filter bypass local conversion."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+.ex-control {
+  position: absolute;
+  overflow: hidden;
+  line-height: 1.45;
+  white-space: pre-line;
+  font-size: 16px;
+  border-radius: 10px;
+}
+.ex-label,
+.ex-empty {
+  display: grid;
+  align-items: center;
+}
+.ex-label {
+  background: white;
+}
+.ex-input {
+  border: 1px solid #e7e7ea;
+  background: #f3f3fa;
+  color: #141415;
+  padding: 8px;
+  font:
+    16px -apple-system,
+    sans-serif;
+  overflow: auto;
+  resize: none;
+}
+.ex-sheet {
+  z-index: 5;
+  padding: 22px;
+  overflow: auto;
+  background: #f5f5fa;
+  color: #141415;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -250px 0 900px #13141630;
+}
+.ex-sheet strong {
+  display: block;
+  margin: 8px 38px 18px;
+  text-align: center;
+}
+.ex-sheet p {
+  text-align: left;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.ex-sheet button {
+  display: flex;
+  padding: 10px 12px;
+  background: white;
+  color: #0674ed;
+  margin: 10px 0;
+  width: 100%;
+  border-radius: 10px;
+  gap: 5px;
+}
+.ex-sheet button:first-child {
+  position: absolute;
+  top: 10px;
+  right: 24px;
+  border-radius: 50%;
+  width: 38px;
+  color: #222;
+}
+.ex-excel {
+  overflow: auto;
+}
+.ex-excel table {
+  border-spacing: 0;
+}
+.ex-excel td {
+  min-width: 95px;
+  background: white;
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+.ex-excel td:first-child {
+  position: sticky;
+  left: 0;
+  background: #5849eb;
+  color: white;
+}
+.ex-active {
+  background: #fa4234;
+}
+.ex-track {
+  background: #f2f2f8;
+}
+.ex-track i {
+  position: absolute;
+  top: 20px;
+  height: 29px;
+  border-radius: 10px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1.2);
+}
+.ex-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.ex-grid button {
+  border-radius: 12px;
+  padding: 20px;
+  background: #f8ebff;
+  width: 98%;
+  justify-content: flex-start;
+}
+.ex-output {
+  font:
+    17px/2 Menlo,
+    monospace;
+  text-align: left;
+}
+.ex-mosaic {
+  touch-action: none;
+  border-radius: 50%;
+  cursor: crosshair;
+}
+.ex-image {
+  z-index: 7;
+}

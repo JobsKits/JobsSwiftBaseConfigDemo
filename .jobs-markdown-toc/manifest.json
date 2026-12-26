@@ -186,7 +186,9 @@
     ".项目相关报告/JobsByPods升级与编译验收报告.md",
     ".项目相关报告/JobsByPods自建Pod审阅与升级建议报告.md",
     ".项目相关报告/OC新工程与Swift空壳排查报告.md",
-    ".项目相关报告/RustOCR接入盘点/RustOCR接入盘点.md"
+    ".项目相关报告/RustOCR接入盘点/RustOCR接入盘点.md",
+    "Agent.md",
+    "官网/README.md"
   ],
   "countOnly": [
     "JobsByPods/JobsAsyncMediaGrid@Pods/README.md",

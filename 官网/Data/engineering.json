@@ -1,0 +1,1475 @@
+{
+  "chapters": [
+    {
+      "id": "architecture",
+      "title": "工程架构",
+      "intro": "沿一次冷启动看 Swift UIKit 宿主如何接入功能示例、跨端引擎和小组件。主应用、宿主单测、界面测试与 Widget 分属四个 Xcode 目标。",
+      "sections": [
+        {
+          "title": "从进程启动到页面路由",
+          "text": "AppDelegate 先完成设备判定，SceneDelegate 再为每个场景创建独立的窗口。常规启动走功能列表，也能恢复指定场景。Debug 巡检可携带路由直达目标页。",
+          "diagram": "flowchart TD\n  A[\"AppDelegate · 启动\"] --> G{\"设备允许进入业务？\"}\n  G -->|否| X[\"Scene 展示拦截页\"]\n  G -->|是| B[\"崩溃监测 · 主题 · 语言\"]\n  B --> S[\"SceneDelegate · 独立窗口\"]\n  S -->|恢复或调试| R[\"场景恢复 / 指定路由\"]\n  S -->|常规| C[\"RootListPreferences\"]\n  C -->|默认| D[\"侧栏与功能列表\"]\n  C -->|开启标签栏| T[\"Demo · 消息 · 我的\"]\n  T -->|Demo| D\n  D --> M[\"RootListVC · 搜索与分组\"]\n  M --> U[\"UIKit 与自建 Pod\"]\n  M --> F[\"Flutter / Unity\"]\n  M --> DB[\"本地数据库\"]\n  M --> W[\"App Group 共享存储\"]\n  W --> E[\"WidgetKit 时间线\"]",
+          "items": [
+            {
+              "name": "AppDelegate",
+              "detail": "启动决策在进程内复用。放行后启动 CrashLogCenter 和业务初始化，应用终止时记录安全退出点。",
+              "path": "JobsSwiftBaseConfigDemo/启动入口/AppDelegate.swift"
+            },
+            {
+              "name": "SceneDelegate",
+              "detail": "连接窗口、跟随主题、处理场景恢复。集成 Flutter 后，各场景持有独立生命周期转发器。",
+              "path": "JobsSwiftBaseConfigDemo/启动入口/SceneDelegate.swift"
+            },
+            {
+              "name": "RootListPreferences",
+              "detail": "默认用左侧抽屉包裹导航控制器，侧栏展示个人中心，展开比例为一半。标签栏开关写入 UserDefaults，切换后重组入口。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/RootListSettingsVC.swift"
+            },
+            {
+              "name": "RootListVC",
+              "detail": "按分组注册示例、管理展开状态和列表刷新。用搜索定位控制器，也能从最近访问返回目标页。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift"
+            },
+            {
+              "name": "JobsSwiftWidgetSharedStore",
+              "detail": "主应用和扩展共用 App Group 偏好，保存计数、更新时间与本地化文本。没有有效计数时默认显示 8。",
+              "path": "JobsSwiftWidgetShared/JobsSwiftWidgetSharedStore.swift"
+            }
+          ]
+        },
+        {
+          "title": "组件如何进入宿主",
+          "text": "主应用从工作区使用本地 Pod、第三方依赖和 JobsSPMDemoKit。要在其他应用中复用自研库，可按生成报告选择单库 Swift Package 或汇总产品。一个目标中，同一模块只接入一次。",
+          "items": [
+            {
+              "name": "CocoaPods 与 SwiftPM",
+              "detail": "本地库按 Podspec 声明源码、资源和子规格。生成器将可适配的依赖写入 Package.swift，通过本地路径组成 JobsAllPods。",
+              "path": "Package.swift"
+            },
+            {
+              "name": "Swift → Flutter",
+              "detail": "my_flutter 是模块目录。Ruby helper 负责 iOS 依赖，FlutterBridge 连接宿主和引擎，Xcode 分别执行编译、嵌入与裁剪。",
+              "path": "JobsByPods/JobsSwiftTools@Pods/FlutterBridge.swift"
+            },
+            {
+              "name": "Swift → Unity",
+              "detail": "导出工程位于 Unity/xcode_effectTest。真机构建需要 UnityFramework 与 Data 目录，模拟器跳过引擎构建和嵌入。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Unity/Demo@Unity.swift"
+            }
+          ]
+        },
+        {
+          "title": "六种本地存储示例",
+          "text": "依赖版本取自 3ce81d24 的 Podfile.lock。Core Data 随系统提供，JobsMobileDB 内置独立 SQLite。下列版本适用于这份快照。",
+          "items": [
+            {
+              "name": "Core Data",
+              "detail": "用系统框架管理 User 的名称、年龄与持久化操作，数据保存在应用私有目录的 Users.sqlite。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@CoreData/JobsCoreDataUserStore.swift"
+            },
+            {
+              "name": "FMDB 2.7.12",
+              "detail": "通过 ManDB 演示 SQL 操作，框架单独链接系统 SQLite，隔离宿主中的 SQLCipher 符号。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@FMDB/ManDB.swift"
+            },
+            {
+              "name": "WCDB 2.1.16",
+              "detail": "以 DemoMessage 为模型操作消息记录，锁定的 WCDBOptimizedSQLCipher 为 1.4.8。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@WCDB/DemoDB.swift"
+            },
+            {
+              "name": "Realm 20.0.6",
+              "detail": "Swift 存储层操作 Objective-C 用户模型，演示跨语言对象持久化。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@Realm/JobsRealmUserStore.swift"
+            },
+            {
+              "name": "ObjectBox 5.3.0",
+              "detail": "以 Human 为实体，在编译前用 Sourcery 更新模型描述与 Swift 绑定。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@ObjectBox/ObjectBoxManager.swift"
+            },
+            {
+              "name": "JobsMobileDB 0.1.0-dev",
+              "detail": "仅通过 CocoaPods 引入 JobsMobileDBKit，内置 SQLite 3.53.0。可验证离线待发、重复确认、分页、回滚与账号隔离。样例为明文存储，仅使用测试数据。",
+              "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@JobsMobileDB/JobsMobileDBDemoStore.swift"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "podfile",
+      "title": "Podfile 与依赖清单",
+      "intro": "替换一个组件时，在 Podfile.deps 修改声明。调整安装时机、构建设置或交互逻辑时，查看 Podfile。两份文件沿用同一套 CocoaPods DSL。",
+      "sections": [
+        {
+          "title": "Podfile.deps 管理依赖",
+          "text": "在 3ce81d24 的清单中，排除注释后共有 135 条 pod 声明。这个数字包含子规格与条件分支，独立库数量以依赖图为准。清单只定义四个分组方法。",
+          "code": "pod 'JobsNetworking',       :path => 'JobsByPods/JobsNetworking@Pods', :testspecs => ['Stability']\npod 'JobsNetworking/Async', :path => 'JobsByPods/JobsNetworking@Pods'\npod 'JobsNetworking/AF5',   :path => 'JobsByPods/JobsNetworking@Pods'",
+          "items": [
+            {
+              "name": "debugPods · 2 条",
+              "detail": "JobsDebugPanel 及 LookinServer 的 Swift 子规格只在 Debug 生效，调试面板启用独立 Stability 目标。"
+            },
+            {
+              "name": "testPods · 1 条",
+              "detail": "声明 Plan。该分组由主目标调用，名称本身不会将它限制在单元测试目标。"
+            },
+            {
+              "name": "swiftAppCommon · 51 条",
+              "detail": "集中管理常用网络、存储、UI、媒体及响应式框架。Texture/Core 与 TextureSwiftSupport 指向本地手工维护的第三方目录。"
+            },
+            {
+              "name": "byJobs · 81 条",
+              "detail": "以 :path 指向自建组件，按需选用 Networking、Refresher 等子规格。JobsRustOCR 还需本地 Podspec 和 XCFramework 的 Info.plist 同时存在。",
+              "path": "Podfile.deps"
+            }
+          ]
+        },
+        {
+          "title": "Podfile 编排安装",
+          "text": "从工程根目录依次查找 Podfile.deps 和兼容文件 Podfile.deps.rb。通过 instance_eval 在当前 DSL 中载入，保留 target 作用域。两份都缺失时会告警，并跳过包含主目标在内的这段定义。",
+          "code": "instance_eval(File.read(deps_path), deps_path, 1)\n\n# 主目标里的分组调用顺序\ndebugPods\ntestPods\nswiftAppCommon\nbyJobs",
+          "items": [
+            {
+              "name": "主应用与测试",
+              "detail": "默认部署目标 iOS 15.6，使用静态 framework。主目标还直接声明 YTKNetwork 和 AFNetworking，宿主测试目标用 inherit! :search_paths 继承搜索路径。",
+              "path": "Podfile"
+            },
+            {
+              "name": "pre_install 与 post_install",
+              "detail": "FMDB 单独生成动态框架。宿主移除多余的 sqlite3 链接项，让 WCDB 使用其 SQLCipher。随后统一宿主与 Pods 的部署版本和脚本沙盒设置，排除误收进源码的 Package.swift。"
+            },
+            {
+              "name": "post_integrate",
+              "detail": "把两份文件作为 Ruby 引用排在 Pods 根组最前，去除重复引用。保存后重开检查项目对象及引用唯一性，异常时尝试恢复原工程文本并告警。"
+            }
+          ]
+        },
+        {
+          "title": "安装时同步 Swift Package",
+          "text": "install 在依赖解析前先用现有沙盒生成一次，成功退出时再读新锁文件刷新。生成失败仅告警。update 不触发这两次生成，基础模式的 install 仍会执行。",
+          "items": [
+            {
+              "name": "单独引入",
+              "detail": "选择组件目录，用与其 Podspec 同级的 Package.swift 引入库。JobsMobileDB 保留在 CocoaPods 侧。",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb"
+            },
+            {
+              "name": "汇总引入",
+              "detail": "选择工程根目录的 JobsAllPods 产品。第三方适配包缓存在 SPMSupport/Dependencies，Flutter 二进制适配另行准备。",
+              "path": "SPMSupport/README.md"
+            },
+            {
+              "name": "检查适配范围",
+              "detail": "查阅生成清单了解每个组件的产物及省略项。生成清单、构建成功、宿主成功运行分别核验。",
+              "path": ".项目相关报告/本地 Swift Package 生成清单.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "安装与更新工作流",
+      "intro": "在 Xcode 的「当前工程 Pod Install」或「当前工程 Pod Update」入口，精确输入大写 YES 才进入完整模式，直接回车进入精简模式。其他输入、Ctrl+C 或输入结束会取消。直接在终端执行 pod 命令不经过这道模式选择。",
+      "sections": [
+        {
+          "title": "YES · 完整流程",
+          "text": "包装器先检查 pod --version，随后交给工程的 Podfile。YES 保留各项交互和已有环境开关。进入 Flutter 与 Unity、升级 SDK、清理缓存和执行测试仍有各自的选择。",
+          "diagram": "flowchart TD\n  A[\"大写 YES · 检查 CocoaPods\"] --> B{\"选择的命令\"}\n  B -->|install| I[\"前置报告可选 · 生成 SPM 清单\"]\n  B -->|update| N[\"网络适配 · 下载回退 · Specs 选源\"]\n  I --> N\n  N --> D{\"Flutter / Unity 辅助流程？\"}\n  D -->|回车| F[\"准备 Flutter · 必要时 pub get\"]\n  D -->|跳过| H[\"检查现有 helper 与路径\"]\n  F --> H\n  H --> P[\"加载可用模块与依赖 · 解析下载\"]\n  P --> V{\"pre_install · SPM 验证\"}\n  V -->|执行失败| X[\"中止集成\"]\n  V -->|通过或跳过| U[\"已允许且检测到 Unity 时处理缓存和资源\"]\n  U --> K[\"post_install · 构建配置\"]\n  K --> L[\"post_integrate · 修复双文件引用\"]\n  L -->|install| R{\"自动 PIF 恢复与核验\"}\n  R -->|失败| E[\"安装返回非零\"]\n  R -->|成功| Z[\"可选 CodeGraph · 项目 Skills\"]\n  Z --> Y[\"成功退出时刷新 SPM 清单\"]\n  L -->|update| Q[\"交互式 PIF 与 CodeGraph 可选\"]",
+          "items": [
+            {
+              "name": "Install 专属准备",
+              "detail": "在依赖解析前运行 --preflight，前台询问是否生成 PodspecDependencyReport。报告读取当时可用的 Podspec，时间上早于本次锁文件写入。",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/【MacOS】📦Pod Install离线保护.command"
+            },
+            {
+              "name": "Update 的范围",
+              "detail": "入口不带具体 Pod 名，按当前声明重新解析全部可更新依赖。没有前置报告、两轮清单生成及项目 Skills 安装。使用前检查锁文件差异。",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command"
+            },
+            {
+              "name": "确认与失败",
+              "detail": "子脚本大多失败后告警继续。主动开启的 SPM 验证失败会终止集成。install 强制 PIF 恢复失败会使命令返回非零，此时工作区可能已经写入。"
+            }
+          ]
+        },
+        {
+          "title": "回车 · 精简流程",
+          "text": "包装器直接运行 pod install 或 pod update。关闭额外测速、源码归档回退、交互式 Flutter 与 Unity 维护、SPM 编译验证、依赖报告、CodeGraph 和 Skills。CocoaPods 仍可能联网下载。",
+          "diagram": "flowchart TD\n  A[\"空回车 · 跳过版本预检\"] --> B{\"选择的命令\"}\n  B -->|install| I[\"按现有沙盒生成清单\"]\n  B -->|update| U[\"按声明更新全部兼容依赖\"]\n  I --> H{\"现有 Flutter 配置健康？\"}\n  U --> H\n  H -->|是| F[\"加载 Flutter Pods\"]\n  H -->|否| S[\"内存占位 · 跳过 Flutter 集成\"]\n  F --> P[\"依赖解析与下载\"]\n  S --> P\n  P --> K[\"FMDB 与宿主设置 · 集成工程\"]\n  K --> L[\"恢复 Podfile 和依赖清单引用\"]\n  L -->|install| R{\"自动 PIF 恢复与核验\"}\n  R -->|失败| E[\"安装返回非零\"]\n  R -->|成功| Y[\"成功退出时刷新 SPM 清单\"]\n  L -->|update| Q[\"结束 · 跳过 PIF 辅助流程\"]",
+          "code": "JOBS_POD_INSTALL_PURE=1\nJOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1\nJOBS_POD_NETWORK_ADAPT=0\nJOBS_POD_GITHUB_ARCHIVE_FALLBACK=0",
+          "items": [
+            {
+              "name": "四个环境开关",
+              "detail": "上方是包装器为本次 pod 子进程注入的变量。保留公共源配置与锁文件处理，跳过额外探测。普通依赖错误仍会让命令失败。",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command"
+            },
+            {
+              "name": "仍然执行的步骤",
+              "detail": "两条命令都保留实际依赖声明、可用的 Flutter Ruby helper、FMDB 链接调整与工程引用维护。仅 install 仍有两轮清单生成与强制 PIF。"
+            }
+          ]
+        },
+        {
+          "title": "Flutter、Unity 与 SPM 的独立确认",
+          "text": "总确认直接回车才进入 Flutter 和 Unity 辅助流程，输入任意字符则跳过。SPM 验证的选择恰好相反，回车跳过，输入普通字符后执行。无交互终端时，这些可选写操作默认跳过。",
+          "items": [
+            {
+              "name": "Flutter 环境与模块",
+              "detail": "FVM、Dart 和 iOS 引擎缓存就绪后，核对模块与 SDK 的两份 podhelper.rb、Generated.xcconfig 及导出脚本的路径。已有 stable 的升级提示中，回车会升级并设置 FVM 全局版本。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】配置Flutter环境.sh"
+            },
+            {
+              "name": "迁移后的路径修复",
+              "detail": "配置过期时尝试 pub get 并复核，必要时先备份旧配置再重建。最终仍不健康则在内存定义兼容接口，跳过 Flutter Pods。本次安装成功也无法证明 Flutter 页面可用。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/【MacOS】拉取Flutter侧三方资源.sh"
+            },
+            {
+              "name": "Unity 缓存",
+              "detail": "找到 .DerivedDataUnity、Unity-iPhone.xcodeproj 或 ProjectVersion.txt 等痕迹才进入。中间目录和 Library 缓存分别显示目标并确认，回车会清理，非空输入跳过。",
+              "path": "Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/【MacOS】清理Unity缓存.sh"
+            },
+            {
+              "name": "Unity 大资源",
+              "detail": "查找 Unity/xcode_effectTest/Libraries 内的分卷合并脚本。目标选择、合并和文件操作保留确认，失败会在安装日志中告警。",
+              "path": "Scripts/ScriptsByPods/【MacOS】解压Unity大资源.sh/【MacOS】解压Unity大资源.sh"
+            },
+            {
+              "name": "Swift Package 验证",
+              "detail": "pre_install 中可选。按顺序运行包解析、编译、测试和 Client 验证。选中后才建立日志，任何验证失败都阻断集成。",
+              "path": "Scripts/【MacOS】🧠编译通过方可集成进SPM.command/【MacOS】🧠编译通过方可集成进SPM.command"
+            }
+          ]
+        },
+        {
+          "title": "依赖集成完成后发生什么",
+          "text": "post_install 负责修改工程设置。CocoaPods 写入工作区后，post_integrate 才维护文件引用并调用收尾脚本。耗时任务在前台完成，查看各自的输出确认哪些步骤真正执行。",
+          "items": [
+            {
+              "name": "01 / 恢复 PIF 构建会话",
+              "detail": "install 使用 --pod-install-hook 自动运行。检查构建服务，活动构建最多等待 30 秒，空闲后安全回收目标服务，再用 xcodebuild -list 验证工作区。update 仅在可选调度中交互调用。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/【MacOS】🧹恢复Xcode PIF构建会话.command"
+            },
+            {
+              "name": "02 / 更新代码图谱",
+              "detail": "调度器跳过已完成的 PIF。后续可确认更新 .codegraph 索引、导出 Markdown。JOBS_SKIP_CODEGRAPH=1 可跳过，工具或建图失败仅告警。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command"
+            },
+            {
+              "name": "03 / 同步项目 Skills",
+              "detail": "常规 install 以 --yes 调用 ScriptsByAI。若需关闭，设置 JOBS_SKIP_AI_SKILLS=1。纯净和跳过外援模式也不触发，失败保留集成结果。",
+              "path": "Scripts/ScriptsByAI.command/ScriptsByAI.command"
+            },
+            {
+              "name": "04 / 刷新 SwiftPM 清单",
+              "detail": "成功退出时再执行一次生成器，让根产品和组件清单使用本次安装的锁定版本。若安装已失败，退出回调跳过刷新。",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb"
+            },
+            {
+              "name": "日志和开关",
+              "detail": "Xcode 入口将日志写入系统临时目录的 jobs-xcode-pod-install.log.* 或 jobs-xcode-pod-update.log.*。JOBS_POD_INSTALL_INTERACTION=check-only 只约束相应辅助调度，不会将整个 pod 命令变成只读。",
+              "path": "Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb"
+            }
+          ]
+        },
+        {
+          "title": "网络和版本由谁决定",
+          "text": "完整模式先选择源码下载链路，再确定公共 Specs 来源。两者独立处理，规格可下载时仍有可能拉不到 Git 仓库。依赖源、版本和锁定对象遵循工程清单。",
+          "items": [
+            {
+              "name": "进程内网络适配",
+              "detail": "检查显式代理和当前链路，在适用条件下探测已启用的系统候选。仅将验证通过的配置传给当前进程及子进程。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_network.rb/jobs_cocoapods_network.rb"
+            },
+            {
+              "name": "限定下载回退",
+              "detail": "Cache 的特定网络失败可尝试同仓换路。已核验的 AMPopTip 4.12.0 可尝试官方归档。认证、证书和引用错误仍保留原始失败。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_download_fallback.rb/jobs_cocoapods_download_fallback.rb"
+            },
+            {
+              "name": "公共源与重试",
+              "detail": "默认按真实 podspec 和 Git 连通性选源，可用 JOBS_SPECS_SOURCE=cdn 或 git 固定本次来源。若使用官方 CDN，两种模式均保留特定 HTTP/2 失败时的请求级回退。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scripts",
+      "title": "Scripts 文件索引",
+      "intro": "按提交 3ce81d24 逐项整理 177 个已跟踪文件，包括 106 个脚本、配置和测试资料，以及 71 份说明。复制工具时保留同名目录里的相对依赖。",
+      "sections": [
+        {
+          "title": "Pods 安装与维护",
+          "text": "从 Xcode 行为到安装钩子。这里还收录命令行可单独调用的生成器、诊断工具及其说明。",
+          "items": [
+            {
+              "name": "jobs_pod_output.rb",
+              "detail": "在终端和外层管道统一提示、进度、跳过标识和退出状态，重定向时保留纯文本日志。",
+              "path": "Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb"
+            },
+            {
+              "name": "jobs_podspec_to_spm.rb",
+              "detail": "从本地 Podspec 与已安装沙盒生成组件 Package.swift 及根汇总产品 JobsAllPods，记录适配及排除原因。",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb"
+            },
+            {
+              "name": "jobs_spm_dependencies.json",
+              "detail": "声明第三方 Swift Package 的产品、路径或远端版本映射，供生成器解析依赖。",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_spm_dependencies.json"
+            },
+            {
+              "name": "jobs_spm_flutter.rb",
+              "detail": "将 Flutter、App、插件框架和注册源码整理为本地 SwiftPM 适配包。使用与目标构建配置匹配的切片。",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_spm_flutter.rb"
+            },
+            {
+              "name": "jobs_spm_vendor_adapters.rb",
+              "detail": "将沙盒内第三方源码、资源及许可证适配为本地包，供 SwiftPM 清单引用。",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_spm_vendor_adapters.rb"
+            },
+            {
+              "name": "jobs_swift_pods_tests.rb",
+              "detail": "审核每个本地 Pod 的测试目标和源码，创建临时 workspace 分两阶段构建、执行并核对 xcresult。",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb"
+            },
+            {
+              "name": "【MacOS@Xcode】🫘当前工程Pod Install.command",
+              "detail": "从 Xcode 当前上下文识别工程和 Podfile。回车基础安装，大写 YES 进入完整模式，输出独立日志。",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command"
+            },
+            {
+              "name": "【MacOS@Xcode】🫘当前工程Pod Update.command",
+              "detail": "解析当前工程并运行不指定库名的 pod update，可能更新全部兼容依赖及锁文件。",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command"
+            },
+            {
+              "name": "【MacOS】codegraph_export_md.command",
+              "detail": "从 .codegraph/codegraph.db 导出可查阅的 Markdown 图谱，便于跟踪符号与调用关系。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_export_md.command/【MacOS】codegraph_export_md.command"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command",
+              "detail": "体检 Node、npm 和 CodeGraph，按确认建立或同步索引并可选导出。项目锁避免并发更新。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command"
+            },
+            {
+              "name": "jobs_cocoapods_source.rb",
+              "detail": "在 Podfile 解析依赖之前选定公共 Specs 来源，处理本进程锁文件映射与特定 CDN 重试。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command",
+              "detail": "用真实规格样本和 Git 连通性比较公共源，输出选定 URL。可由适配器调用或独立诊断。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/【MacOS】🌐CocoaPods源自动选择.command"
+            },
+            {
+              "name": "jobs_cocoapods_download_fallback.rb",
+              "detail": "对 Cache 原仓库换路和已核验 AMPopTip 版本的官方归档设置有限回退，保留锁定信息。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_download_fallback.rb/jobs_cocoapods_download_fallback.rb"
+            },
+            {
+              "name": "jobs_cocoapods_network.rb",
+              "detail": "探测真实 Git 链路，仅为当前安装进程及其子进程设置验证通过的网络配置。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_network.rb/jobs_cocoapods_network.rb"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command",
+              "detail": "独立运行只做源码下载链路诊断，实际安装由 Podfile 加载同包 Ruby 模块。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/【MacOS】🌐CocoaPods网络适配.command"
+            },
+            {
+              "name": "jobs_pod_install_offline_guard.rb",
+              "detail": "识别真实 install，准备前置任务并透传交互方式。update 在确认辅助流程后单独检查 brew。",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb"
+            },
+            {
+              "name": "【MacOS】📦Pod Install离线保护.command",
+              "detail": "用 --preflight 调度依赖报告，用 --post-integrate 调度未完成的 PIF 和 CodeGraph。支持 --check-only。",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/【MacOS】📦Pod Install离线保护.command"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command",
+              "detail": "扫描工程 Podspec，输出 PodspecDependencyReport 分析、Mermaid、Graphviz 与可交互 HTML 图。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/【MacOS】🔍查询Xcode工程依赖关系.command"
+            },
+            {
+              "name": "【MacOS】🧹恢复Xcode PIF构建会话.command",
+              "detail": "检查活动构建和 Xcode 构建服务，安全恢复 PIF 会话后核验工作区。安装钩子失败会阻止成功退出。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/【MacOS】🧹恢复Xcode PIF构建会话.command"
+            },
+            {
+              "name": "ScriptsByPods / README.md",
+              "detail": "对照 Xcode 行为、Podfile、安装收尾脚本与测试入口，说明迁移时需保留的同名包结构。",
+              "path": "Scripts/ScriptsByPods/README.md"
+            },
+            {
+              "name": "jobs_pod_output.rb / README.md",
+              "detail": "使用说明。在终端和外层管道统一提示、进度、跳过标识和退出状态，重定向时保留纯文本日志。",
+              "path": "Scripts/ScriptsByPods/jobs_pod_output.rb/README.md"
+            },
+            {
+              "name": "jobs_podspec_to_spm.rb / README.md",
+              "detail": "说明该工具的运行条件和调用方式。从本地 Podspec 与已安装沙盒生成组件 Package.swift 及根汇总产品 JobsAllPods，记录适配及排除原因。",
+              "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/README.md"
+            },
+            {
+              "name": "jobs_swift_pods_tests.rb / README.md",
+              "detail": "使用说明。审核每个本地 Pod 的测试目标和源码，创建临时 workspace 分两阶段构建、执行并核对 xcresult。",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/README.md"
+            },
+            {
+              "name": "【MacOS@Xcode】🫘当前工程Pod Install.command / README.md",
+              "detail": "使用说明。从 Xcode 当前上下文识别工程和 Podfile。回车基础安装，大写 YES 进入完整模式，输出独立日志。",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/README.md"
+            },
+            {
+              "name": "【MacOS@Xcode】🫘当前工程Pod Update.command / README.md",
+              "detail": "使用说明。解析当前工程并运行不指定库名的 pod update，可能更新全部兼容依赖及锁文件。",
+              "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_export_md.command / README.md",
+              "detail": "使用说明。从 .codegraph/codegraph.db 导出可查阅的 Markdown 图谱，便于跟踪符号与调用关系。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_export_md.command/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / README.md",
+              "detail": "使用说明。体检 Node、npm 和 CodeGraph，按确认建立或同步索引并可选导出。项目锁避免并发更新。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command / README.md",
+              "detail": "使用说明。用真实规格样本和 Git 连通性比较公共源，输出选定 URL。可由适配器调用或独立诊断。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command / jobs_cocoapods_source.rb / README.md",
+              "detail": "使用说明。在 Podfile 解析依赖之前选定公共 Specs 来源，处理本进程锁文件映射与特定 CDN 重试。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / README.md",
+              "detail": "使用说明。独立运行只做源码下载链路诊断，实际安装由 Podfile 加载同包 Ruby 模块。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / jobs_cocoapods_download_fallback.rb / README.md",
+              "detail": "使用说明。对 Cache 原仓库换路和已核验 AMPopTip 版本的官方归档设置有限回退，保留锁定信息。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_download_fallback.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / jobs_cocoapods_network.rb / README.md",
+              "detail": "使用说明。探测真实 Git 链路，仅为当前安装进程及其子进程设置验证通过的网络配置。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/jobs_cocoapods_network.rb/README.md"
+            },
+            {
+              "name": "【MacOS】📦Pod Install离线保护.command / README.md",
+              "detail": "说明该工具的运行条件和调用方式。用 --preflight 调度依赖报告，用 --post-integrate 调度未完成的 PIF 和 CodeGraph。",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/README.md"
+            },
+            {
+              "name": "【MacOS】📦Pod Install离线保护.command / jobs_pod_install_offline_guard.rb / README.md",
+              "detail": "使用说明。识别真实 install，准备前置任务并透传交互方式。update 在确认辅助流程后单独检查 brew。",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / README.md",
+              "detail": "说明该工具的运行条件和调用方式。扫描工程 Podspec，输出 PodspecDependencyReport 分析、Mermaid、Graphviz 与可交互 HTML 图。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/README.md"
+            },
+            {
+              "name": "【MacOS】🧹恢复Xcode PIF构建会话.command / README.md",
+              "detail": "使用说明。检查活动构建和 Xcode 构建服务，安全恢复 PIF 会话后核验工作区。安装钩子失败会阻止成功退出。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md"
+            }
+          ]
+        },
+        {
+          "title": "Flutter 与 Unity",
+          "text": "环境准备、模块路径修复、资源合并与缓存清理。网络选路和 SDK 重试函数供同包脚本复用。",
+          "items": [
+            {
+              "name": "【MacOS】FlutterSDK命令适配.sh",
+              "detail": "代调 SDK 命令，保留原解释器、标准输入和参数，使网络选择仅影响调用进程。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】FlutterSDK命令适配.sh/【MacOS】FlutterSDK命令适配.sh"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】FlutterSDK网络选路.zsh",
+              "detail": "在恢复 Flutter 模块时判断可用下载源，把选定配置限制在 SDK 子进程内。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh"
+            },
+            {
+              "name": "【MacOS】SDK获取重试.zsh",
+              "detail": "为同包脚本提供可中断的获取重试函数，记录下载任务与日志位置。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】SDK获取重试.zsh/【MacOS】SDK获取重试.zsh"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh",
+              "detail": "定位 Flutter 模块，执行 pub get 并复查 helper 和导出路径。构建时另支持 --xcode-offline。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/【MacOS】拉取Flutter侧三方资源.sh"
+            },
+            {
+              "name": "【MacOS】清理Unity缓存.sh",
+              "detail": "仅在找到可再生的 Unity Library 缓存并确认后清理，和 Podfile 中间目录清理分开处理。",
+              "path": "Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/【MacOS】清理Unity缓存.sh"
+            },
+            {
+              "name": "【MacOS】解压Unity大资源.sh",
+              "detail": "查找 Unity 导出资源的分卷合并入口，保留目标与文件操作确认，失败告警。",
+              "path": "Scripts/ScriptsByPods/【MacOS】解压Unity大资源.sh/【MacOS】解压Unity大资源.sh"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / 【MacOS】FlutterSDK网络选路.zsh",
+              "detail": "在准备 Flutter 环境时选择 SDK 下载线路，隔离本次子进程环境。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】FlutterSDK网络选路.zsh/【MacOS】FlutterSDK网络选路.zsh"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh",
+              "detail": "检查 FVM、Flutter SDK、Dart、iOS 引擎缓存和模块依赖，按各自提示安装或升级。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】配置Flutter环境.sh"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / README.md",
+              "detail": "说明该工具的运行条件和调用方式。定位 Flutter 模块，执行 pub get 并复查 helper 和导出路径。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】FlutterSDK命令适配.sh / README.md",
+              "detail": "使用说明。代调 SDK 命令，保留原解释器、标准输入和参数，使网络选择仅影响调用进程。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】FlutterSDK命令适配.sh/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】FlutterSDK网络选路.zsh / README.md",
+              "detail": "使用说明。在恢复 Flutter 模块时判断可用下载源，把选定配置限制在 SDK 子进程内。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】FlutterSDK网络选路.zsh/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】SDK获取重试.zsh / README.md",
+              "detail": "使用说明。为同包脚本提供可中断的获取重试函数，记录下载任务与日志位置。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Scripts/【MacOS】SDK获取重试.zsh/README.md"
+            },
+            {
+              "name": "【MacOS】清理Unity缓存.sh / README.md",
+              "detail": "使用说明。仅在找到可再生的 Unity Library 缓存并确认后清理，和 Podfile 中间目录清理分开处理。",
+              "path": "Scripts/ScriptsByPods/【MacOS】清理Unity缓存.sh/README.md"
+            },
+            {
+              "name": "【MacOS】解压Unity大资源.sh / README.md",
+              "detail": "使用说明。查找 Unity 导出资源的分卷合并入口，保留目标与文件操作确认，失败告警。",
+              "path": "Scripts/ScriptsByPods/【MacOS】解压Unity大资源.sh/README.md"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / README.md",
+              "detail": "使用说明。检查 FVM、Flutter SDK、Dart、iOS 引擎缓存和模块依赖，按各自提示安装或升级。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/README.md"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / 【MacOS】FlutterSDK网络选路.zsh / README.md",
+              "detail": "使用说明。在准备 Flutter 环境时选择 SDK 下载线路，隔离本次子进程环境。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/【MacOS】FlutterSDK网络选路.zsh/README.md"
+            }
+          ]
+        },
+        {
+          "title": "安装脚本回归",
+          "text": "同名的回归入口分属不同脚本包，按完整路径选择。多数用例使用临时目录、命令替身或伪终端。",
+          "items": [
+            {
+              "name": "jobs_swift_pods_tests.rb / run_regression.rb",
+              "detail": "用替身命令测试 Stability 运行器的超时、子进程回收及官方测试树判定，避免误报通过。",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/Tests/run_regression.rb/run_regression.rb"
+            },
+            {
+              "name": "init_workflow_test.rb",
+              "detail": "在临时项目模拟缺失工具、安装、索引与导出等路径，不触发真实工具安装。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/init_workflow_test.rb/init_workflow_test.rb"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / interaction_test.rb",
+              "detail": "通过伪终端验证代码地图更新、重建和导出的确认与取消，区分终端和日志显示。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/interaction_test.rb/interaction_test.rb"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / network_regression.rb",
+              "detail": "隔离测试 CodeGraph 包内的 Homebrew 网络处理，模拟不同链路与失败场景。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/network_regression.rb/network_regression.rb"
+            },
+            {
+              "name": "podfile_readiness.rb",
+              "detail": "在临时目录模拟 helper 缺失及 SDK 路径迁移，另可核验当前工程的生成配置。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/podfile_readiness.rb/podfile_readiness.rb"
+            },
+            {
+              "name": "test_sdk_network.py",
+              "detail": "使用本地替身验证 SDK 网络探测和命令适配，不实际下载 SDK。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/test_sdk_network.py/test_sdk_network.py"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】run_regression.zsh",
+              "detail": "模拟 Flutter 发现、交互确认、依赖获取与配置重建失败后的恢复。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/【MacOS】run_regression.zsh/【MacOS】run_regression.zsh"
+            },
+            {
+              "name": "interaction_regression.rb",
+              "detail": "用伪终端和临时仓库验证 Flutter 配置入口的授权、回退与交互调用。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/interaction_regression.rb"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / 【MacOS】run_regression.zsh",
+              "detail": "用替身核对 FVM 发现、SDK 自举、平台缓存、升级与 pub 失败边界。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/【MacOS】run_regression.zsh/【MacOS】run_regression.zsh"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command / run_regression.rb",
+              "detail": "以隔离环境验证公共源选择、锁文件映射及失败回退，避免真实安装。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/Tests/run_regression.rb/run_regression.rb"
+            },
+            {
+              "name": "download_fallback_test.rb",
+              "detail": "验证限定源码回退条件、重试限制和错误保留，防止替换未授权版本或仓库。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/download_fallback_test.rb/download_fallback_test.rb"
+            },
+            {
+              "name": "network_test.rb",
+              "detail": "以模拟网络检查显式代理、原线路、系统候选与超时选择。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/network_test.rb/network_test.rb"
+            },
+            {
+              "name": "podfile_integration_test.rb",
+              "detail": "检查 Podfile 中适配、回退及选源的顺序、入口与降级行为。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/podfile_integration_test.rb/podfile_integration_test.rb"
+            },
+            {
+              "name": "interaction_workflow_test.rb",
+              "detail": "测试报告、PIF、CodeGraph 的前后台边界、只读模式、交互跳过与失败传播。",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/Tests/interaction_workflow_test.rb/interaction_workflow_test.rb"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / interaction_test.rb",
+              "detail": "用伪终端检查依赖图脚本的确认、取消和返回上层操作。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/interaction_test.rb/interaction_test.rb"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / network_regression.rb",
+              "detail": "隔离验证生成依赖报告时的 Homebrew 网络探测与失败处理。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/network_regression.rb/network_regression.rb"
+            },
+            {
+              "name": "jobs_swift_pods_tests.rb / run_regression.rb / README.md",
+              "detail": "给出独立测试命令与覆盖边界。用替身命令测试 Stability 运行器的超时、子进程回收及官方测试树判定，避免误报通过。",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/Tests/run_regression.rb/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / init_workflow_test.rb / README.md",
+              "detail": "给出独立测试命令与覆盖边界。在临时项目模拟缺失工具、安装、索引与导出等路径，不触发真实工具安装。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/init_workflow_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / interaction_test.rb / README.md",
+              "detail": "使用说明。通过伪终端验证代码地图更新、重建和导出的确认与取消，区分终端和日志显示。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/interaction_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】codegraph_init.command / network_regression.rb / README.md",
+              "detail": "给出独立测试命令与覆盖边界。隔离测试 CodeGraph 包内的 Homebrew 网络处理，模拟不同链路与失败场景。",
+              "path": "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/network_regression.rb/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / podfile_readiness.rb / README.md",
+              "detail": "给出独立测试命令与覆盖边界。在临时目录模拟 helper 缺失及 SDK 路径迁移，另可核验当前工程的生成配置。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/podfile_readiness.rb/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / test_sdk_network.py / README.md",
+              "detail": "给出独立测试命令与覆盖边界。使用本地替身验证 SDK 网络探测和命令适配，不实际下载 SDK。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/test_sdk_network.py/README.md"
+            },
+            {
+              "name": "【MacOS】拉取Flutter侧三方资源.sh / 【MacOS】run_regression.zsh / README.md",
+              "detail": "给出独立测试命令与覆盖边界。模拟 Flutter 发现、交互确认、依赖获取与配置重建失败后的恢复。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/Tests/【MacOS】run_regression.zsh/README.md"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / interaction_regression.rb / README.md",
+              "detail": "使用说明。用伪终端和临时仓库验证 Flutter 配置入口的授权、回退与交互调用。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/interaction_regression.rb/README.md"
+            },
+            {
+              "name": "【MacOS】配置Flutter环境.sh / 【MacOS】run_regression.zsh / README.md",
+              "detail": "使用说明。用替身核对 FVM 发现、SDK 自举、平台缓存、升级与 pub 失败边界。",
+              "path": "Scripts/ScriptsByPods/【MacOS】配置Flutter环境.sh/Tests/【MacOS】run_regression.zsh/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods源自动选择.command / run_regression.rb / README.md",
+              "detail": "给出独立测试命令与覆盖边界。以隔离环境验证公共源选择、锁文件映射及失败回退，避免真实安装。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/Tests/run_regression.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / download_fallback_test.rb / README.md",
+              "detail": "使用说明。验证限定源码回退条件、重试限制和错误保留，防止替换未授权版本或仓库。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/download_fallback_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / network_test.rb / README.md",
+              "detail": "给出独立测试命令与覆盖边界。以模拟网络检查显式代理、原线路、系统候选与超时选择。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/network_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🌐CocoaPods网络适配.command / podfile_integration_test.rb / README.md",
+              "detail": "使用说明。检查 Podfile 中适配、回退及选源的顺序、入口与降级行为。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/Tests/podfile_integration_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】📦Pod Install离线保护.command / interaction_workflow_test.rb / README.md",
+              "detail": "使用说明。测试报告、PIF、CodeGraph 的前后台边界、只读模式、交互跳过与失败传播。",
+              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/Tests/interaction_workflow_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / interaction_test.rb / README.md",
+              "detail": "使用说明。用伪终端检查依赖图脚本的确认、取消和返回上层操作。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/interaction_test.rb/README.md"
+            },
+            {
+              "name": "【MacOS】🔍查询Xcode工程依赖关系.command / network_regression.rb / README.md",
+              "detail": "给出独立测试命令与覆盖边界。隔离验证生成依赖报告时的 Homebrew 网络探测与失败处理。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/network_regression.rb/README.md"
+            }
+          ]
+        },
+        {
+          "title": "开发机与打包工具",
+          "text": "构建自动调用 save_device_ipa_after_build.command。下载、工具安装、沙盒修改和独立打包属于手动入口，执行前核对写入范围。",
+          "items": [
+            {
+              "name": "save_device_ipa_after_build.command",
+              "detail": "取主 App 当次构建产物，在临时目录打包并校验，成功后清空工程 build 目录再保存这一份 IPA。",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Hammerspoon热键配置.command",
+              "detail": "下载 Hammerspoon 热键配置到同目录的 HotKey@Hammerspoon，重新拉取前应检查本地修改。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Hammerspoon热键配置.command/【MacOS】⏬双击下载Hammerspoon热键配置.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs@Info.plist.command",
+              "detail": "将常用 Info.plist 模板仓库下载到同名目录，供新工程按需选用。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs@Info.plist.command/【MacOS】⏬双击下载Jobs@Info.plist.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs支持软件.command",
+              "detail": "拉取 JobsSoftware.MacOS 的软件清单与资源，供开发机准备时查阅。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs支持软件.command/【MacOS】⏬双击下载Jobs支持软件.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs系统环境配置.command",
+              "detail": "获取终端环境配置，供新机器初始化或原有配置恢复。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs系统环境配置.command/【MacOS】⏬双击下载Jobs系统环境配置.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载SourceTree效率脚本.command",
+              "detail": "将 Sourcetree 自定义动作脚本库拉到用户主目录，便于后续登记动作。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载SourceTree效率脚本.command/【MacOS】⏬双击下载SourceTree效率脚本.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载iOS效率脚本.command",
+              "detail": "拉取 JobsCommand-iOS 的工程辅助脚本集合，供复制到目标 iOS 工程使用。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载iOS效率脚本.command/【MacOS】⏬双击下载iOS效率脚本.command"
+            },
+            {
+              "name": "【MacOS】⏬命令行下载Xcode模拟器配件.command",
+              "detail": "清理相关 Xcode 缓存并用 xcodebuild -downloadPlatform iOS 获取模拟器平台，需网络与磁盘空间。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬命令行下载Xcode模拟器配件.command/【MacOS】⏬命令行下载Xcode模拟器配件.command"
+            },
+            {
+              "name": "【MacOS】⚙️双击安装Cocoapods.command",
+              "detail": "核对命令行工具、Ruby 与包管理环境，优先用 Homebrew 安装 CocoaPods，失败时有 Gem 路径。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击安装Cocoapods.command/【MacOS】⚙️双击安装Cocoapods.command"
+            },
+            {
+              "name": "【MacOS】⚙️双击安装Homebrew.command",
+              "detail": "调用官方 Homebrew 安装入口并安装多项开发依赖，会改变本机工具环境。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击安装Homebrew.command/【MacOS】⚙️双击安装Homebrew.command"
+            },
+            {
+              "name": "【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command",
+              "detail": "将选中工程的 ENABLE_USER_SCRIPT_SANDBOXING 改为 NO。会修改工程配置，须先确认目标范围。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command/【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command"
+            },
+            {
+              "name": "【MacOS】💉修复新版本Xcode缺失 libarclite.command",
+              "detail": "为依赖旧版 ARC 链接库的工程下载缺失文件并写入当前 Xcode 工具链，可能需要管理员权限。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】💉修复新版本Xcode缺失 libarclite.command/【MacOS】💉修复新版本Xcode缺失 libarclite.command"
+            },
+            {
+              "name": "【MacOS】📦双击自动生成ipa文件.command",
+              "detail": "选择主工程与 Scheme，启动真机构建并导出 IPA 到桌面或指定目录。与构建末尾的自动保存脚本独立。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】📦双击自动生成ipa文件.command/【MacOS】📦双击自动生成ipa文件.command"
+            },
+            {
+              "name": "CodeX+UnderstandAnything.command",
+              "detail": "诊断 Codex 与 Understand Anything，定位 Xcode 工程并给出中文图谱命令。安装、升级和启动需另行确认。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧑‍⚕️CodeX+UnderstandAnything.command/CodeX+UnderstandAnything.command"
+            },
+            {
+              "name": "ScriptsByDevTools / README.md",
+              "detail": "汇总开发辅助工具，指向手动打包、自动巡检和构建期 IPA 保存入口。",
+              "path": "Scripts/ScriptsByDevTools/README.md"
+            },
+            {
+              "name": "save_device_ipa_after_build.command / README.md",
+              "detail": "使用说明。取主 App 当次构建产物，在临时目录打包并校验，成功后清空工程 build 目录再保存这一份 IPA。",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Hammerspoon热键配置.command / README.md",
+              "detail": "使用说明。下载 Hammerspoon 热键配置到同目录的 HotKey@Hammerspoon，重新拉取前应检查本地修改。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Hammerspoon热键配置.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs@Info.plist.command / README.md",
+              "detail": "使用说明。将常用 Info.plist 模板仓库下载到同名目录，供新工程按需选用。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs@Info.plist.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs支持软件.command / README.md",
+              "detail": "使用说明。拉取 JobsSoftware.MacOS 的软件清单与资源，供开发机准备时查阅。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs支持软件.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs系统环境配置.command / README.md",
+              "detail": "使用说明。获取终端环境配置，供新机器初始化或原有配置恢复。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Jobs系统环境配置.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载SourceTree效率脚本.command / README.md",
+              "detail": "使用说明。将 Sourcetree 自定义动作脚本库拉到用户主目录，便于后续登记动作。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载SourceTree效率脚本.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载iOS效率脚本.command / README.md",
+              "detail": "使用说明。拉取 JobsCommand-iOS 的工程辅助脚本集合，供复制到目标 iOS 工程使用。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载iOS效率脚本.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬命令行下载Xcode模拟器配件.command / README.md",
+              "detail": "说明该工具的运行条件和调用方式。清理相关 Xcode 缓存并用 xcodebuild -downloadPlatform iOS 获取模拟器平台，需网络与磁盘空间。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⏬命令行下载Xcode模拟器配件.command/README.md"
+            },
+            {
+              "name": "【MacOS】⚙️双击安装Cocoapods.command / README.md",
+              "detail": "使用说明。核对命令行工具、Ruby 与包管理环境，优先用 Homebrew 安装 CocoaPods，失败时有 Gem 路径。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击安装Cocoapods.command/README.md"
+            },
+            {
+              "name": "【MacOS】⚙️双击安装Homebrew.command / README.md",
+              "detail": "使用说明。调用官方 Homebrew 安装入口并安装多项开发依赖，会改变本机工具环境。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击安装Homebrew.command/README.md"
+            },
+            {
+              "name": "【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command / README.md",
+              "detail": "使用说明。将选中工程的 ENABLE_USER_SCRIPT_SANDBOXING 改为 NO。会修改工程配置，须先确认目标范围。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command/README.md"
+            },
+            {
+              "name": "【MacOS】💉修复新版本Xcode缺失 libarclite.command / README.md",
+              "detail": "使用说明。为依赖旧版 ARC 链接库的工程下载缺失文件并写入当前 Xcode 工具链，可能需要管理员权限。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】💉修复新版本Xcode缺失 libarclite.command/README.md"
+            },
+            {
+              "name": "【MacOS】📦双击自动生成ipa文件.command / README.md",
+              "detail": "使用说明。选择主工程与 Scheme，启动真机构建并导出 IPA 到桌面或指定目录。与构建末尾的自动保存脚本独立。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】📦双击自动生成ipa文件.command/README.md"
+            },
+            {
+              "name": "【MacOS】🧑‍⚕️CodeX+UnderstandAnything.command / README.md",
+              "detail": "说明该工具的运行条件和调用方式。诊断 Codex 与 Understand Anything，定位 Xcode 工程并给出中文图谱命令。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧑‍⚕️CodeX+UnderstandAnything.command/README.md"
+            }
+          ]
+        },
+        {
+          "title": "iOS 自动巡检",
+          "text": "从目标描述和覆盖计划到独立测试工程。运行报告留在本机，计划文件仅代表登记范围。",
+          "items": [
+            {
+              "name": ".gitignore",
+              "detail": "忽略本机 Reports，保留巡检 Runner 必需的共享 Scheme。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/.gitignore"
+            },
+            {
+              "name": "CoverageTool.swift",
+              "detail": "检查计划与源码指纹，为场景生成 XCTest 方法，整理事件、报告和未执行原因。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/CoverageTool.swift/CoverageTool.swift"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / Flows.json",
+              "detail": "登记登录、切换、手势和组件等 206 个场景的动作与预期结果，执行时交给巡检 Runner。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/Flows.json"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / SourceAudit.json",
+              "detail": "记录静态导航和手势扫描、归类与已知缺口，可用于追溯计划覆盖范围。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/SourceAudit.json"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / routes.json",
+              "detail": "登记 398 个页面或参数化展示路由及来源。历史路径迁移后，应核对源码指纹再运行。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/routes.json"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / project.pbxproj",
+              "detail": "定义独立 JobsCrashCrawler 工程及测试目标，分离巡检程序和主 App。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Runner/JobsCrashCrawler.xcodeproj/project.pbxproj"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / JobsCrashCrawler.xcscheme",
+              "detail": "共享 Runner 的编译和测试配置，供命令行选择同一个测试方案。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Runner/JobsCrashCrawler.xcodeproj/xcshareddata/xcschemes/JobsCrashCrawler.xcscheme"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / JobsCrashCrawlerTests.swift",
+              "detail": "使用 XCUITest 启动目标 App、操作控件、核对页面到达和前台状态，保存运行证据。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Runner/JobsCrashCrawlerTests.swift"
+            },
+            {
+              "name": "Target.plist",
+              "detail": "提供目标 App 身份和项目参数，使独立 Runner 能找到已安装的调试版。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Target.plist"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command",
+              "detail": "选择真机或模拟器后启动自动巡检，按场景保留日志与结果。完整计划要求 Debug 测试接入及匹配的源码。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/【MacOS】🧪iOS自动巡检.command"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / CoverageTool.swift / README.md",
+              "detail": "使用说明。检查计划与源码指纹，为场景生成 XCTest 方法，整理事件、报告和未执行原因。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/CoverageTool.swift/README.md"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / Coverage / README.md",
+              "detail": "解释页面、流程、手势、组件覆盖标准及未执行场景的统计方式。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/README.md"
+            },
+            {
+              "name": "【MacOS】🧪iOS自动巡检.command / README.md",
+              "detail": "使用说明。选择真机或模拟器后启动自动巡检，按场景保留日志与结果。完整计划要求 Debug 测试接入及匹配的源码。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md"
+            }
+          ]
+        },
+        {
+          "title": "工程测试与证据",
+          "text": "区分测试入口、替身夹具、模拟器环境探针与带日期的历史验收数据。",
+          "items": [
+            {
+              "name": "main.swift",
+              "detail": "为 Core Data 用户仓库提供独立回归入口，验证读写与持久化。",
+              "path": "Scripts/Tests/JobsCoreDataUserStoreTests/main.swift"
+            },
+            {
+              "name": "Acceptance-2026-10-05.json",
+              "detail": "冻结 2026-10-05 的组件清单、构建、宿主测试、隐私资源及其证据摘要。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Acceptance-2026-10-05.json"
+            },
+            {
+              "name": "ByUIKitFixture.swift",
+              "detail": "为命令行 Numeric 组提供 ISO8601DateFormatter 工厂，隔离 UIKit 依赖。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/Fixtures/ByUIKitFixture.swift"
+            },
+            {
+              "name": "DSLFixture.swift",
+              "detail": "仅向回归环境再导出所需模块，避免把 CLI 夹具成绩当作生产 DSL 通过。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/Fixtures/DSLFixture.swift"
+            },
+            {
+              "name": "TimerFixture.swift",
+              "detail": "提供 GCD 计时替身，方便 Worker 任务在独立测试环境下运行。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/Fixtures/TimerFixture.swift"
+            },
+            {
+              "name": "JobsBlockStorageRegression.swift",
+              "detail": "覆盖对象和纯 Swift 宿主清除、替换回调时的析构重入与释放。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsBlockStorageRegression.swift"
+            },
+            {
+              "name": "JobsL10nRegression.swift",
+              "detail": "用隔离的偏好存储验证语言切换、Bundle 覆盖、重复绑定和释放。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsL10nRegression.swift"
+            },
+            {
+              "name": "JobsMarkdownWebKitRegression.swift",
+              "detail": "让真实 WKWebView 加载随包文档，核对内容规则、锚点与联网许可。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsMarkdownWebKitRegression.swift"
+            },
+            {
+              "name": "JobsNumericRegression.swift",
+              "detail": "验证 SafeCodable、Snowflake、UserDefaults、数组构造与整数工具的边界。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsNumericRegression.swift"
+            },
+            {
+              "name": "JobsPatchRegression.swift",
+              "detail": "验证运行时补丁的继承隔离、签名兼容、快照、乱序回滚与并发安装。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsPatchRegression.swift"
+            },
+            {
+              "name": "JobsWorkerTaskRegression.swift",
+              "detail": "覆盖跨队列任务、等待取消、最后事件、同键替换及资源回收。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/JobsWorkerTaskRegression.swift"
+            },
+            {
+              "name": "Core / run_regressions.rb / run_regressions.rb",
+              "detail": "编译并执行核心回归组，为各组生成独立日志与汇总结果。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/run_regressions.rb"
+            },
+            {
+              "name": "BluetoothRegression.swift",
+              "detail": "用 CoreBluetooth 类型和可控事件验证扫描超时、队列、分包、重试与回调重入。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/BluetoothRegression.swift"
+            },
+            {
+              "name": "CryptoRegression.swift",
+              "detail": "调用系统加密接口核对参数、认证失败处理和已有格式兼容性。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/CryptoRegression.swift"
+            },
+            {
+              "name": "LockReleaseRegression.swift",
+              "detail": "用独立子进程检查令牌、缓存及连接对象在释放时重入是否导致死锁。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/LockReleaseRegression.swift"
+            },
+            {
+              "name": "NativeDSLFactoryFixture.swift",
+              "detail": "为 CLI 提供 JSONDecoder 与 URLSessionConfiguration 工厂，传输层仍采用实际实现。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/NativeDSLFactoryFixture.swift"
+            },
+            {
+              "name": "NetworkHTTPRegression.swift",
+              "detail": "通过本机 HTTP 服务验证请求体、响应状态、短数据、上传与下载文件保护。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/NetworkHTTPRegression.swift"
+            },
+            {
+              "name": "NetworkRegression.swift",
+              "detail": "使用可控客户端覆盖请求完成、取消、缓存和上传下载的时序。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/NetworkRegression.swift"
+            },
+            {
+              "name": "WebSocketRegression.swift",
+              "detail": "用本机握手、回显、心跳和重连场景验证 URLSessionWebSocketTask。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/WebSocketRegression.swift"
+            },
+            {
+              "name": "Network / run_regressions.rb / run_regressions.rb",
+              "detail": "按组运行网络与蓝牙回归，逐步保存结果、子进程状态和失败日志。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/run_regressions.rb"
+            },
+            {
+              "name": "StaticValidation-2026-10-05.json",
+              "detail": "记录历史 Podspec、README、隐私清单、子规格与本地链接静态核验结果。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/StaticValidation-2026-10-05.json"
+            },
+            {
+              "name": "JobsUIKitRegression.swift",
+              "detail": "检查 UIKit 示例的行为约束，供宿主界面回归对照。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift"
+            },
+            {
+              "name": "validate_builds.rb / validate_builds.rb",
+              "detail": "发现自建 Pod，调用 Xcode 校验实际目标与宿主编译，可选择批量构建或跳过宿主。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/validate_builds.rb"
+            },
+            {
+              "name": "validate_builds_test.rb / validate_builds_test.rb",
+              "detail": "用测试夹具检查构建脚本的目标选择、命令和结果判定逻辑。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/validate_builds_test.rb"
+            },
+            {
+              "name": "JobsSwiftBlockRegression.swift",
+              "detail": "直接编译真实 NSObject 工厂与回调实现，核对创建、绑定和执行行为。",
+              "path": "Scripts/Tests/JobsSwiftBlockRegression.swift"
+            },
+            {
+              "name": "RootRecentDemoStoreTests.swift",
+              "detail": "覆盖最近访问示例的记录、去重与持久化规则。",
+              "path": "Scripts/Tests/RootRecentDemoStoreTests.swift"
+            },
+            {
+              "name": "WebKitRuntimeProbe.swift",
+              "detail": "在目标模拟器加载 WebKit，提前暴露运行时缺件，避免到业务测试才发现环境故障。",
+              "path": "Scripts/Tests/SimulatorRuntime/WebKitRuntimeProbe.swift"
+            },
+            {
+              "name": "select_simulator.rb / select_simulator.rb",
+              "detail": "根据可用运行时和设备清单选择目标模拟器，向 CI 提供统一的 destination。",
+              "path": "Scripts/Tests/SimulatorRuntime/select_simulator.rb"
+            },
+            {
+              "name": "selection_regression.rb / selection_regression.rb",
+              "detail": "使用模拟设备清单核对运行时筛选、设备选择及 WebKit 探针边界。",
+              "path": "Scripts/Tests/SimulatorRuntime/selection_regression.rb"
+            },
+            {
+              "name": "Core / README.md",
+              "detail": "说明真实生产实现、命令行夹具与可选 WebKit 组各自覆盖的行为。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Core/README.md"
+            },
+            {
+              "name": "Network / README.md",
+              "detail": "说明本机 HTTP、WebSocket、可控传输及 Mock 蓝牙事件的验证边界。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/README.md"
+            },
+            {
+              "name": "Tests / README.md",
+              "detail": "索引核心、网络、宿主、模拟器和 CI 的验证入口与使用边界。",
+              "path": "Scripts/Tests/README.md"
+            }
+          ]
+        },
+        {
+          "title": "项目工具与本地联调",
+          "text": "安装项目 Skills、运行本地服务、准备文档和宏、生成二进制包。联调服务只在本机工具运行期间提供。",
+          "items": [
+            {
+              "name": "ScriptsByAI.command",
+              "detail": "同步四项公共规范和工程专用 Skills 到 .agents/skills，并用 skills-lock.json 记录来源提交。可单独运行，常规 install 收尾传入 --yes。",
+              "path": "Scripts/ScriptsByAI.command/ScriptsByAI.command"
+            },
+            {
+              "name": "Skills.list",
+              "detail": "只列工程专用的 jobs-swift 与 jobs-podspec，公共项由安装器补入。",
+              "path": "Scripts/ScriptsByAI.command/Skills.list"
+            },
+            {
+              "name": "websocket_chat.dart",
+              "detail": "实现局域网 WebSocket 服务，默认监听 8765，支持手机与终端互发文本。",
+              "path": "Scripts/tools/【MacOS】websocket_chat.command/websocket_chat.dart"
+            },
+            {
+              "name": "【MacOS】websocket_chat.command",
+              "detail": "检查 Dart SDK 并启动同包会话工具。缺少 SDK 时须另行确认下载。",
+              "path": "Scripts/tools/【MacOS】websocket_chat.command/【MacOS】websocket_chat.command"
+            },
+            {
+              "name": "【MacOS】Mock.command",
+              "detail": "从工程示例 JSON 资源目录启动本地 Mock 服务，便于离线调试接口。",
+              "path": "Scripts/【MacOS】Mock.command/【MacOS】Mock.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs支持文档.command",
+              "detail": "拉取 JobsDocs 到 SwiftDoc.md/JobsDocs.md，并在 Finder 打开下载目录。",
+              "path": "Scripts/【MacOS】⏬双击下载Jobs支持文档.command/【MacOS】⏬双击下载Jobs支持文档.command"
+            },
+            {
+              "name": "【MacOS】⏬双击下载swift-syntax.command",
+              "detail": "在 JobsBySwiftPackageManager 中解析 Macro 示例需要的 swift-syntax。",
+              "path": "Scripts/【MacOS】⏬双击下载swift-syntax.command/【MacOS】⏬双击下载swift-syntax.command"
+            },
+            {
+              "name": "【MacOS】⚙️双击运行本地直播服务器.command",
+              "detail": "为直播示例检查 Node、npm 和媒体工具，启动本地 NodeMediaServer。",
+              "path": "Scripts/【MacOS】⚙️双击运行本地直播服务器.command/【MacOS】⚙️双击运行本地直播服务器.command"
+            },
+            {
+              "name": "【MacOS】📦生成JobsTextTools.xcframework.command",
+              "detail": "归档真机及模拟器切片，核对模块导入后输出 JobsTextTools 的 XCFramework、ZIP 和校验和。",
+              "path": "Scripts/【MacOS】📦生成JobsTextTools.xcframework.command/【MacOS】📦生成JobsTextTools.xcframework.command"
+            },
+            {
+              "name": "【MacOS】🧠编译通过方可集成进SPM.command",
+              "detail": "依次解析、编译、测试本地 Swift Package 并验证 Client。手动可用，选中 pre_install 验证后失败会停止集成。",
+              "path": "Scripts/【MacOS】🧠编译通过方可集成进SPM.command/【MacOS】🧠编译通过方可集成进SPM.command"
+            },
+            {
+              "name": "Scripts / README.md",
+              "detail": "梳理开发、安装和验证工具所在位置，先据使用时机选择入口。",
+              "path": "Scripts/README.md"
+            },
+            {
+              "name": "ScriptsByAI.command / README.md",
+              "detail": "列出公共和工程专用 Skills，说明依赖、同步位置、锁文件与跳过开关。",
+              "path": "Scripts/ScriptsByAI.command/README.md"
+            },
+            {
+              "name": "【MacOS】websocket_chat.command / README.md",
+              "detail": "使用说明。检查 Dart SDK 并启动同包会话工具。缺少 SDK 时须另行确认下载。",
+              "path": "Scripts/tools/【MacOS】websocket_chat.command/README.md"
+            },
+            {
+              "name": "【MacOS】Mock.command / README.md",
+              "detail": "使用说明。从工程示例 JSON 资源目录启动本地 Mock 服务，便于离线调试接口。",
+              "path": "Scripts/【MacOS】Mock.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载Jobs支持文档.command / README.md",
+              "detail": "使用说明。拉取 JobsDocs 到 SwiftDoc.md/JobsDocs.md，并在 Finder 打开下载目录。",
+              "path": "Scripts/【MacOS】⏬双击下载Jobs支持文档.command/README.md"
+            },
+            {
+              "name": "【MacOS】⏬双击下载swift-syntax.command / README.md",
+              "detail": "使用说明。在 JobsBySwiftPackageManager 中解析 Macro 示例需要的 swift-syntax。",
+              "path": "Scripts/【MacOS】⏬双击下载swift-syntax.command/README.md"
+            },
+            {
+              "name": "【MacOS】⚙️双击运行本地直播服务器.command / README.md",
+              "detail": "使用说明。为直播示例检查 Node、npm 和媒体工具，启动本地 NodeMediaServer。",
+              "path": "Scripts/【MacOS】⚙️双击运行本地直播服务器.command/README.md"
+            },
+            {
+              "name": "【MacOS】📦生成JobsTextTools.xcframework.command / README.md",
+              "detail": "使用说明。归档真机及模拟器切片，核对模块导入后输出 JobsTextTools 的 XCFramework、ZIP 和校验和。",
+              "path": "Scripts/【MacOS】📦生成JobsTextTools.xcframework.command/README.md"
+            },
+            {
+              "name": "【MacOS】🧠编译通过方可集成进SPM.command / README.md",
+              "detail": "说明该工具的运行条件和调用方式。依次解析、编译、测试本地 Swift Package 并验证 Client。",
+              "path": "Scripts/【MacOS】🧠编译通过方可集成进SPM.command/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Xcode 构建阶段",
+      "intro": "主应用目标按顺序登记 17 个阶段，包括 13 个 Shell 阶段和 4 个编译、链接、资源或扩展阶段。另有独立 Pod 的图标脚本和共享 Scheme 的计时动作。",
+      "sections": [
+        {
+          "title": "主应用的构建顺序",
+          "text": "从 JobsSwiftBaseConfigDemo 目标的 Build Phases 可核对实际顺序。下图合并相邻步骤，保留真机与模拟器的分流。安装依赖时完成的配置在这里开始生效。",
+          "diagram": "flowchart TD\n   A[\"校验 Podfile.lock 与 Manifest.lock\"] --> B{\"真机？\"}\n   B -->|是| C[\"构建 UnityFramework\"]\n   B -->|否| D[\"准备 Flutter 配置 · Flutter build\"]\n   C --> D\n   D --> E[\"ObjectBox 代码生成\"]\n   E --> F[\"Swift 编译 · 链接 framework\"]\n   F --> G[\"仅真机嵌入 UnityFramework 与 Data\"]\n   G --> H[\"宿主资源 · 复制 Pods 资源\"]\n   H --> J[\"文档打包 · 重编译图集\"]\n   J --> K[\"嵌入 Flutter、Pods 和 Widget\"]\n   K --> L[\"Save Build IPA\"]",
+          "items": [
+            {
+              "name": "01 / [CP] Check Pods Manifest.lock",
+              "detail": "比较根目录 Podfile.lock 与 Pods/Manifest.lock，依赖沙盒不同步时立即失败。宿主单测也有独立的检查阶段。",
+              "path": "JobsSwiftBaseConfigDemo.xcodeproj/project.pbxproj"
+            },
+            {
+              "name": "02 / Build UnityFramework",
+              "detail": "模拟器直接跳过。真机从 Unity/xcode_effectTest 调起独立 xcodebuild，将 Debug 映射成 Unity Release，产物暂存于 .DerivedDataUnity 后复制到当前构建产物目录。"
+            },
+            {
+              "name": "03–04 / Prepare Flutter · Run Flutter Build",
+              "detail": "集成 Flutter 且 package_config.json 缺失、不可读或为空时，使用 --xcode-offline 按本地缓存恢复。加载导出的环境变量后调用 xcode_backend.sh build。",
+              "path": "Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/【MacOS】拉取Flutter侧三方资源.sh"
+            },
+            {
+              "name": "05 / [OBX] Update Sourcery Generated Files",
+              "detail": "用 ObjectBox 的 Sourcery 扫描应用源码，将模型信息写入 Generated/EntityInfo-JobsSwiftBaseConfigDemo.generated.swift 并维护模型 JSON。",
+              "path": "model-JobsSwiftBaseConfigDemo.json"
+            },
+            {
+              "name": "06–08 / Sources · Frameworks · Embed Unity",
+              "detail": "先编译和链接，再核验 UnityFramework 和 Data/boot.config。真机拷入 App 中的 Frameworks 与 Data，具备签名条件时重签 framework。"
+            },
+            {
+              "name": "09–11 / Resources · ShellScript · Copy Pods Resources",
+              "detail": "先复制应用资源，经过一个脚本正文为空的占位阶段，再由 CocoaPods 生成的 resources.sh 复制 Pod 资源。"
+            },
+            {
+              "name": "12 / Package Markdown Documents",
+              "detail": "Ruby 打包器扫描项目文档、解析本地引用、排除第三方和生成目录。文档和相对资源写入 JobsMarkdownDocuments.bundle，供 App 离线阅读。",
+              "path": "JobsByPods/JobsSwiftMarkdown@Pods/Support/JobsMarkdownPackager.rb"
+            },
+            {
+              "name": "13 / Recompile Assets with Alternate Icons",
+              "detail": "在 Pods 复制资源之后，重新汇总主工程和 Pod 图集、Icon Composer 图标，并按设备族和备用图标名调用 actool 生成最终 Assets.car。"
+            },
+            {
+              "name": "14–16 / Embed Flutter · Pods · App Extensions",
+              "detail": "先执行 Flutter 的 embed_and_thin，再由 CocoaPods 嵌入框架，最后把 Widget 扩展装入应用。"
+            },
+            {
+              "name": "17 / Save Build IPA",
+              "detail": "主应用最后一个阶段。默认自动保存当次构建，设置 JOBS_SKIP_BUILD_IPA=YES 可以跳过。",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command"
+            }
+          ]
+        },
+        {
+          "title": "根目录 build/ 怎样生成",
+          "text": "该目录仅存可丢弃的产物。打包成功后脚本会清空目录中的全部文件，包括隐藏项、子目录和另一平台的历史 IPA。不要将源码、文档或 DerivedData 放在这里。",
+          "diagram": "flowchart TD\n   S[\"Save Build IPA\"] --> Q{\"允许打包且为 iOS App 构建？\"}\n   Q -->|否| Z[\"跳过 · 保留已有产物\"]\n   Q -->|是| B[\"核对源 App 与输出路径\"]\n   B --> C[\"临时目录 · Payload / App.app\"]\n   C -->|iphoneos| D[\"检查签名 · 必要时补签再验证\"]\n   C -->|iphonesimulator| E[\"临时压缩 IPA\"]\n   D --> E\n   E -->|成功| H[\"创建或清空根目录 build\"]\n   H --> I[\"仅保留本次真机.ipa 或模拟器.ipa\"]\n   B -->|路径无效| X[\"报错 · 旧产物保留\"]\n   D -->|签名失败| X\n   E -->|压缩失败| X",
+          "items": [
+            {
+              "name": "先暂存，再替换",
+              "detail": "源目录取自 TARGET_BUILD_DIR 与 WRAPPER_NAME。拒绝输出到软链接或占用中的构建工作目录。源 App、签名或压缩出错时，旧目录尚未清空。",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command"
+            },
+            {
+              "name": "build/真机.ipa",
+              "detail": "需要有效的 Xcode 签名身份。可安装设备受签名和描述文件限制，正式发布仍需 Archive 与分发导出。"
+            },
+            {
+              "name": "build/模拟器.ipa",
+              "detail": "模拟器应用的 Payload 快照。解压后将其中的 .app 装入兼容的模拟器，无法用于真机安装或商店分发。"
+            },
+            {
+              "name": "触发及日志",
+              "detail": "clean、非 iOS 应用和单独的 Widget 或测试目标不会输出包。测试若重建宿主会刷新产物。Xcode 自动执行，手动入口需输入 YES。日志同时见 Xcode 与系统临时目录的 save_device_ipa_after_build.log。",
+              "path": "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md"
+            }
+          ]
+        },
+        {
+          "title": "另两个挂载位置",
+          "text": "目标内最后一个阶段完成后，工作区和测试仍可能失败。是否完成全流程，应以 Xcode 或 CI 的最终退出状态为准。",
+          "items": [
+            {
+              "name": "Pod · 图标环境绶带",
+              "detail": "JobsAppIconRibbon 在本地 Pod 编译前调用 JobsAppIconRibbon.sh，读取根目录配置，从只读源图标派生 DEBUG、RELEASE 或自定义绶带图标。",
+              "path": "JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec"
+            },
+            {
+              "name": "Scheme · XBT 计时",
+              "detail": "共享 Scheme 的 Build Pre-actions 和 Post-actions 调用仓外 xbt-build-hook.sh start / end。路径依赖开发机，迁移时需核对。历史日志记录计时，CI 使用替代脚本跳过本地计时。",
+              "path": "JobsSwiftBaseConfigDemo.xcodeproj/xcshareddata/xcschemes/JobsSwiftBaseConfigDemo.xcscheme"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "自动化测试与验收",
+      "intro": "按提交和运行环境分别查看证据。历史运行结果、当前测试源码规模和巡检计划不能直接相加。下列数字来自仓库随附的报告与源码。",
+      "sections": [
+        {
+          "title": "已记录的测试成果",
+          "text": "每项结论限定于对应的构建和设备。站点构建不会重跑这些原生测试。",
+          "items": [
+            {
+              "name": "134 项通过 · Pod Stability",
+              "detail": "RustOCR 验收清单保存了提交 95cd833c 的 GitHub Actions 运行 44004349559。工作流成功，134 项通过，0 失败，0 跳过，含 6 项主题模式用例。核验的是该提交的模拟器 App，实体相机拍摄待验。",
+              "path": ".项目相关报告/RustOCR接入盘点/assets/验收manifest.json"
+            },
+            {
+              "name": "49 项通过 · 2 项跳过 · 宿主测试",
+              "detail": "2026-12-15 在 Xcode 27.2、iPhone 17 Pro 模拟器上，宿主共 51 项，0 失败，两项依赖专用阻断配置。该轮审计 77 个 Stability 目标，实际运行的 JobsMobileDB 组件测试 2 项均通过。",
+              "path": ".项目相关报告/JobsMobileDB/CocoaPods.json"
+            },
+            {
+              "name": "1,001 条消息 · 离线恢复",
+              "detail": "生成 1,000 条后离线发送一条，重启验证待发记录仍在。重复确认后总数保持 1,001，待发 0，已发送 1。另有分页、事务回滚及切换账号的本地操作记录。",
+              "path": ".项目相关报告/JobsMobileDB/实测记录.tsv"
+            },
+            {
+              "name": "65 个组件构建 · 历史基线",
+              "detail": "2026-10-05 的验收记录覆盖当时 65 个 Pod 单元、Debug 与原生 Release 模拟器工程，以及 27 个宿主测试。Release 模拟器内嵌的 Flutter 仍为 Debug，真机分发不在范围内。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Acceptance-2026-10-05.json"
+            }
+          ]
+        },
+        {
+          "title": "Build Simulator App 持续集成",
+          "text": "main 推送、面向 main 的拉取请求和手动触发都会进入构建流程。应用使用 xcode-27 运行器，官网 Pages 另走发布工作流。",
+          "diagram": "flowchart TD\n   A[\"选择 Xcode · 准备 Flutter\"] --> B[\"模拟器选择 · WebKit 探针\"]\n   B --> C[\"Block 回归 · 构建 Rust OCR\"]\n   C --> D[\"安装 Pods · 核心与网络回归\"]\n   D --> E[\"逐库编译 · 运行 Stability\"]\n   E -->|保留证据| T[\"测试日志与 xcresult\"]\n   E -->|通过| F[\"宿主 build-for-testing\"]\n   F --> G[\"宿主 test-without-building\"]\n   G -->|通过| H[\"打包上传模拟器 App\"]\n   G -->|失败| J[\"保留失败诊断\"]",
+          "items": [
+            {
+              "name": "组件级测试",
+              "detail": "在临时工作区选择已安装的测试 target。执行后要求每个目标至少有通过用例，无失败、跳过或预期失败，源码指纹保持一致。CI 尝试单独保存 Stability 证据 7 天。",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb"
+            },
+            {
+              "name": "宿主与界面",
+              "detail": "构建任务明确指定 JobsSwiftBaseConfigDemoTests。App 目录之外的 JobsUIKitRegression.swift 也编入宿主测试。JobsSwiftBaseConfigDemoUITests 和独立巡检需要分别执行。",
+              "path": ".github/workflows/build_simulator_app.yml"
+            },
+            {
+              "name": "本地只读审计",
+              "detail": "在安装依赖后可用下方命令检查测试目标和源码配置。省略 --audit-only 并显式指定模拟器目的地，才会实际构建和运行。",
+              "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/README.md"
+            }
+          ],
+          "code": "ruby Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/jobs_swift_pods_tests.rb --audit-only"
+        },
+        {
+          "title": "源码覆盖和待核项",
+          "text": "按 3ce81d24 中的 Swift 源文件静态统计 test 方法声明。运行条件、测试发现和重复执行都可能使实际用例数量与源码数量不同。",
+          "items": [
+            {
+              "name": "181 个组件方法",
+              "detail": "自建 JobsByPods 各 Tests 目录有 181 个 test 方法声明，排除手工第三方。Podfile.deps 有 77 条 Stability 声明，其中 JobsRustOCR 按产物是否就绪决定接入。",
+              "path": "Podfile.deps"
+            },
+            {
+              "name": "53 个宿主方法",
+              "detail": "主测试目录 40 个，另有 13 个 UIKit 回归方法。覆盖启动拦截、定时器、浮动时钟、主题、多媒体资源、窗口查找、选择器与验证码。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/UI/JobsUIKitRegression.swift"
+            },
+            {
+              "name": "36 个界面方法",
+              "detail": "覆盖首页搜索、抽屉、消息编辑、头像记录、联系人、九宫格、嵌入式 Flutter、语音播放和世界时钟等交互。",
+              "path": "JobsSwiftBaseConfigDemoUITests/JobsSwiftBaseConfigDemoUITests.swift"
+            },
+            {
+              "name": "398 个路由 · 206 个场景",
+              "detail": "巡检计划按入口和动作分别登记。对照提交文件树，249 条路由的 source 原路径已无法直接匹配，需重新核对迁移路径和指纹。以本轮 CoverageReport 和 xcresult 判断实际通过范围。",
+              "path": "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/routes.json"
+            },
+            {
+              "name": "真实设备仍需独立验收",
+              "detail": "可控蓝牙事件、本机 HTTP 及 WebSocket 用例能复现特定时序。实体外设、相机实拍、震动手感、Unity 真机嵌入和签名分发仍需对应环境。",
+              "path": "Scripts/Tests/JobsPodsUpgrade/Network/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "title": "Git 过滤与站点发布",
+      "intro": "两类规则分别服务于文档编辑和网站部署。Markdown 在暂存与检出时转换，官网则用 Git 属性筛选发布对象，推送 main 后由 GitHub Actions 发起部署。",
+      "sections": [
+        {
+          "title": "过滤功能清单",
+          "text": "Swift 子仓独立维护属性和工具。官网接入后，Markdown 清单精确登记 209 个文件，其中 188 个含动态目录，21 个仅统计行数。",
+          "items": [
+            {
+              "name": "jobs-markdown-toc / clean",
+              "detail": "整文件暂存时将独占行 [toc] 展开成默认折叠的目录。按标题层级缩进、生成链接和必要锚点，写入索引，编辑器仍保留原始标签。",
+              "path": ".jobs-markdown-toc/MarkdownToc.mjs"
+            },
+            {
+              "name": "jobs-markdown-toc / smudge",
+              "detail": "Git 实际检出文件时移除工具生成的目录与标题包装，恢复本地标签。新电脑需要已注册匹配的过滤器，或在可信仓库内安装。",
+              "path": ".jobs-markdown-toc/README.md"
+            },
+            {
+              "name": "有效行数与 countOnly",
+              "detail": "以本地形态计算前言中的有效行数。排除空行、以 # 开头的行和代码围栏，代码正文按规则计入。countOnly 清单只维护计数。",
+              "path": ".jobs-markdown-toc/manifest.json"
+            },
+            {
+              "name": "jobs-pages / 站点范围",
+              "detail": "通过 .gitattributes 为官网发布流程标记允许的文件。构建按属性筛选，避免将整个 Swift 工程、开发机测试日志和 build 产物打进站点。",
+              "path": ".gitattributes"
+            },
+            {
+              "name": "website-pages.yml / 发布触发",
+              "detail": "每次 main 收到 push 都会触发官网流程。由工作流完成检查、构建和 Pages 发布。普通保存、整文件暂存和提交均不会直接部署。",
+              "path": ".github/workflows/website-pages.yml"
+            }
+          ]
+        },
+        {
+          "title": "从本地编辑到线上页面",
+          "text": "Markdown 内容过滤和 Pages 发布各有触发时机。官网不需要本机常驻的推送脚本。推送后核对同一提交对应的运行结果与实际页面。",
+          "diagram": "flowchart TD\n   A[\"本地 Markdown\"] -->|整文件暂存 · clean| B[\"索引中的折叠目录\"]\n   B -->|检出 · smudge| A\n   B --> C[\"Git 提交\"]\n   S[\"官网源码与数据\"] --> C\n   C -->|推送 main| W[\"website-pages.yml\"]\n   W --> F[\"jobs-pages 范围筛选与构建检查\"]\n   F -->|通过| P[\"上传站点产物 · 部署 Pages\"]\n   F -->|失败| E[\"检查对应提交的 Actions 日志\"]",
+          "code": "git check-attr filter -- README.md\ngit check-attr jobs-pages -- 官网/index.html\nnode .jobs-markdown-toc/MarkdownToc.mjs status\nnode .jobs-markdown-toc/MarkdownToc.mjs verify\nnode .jobs-markdown-toc/MarkdownToc.mjs check",
+          "items": [
+            {
+              "name": "verify · 工作区",
+              "detail": "检查文档是否处于预期本地形态，以及转换是否能稳定往返。命令在 Swift 仓库根目录运行，需要 Git 和 Node.js。"
+            },
+            {
+              "name": "check · 原始索引",
+              "detail": "检查已暂存文件的目录和标题是否一致。部分暂存可能产生差异，建议整份文档暂存。未安装过滤器的机器和网页编辑不会替你执行本地转换。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

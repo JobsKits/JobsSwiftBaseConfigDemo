@@ -39,6 +39,7 @@
 - [本地 SwiftPM 资源与 Flutter 构建资产](#swiftpm-resource-lookup)
 - [离线消息恢复与确认去重](#jobs-mobile-db)
 - [JobsRemoteKits 离线授权练习](#jobs-remote-kits)
+- [Swift 官网与交互体验](#swift-site-lab)
 
 </details>
 <!-- jobs-toc:end -->
@@ -53,7 +54,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：278（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：286（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 核查日期：2026-11-15，抽屉设置路由更新于 2026-11-30。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**不统计 Demo 子页面内的业务功能**；菜单目的页只核对是否真正路由进入。实际验证范围见第三节，实体交互尚待验收。
 
@@ -506,6 +507,18 @@ iOS 27.2 模拟器使用同一 XCTest 复现旧包点「显示」未打开。旧
 | 数据与退出 | 仅用[本地页面](<../JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html>)中的 [**WebAssembly**](https://webassembly.org/) 核心。状态不落库，停止或离开页面后清除练习画面。无需账号、网络、录屏、相机或麦克风权限。 |
 | 差异 | 练习桌面在 [**WebKit**](https://developer.apple.com/documentation/webkit) 内执行。没有系统输入、跨设备传输或原生采集。页面内容为简体中文，支持明暗主题。 |
 | 验证 | Xcode 27.3 隔离副本编译通过。iPhone 17 Pro 模拟器 iOS 27.3 用调试路由 `JobsRemoteDemoVC` 直达页面，自动点击通过未授权拦截、拒绝、允许、坐标反馈、收回再拦截和停止。30 秒自然到期待验。首页手点和真机待验。 |
+
+## <span id="swift-site-lab">Swift 官网与交互体验</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+| 项目 | 本次官网验收 |
+| --- | --- |
+| 入口 | [官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/) → 在线体验，或直达 [组件目录](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#pods)、[依赖图](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#graph)、[工作流](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#workflow)。 |
+| 计数 | Web 单页站点，10 个正文栏目。按控制器标识去重为 169 个浏览器体验路由，含 App 首页 19 组 148 个登记项和 21 个根、设置或下级页面。含有条件编译的跨端入口。弹层、重复打开和页面内部状态不单计。 |
+| 交互 | [设备投影](../官网/Source/scene.js)、[体验入口](../官网/Source/lab.js)、[实屏清单](../官网/Data/screens.json)。可搜索、展开、返回、浏览最近记录和查看触控区。iPhone 17 Pro 模拟器采集 159 张图，首页与最近使用另用 DOM 重建。主目录中 138 个入口有实屏，10 个入口使用[离线重建](../官网/Source/offline.js)。 |
+| 默认与生命周期 | 主题和语言默认跟随浏览器，支持三种主题选择及十种导航语言。工程说明、组件详情提供简中和英文，其他语言按中文或英文回退，原生示例保留实屏语言。浏览器本地保存偏好、最近 30 项与部分示例状态。关闭页面销毁三维视图并清理相关计时器。 |
+| 数据 | 依据 Swift 源码基线 3ce81d24 和依赖报告。自研评分、工程评价、测试声明和历史运行证据分栏展示。交互与设备服务为网页模拟，不能代替实际推送、推流、跨端引擎或真机验证。 |
+| 本地验证 | Chrome 实测主题语言切换与刷新、组件和脚本检索、依赖图、双流程、图表缩放及 360、768、1100、1440 宽度。巡检逐页验证入口、可操作元素、返回和图片解码，逐个 UIKit 控件及真机行为未做等效验收。发布记录按同一提交查阅 [Pages 工作流](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/actions/workflows/website-pages.yml)。 |
+
 
 <a id="🔚" href="#前言">返回首页</a>
 

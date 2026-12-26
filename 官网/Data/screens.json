@@ -1,0 +1,1609 @@
+{
+  "device": "iPhone 17 Pro",
+  "runtime": "iOS 27.3 Simulator",
+  "width": 1206,
+  "height": 2622,
+  "scale": 3,
+  "source": "build/模拟器.ipa",
+  "captured": "2026-12-26",
+  "screens": [
+    {
+      "id": "RootListVC",
+      "title": "功能实验室",
+      "group": "首页",
+      "image": "Media/Screens/RootListVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "世界时钟",
+          "x": 0.036,
+          "y": 0.123,
+          "w": 0.29,
+          "h": 0.075,
+          "id": "RootWorldClockVC"
+        }
+      ]
+    },
+    {
+      "id": "RootListSettingsVC",
+      "title": "目录设置",
+      "group": "首页",
+      "image": "Media/Screens/RootListSettingsVC.webp",
+      "links": [
+        {
+          "action": "toggle",
+          "label": "返回首页时收缩分组",
+          "x": 0.777,
+          "y": 0.552,
+          "w": 0.14,
+          "h": 0.065
+        },
+        {
+          "action": "language",
+          "label": "应用语言",
+          "x": 0.04,
+          "y": 0.695,
+          "w": 0.92,
+          "h": 0.075
+        }
+      ]
+    },
+    {
+      "id": "RootWorldClockVC",
+      "title": "世界时钟",
+      "group": "首页",
+      "image": "Media/Screens/RootWorldClockVC.webp",
+      "links": [
+        {
+          "action": "toggle",
+          "label": "24 小时制",
+          "x": 0.8,
+          "y": 0.121,
+          "w": 0.16,
+          "h": 0.05
+        }
+      ]
+    },
+    {
+      "id": "JobsMeCenterVC",
+      "title": "我的",
+      "group": "首页",
+      "image": "Media/Screens/JobsMeCenterVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "最近使用",
+          "x": 0.04,
+          "y": 0.217,
+          "w": 0.92,
+          "h": 0.073,
+          "id": "RootRecentDemosVC"
+        },
+        {
+          "action": "open",
+          "label": "设置",
+          "x": 0.04,
+          "y": 0.29,
+          "w": 0.92,
+          "h": 0.073,
+          "id": "RootListSettingsVC"
+        }
+      ]
+    },
+    {
+      "id": "RootRecentDemosVC",
+      "title": "最近使用",
+      "group": "首页",
+      "image": "Media/Screens/RootRecentDemosVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsMicroApplicationDemoVC",
+      "title": "微应用 / 微程序：JS 与 Native 白名单桥接",
+      "group": "微应用与容器技术学习",
+      "image": "Media/Screens/JobsMicroApplicationDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsMultiSessionDemoVC",
+      "title": "应用多开：宿主内独立账号会话",
+      "group": "微应用与容器技术学习",
+      "image": "Media/Screens/JobsMultiSessionDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsMPaaSDemoVC",
+      "title": "mPaaS：平台能力协议与本地适配器",
+      "group": "微应用与容器技术学习",
+      "image": "Media/Screens/JobsMPaaSDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsPWADemoVC",
+      "title": "PWA：原生离线包与 Service Worker",
+      "group": "微应用与容器技术学习",
+      "image": "Media/Screens/JobsPWADemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsCoreDataDemoVC",
+      "title": "Core Data本地数据库示例",
+      "group": "数据库",
+      "image": "Media/Screens/JobsCoreDataDemoVC.webp",
+      "links": [
+        {
+          "action": "add",
+          "label": "添加用户",
+          "x": 0.05,
+          "y": 0.785,
+          "w": 0.9,
+          "h": 0.056
+        },
+        {
+          "action": "refresh",
+          "label": "重新加载",
+          "x": 0.05,
+          "y": 0.843,
+          "w": 0.9,
+          "h": 0.056
+        },
+        {
+          "action": "clear",
+          "label": "清空数据库",
+          "x": 0.15,
+          "y": 0.9,
+          "w": 0.7,
+          "h": 0.055
+        }
+      ]
+    },
+    {
+      "id": "JobsMobileDBDemoVC",
+      "title": "JobsMobileDB",
+      "group": "数据库",
+      "image": "Media/Screens/JobsMobileDBDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "FMDBDemoVC",
+      "title": "FMDB示例",
+      "group": "数据库",
+      "image": "Media/Screens/FMDBDemoVC.webp",
+      "links": [
+        {
+          "action": "add",
+          "label": "添加用户",
+          "x": 0.04,
+          "y": 0.205,
+          "w": 0.43,
+          "h": 0.057
+        },
+        {
+          "action": "refresh",
+          "label": "查询全部",
+          "x": 0.51,
+          "y": 0.205,
+          "w": 0.43,
+          "h": 0.057
+        }
+      ]
+    },
+    {
+      "id": "JobsRealmDemoVC",
+      "title": "Realm示例",
+      "group": "数据库",
+      "image": "Media/Screens/JobsRealmDemoVC.webp",
+      "links": [
+        {
+          "action": "add",
+          "label": "添加用户",
+          "x": 0.04,
+          "y": 0.205,
+          "w": 0.43,
+          "h": 0.057
+        },
+        {
+          "action": "refresh",
+          "label": "查询全部",
+          "x": 0.51,
+          "y": 0.205,
+          "w": 0.43,
+          "h": 0.057
+        }
+      ]
+    },
+    {
+      "id": "ObjectBoxDemoVC",
+      "title": "ObjectBox",
+      "group": "数据库",
+      "image": "Media/Screens/ObjectBoxDemoVC.webp",
+      "links": [
+        {
+          "action": "add",
+          "label": "新增",
+          "x": 0.04,
+          "y": 0.26,
+          "w": 0.433,
+          "h": 0.058
+        },
+        {
+          "action": "refresh",
+          "label": "查询全部",
+          "x": 0.52,
+          "y": 0.324,
+          "w": 0.43,
+          "h": 0.058
+        },
+        {
+          "action": "clear",
+          "label": "清空输入",
+          "x": 0.04,
+          "y": 0.392,
+          "w": 0.43,
+          "h": 0.058
+        }
+      ]
+    },
+    {
+      "id": "JobsMediaGridMenuVC",
+      "title": "九宫格",
+      "group": "基础功能与导航容器",
+      "image": "Media/Screens/JobsMediaGridMenuVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "UIKit 九宫格",
+          "x": 0.04,
+          "y": 0.147,
+          "w": 0.92,
+          "h": 0.06,
+          "id": "JobsMediaGridDemoVC"
+        },
+        {
+          "action": "open",
+          "label": "JobsAsyncUIKit 九宫格",
+          "x": 0.04,
+          "y": 0.208,
+          "w": 0.92,
+          "h": 0.06,
+          "id": "JobsAsyncMediaGridDemoVC"
+        }
+      ]
+    },
+    {
+      "id": "JobsAppJumpDemoVC",
+      "title": "应用间跳转",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsAppJumpDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsRustOCRDemoVC",
+      "title": "Rust OCR 离线识别",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsRustOCRDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsRemoteDemoVC",
+      "title": "JobsRemoteKits",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsRemoteDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsARKitDemoVC",
+      "title": "ARKit · 空间实验室",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsARKitDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "CoreTextLearningDemoVC",
+      "title": "Core Text 排版实验",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/CoreTextLearningDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsDeviceGuardDemoVC",
+      "title": "设备越狱风险检测与业务门禁",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsDeviceGuardDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsAudioRecorderDemoVC",
+      "title": "本地录音与音频管理",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsAudioRecorderDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsVoicePlaybackDemoVC",
+      "title": "语音消息与倍速播放",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsVoicePlaybackDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsBluetoothDemoVC",
+      "title": "📶 JobsBluetooth 全能力 Demo",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsBluetoothDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsCoreMotionDemoVC",
+      "title": "🧭 CoreMotion DSL Demo",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsCoreMotionDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSceneDelegateDemoVC",
+      "title": "🪟 SceneDelegate 多场景与窗口会话",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsSceneDelegateDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsMotionAppIconDemoVC",
+      "title": "📳 动作切换 App 图标",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsMotionAppIconDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsScreenshotTipsDemoVC",
+      "title": "📸 截屏后 Tips 提示",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsScreenshotTipsDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsLandscapeSwitchDemoVC",
+      "title": "📱 全局横竖屏切换",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsLandscapeSwitchDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsClipboardCueDemoVC",
+      "title": "📋 系统剪贴板及粘贴提示",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsClipboardCueDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsWidgetDemoVC",
+      "title": "📱 iOS Widget",
+      "group": "系统能力与硬件通信",
+      "image": "Media/Screens/JobsWidgetDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsWorkerDemoVC",
+      "title": "🐯 节流防抖",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsWorkerDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "TaskCenterComponentDemoVC",
+      "title": "🧠 任务中枢@TaskCenter",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/TaskCenterComponentDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "TimerDemoVC",
+      "title": "⏰ JobsSwiftTimer",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/TimerDemoVC.webp",
+      "links": [
+        {
+          "action": "play",
+          "label": "开始",
+          "x": 0.1,
+          "y": 0.395,
+          "w": 0.8,
+          "h": 0.075
+        },
+        {
+          "action": "pause",
+          "label": "暂停",
+          "x": 0.1,
+          "y": 0.473,
+          "w": 0.8,
+          "h": 0.075
+        },
+        {
+          "action": "play",
+          "label": "继续",
+          "x": 0.1,
+          "y": 0.552,
+          "w": 0.8,
+          "h": 0.075
+        },
+        {
+          "action": "stop",
+          "label": "停止",
+          "x": 0.1,
+          "y": 0.706,
+          "w": 0.8,
+          "h": 0.075
+        }
+      ]
+    },
+    {
+      "id": "JobsTimerMgrDemoVC",
+      "title": "🛠️ Jobs时间管理大师",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsTimerMgrDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsMultiTimerTableDemoVC",
+      "title": "🎲 时时彩@单页面管理多个Timer",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsMultiTimerTableDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsImageRotationDemoVC",
+      "title": "动态时钟图标｜顺/逆时针",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsImageRotationDemoVC.webp",
+      "links": [
+        {
+          "action": "play",
+          "label": "开始",
+          "x": 0.055,
+          "y": 0.366,
+          "w": 0.425,
+          "h": 0.056
+        },
+        {
+          "action": "pause",
+          "label": "暂停",
+          "x": 0.51,
+          "y": 0.366,
+          "w": 0.425,
+          "h": 0.056
+        },
+        {
+          "action": "play",
+          "label": "继续",
+          "x": 0.055,
+          "y": 0.428,
+          "w": 0.425,
+          "h": 0.056
+        },
+        {
+          "action": "stop",
+          "label": "停止并复位",
+          "x": 0.51,
+          "y": 0.428,
+          "w": 0.425,
+          "h": 0.056
+        }
+      ]
+    },
+    {
+      "id": "AnimatedButtonNumberDemoVC",
+      "title": "🏷️ 动效数字按钮",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/AnimatedButtonNumberDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsMarqueeDemoVC",
+      "title": "🐎 跑马灯 / 🛞 轮播图",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsMarqueeDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsAvatarHistoryDemoVC",
+      "title": "下拉头像为轮播图",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsAvatarHistoryDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsCountdownDemoVC",
+      "title": "💥 倒计时按钮",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsCountdownDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "ClockDemoVC",
+      "title": "时钟",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/ClockDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "LuckyWheelDemoVC",
+      "title": "🎲 抽奖轮盘@仿系统减速曲线",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/LuckyWheelDemoVC.webp",
+      "links": [
+        {
+          "action": "spin",
+          "label": "点我抽奖",
+          "x": 0.415,
+          "y": 0.457,
+          "w": 0.17,
+          "h": 0.086
+        }
+      ]
+    },
+    {
+      "id": "RedPacketRainDemoVC",
+      "title": "🧧 红包雨",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/RedPacketRainDemoVC.webp",
+      "links": [
+        {
+          "action": "play",
+          "label": "开始红包雨",
+          "x": 0.295,
+          "y": 0.861,
+          "w": 0.41,
+          "h": 0.062
+        }
+      ]
+    },
+    {
+      "id": "JobsCountdownLayerDemoVC",
+      "title": "💣 任意UIView.layer@导火索倒计时效果",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsCountdownLayerDemoVC.webp",
+      "links": [
+        {
+          "action": "play",
+          "label": "开始倒计时",
+          "x": 0.1,
+          "y": 0.213,
+          "w": 0.8,
+          "h": 0.064
+        }
+      ]
+    },
+    {
+      "id": "JobsSysProgressDemoVC",
+      "title": "系统进度条",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsSysProgressDemoVC.webp",
+      "links": [
+        {
+          "action": "play",
+          "label": "开始倒计时",
+          "x": 0.1,
+          "y": 0.36,
+          "w": 0.8,
+          "h": 0.058
+        },
+        {
+          "action": "stop",
+          "label": "取消",
+          "x": 0.1,
+          "y": 0.43,
+          "w": 0.8,
+          "h": 0.058
+        }
+      ]
+    },
+    {
+      "id": "JobsProgressDemoVC",
+      "title": "自定义进度条（进度值+前进方向）",
+      "group": "JobsSwiftTimer系列衍生产品",
+      "image": "Media/Screens/JobsProgressDemoVC.webp",
+      "links": [
+        {
+          "action": "slider",
+          "label": "滑动进度",
+          "x": 0.1,
+          "y": 0.426,
+          "w": 0.8,
+          "h": 0.066
+        },
+        {
+          "action": "toggle",
+          "label": "可拖动",
+          "x": 0.79,
+          "y": 0.485,
+          "w": 0.18,
+          "h": 0.052
+        },
+        {
+          "action": "play",
+          "label": "开始",
+          "x": 0.045,
+          "y": 0.54,
+          "w": 0.215,
+          "h": 0.065
+        },
+        {
+          "action": "stop",
+          "label": "停止",
+          "x": 0.277,
+          "y": 0.54,
+          "w": 0.215,
+          "h": 0.065
+        },
+        {
+          "action": "pause",
+          "label": "暂停",
+          "x": 0.51,
+          "y": 0.54,
+          "w": 0.215,
+          "h": 0.065
+        },
+        {
+          "action": "play",
+          "label": "回退",
+          "x": 0.74,
+          "y": 0.54,
+          "w": 0.215,
+          "h": 0.065
+        }
+      ]
+    },
+    {
+      "id": "AnimationEffectLabelDemoVC",
+      "title": "🏷️ 动效数字标签",
+      "group": "Label",
+      "image": "Media/Screens/AnimationEffectLabelDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "UILabelScrollingDemoVC",
+      "title": "🏷️ UILabel+Scrolling｜四种定尺寸文字策略",
+      "group": "Label",
+      "image": "Media/Screens/UILabelScrollingDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsLabelBehaviorDemoVC",
+      "title": "🏷️ UILabel / UIButton.titleLabel 表现列表",
+      "group": "Label",
+      "image": "Media/Screens/JobsLabelBehaviorDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsInteractiveLabelDemoVC",
+      "title": "🏷️ 可交互自定义 Label",
+      "group": "Label",
+      "image": "Media/Screens/JobsInteractiveLabelDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsBulletTextDemoVC",
+      "title": "• 带小圆点文本及对齐",
+      "group": "Label",
+      "image": "Media/Screens/JobsBulletTextDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsLabelRotationDemoVC",
+      "title": "🔄 UILabel 文字旋转",
+      "group": "Label",
+      "image": "Media/Screens/JobsLabelRotationDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsIconfontDemoListVC",
+      "title": "JobsIconfont｜图片、图标字体与文字字体",
+      "group": "阿里巴巴矢量图标库",
+      "image": "Media/Screens/JobsIconfontDemoListVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "Icon Font / Unicode / UIImage",
+          "x": 0.04,
+          "y": 0.428,
+          "w": 0.92,
+          "h": 0.097,
+          "id": "JobsIconfontGlyphDemoVC"
+        },
+        {
+          "action": "open",
+          "label": "阿里妈妈文字字体",
+          "x": 0.04,
+          "y": 0.525,
+          "w": 0.92,
+          "h": 0.098,
+          "id": "JobsIconfontTextFontDemoVC"
+        }
+      ]
+    },
+    {
+      "id": "FSPopoverDemoVC",
+      "title": "🔽 下拉三角小菜单",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/FSPopoverDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "PicLoadDemoVC",
+      "title": "🏞️ 利用第三方进行图片加载",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/PicLoadDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "BRPickerDemoVC",
+      "title": "🍚 选择器",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/BRPickerDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "GKPhotoBrowserByUIKitDemoVC",
+      "title": "🌛 朋友圈@GKPhotoBrowserByUIKit",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/GKPhotoBrowserByUIKitDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "GKPhotoBrowserByTextureSwiftSupportDemoVC",
+      "title": "🌛 朋友圈@GKPhotoBrowserByTexture",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/GKPhotoBrowserByTextureSwiftSupportDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "ComponentKitLikeKitchenSinkVC",
+      "title": "📖 Texture",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/ComponentKitLikeKitchenSinkVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsAsyncUIKitDemoVC",
+      "title": "JobsAsyncUIKit",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/JobsAsyncUIKitDemoVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "控件全配置",
+          "x": 0.04,
+          "y": 0.12,
+          "w": 0.92,
+          "h": 0.066,
+          "id": "JobsAsyncUIKitControlCatalogVC"
+        },
+        {
+          "action": "open",
+          "label": "朋友圈",
+          "x": 0.04,
+          "y": 0.19,
+          "w": 0.92,
+          "h": 0.065,
+          "id": "JobsAsyncUIKitMomentsVC"
+        }
+      ]
+    },
+    {
+      "id": "LunarDemoVC",
+      "title": "📅 日历",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/LunarDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "XLSXDemoVC",
+      "title": "📊 Excel",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/XLSXDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "PDFDemoVC",
+      "title": "🪵 PDF",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/PDFDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "PromiseKitDemoVC",
+      "title": "😝 PromiseKit",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/PromiseKitDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "LottieDemoVC",
+      "title": "🧒 Lottie动画",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/LottieDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SkeletonViewDemoVC",
+      "title": "☠️ 骨架屏",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/SkeletonViewDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SwiftEntryKitDemoVC",
+      "title": "🌹 弹出方式",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/SwiftEntryKitDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "LiveChatDemoVC",
+      "title": "💬 LiveChat",
+      "group": "Pods集成@其他外源框架使用示例",
+      "image": "Media/Screens/LiveChatDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsNetworkingListDemoVC",
+      "title": "🌍 JobsNetworking 公共网络接口",
+      "group": "Pods集成@网络请求适用示例",
+      "image": "Media/Screens/JobsNetworkingListDemoVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "请求接口",
+          "x": 0.04,
+          "y": 0.146,
+          "w": 0.92,
+          "h": 0.06,
+          "id": "RequestAPIDemoVC"
+        },
+        {
+          "action": "open",
+          "label": "上传文件",
+          "x": 0.04,
+          "y": 0.206,
+          "w": 0.92,
+          "h": 0.06,
+          "id": "UploadFileDemoVC"
+        },
+        {
+          "action": "open",
+          "label": "同步并发请求",
+          "x": 0.04,
+          "y": 0.266,
+          "w": 0.92,
+          "h": 0.06,
+          "id": "ConcurrentRequestsDemoVC"
+        },
+        {
+          "action": "open",
+          "label": "下载文件到本地",
+          "x": 0.04,
+          "y": 0.326,
+          "w": 0.92,
+          "h": 0.06,
+          "id": "DownloadToLocalDemoVC"
+        },
+        {
+          "action": "open",
+          "label": "一般数据请求",
+          "x": 0.04,
+          "y": 0.386,
+          "w": 0.92,
+          "h": 0.06,
+          "id": "GeneralRequestDemoVC"
+        }
+      ]
+    },
+    {
+      "id": "JobsNetworkingDemoVC",
+      "title": "🌍 JobsNetworking 本地模拟数据",
+      "group": "Pods集成@网络请求适用示例",
+      "image": "Media/Screens/JobsNetworkingDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "YTKNetworkDemoVC",
+      "title": "🐒 猿题库网络请求框架@Objc",
+      "group": "Pods集成@网络请求适用示例",
+      "image": "Media/Screens/YTKNetworkDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "MoyaDemoVC",
+      "title": "🛜 Moya网络请求框架",
+      "group": "Pods集成@网络请求适用示例",
+      "image": "Media/Screens/MoyaDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "AFDemoVC",
+      "title": "🛜 Alamofire网络请求框架",
+      "group": "Pods集成@网络请求适用示例",
+      "image": "Media/Screens/AFDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "FlutterDemoVC",
+      "title": "🐦 Swift ➤ Flutter",
+      "group": "3rd集成@区分设备条件编译",
+      "image": "Media/Screens/FlutterDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "LiveCommentDemoVC",
+      "title": "🌘 直播间@滚动留言",
+      "group": "直播项目相关",
+      "image": "Media/Screens/LiveCommentDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "BMPlayerDemoVC",
+      "title": "📹 播放器@BMPlayer(🛜 网络流量监控)",
+      "group": "直播项目相关",
+      "image": "Media/Screens/BMPlayerDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "FoldTableDemoVC",
+      "title": "🗜️ UITableViewCell的折叠效果",
+      "group": "炫技特效",
+      "image": "Media/Screens/FoldTableDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsWalletDemoVC",
+      "title": "👛 钱包卡片效果",
+      "group": "炫技特效",
+      "image": "Media/Screens/JobsWalletDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "TransparentRegionVC",
+      "title": "☁️ 镂空特效",
+      "group": "炫技特效",
+      "image": "Media/Screens/TransparentRegionVC.webp",
+      "links": []
+    },
+    {
+      "id": "MosaicDemoListVC",
+      "title": "🧩 打马赛克",
+      "group": "炫技特效",
+      "image": "Media/Screens/MosaicDemoListVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "整图粗细马赛克",
+          "x": 0.04,
+          "y": 0.153,
+          "w": 0.92,
+          "h": 0.102,
+          "id": "MosaicWholeImageDemoVC"
+        },
+        {
+          "action": "open",
+          "label": "手势涂抹马赛克",
+          "x": 0.04,
+          "y": 0.255,
+          "w": 0.92,
+          "h": 0.102,
+          "id": "MosaicBrushDemoVC"
+        }
+      ]
+    },
+    {
+      "id": "JobsLongPressLikeDemoVC",
+      "title": "👍 长按点赞冒泡",
+      "group": "炫技特效",
+      "image": "Media/Screens/JobsLongPressLikeDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsDouyinRefreshDemoVC",
+      "title": "🔴 抖音双球刷新动画",
+      "group": "炫技特效",
+      "image": "Media/Screens/JobsDouyinRefreshDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SphereDemoVC",
+      "title": "🌍 球形特效（可拖动点选）",
+      "group": "炫技特效",
+      "image": "Media/Screens/SphereDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "IrregularButtonDemoVC",
+      "title": "🔘 不规则形状按钮",
+      "group": "炫技特效",
+      "image": "Media/Screens/IrregularButtonDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsCardStackDemoVC",
+      "title": "🃏 GXCard 式滑动卡片堆",
+      "group": "炫技特效",
+      "image": "Media/Screens/JobsCardStackDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsDockingScrollDemoVC",
+      "title": "↕️ 指定 Y 区间拖动并吸附",
+      "group": "炫技特效",
+      "image": "Media/Screens/JobsDockingScrollDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SlideToUnlockDemoVC",
+      "title": "🧭 苹果滑动开锁@带骨架屏的呼吸效果",
+      "group": "炫技特效",
+      "image": "Media/Screens/SlideToUnlockDemoVC.webp",
+      "links": [
+        {
+          "action": "slider",
+          "label": "滑动以解锁",
+          "x": 0.17,
+          "y": 0.458,
+          "w": 0.66,
+          "h": 0.084
+        }
+      ]
+    },
+    {
+      "id": "GestureUnlockDemoVC",
+      "title": "🔒 手势解锁",
+      "group": "炫技特效",
+      "image": "Media/Screens/GestureUnlockDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "FTDashboadDemoVC",
+      "title": "⏱️ 仪表盘",
+      "group": "炫技特效",
+      "image": "Media/Screens/FTDashboadDemoVC.webp",
+      "links": [
+        {
+          "action": "slider",
+          "label": "拖动仪表盘",
+          "x": 0.055,
+          "y": 0.437,
+          "w": 0.89,
+          "h": 0.07
+        }
+      ]
+    },
+    {
+      "id": "JobsButtonDemoVC",
+      "title": "🔘 按钮的替代解决方案",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/JobsButtonDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "UIButtonDemoVC",
+      "title": "🔘 按钮",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/UIButtonDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "UIButtonBackgroundColorDemoVC",
+      "title": "🔘 依据状态为按钮设置不同背景颜色",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/UIButtonBackgroundColorDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "UITextFieldDemoVC",
+      "title": "✍️ UITextField",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/UITextFieldDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "UITextViewDemoVC",
+      "title": "✍️ UITextView",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/UITextViewDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsHandwritingDemoVC",
+      "title": "✍️ 手写板｜本地保存与离开确认",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/JobsHandwritingDemoVC.webp",
+      "links": [
+        {
+          "action": "clear",
+          "label": "清空手写板",
+          "x": 0.28,
+          "y": 0.889,
+          "w": 0.44,
+          "h": 0.066
+        }
+      ]
+    },
+    {
+      "id": "EmptyTableViewDemoVC",
+      "title": "🗄️ UITableView",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/EmptyTableViewDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsContactIndexDemoVC",
+      "title": "联系人字母索引",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/JobsContactIndexDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "UITableViewCellCornerDemoVC",
+      "title": "🗄️ UITableView设置圆角和边距",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/UITableViewCellCornerDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "EmptyCollectionViewDemoVC",
+      "title": "🗄️ UICollectionView",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/EmptyCollectionViewDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftCommentDemoVC",
+      "title": "💬 JobsSwiftComment",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/JobsSwiftCommentDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftSearcherDemoVC",
+      "title": "🔍 JobsSwiftSearcher",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/JobsSwiftSearcherDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsContextMenuDemoVC",
+      "title": "👆 3D Touch / Context Menu",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/JobsContextMenuDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsButtonCoverCellDemoListVC",
+      "title": "😂 按钮完全覆盖在 Cell 上",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/JobsButtonCoverCellDemoListVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "UITableViewCell 形式",
+          "x": 0.04,
+          "y": 0.132,
+          "w": 0.92,
+          "h": 0.07,
+          "id": "BtnFullOnTBVCellDemoVC"
+        },
+        {
+          "action": "open",
+          "label": "UICollectionViewCell 形式",
+          "x": 0.04,
+          "y": 0.205,
+          "w": 0.92,
+          "h": 0.07,
+          "id": "BtnFullOnCVCellDemoVC"
+        }
+      ]
+    },
+    {
+      "id": "JobsNavigationDemoVC",
+      "title": "🧭 系统导航栏@富文本标题",
+      "group": "实用UI@Sys",
+      "image": "Media/Screens/JobsNavigationDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "LocalNotificationDemoVC",
+      "title": "📢 本地通知",
+      "group": "实用工具集",
+      "image": "Media/Screens/LocalNotificationDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftRefresherDemoVC",
+      "title": "🧹 JobsSwiftRefresher",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsSwiftRefresherDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "KeyboardDemoVC",
+      "title": "⌨️ 键盘",
+      "group": "实用工具集",
+      "image": "Media/Screens/KeyboardDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "PhotoAlbumDemoVC",
+      "title": "📷 相机/相册/录像与照片滤镜",
+      "group": "实用工具集",
+      "image": "Media/Screens/PhotoAlbumDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSaltedImageStoreDemoVC",
+      "title": "🔐 图片加盐后转字符串存取",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsSaltedImageStoreDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsRandomNumberDemoVC",
+      "title": "🎲 随机数测试模块",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsRandomNumberDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftCountryCodeCtrlDemoVC",
+      "title": "🌍 JobsSwiftCountryCodeCtrl",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsSwiftCountryCodeCtrlDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftCalendarDemoVC",
+      "title": "📅 JobsSwiftCalendar",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsSwiftCalendarDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftExcelDemoVC",
+      "title": "📊 JobsSwiftExcel｜任意冻结列与四种文字策略",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsSwiftExcelDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftPatchDemoVC",
+      "title": "🔥 JobsSwiftPatch",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsSwiftPatchDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsControlEventsDemoVC",
+      "title": "🕹️ ControlEvents",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsControlEventsDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftNumberStepperDemoVC",
+      "title": "➕ 数字步进输入",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsSwiftNumberStepperDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftGraphicCaptchaDemoVC",
+      "title": "图形验证码",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsSwiftGraphicCaptchaDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "TabBarDemoVC",
+      "title": "🌍 JobsTabBarCtrl",
+      "group": "实用工具集",
+      "image": "Media/Screens/TabBarDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "ToastDemoVC",
+      "title": "🏷️ Toast",
+      "group": "实用工具集",
+      "image": "Media/Screens/ToastDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "UIAlertDemoVC",
+      "title": "⚠️ 系统的弹出框",
+      "group": "实用工具集",
+      "image": "Media/Screens/UIAlertDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "QRCodeDemoVC",
+      "title": "🐎 二维码/条形码",
+      "group": "实用工具集",
+      "image": "Media/Screens/QRCodeDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "CNIDDemoVC",
+      "title": "👮 中国大陆公民身份证号码校验",
+      "group": "实用工具集",
+      "image": "Media/Screens/CNIDDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "TraitChangeDemoVC",
+      "title": "🧧 TraitChange",
+      "group": "实用工具集",
+      "image": "Media/Screens/TraitChangeDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsOpenDemoVC",
+      "title": "🚀 JobsOpen",
+      "group": "实用工具集",
+      "image": "Media/Screens/JobsOpenDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SnapKitAnimationDemoVC",
+      "title": "SnapKit 约束动画",
+      "group": "实用工具集",
+      "image": "Media/Screens/SnapKitAnimationDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "MessageListDemoVC",
+      "title": "消息",
+      "group": "一些常见功能模块页面",
+      "image": "Media/Screens/MessageListDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsPostDraftDemoVC",
+      "title": "📝 图文发帖编辑与草稿存取",
+      "group": "一些常见功能模块页面",
+      "image": "Media/Screens/JobsPostDraftDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "LGOEditProfileDemoVC",
+      "title": "🔥 编辑个人资料",
+      "group": "一些常见功能模块页面",
+      "image": "Media/Screens/LGOEditProfileDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "HomeLinkageDemoListVC",
+      "title": "🏠 首页联动",
+      "group": "一些常见功能模块页面",
+      "image": "Media/Screens/HomeLinkageDemoListVC.webp",
+      "links": [
+        {
+          "action": "open",
+          "label": "首页联动",
+          "x": 0.04,
+          "y": 0.164,
+          "w": 0.92,
+          "h": 0.085,
+          "id": "CashbackRootVC"
+        },
+        {
+          "action": "open",
+          "label": "首页联动切换子页面",
+          "x": 0.04,
+          "y": 0.249,
+          "w": 0.92,
+          "h": 0.062,
+          "id": "JobsSwiftLinkageMenuViewDemoVC"
+        }
+      ]
+    },
+    {
+      "id": "JobsAppDoorDemoVC",
+      "title": "🔑 JobsAppDoor｜双风格认证",
+      "group": "一些常见功能模块页面",
+      "image": "Media/Screens/JobsAppDoorDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "CashbackRootVC",
+      "title": "首页联动",
+      "group": "JXSegmentedView",
+      "image": "Media/Screens/CashbackRootVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsMarkdownDocumentsDemoVC",
+      "title": "📚 Markdown 文档浏览器",
+      "group": "富文本/普通文本处理",
+      "image": "Media/Screens/JobsMarkdownDocumentsDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "RichTextDemoVC",
+      "title": "🌋 富文本",
+      "group": "富文本/普通文本处理",
+      "image": "Media/Screens/RichTextDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsTextDemoVC",
+      "title": "🌋 普通文本和富文本的融合数据类型",
+      "group": "富文本/普通文本处理",
+      "image": "Media/Screens/JobsTextDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsStringCompressionDemoVC",
+      "title": "🗜️ 字符串压缩、解压",
+      "group": "富文本/普通文本处理",
+      "image": "Media/Screens/JobsStringCompressionDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsViewPushDemoVC",
+      "title": "🧩 UIView支持上下左右Push和原路返回",
+      "group": "安全推页面（高度自定义）",
+      "image": "Media/Screens/JobsViewPushDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSideDrawerDemoVC",
+      "title": "🗂️ 侧滑抽屉：方向、比例与跟随模式",
+      "group": "安全推页面（高度自定义）",
+      "image": "Media/Screens/JobsSideDrawerDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SafetyPushDemoVC",
+      "title": "⛑️ 支持上下左右安全Push和原路返回",
+      "group": "安全推页面（高度自定义）",
+      "image": "Media/Screens/SafetyPushDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SafetyPresentDemoVC",
+      "title": "⛑️ 安全Present",
+      "group": "安全推页面（高度自定义）",
+      "image": "Media/Screens/SafetyPresentDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SwiftPackageManagerDemoVC",
+      "title": "📦 本地 SPM 综合能力",
+      "group": "其他",
+      "image": "Media/Screens/SwiftPackageManagerDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SafeCodableDemoVC",
+      "title": "🛢️ 解码",
+      "group": "其他",
+      "image": "Media/Screens/SafeCodableDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "SnowflakeDemoVC",
+      "title": "❄️ 雪花算法",
+      "group": "其他",
+      "image": "Media/Screens/SnowflakeDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsMediaGridDemoVC",
+      "title": "UIKit 九宫格",
+      "group": "九宫格",
+      "image": "Media/Screens/JobsMediaGridDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsAsyncMediaGridDemoVC",
+      "title": "JobsAsyncUIKit 九宫格",
+      "group": "九宫格",
+      "image": "Media/Screens/JobsAsyncMediaGridDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsAsyncUIKitControlCatalogVC",
+      "title": "控件全配置",
+      "group": "JobsAsyncUIKit",
+      "image": "Media/Screens/JobsAsyncUIKitControlCatalogVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsAsyncUIKitMomentsVC",
+      "title": "朋友圈",
+      "group": "JobsAsyncUIKit",
+      "image": "Media/Screens/JobsAsyncUIKitMomentsVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsIconfontGlyphDemoVC",
+      "title": "Icon Font / Unicode / UIImage",
+      "group": "JobsIconfont｜图片、图标字体与文字字体",
+      "image": "Media/Screens/JobsIconfontGlyphDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsIconfontTextFontDemoVC",
+      "title": "阿里妈妈文字字体",
+      "group": "JobsIconfont｜图片、图标字体与文字字体",
+      "image": "Media/Screens/JobsIconfontTextFontDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "MosaicWholeImageDemoVC",
+      "title": "整图粗细马赛克",
+      "group": "🧩 打马赛克",
+      "image": "Media/Screens/MosaicWholeImageDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "MosaicBrushDemoVC",
+      "title": "手势涂抹马赛克",
+      "group": "🧩 打马赛克",
+      "image": "Media/Screens/MosaicBrushDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "JobsSwiftLinkageMenuViewDemoVC",
+      "title": "首页联动切换子页面",
+      "group": "🏠 首页联动",
+      "image": "Media/Screens/JobsSwiftLinkageMenuViewDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "BtnFullOnTBVCellDemoVC",
+      "title": "UITableViewCell 形式",
+      "group": "😂 按钮完全覆盖在 Cell 上",
+      "image": "Media/Screens/BtnFullOnTBVCellDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "BtnFullOnCVCellDemoVC",
+      "title": "UICollectionViewCell 形式",
+      "group": "😂 按钮完全覆盖在 Cell 上",
+      "image": "Media/Screens/BtnFullOnCVCellDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "RequestAPIDemoVC",
+      "title": "请求接口",
+      "group": "🌍 JobsNetworking 公共网络接口",
+      "image": "Media/Screens/RequestAPIDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "UploadFileDemoVC",
+      "title": "上传文件",
+      "group": "🌍 JobsNetworking 公共网络接口",
+      "image": "Media/Screens/UploadFileDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "ConcurrentRequestsDemoVC",
+      "title": "同步并发请求",
+      "group": "🌍 JobsNetworking 公共网络接口",
+      "image": "Media/Screens/ConcurrentRequestsDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "DownloadToLocalDemoVC",
+      "title": "下载文件到本地",
+      "group": "🌍 JobsNetworking 公共网络接口",
+      "image": "Media/Screens/DownloadToLocalDemoVC.webp",
+      "links": []
+    },
+    {
+      "id": "GeneralRequestDemoVC",
+      "title": "一般数据请求",
+      "group": "🌍 JobsNetworking 公共网络接口",
+      "image": "Media/Screens/GeneralRequestDemoVC.webp",
+      "links": []
+    }
+  ]
+}

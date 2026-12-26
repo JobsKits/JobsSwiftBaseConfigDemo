@@ -411,7 +411,7 @@
 
 > **项目定位：** `JobsSwiftBaseConfigDemo`，面向 iOS 开发者的 Swift UIKit 基础工程、可复用本地 Pod 与原生 / 跨端能力实验集，用于快速验证组件和工程方案。
 
-[功能实验室导览](#lab-navigation) · [网络联调与自动巡检](#project-checks)
+[浏览官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/) · [官网构建与维护](./官网/README.md) · [功能实验室导览](#lab-navigation) · [网络联调与自动巡检](#project-checks)
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、🎯 项目白皮书 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
