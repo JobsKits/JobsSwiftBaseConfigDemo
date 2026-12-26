@@ -1,6 +1,7 @@
 import { PerspectiveCamera, Scene, Group } from 'three'
 import { CSS3DRenderer, CSS3DObject } from 'three/examples/jsm/renderers/CSS3DRenderer.js'
 import { $, icon, t } from './common.js'
+import { mountHomeGestures } from './home.js'
 
 // Keep native browser focus and scrolling on the display as it rotates in 3D.
 export function mountPhone(root, screen, expanded = false) {
@@ -62,24 +63,27 @@ export function mountPhone(root, screen, expanded = false) {
   const resize = new ResizeObserver(fit)
   resize.observe(root)
   fit()
+  const home = screen.querySelector('.ios-surface') && mountHomeGestures(screen, phone, camera, renderer.domElement)
   const reset = () => {
     yaw = 0
     pitch = 0
+    home?.reset()
     render()
   }
   function down(e) {
     if (
+      !e.isPrimary ||
       e.button ||
-      e.target.closest('.ios-clock, input, textarea') ||
+      e.target.closest('.ios-clock, .drawer-edge, .ios-drawer, .drawer-shade, .drawer-page, input, textarea') ||
       (expanded && e.target.closest('.screen')) ||
       (!expanded && e.pointerType === 'touch')
     )
       return
-    start = { x: e.clientX, y: e.clientY, yaw, pitch }
+    start = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw, pitch }
     moved = false
   }
   function move(e) {
-    if (!start) return
+    if (start?.id !== e.pointerId) return
     const dx = e.clientX - start.x,
       dy = e.clientY - start.y
     if (Math.abs(dx) + Math.abs(dy) < 6 && !moved) return
@@ -90,8 +94,8 @@ export function mountPhone(root, screen, expanded = false) {
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(render)
   }
-  function up() {
-    start = null
+  function up(e) {
+    if (start?.id === e.pointerId) start = null
   }
   function stop(e) {
     if (moved) {
@@ -123,6 +127,7 @@ export function mountPhone(root, screen, expanded = false) {
   return {
     reset,
     destroy() {
+      home?.destroy()
       resize.disconnect()
       cancelAnimationFrame(frame)
       for (const [type, fn] of Object.entries(bindings)) root.removeEventListener(type, fn, true)

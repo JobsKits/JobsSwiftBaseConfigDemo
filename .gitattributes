@@ -296,5 +296,6 @@
 "/官网/Source/*.js" jobs-pages
 "/官网/Source/*.css" jobs-pages
 "/官网/Data/*.json" jobs-pages
+"/官网/Media/JobsAppIcon.webp" jobs-pages
 "/官网/Media/Screens/*.webp" jobs-pages
 # jobs-pages:end

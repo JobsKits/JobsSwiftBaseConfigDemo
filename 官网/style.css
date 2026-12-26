@@ -586,8 +586,6 @@ h1 span {
   font-weight: 600;
 }
 .ios-clock {
-  left: 15px;
-  top: 109px;
   width: 114px;
   height: 64px;
   border-radius: 10px;
@@ -621,6 +619,7 @@ h1 span {
   filter: brightness(1.09);
 }
 .ios-pop {
+  z-index: 2;
   position: absolute;
   right: 18px;
   top: 102px;
@@ -629,10 +628,6 @@ h1 span {
   background: white;
   box-shadow: 0 6px 30px #0002;
   overflow: hidden;
-}
-.ios-pop.drawer {
-  right: auto;
-  left: 18px;
 }
 input.ios-pop {
   padding: 12px;

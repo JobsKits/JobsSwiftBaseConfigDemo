@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { verifyHomeGestures } from './home-gestures.mjs'
 import assert from 'node:assert/strict'
 import { pathToFileURL, fileURLToPath } from 'node:url'
 import { join, resolve } from 'node:path'
@@ -134,6 +135,8 @@ try {
     }
   }
   assert.deepEqual(errors, [])
+  await page.close()
+  await verifyHomeGestures(browser, site)
   console.log(
     'Chrome passed:',
     n,

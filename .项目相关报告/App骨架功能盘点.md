@@ -55,7 +55,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：295（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：296（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 **集合字面量**　[主工程](../JobsSwiftBaseConfigDemo/)和[自有组件](../JobsByPods/README.md)的多元素 `Set`、`Array` 逐项对齐，嵌套项按各自层级排版。首页路由、交互、默认值、存储和生命周期未变。Swift 解析、格式复查与隔离的 arm64 模拟器 Debug 构建通过。未复测界面和真机。
 
@@ -531,9 +531,10 @@ iOS 27.2 模拟器使用同一 XCTest 复现旧包点「显示」未打开。旧
 | 入口 | [JobsSwiftBaseConfigDemo 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/)的页头、首屏和页脚将项目全名单行显示。由首页进入在线体验，或直达 [组件目录](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#pods)、[依赖图](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#graph)、[工作流](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#workflow)。 |
 | 计数 | Web 单页站点，10 个正文栏目。按控制器标识去重为 169 个浏览器体验路由，含 App 首页 19 组 148 个登记项和 21 个根、设置或下级页面。含有条件编译的跨端入口。弹层、重复打开和页面内部状态不单计。 |
 | 交互 | [设备投影](../官网/Source/scene.js)、[体验入口](../官网/Source/lab.js)、[实屏清单](../官网/Data/screens.json)。可搜索、展开、返回、浏览最近记录和查看触控区。iPhone 17 Pro 模拟器采集 159 张图，首页与最近使用另用 DOM 重建。主目录中 138 个入口有实屏，10 个入口使用[离线重建](../官网/Source/offline.js)。 |
+| [官网首页手势](../官网/Source/home.js) | 首屏和放大体验共用 Three.js 屏幕坐标。点左上或从左缘右滑展开半屏抽屉，点遮罩或左滑关闭。默认跟随，可切换固定。用户和日志是本地示例，日期为浏览器首次体验时间。浮钟默认可见，轻点打开世界时钟，拖动后贴最近安全区边缘，静止长按 0.45 秒后松手隐藏。设置恢复。显隐和抽屉模式保存在浏览器，坐标只保留到刷新。 |
 | 默认与生命周期 | 主题和语言默认跟随浏览器，支持三种主题选择及十种导航语言。工程说明、组件详情提供简中和英文，其他语言按中文或英文回退，原生示例保留实屏语言。浏览器本地保存偏好、最近 30 项与部分示例状态。关闭页面销毁三维视图并清理相关计时器。 |
 | 数据 | 依据 Swift 源码基线 3ce81d24 和依赖报告。自研评分、工程评价、测试声明和历史运行证据分栏展示。交互与设备服务为网页模拟，不能代替实际推送、推流、跨端引擎或真机验证。 |
-| 本地验证 | Chrome 实测主题语言切换与刷新、组件和脚本检索、依赖图、双流程、图表缩放及 360、768、1100、1440 宽度。巡检逐页验证入口、可操作元素、返回和图片解码，逐个 UIKit 控件及真机行为未做等效验收。发布记录按同一提交查阅 [Pages 工作流](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/actions/workflows/website-pages.yml)。 |
+| 本地验证 | Chrome 实测主题语言切换与刷新、组件和脚本检索、依赖图、双流程、图表缩放及 360、768、1100、1440 宽度。[手势测试](../官网/Tools/home-gestures.mjs)覆盖鼠标及浏览器模拟触摸，未在实体手机验证。巡检逐页验证入口、可操作元素、返回和图片解码，逐个 UIKit 控件及真机行为未做等效验收。发布记录按同一提交查阅 [Pages 工作流](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/actions/workflows/website-pages.yml)。 |
 
 
 <a id="🔚" href="#前言">返回首页</a>

@@ -12,7 +12,7 @@ const data = (name) => JSON.parse(read('Data/' + name + '.json'))
 const { screens } = data('screens')
 const { groups } = data('routes')
 const { rubric, pods, graph } = data('pods')
-const publicFiles = ['index.html', 'style.css', ...screens.map((s) => s.image)]
+const publicFiles = ['index.html', 'style.css', 'Media/JobsAppIcon.webp', ...screens.map((s) => s.image)]
 const pages = process.argv.includes('--pages')
 const dest = pages ? resolve(process.env.RUNNER_TEMP, 'swift-site') : join(site, 'Dist')
 const git = (args, input) => execFileSync('git', args, { cwd: root, input, maxBuffer: 32e6 })
@@ -33,7 +33,7 @@ const inputs = Object.keys(bundle.metafile.inputs).filter((name) => !name.starts
 const files = [...publicFiles, ...inputs]
 for (const name of files) {
   assert(
-    /^(index\.html|style\.css|Source\/[\w.-]+\.(js|css)|Data\/[\w.-]+\.json|Media\/Screens\/[\w-]+\.webp)$/.test(
+    /^(index\.html|style\.css|Source\/[\w.-]+\.(js|css)|Data\/[\w.-]+\.json|Media\/JobsAppIcon\.webp|Media\/Screens\/[\w-]+\.webp)$/.test(
       name,
     ),
     name,

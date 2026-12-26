@@ -58,6 +58,10 @@ import {
   Wifi,
   BatteryFull,
   Volume2,
+  Contact,
+  TriangleAlert,
+  History,
+  Info,
 } from 'lucide'
 const icons = {
   Sun,
@@ -118,6 +122,10 @@ const icons = {
   Wifi,
   BatteryFull,
   Volume2,
+  Contact,
+  TriangleAlert,
+  History,
+  Info,
 }
 export function icon(name, size = 18) {
   const logo = { Github: siGithub, Apple: siApple, Swift: siSwift }[name]

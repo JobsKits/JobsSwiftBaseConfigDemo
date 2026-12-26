@@ -1,5 +1,6 @@
 import { $, esc, icon, t, src, tr, btn, save, read } from './common.js'
 import { mountPhone } from './scene.js'
+import { homeSettings } from './home.js'
 import { groups, path } from '../Data/routes.json'
 import { screens } from '../Data/screens.json'
 import { special, specialIds } from './special.js'
@@ -72,48 +73,11 @@ function screenNode() {
 export function homeScreen(hero = false) {
   const screen = screenNode()
   screen.innerHTML = `<div class="status"><b>9:41</b><i></i><span>▴▴ ${icon('Wifi', 18)}${icon('BatteryFull', 23)}</span></div>
-   <div class="ios-header">${btn('drawer', 'List', '侧栏')}<b>🚖 功能实验室<small>JobsSwiftBaseConfigDemo</small></b>${btn('more', 'Ellipsis', '菜单')}</div>
+   <div class="ios-surface"><div class="ios-header">${btn('drawer', 'List', '侧栏')}<b>🚖 功能实验室<small>JobsSwiftBaseConfigDemo</small></b>${btn('more', 'Ellipsis', '菜单')}</div>
    <div class="ios-list"></div>
-   <a class="ios-clock" href="#lab/RootWorldClockVC">当前时间<strong class="now">${time()}</strong></a>
-   <a class="ios-fuse" href="#lab/JobsCountdownLayerDemoVC">按</a><a class="ios-spin" href="#lab/JobsImageRotationDemoVC">↻</a>`
+   <button class="ios-clock" aria-label="当前时间，拖动移动，点按打开世界时钟">当前时间<strong class="now">${time()}</strong></button>
+   <a class="ios-fuse" href="#lab/JobsCountdownLayerDemoVC">按</a><a class="ios-spin" href="#lab/JobsImageRotationDemoVC">↻</a></div>`
   homeList(screen)
-  const clock = screen.querySelector('.ios-clock')
-  let drag,
-    block = false
-  clock.style.touchAction = 'none'
-  clock.onpointerdown = (e) => {
-    e.stopPropagation()
-    const bounds = screen.getBoundingClientRect()
-    drag = {
-      x: e.clientX,
-      y: e.clientY,
-      left: clock.offsetLeft,
-      top: clock.offsetTop,
-      scale: 874 / bounds.height,
-    }
-    block = false
-    clock.setPointerCapture(e.pointerId)
-  }
-  clock.onpointermove = (e) => {
-    if (!drag) return
-    const dx = (e.clientX - drag.x) * drag.scale,
-      dy = (e.clientY - drag.y) * drag.scale
-    if (Math.hypot(dx, dy) > 6) block = true
-    if (!block) return
-    clock.style.left = Math.max(12, Math.min(276, drag.left + dx)) + 'px'
-    clock.style.top = Math.max(105, Math.min(705, drag.top + dy)) + 'px'
-  }
-  clock.onpointerup = clock.onpointercancel = () => {
-    if (block) clock.style.left = clock.offsetLeft < 140 ? '15px' : '273px'
-    drag = null
-  }
-  clock.onclick = (e) => {
-    if (block) {
-      block = false
-      e.preventDefault()
-      e.stopPropagation()
-    }
-  }
   const list = screen.querySelector('.ios-list')
   if (!hero) requestAnimationFrame(() => (list.scrollTop = offset))
   screen.onclick = (e) => {
@@ -134,14 +98,11 @@ export function homeScreen(hero = false) {
       homeList(screen)
       list.children[i].scrollIntoView({ block: 'nearest' })
     }
-    if (act === 'more' || act === 'drawer') {
-      const items =
-        act === 'more'
-          ? '<button data-act="find">搜索</button><button data-act="expand">' +
-            (expanded.size === groups.length ? '全部收缩' : '全部展开') +
-            '</button><a href="#lab/RootListSettingsVC">设置</a>'
-          : '<a href="#lab/RootRecentDemosVC">最近使用</a><a href="#lab/RootWorldClockVC">世界时钟</a><a href="#lab/MessageListDemoVC">消息</a><a href="#lab/JobsMeCenterVC">我的</a>'
-      screen.insertAdjacentHTML('beforeend', `<div class="ios-pop ${act}">${items}</div>`)
+    if (act === 'more') {
+      const items = '<button data-act="find">搜索</button><button data-act="expand">' +
+        (expanded.size === groups.length ? '全部收缩' : '全部展开') +
+        '</button><a href="#lab/RootListSettingsVC">设置</a>'
+      screen.insertAdjacentHTML('beforeend', `<div class="ios-pop more">${items}</div>`)
     }
     if (act === 'expand') {
       expanded = expanded.size === groups.length ? new Set() : new Set(groups.keys())
@@ -240,6 +201,7 @@ function drawScreen(entry, shot) {
     'beforeend',
     `<button data-act="back" class="ios-back" aria-label="${t('back')}">${!shot || id === 'RootRecentDemosVC' ? icon('ChevronLeft', 26) : ''}</button>`,
   )
+  if (id === 'RootListSettingsVC') homeSettings(el)
   activate(el, entry, links, handlers.get(id))
   return el
 }
@@ -340,8 +302,8 @@ export function openLab(id) {
       )
     : current === rootId
       ? tr(
-          '点按分组展开列表，试试时钟、右上角搜索和设置。',
-          'Open a group, tap the clock or search from the top right.',
+          '点左上角或从左缘右滑打开抽屉。拖动浮钟可贴边，轻点查看世界时钟，长按隐藏。',
+          'Tap the top left or swipe from the left edge. Drag the clock to dock, tap for world time or hold to hide.',
         )
       : specific
         ? tr(
