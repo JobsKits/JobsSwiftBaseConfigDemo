@@ -31,7 +31,7 @@
 > 当前总行数：106（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**搜索与历史记录**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**搜索与历史记录**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 在同一个搜索视图中组织输入、历史与结果。
 

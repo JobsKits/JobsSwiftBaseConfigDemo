@@ -13,7 +13,8 @@
 ## 一、<span id="build">更新一个组件</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 - 维护机使用 [**Node.js**](https://nodejs.org/) 22.12 或更高版本、[**Chrome**](https://www.google.com/chrome/) 和锁定的开发依赖。未安装常规版本时，以 `CHROME_PATH` 指向可执行文件。首次使用在本目录运行 `npm ci --ignore-scripts`。工具不下载浏览器。
-- 在目标组件目录修改 README 中 `component-guide` 注释对内的中文标题、概述、调用说明及代码、两段 [**Mermaid**](https://mermaid.js.org) 和存储说明。保留字段名、标记与空行。新建组件可用同端已有组件的标记段作为格式样本，逐项换成真实内容，建立 `Agent.md` 与 `AGENTS.md`，再生成官网。
+- 在目标组件目录修改 README 中 `component-guide` 注释对内的中文标题、概述、调用说明及代码、两段 [**Mermaid**](https://mermaid.js.org) 和存储说明。保留字段名、标记与空行。新建组件可用同端已有组件的标记段作为格式样本，逐项换成真实内容，再生成官网。
+- 组件根目录只用 `AGENTS.md` 承载维护规约。生成前写明该组件的同步与验收要求，并链接到 `./README.md` 和 `./官网/index.html`。生成器会检查规约文件名和这两个路径，并在速览中写入规约链接。
 - 下面两行分别更新和只读复验。位置参数以调用者当前目录解析，可一次给出多个明确的组件目录。无参数不会写入。另有 `--all` 处理当前基础工程所有自维护包，常规升级只传受影响目录。
 
 ```bash

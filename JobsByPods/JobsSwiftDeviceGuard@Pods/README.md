@@ -25,7 +25,7 @@
 > 当前总行数：101（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**设备环境报告**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**设备环境报告**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 汇总设备运行环境信号，向宿主返回风险报告。
 

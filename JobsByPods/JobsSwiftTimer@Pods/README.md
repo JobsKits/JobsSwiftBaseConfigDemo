@@ -40,7 +40,7 @@
 > 当前总行数：171（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**多内核计时器**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**多内核计时器**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 用相同生命周期管理四种计时内核。
 

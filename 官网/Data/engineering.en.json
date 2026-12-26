@@ -1377,6 +1377,11 @@
               "path": ".github/workflows/build_simulator_app.yml"
             },
             {
+              "name": "Foldable home screen",
+              "detail": "A host-only build can still compile the UI test target. The test first checks control positions in the current window and captures a screenshot. On simulators with a hinge it uses public Objective-C selectors to check 0°, 90° and 180°, then restores the starting angle. Without a hinge only the current window is checked. Missing angle accessors fail the test.",
+              "path": "JobsSwiftBaseConfigDemoUITests/RootWorldClockUITests.swift"
+            },
+            {
               "name": "Local audit",
               "detail": "After installing dependencies, use this command to inspect targets and source configuration. To run actual tests, omit --audit-only and specify the simulator destination.",
               "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/README.md"
@@ -1424,7 +1429,7 @@
       "sections": [
         {
           "title": "Filter inventory",
-          "text": "The Swift repository manages its own attributes and tools. With the site included, its Markdown manifest registers 209 exact paths, with 188 dynamic tables of contents and 21 files using line counts only.",
+          "text": "The Swift repository manages its own attributes and tools. Its Markdown manifest registers 288 paths, with 267 dynamic tables of contents and 21 line counts only. The root and each of the 79 components use a single AGENTS.md to keep the relevant site sections in sync with code changes.",
           "items": [
             {
               "name": "jobs-markdown-toc / clean",

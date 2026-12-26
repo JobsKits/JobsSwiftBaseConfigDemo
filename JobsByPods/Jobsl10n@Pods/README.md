@@ -37,7 +37,7 @@
 > 当前总行数：199（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**运行时语言切换**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**运行时语言切换**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 在运行时切换应用语言并刷新界面文案。
 

@@ -141,8 +141,9 @@ footer .wrap,
 .brand {
   gap: 10px;
   font-weight: 730;
-  letter-spacing: -0.85px;
-  font-size: 23px;
+  letter-spacing: -0.035em;
+  font-size: 19px;
+  line-height: 1.1;
 }
 #nav {
   height: 100%;
@@ -254,6 +255,7 @@ footer .wrap,
   height: 100%;
 }
 .intro {
+  container-type: inline-size;
   align-self: center;
   position: relative;
   z-index: 2;
@@ -279,8 +281,9 @@ footer .wrap,
 }
 h1 {
   font-family: 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(66px, 6.38vw, 96px);
-  letter-spacing: -0.066em;
+  font-size: 5vw;
+  font-size: 12.35cqi;
+  letter-spacing: -0.039em;
   font-weight: 740;
   line-height: 1.01;
   margin: 25px 0 23px -0.047em;
@@ -778,9 +781,6 @@ input.ios-pop {
   color: var(--paper);
   padding: 10px 20px;
   z-index: 11;
-}
-h1 {
-  letter-spacing: -0.039em;
 }
 .reading {
   display: grid;
@@ -1287,6 +1287,9 @@ footer .brand {
     gap: 18px;
     font-size: 14px;
   }
+  #global .brand span {
+    width: 8.2em;
+  }
   .gh span {
     display: none;
   }
@@ -1323,6 +1326,7 @@ footer .brand {
     font-size: 17px;
   }
   #nav {
+    gap: 15px;
     overflow: auto;
     scrollbar-width: none;
   }
@@ -1376,8 +1380,8 @@ footer .brand {
     height: 44px;
     gap: 24px;
   }
-  .brand {
-    font-size: 21px;
+  #global .brand {
+    font-size: 17px;
   }
   #nav .active:after {
     bottom: 0;
@@ -1386,7 +1390,6 @@ footer .brand {
     height: 485px;
   }
   h1 {
-    font-size: 6.9vw;
     margin: 20px 0;
   }
   .actions {
@@ -1460,6 +1463,7 @@ footer .brand {
     height: auto;
   }
   .intro {
+    width: 100%;
     text-align: center;
     padding-top: 42px;
   }
@@ -1468,7 +1472,8 @@ footer .brand {
     font-size: 13px;
   }
   h1 {
-    font-size: clamp(51px, 13.6vw, 70px);
+    font-size: min(10.5vw, 70px);
+    font-size: min(12.35cqi, 70px);
     line-height: 1.025;
     margin: 16px 0;
   }
@@ -1651,9 +1656,9 @@ footer .brand {
     padding: 0 11px;
     gap: 6px;
   }
-  .brand {
+  #global .brand {
     gap: 6px;
-    font-size: 18px;
+    font-size: clamp(13px, 4vw, 16px);
   }
   #settings {
     gap: 7px;

@@ -7,6 +7,16 @@
 
 import XCTest
 
+#if targetEnvironment(simulator) && compiler(>=6.4)
+// 部分 XCTest 头文件没有 hinge 声明，使用公开的 Objective-C 选择器按设备能力调用。
+@MainActor
+@objc private protocol JobsHingeSelectors {
+    @objc(hinge) func jobsHinge() -> NSObject?
+    @objc(angle) func jobsAngle() -> CGFloat
+    @objc(setAngle:) func jobsSetAngle(_ angle: CGFloat)
+}
+#endif
+
 final class RootWorldClockUITests: XCTestCase {
 
     @MainActor
@@ -40,15 +50,24 @@ final class RootWorldClockUITests: XCTestCase {
         }
         verifyControls()
         #if targetEnvironment(simulator) && compiler(>=6.4)
-        if #available(iOS 27.1, *), let hinge = XCUIDevice.shared.hinge {
-            let originalAngle = hinge.angle
+        if #available(iOS 27.1, *) {
+            let device: AnyObject = XCUIDevice.shared
+            guard let hinge = device.jobsHinge?() else {
+                return
+            }
+            let control: AnyObject = hinge
+            guard let originalAngle = control.jobsAngle?(),
+                  let setAngle = control.jobsSetAngle else {
+                XCTFail("模拟器报告存在铰链，但无法读写角度")
+                return
+            }
             defer {
-                hinge.angle = originalAngle
+                setAngle(originalAngle)
             }
             for angle in [CGFloat.zero,
                           .pi / 2,
                           .pi] {
-                hinge.angle = angle
+                setAngle(angle)
                 XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
                 XCTAssertTrue(menu.wait(for: \.isHittable, toEqual: true, timeout: 10))
                 verifyControls()

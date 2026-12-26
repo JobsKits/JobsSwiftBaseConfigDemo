@@ -26,7 +26,7 @@
 > 当前总行数：81（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**语音录制**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**语音录制**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 从按住说话到长录音，统一录制、保存和试听。
 

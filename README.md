@@ -407,7 +407,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：9037（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：9038（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <span id="component-sites"></span>**[组件官网目录](./JobsByPods/README.md)**　79 个本地组件可按名称查看环境要求、接入示例、架构图、关键流程和百分制评分。
 
@@ -2489,6 +2489,8 @@ CocoaPods 生成的 `[CP] Check Pods Manifest.lock`、`[CP] Embed Pods Framework
 - `ReservedRegion`、`UIArrangementViewController`、铰链特效、双屏相机配件及 App Store Duo 素材尚未接入；自绘界面当前采用安全区内的保守布局，不模拟折痕坐标。
 
 验证记录（2026-10-23）：变更清单中的 59 份 Swift 文件通过 `swiftc -frontend -parse`，`git diff --check` 通过。`JobsGetWindow` 真源码模块、`JobsScale` 与键盘几何方法通过 iOS 27.1 模拟器 SDK、iOS 15.6 目标的隔离类型检查；图像加载、Iconfont 和 AppDoor 配置的隔离检查使用依赖签名替身，通过不代表完整依赖图编译通过。未运行 `pod install`、`xcodebuild` 或完整 App。
+
+[首页界面测试](./JobsSwiftBaseConfigDemoUITests/RootWorldClockUITests.swift)先验证当前窗口。模拟器提供铰链时再依次验证 0°、90° 和 180°，最后恢复原角度。测试通过公开选择器读取设备能力，兼容未声明 `hinge` 的 XCTest。宿主测试在 CI 上编译通过不代表已执行折叠步骤。
 
 2026-12-22 使用 iOS 27.3 Duo 模拟器验证首页展开、闭合、半折、转向、再展开和带键盘搜索时折叠。7 项布局测试和 1 项折展界面测试通过，交互及边界见[首页资产盘点](./.项目相关报告/App骨架功能盘点.md#matrix)。左右分屏、注册全部字段、图片倍率切换、多窗口、投屏和真机仍待验证。
 

@@ -29,7 +29,7 @@
 > 当前总行数：108（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**网络请求与文件传输**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**网络请求与文件传输**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 组织请求、缓存、重试以及文件上传下载。
 

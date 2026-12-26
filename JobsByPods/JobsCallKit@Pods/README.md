@@ -11,7 +11,7 @@
 > 当前总行数：52（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**系统来电与 VoIP**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**系统来电与 VoIP**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 把音视频邀请交给系统来电界面，协调接听、挂断与音频会话。
 

@@ -29,6 +29,11 @@ try {
   }
   await page.goto(site, { waitUntil: 'load' })
   await page.waitForSelector('#stage .iphone')
+  const project = 'JobsSwiftBaseConfigDemo'
+  assert((await page.title()).startsWith(project + ' · '))
+  for (const sel of ['#global .brand', '#hero h1', 'footer .brand']) {
+    assert.equal((await $(sel).textContent()).trim(), project)
+  }
   const n = data('routes').groups.flatMap((g) => g.entries).length
   assert.equal(await $('#stats strong').first().innerText(), String(n))
   await click('.actions .primary')
@@ -90,7 +95,7 @@ try {
       )
     }
   }
-  for (const width of [360, 768, 1100, 1440]) {
+  for (const width of [320, 360, 768, 1100, 1440]) {
     await page.setViewportSize({ width, height: 815 })
     for (const hash of ['home', 'pods', 'graph', 'architecture', 'scripts', 'review', 'lab/TimerDemoVC']) {
       await route(hash, hash.startsWith('lab') ? '#device .shot' : '#article h2')
@@ -99,6 +104,21 @@ try {
           h.startsWith('lab') ? document.querySelector('#lab').open : !document.querySelector('#lab').open,
         hash,
       )
+      if (hash === 'home') {
+        assert(
+          await page.evaluate(() => {
+            const title = document.querySelector('#hero h1')
+            const brand = document.querySelector('#global .brand')
+            const settings = document.querySelector('#settings')
+            return (
+              title.scrollWidth <= title.clientWidth + 1 &&
+              brand.getBoundingClientRect().right <= settings.getBoundingClientRect().left &&
+              brand.scrollWidth <= brand.clientWidth + 1
+            )
+          }),
+          width + ' project name',
+        )
+      }
       assert(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         width + ' ' + hash,

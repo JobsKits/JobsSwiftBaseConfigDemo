@@ -1,4 +1,4 @@
-# JobsSwift BaseConfig 官网
+# JobsSwiftBaseConfigDemo 官网
 
 ![Jobs出品，必属精品](../icon.png)
 
@@ -41,7 +41,7 @@ npm run preview
 
 ## 二、<span id="refresh">按改动同步</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-按[项目级 Agent.md](../Agent.md)选择下列相关操作。构建只读取已维护的资料。普通 push 不重采模拟器、不重写产品描述或评分。
+按[项目级 AGENTS.md](../AGENTS.md)选择下列相关操作。构建只读取已维护的资料。普通 push 不重采模拟器、不重写产品描述或评分。
 
 | 变更 | 同步方法 |
 | --- | --- |

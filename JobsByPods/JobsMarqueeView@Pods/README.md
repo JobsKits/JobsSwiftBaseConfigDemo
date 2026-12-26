@@ -35,7 +35,7 @@
 > 当前总行数：596（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**公告滚动视图**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**公告滚动视图**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 将多条公告或卡片排成可滚动的展示区域。
 

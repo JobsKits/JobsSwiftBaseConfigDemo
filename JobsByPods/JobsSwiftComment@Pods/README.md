@@ -30,7 +30,7 @@
 > 当前总行数：84（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**评论与嵌套回复**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**评论与嵌套回复**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 将评论、嵌套回复和加载动作装配为讨论区。
 

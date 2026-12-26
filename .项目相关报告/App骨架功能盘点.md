@@ -55,17 +55,19 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：294（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：295（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 **集合字面量**　[主工程](../JobsSwiftBaseConfigDemo/)和[自有组件](../JobsByPods/README.md)的多元素 `Set`、`Array` 逐项对齐，嵌套项按各自层级排版。首页路由、交互、默认值、存储和生命周期未变。Swift 解析、格式复查与隔离的 arm64 模拟器 Debug 构建通过。未复测界面和真机。
 
-<span id="component-sites"></span>**[组件官网](../JobsByPods/README.md)**　79 个本地站点。从各包 `官网/index.html` 离线打开，默认跟随系统，主题保存在浏览器本地。三维标志离屏暂停，无 WebGL 时静态显示。README 与清单提供接入、存储、图表和评分依据，Agent.md 约定同轮更新。已验桌面浏览器离线加载、图表与窄屏布局。线上发布、真机交互和宿主运行另验。 [生成器](../Scripts/组件官网.mjs/README.md)提供只读核对。
+<span id="component-sites"></span>**[组件官网](../JobsByPods/README.md)**　79 个本地站点。从各包 `官网/index.html` 离线打开，默认跟随系统，主题保存在浏览器本地。三维标志离屏暂停，无 WebGL 时静态显示。README 与清单提供接入、存储、图表和评分依据，AGENTS.md 约定同轮更新。已验桌面浏览器离线加载、图表与窄屏布局。线上发布、真机交互和宿主运行另验。 [生成器](../Scripts/组件官网.mjs/README.md)提供只读核对。
 
 核查日期：2026-11-15，抽屉设置路由更新于 2026-11-30。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**不统计 Demo 子页面内的业务功能**；菜单目的页只核对是否真正路由进入。实际验证范围见第三节，实体交互尚待验收。
 
 ## 一、<span id="matrix">资产矩阵</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 **iPhone Duo 首页复核（2026-12-22，SKEL-07／14／16／17／20）**。iOS 27.3 模拟器展开横屏复现旋转计时停在中间、浮钟遮住左侧导航。原实现只在创建时取窗口尺寸、首次定位时避开导航。现在 `RootListVC.layoutSuspendActions` 以当前安全区重排底部按钮，默认侧边距 15 pt、底边距 20 pt。`layoutSuspendTimeButton` 将导航边界转换到首页坐标系，默认距导航底边 8 pt。手动拖动后保留全屏吸边，位置仅存于本页内存，计时与显隐偏好沿用下表。首页列表、取消搜索后重新挂载的列表、搜索页与 `RootListSettingsVC` 都使用安全区约束。
+
+折叠屏测试按运行时能力检查铰链。基础布局和截图始终执行，无铰链时只核对当前窗口，有铰链但缺少角度读写方法则失败。已在本地核对 XCTest 正常导入与隐藏 `hinge` 声明两种编译条件。下列实屏结果属于 12 月 22 日版本。
 
 Xcode 27.3 Debug 构建通过。[布局测试](../JobsSwiftBaseConfigDemoTests/RootFloatingClockLayoutTests.swift) 7 项和[界面测试](../JobsSwiftBaseConfigDemoUITests/RootWorldClockUITests.swift) 的 `testHomeControlsFollowWindow` 通过。用同一窗口的列表和菜单核对按钮位置，在模拟器上依次切换 0°、90°、180°。另从正常入口实测展开、闭合、半折、旋转、再展开，逐图核对导航、浮钟和左右按钮。菜单搜索中闭合、取消恢复、计时启停、浮钟进入世界时钟和返回、打开左侧菜单均通过。浮钟仍悬在滚动内容上，默认位置可能挡住首行左端，可拖动。真机及左右分屏待验。
 
@@ -526,7 +528,7 @@ iOS 27.2 模拟器使用同一 XCTest 复现旧包点「显示」未打开。旧
 
 | 项目 | 本次官网验收 |
 | --- | --- |
-| 入口 | [官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/) → 在线体验，或直达 [组件目录](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#pods)、[依赖图](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#graph)、[工作流](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#workflow)。 |
+| 入口 | [JobsSwiftBaseConfigDemo 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/) → 在线体验，或直达 [组件目录](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#pods)、[依赖图](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#graph)、[工作流](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#workflow)。 |
 | 计数 | Web 单页站点，10 个正文栏目。按控制器标识去重为 169 个浏览器体验路由，含 App 首页 19 组 148 个登记项和 21 个根、设置或下级页面。含有条件编译的跨端入口。弹层、重复打开和页面内部状态不单计。 |
 | 交互 | [设备投影](../官网/Source/scene.js)、[体验入口](../官网/Source/lab.js)、[实屏清单](../官网/Data/screens.json)。可搜索、展开、返回、浏览最近记录和查看触控区。iPhone 17 Pro 模拟器采集 159 张图，首页与最近使用另用 DOM 重建。主目录中 138 个入口有实屏，10 个入口使用[离线重建](../官网/Source/offline.js)。 |
 | 默认与生命周期 | 主题和语言默认跟随浏览器，支持三种主题选择及十种导航语言。工程说明、组件详情提供简中和英文，其他语言按中文或英文回退，原生示例保留实屏语言。浏览器本地保存偏好、最近 30 项与部分示例状态。关闭页面销毁三维视图并清理相关计时器。 |

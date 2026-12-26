@@ -25,7 +25,7 @@
 > 当前总行数：58（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**网页视图配置**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**网页视图配置**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 保留 WKWebView 配置的兼容导入路径。
 

@@ -91,7 +91,7 @@ export function component(dir, input) {
   const installLang=m.pub?'yaml':'ruby'
   const rubric='按当前包及宿主的静态接入证据计分。测试声明数量只反映可见的测试入口，运行结果须单独验证。'
   const markdown=`<!-- component-guide -->
-<span id="component-guide"></span>**${title}**　[组件官网](./官网/index.html) · [AI 维护规约](./Agent.md)
+<span id="component-guide"></span>**${title}**　[组件官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 ${summary}
 

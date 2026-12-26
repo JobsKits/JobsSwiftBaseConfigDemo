@@ -1377,6 +1377,11 @@
               "path": ".github/workflows/build_simulator_app.yml"
             },
             {
+              "name": "首页折叠屏测试",
+              "detail": "即使只选择宿主测试，构建时仍可能编译 UI 测试目标。首页先核对窗口内控件的位置并保存截图。模拟器提供铰链时，通过公开的 Objective-C 选择器切换到 0°、90° 和 180°，逐次复核，最后还原初始角度。无铰链时仅验证当前窗口，读写接口不完整会报错。",
+              "path": "JobsSwiftBaseConfigDemoUITests/RootWorldClockUITests.swift"
+            },
+            {
               "name": "本地只读审计",
               "detail": "在安装依赖后可用下方命令检查测试目标和源码配置。省略 --audit-only 并显式指定模拟器目的地，才会实际构建和运行。",
               "path": "Scripts/ScriptsByPods/jobs_swift_pods_tests.rb/README.md"
@@ -1424,7 +1429,7 @@
       "sections": [
         {
           "title": "过滤功能清单",
-          "text": "Swift 子仓独立维护属性和工具。官网接入后，Markdown 清单精确登记 209 个文件，其中 188 个含动态目录，21 个仅统计行数。",
+          "text": "Swift 子仓独立维护属性和工具。Markdown 清单登记 288 个文件，其中 267 个含动态目录，21 个仅统计行数。根目录和 79 个组件各用一份 AGENTS.md 维护规约，代码变化时按差异更新对应官网内容。",
           "items": [
             {
               "name": "jobs-markdown-toc / clean",
