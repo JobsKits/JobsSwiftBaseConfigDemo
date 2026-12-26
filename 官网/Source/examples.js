@@ -1,3 +1,5 @@
+import { chapters } from '../Data/engineering.json'
+import { pods } from '../Data/pods.json'
 import { esc, icon } from './common.js'
 import './examples.css'
 export const exampleIds = [
@@ -78,6 +80,18 @@ export function example(root, id) {
       panel.append(item)
     }
     return panel
+  }
+  function reference(key, title) {
+    if (!root.closest('#stage')) {
+      location.hash = key
+      return
+    }
+    const chapter = chapters.find((item) => item.id === (key === 'docs' ? 'architecture' : key))
+    const pod = pods.find((item) => key === 'pods/' + item.name)
+    const text = pod
+      ? [pod.summary, pod.code, pod.usage]
+      : [chapter.intro, ...chapter.sections.flatMap((item) => [item.title, item.text])]
+    sheet(title, text.filter(Boolean).join('\n\n'), [], 680).querySelector('p').style.whiteSpace = 'pre-wrap'
   }
   if (id === 'JobsAsyncUIKitMomentsVC') {
     const preview = (index) => {
@@ -299,8 +313,8 @@ export function example(root, id) {
     ]
     function detail(name) {
       sheet(name, '选择对应工程章节', [
-        ['工程指南', () => (location.hash = 'docs')],
-        ['自动化测试', () => (location.hash = 'tests')],
+        ['工程指南', () => reference('docs', '工程指南')],
+        ['自动化测试', () => reference('tests', '自动化测试')],
       ])
     }
     list(names, 15, 196, 370, 85, detail)
@@ -466,7 +480,7 @@ export function example(root, id) {
     ]
     list(controls, 16, 142, 372, 53, (name) =>
       sheet(name, 'JobsAsyncUIKit · ' + name, [
-        ['查看接入方式', () => (location.hash = 'pods/JobsAsyncUIKit')],
+        ['查看接入方式', () => reference('pods/JobsAsyncUIKit', 'JobsAsyncUIKit')],
       ]),
     )
   } else if (id === 'JobsIconfontGlyphDemoVC') {

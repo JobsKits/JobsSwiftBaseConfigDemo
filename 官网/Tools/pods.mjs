@@ -8,7 +8,6 @@ import guides from './pod-guides.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const output = join(root, '官网/Data/pods.json')
-const report = 'PodspecDependencyReport/PodspecDependencies'
 const git = (args, input) => execFileSync('git', args, { cwd: root, input, maxBuffer: 128 * 1024 * 1024 })
 const revision = git(process.argv.includes('--index') ? ['write-tree'] : ['rev-parse', 'HEAD'])
   .toString()
@@ -22,7 +21,6 @@ const entries = git([
   'Podfile.deps',
   'JobsAppIconRibbon.config',
   'JobsSwiftBaseConfigDemo',
-  'PodspecDependencyReport',
 ])
   .toString()
   .split('\0')
@@ -43,9 +41,6 @@ const inputs = [
   ...testFiles,
   ...specs.map((path) => dirname(path) + '/README.md').filter((path) => blobs.has(path)),
   'Podfile.deps',
-  report + '.md',
-  report + '_all.dot',
-  report + '_internal.dot',
 ]
 
 // Git object IDs keep paths with spaces, Chinese text and emoji out of the batch protocol.
@@ -69,46 +64,6 @@ for (const path of inputs) {
   cursor += Number(size) + 1
 }
 
-function readGraph() {
-  const source = report + '.md'
-  const md = files.get(source)
-  const field = (key) => {
-    const value = md.split('- ' + key + '：`')[1]?.split('`')[0]
-    assert(value, 'Missing report field ' + key)
-    return value
-  }
-  const dot = (type) => {
-    const text = files.get(report + '_' + type + '.dot')
-    const nodes = Array.from(text.matchAll(/^\s*"([^"]+)";/gm), (m) => m[1])
-    const edges = Array.from(text.matchAll(/^\s*"([^"]+)" -> "([^"]+)";/gm), (m) => [m[1], m[2]])
-    assert.equal(new Set(nodes).size, nodes.length)
-    assert.equal(new Set(edges.map((pair) => JSON.stringify(pair))).size, edges.length)
-    assert(edges.every((pair) => pair.every((name) => nodes.includes(name))))
-    return { nodes, edges }
-  }
-  const { nodes, edges } = dot('all')
-  const { nodes: internal, edges: local } = dot('internal')
-  assert(internal.every((name) => nodes.includes(name)))
-  assert.equal(internal.length, +field('Podspec 数量'))
-  assert.equal(edges.length, +field('全部依赖边数量'))
-  assert.equal(local.length, +field('仓库内 Pod 依赖边数量'))
-  assert.deepEqual(
-    local,
-    edges.filter(([from, to]) => internal.includes(from) && internal.includes(to)),
-  )
-  return {
-    nodes,
-    edges,
-    internal,
-    source,
-    internalEdgeCount: local.length,
-    date: field('生成时间'),
-    fallback: +field('静态兜底解析 Podspec 数量'),
-    cycles: +field('Pod 间循环依赖数量'),
-  }
-}
-
-const graph = readGraph()
 const rubric = [
   {
     name: '打包',
@@ -146,7 +101,7 @@ const rubric = [
   {
     name: '依赖成本',
     max: 15,
-    rule: '按报告的直接依赖数计。0 项得 15 分，每项扣 1 分，最低为 0 分。报告无记录时本项暂记 0 分。',
+    rule: '按 Podspec 声明的直接依赖数计。0 项得 15 分，每项扣 1 分，最低为 0 分。未收录时本项暂记 0 分。',
     en: {
       name: 'Dependency cost',
       rule: 'Start at 15 and subtract one per direct dependency, down to zero. Unreported modules receive zero here.',
@@ -198,8 +153,6 @@ function entry(spec) {
     imports[0] ??
     stability[0] ??
     readme
-  const inReport = graph.internal.includes(name)
-  const dependencies = graph.edges.filter(([from]) => from === name).map(([, to]) => to)
   const script = ruby.includes('.script_phase')
   const evidence = {
     package: blobs.has(folder + '/Package.swift'),
@@ -209,17 +162,14 @@ function entry(spec) {
     docs: !!docs,
     snippet: /^```(?:swift|ruby)\s*$/im.test(docs),
     stability: /\.test_spec\s+['"]Stability/.test(ruby) && /:testspecs.*['"]Stability/.test(code),
-    inReport,
   }
   const values = [
     (version && ios ? 10 : 0) + (evidence.package || script ? 10 : 0),
     (code ? 12 : 0) + (imports.length || evidence.buildConfig ? 8 : 0),
     (evidence.docs ? 10 : 0) + (evidence.snippet ? 5 : 0),
     (evidence.stability ? 10 : 0) + Math.min(tests * 5, 20),
-    inReport ? Math.max(0, 15 - dependencies.length) : 0,
   ]
-  const breakdown = external ? {} : Object.fromEntries(rubric.map(({ name }, i) => [name, values[i]]))
-  const score = external ? null : values.reduce((a, b) => a + b, 0)
+  const breakdown = external ? {} : Object.fromEntries(rubric.slice(0, values.length).map(({ name }, i) => [name, values[i]]))
   const guide = guides[name]
   assert(guide, 'Write a bilingual entry for ' + name + ' in pod-guides.mjs')
   assert(version && ios && code && blobs.has(example), 'Review metadata and Podfile.deps for ' + name)
@@ -234,9 +184,7 @@ function entry(spec) {
     module,
     code,
     example,
-    dependencies,
     external,
-    score,
     breakdown,
     tests,
     evidence,
@@ -246,7 +194,7 @@ function entry(spec) {
 const pods = specs.map(entry).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
 assert.equal(new Set(pods.map((p) => p.name)).size, specs.length)
 const folders = new Set(
-  paths.filter((p) => p.startsWith('JobsByPods/') && p.split('/').length > 2).map((p) => p.split('/')[1]),
+  paths.filter((p) => p.startsWith('JobsByPods/') && !p.startsWith('JobsByPods/官网/') && p.split('/').length > 2).map((p) => p.split('/')[1]),
 )
 assert.deepEqual(
   new Set(pods.map((p) => p.folder.split('/')[1])),
@@ -257,7 +205,7 @@ assert.equal(
   rubric.reduce((sum, { max }) => sum + max, 0),
   100,
 )
-const data = JSON.stringify({ pods, rubric, graph }, null, 2) + '\n'
+const data = JSON.stringify({ pods, rubric }, null, 2) + '\n'
 if (process.argv.includes('--check')) {
   assert(readFileSync(output, 'utf8') === data, 'Refresh the site with node 官网/Tools/pods.mjs')
 } else {
@@ -265,5 +213,5 @@ if (process.argv.includes('--check')) {
   writeFileSync(output, data)
 }
 console.log(
-  `Pods: ${folders.size} directories, ${pods.length} entries, ${pods.filter((p) => !p.external).length} scored. Report: ${graph.nodes.length} nodes, ${graph.edges.length} edges.`,
+  `Pods: ${folders.size} directories, ${pods.length} entries, ${pods.filter((p) => !p.external).length} scored at render time.`,
 )

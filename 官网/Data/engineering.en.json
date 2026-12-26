@@ -103,7 +103,7 @@
       "sections": [
         {
           "title": "Podfile.deps declares dependencies",
-          "text": "At 3ce81d24 there are 135 uncommented pod declarations across four methods. That total includes subspecs and conditional entries. See the graph for distinct libraries.",
+          "text": "Podfile.deps contains 136 active declarations in four methods, including subspecs and conditional branches. The dependency graph groups the locked results by root Pod.",
           "code": "pod 'JobsNetworking',       :path => 'JobsByPods/JobsNetworking@Pods', :testspecs => ['Stability']\npod 'JobsNetworking/Async', :path => 'JobsByPods/JobsNetworking@Pods'\npod 'JobsNetworking/AF5',   :path => 'JobsByPods/JobsNetworking@Pods'",
           "items": [
             {
@@ -119,7 +119,7 @@
               "detail": "Networking, storage, UI, media and reactive libraries. Texture/Core and TextureSwiftSupport point to locally maintained third-party directories."
             },
             {
-              "name": "byJobs · 81 declarations",
+              "name": "byJobs · 82 declarations",
               "detail": "Uses :path for local modules and selects subspecs for Networking and Refresher. JobsRustOCR also requires its podspec and an XCFramework Info.plist.",
               "path": "Podfile.deps"
             }
@@ -176,16 +176,16 @@
         {
           "title": "YES · Full workflow",
           "text": "The launcher checks pod --version before handing control to the project Podfile. Existing environment flags and individual choices remain in effect, including Flutter and Unity setup, SDK upgrades, cache cleanup and test execution.",
-          "diagram": "flowchart TD\n  A[\"Type YES · check CocoaPods\"] --> B{\"Command\"}\n  B -->|install| I[\"Optional report · generate manifests\"]\n  B -->|update| N[\"Network · download fallback · Specs\"]\n  I --> N\n  N --> D{\"Flutter / Unity helpers?\"}\n  D -->|Return| F[\"Prepare Flutter · pub get if needed\"]\n  D -->|Skip| H[\"Check existing helpers and paths\"]\n  F --> H\n  H --> P[\"Load modules · resolve and download\"]\n  P --> V{\"pre_install · SwiftPM checks\"}\n  V -->|Failed| X[\"Stop integration\"]\n  V -->|Passed or skipped| U[\"Handle Unity if enabled and detected\"]\n  U --> K[\"post_install · build settings\"]\n  K --> L[\"post_integrate · restore references\"]\n  L -->|install| R{\"Automatic PIF recovery and check\"}\n  R -->|Failed| E[\"Install exits nonzero\"]\n  R -->|Passed| Z[\"Optional CodeGraph · project Skills\"]\n  Z --> Y[\"Refresh manifests on success\"]\n  L -->|update| Q[\"Optional PIF and CodeGraph\"]",
+          "diagram": "flowchart TD\n  A[\"Type YES · check CocoaPods\"] --> B{\"Command\"}\n  B -->|install| I[\"Generate manifests\"]\n  B -->|update| N[\"Network · download fallback · Specs\"]\n  I --> N\n  N --> D{\"Flutter / Unity helpers?\"}\n  D -->|Return| F[\"Prepare Flutter · pub get if needed\"]\n  D -->|Skip| H[\"Check existing helpers and paths\"]\n  F --> H\n  H --> P[\"Load modules · resolve and download\"]\n  P --> V{\"pre_install · SwiftPM checks\"}\n  V -->|Failed| X[\"Stop integration\"]\n  V -->|Passed or skipped| U[\"Handle Unity if enabled and detected\"]\n  U --> K[\"post_install · build settings\"]\n  K --> L[\"post_integrate · restore references\"]\n  L -->|install| R{\"Automatic PIF recovery and check\"}\n  R -->|Failed| E[\"Install exits nonzero\"]\n  R -->|Passed| Z[\"Optional CodeGraph · project Skills\"]\n  Z --> G[\"Success · sync graph from lockfile\"]\n  L -->|update| Q[\"Optional PIF and CodeGraph\"]\n  Q --> G\n  G -->|install| Y[\"Refresh SwiftPM manifests\"]",
           "items": [
             {
-              "name": "Install preparation",
-              "detail": "The foreground --preflight step offers to generate PodspecDependencyReport before dependency resolution. It reads the available podspecs before this run writes its lockfile.",
-              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/【MacOS】📦Pod Install离线保护.command"
+              "name": "Shared dependency data",
+              "detail": "On success, both commands read the new lockfile and local declarations to update the dependency graph offline.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb"
             },
             {
               "name": "Update scope",
-              "detail": "The launcher names no individual Pod, so all eligible dependencies can change. Review the lockfile diff. Update skips the initial report, both manifest passes and project Skills installation.",
+              "detail": "The launcher names no individual Pod, so all eligible dependencies can change. Review the lockfile diff. Update skips both manifest passes and project Skills installation.",
               "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command"
             },
             {
@@ -196,8 +196,8 @@
         },
         {
           "title": "Return · Quick workflow",
-          "text": "The launcher runs pod install or pod update directly. It disables extra network probes, source archive fallback, interactive Flutter and Unity maintenance, SwiftPM compilation checks, dependency reporting, CodeGraph and Skills. CocoaPods can still download dependencies.",
-          "diagram": "flowchart TD\n  A[\"Return · skip version check\"] --> B{\"Command\"}\n  B -->|install| I[\"Read sandbox and generate manifests\"]\n  B -->|update| U[\"Update all eligible dependencies\"]\n  I --> H{\"Healthy Flutter configuration?\"}\n  U --> H\n  H -->|Yes| F[\"Load Flutter Pods\"]\n  H -->|No| S[\"In-memory stubs · skip Flutter\"]\n  F --> P[\"Resolve and download\"]\n  S --> P\n  P --> K[\"FMDB and host settings · integrate\"]\n  K --> L[\"Restore both Podfile references\"]\n  L -->|install| R{\"Automatic PIF recovery and check\"}\n  R -->|Failed| E[\"Install exits nonzero\"]\n  R -->|Passed| Y[\"Refresh manifests on success\"]\n  L -->|update| Q[\"Finish without PIF recovery\"]",
+          "text": "The launcher runs pod install or pod update directly. It disables extra network probes, source archive fallback, interactive Flutter and Unity maintenance, SwiftPM compilation checks, CodeGraph and Skills. CocoaPods can still download dependencies. Both commands keep the in-process dependency sync.",
+          "diagram": "flowchart TD\n  A[\"Return · skip version check\"] --> B{\"Command\"}\n  B -->|install| I[\"Read sandbox and generate manifests\"]\n  B -->|update| U[\"Update all eligible dependencies\"]\n  I --> H{\"Healthy Flutter configuration?\"}\n  U --> H\n  H -->|Yes| F[\"Load Flutter Pods\"]\n  H -->|No| S[\"In-memory stubs · skip Flutter\"]\n  F --> P[\"Resolve and download\"]\n  S --> P\n  P --> K[\"FMDB and host settings · integrate\"]\n  K --> L[\"Restore both Podfile references\"]\n  L -->|install| R{\"Automatic PIF recovery and check\"}\n  R -->|Failed| E[\"Install exits nonzero\"]\n  R -->|Passed| Y[\"Refresh manifests on success\"]\n  L -->|update| Q[\"Skip PIF recovery\"]\n  Q --> G\n  G -->|install| Y[\"Refresh SwiftPM manifests\"]",
           "code": "JOBS_POD_INSTALL_PURE=1\nJOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1\nJOBS_POD_NETWORK_ADAPT=0\nJOBS_POD_GITHUB_ARCHIVE_FALLBACK=0",
           "items": [
             {
@@ -262,7 +262,12 @@
               "path": "Scripts/ScriptsByAI.command/ScriptsByAI.command"
             },
             {
-              "name": "04 / Refresh SwiftPM manifests",
+              "name": "04 / Dependency data",
+              "detail": "post_integrate schedules an exit callback. Successful installs and updates refresh 官网/Dependencies/graph.json with the Ruby standard library. A failed command, missing lockfile, skip or check-only mode preserves previous data. Export errors issue a warning.",
+              "path": "Podfile"
+            },
+            {
+              "name": "05 / Refresh SwiftPM manifests",
               "detail": "A final successful-exit pass regenerates component and aggregate manifests using the new lockfile. If installation fails the callback skips regeneration.",
               "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb"
             },
@@ -299,7 +304,7 @@
     {
       "id": "scripts",
       "title": "Scripts directory",
-      "intro": "The snapshot at 3ce81d24 tracks 177 files under Scripts. These include 106 scripts, configurations and test resources, plus 71 README files. Keep the directory structure intact when copying tools.",
+      "intro": "Browse 179 entries covering installation, cross-platform setup, developer tools and testing. Keep each tool’s directory structure intact.",
       "sections": [
         {
           "title": "Pod installation and maintenance",
@@ -382,18 +387,23 @@
             },
             {
               "name": "jobs_pod_install_offline_guard.rb",
-              "detail": "Recognizes install, handles preflight tasks and forwards the interaction mode. Update checks brew after the helper prompt.",
+              "detail": "Detects the command, skip flags and read-only mode. Update checks brew after helper confirmation.",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb"
             },
             {
               "name": "【MacOS】📦Pod Install离线保护.command",
-              "detail": "Runs the report during --preflight and pending PIF or CodeGraph work during --post-integrate. Supports --check-only.",
+              "detail": "Schedules pending PIF and CodeGraph actions after integration. Supports read-only checks. No graph is written before resolution.",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/【MacOS】📦Pod Install离线保护.command"
             },
             {
               "name": "【MacOS】🔍查询Xcode工程依赖关系.command",
-              "detail": "Scans podspecs and produces PodspecDependencyReport with analysis, Mermaid, Graphviz and an interactive HTML graph.",
+              "detail": "Select a project and invoke the offline graph generator. Supports a read-only check. The website displays the result.",
               "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/【MacOS】🔍查询Xcode工程依赖关系.command"
+            },
+            {
+              "name": "generate_graph.rb",
+              "detail": "Parses local podspecs and the lockfile offline. Checks paths, cycles, versions and directed edges. Replaces the shared JSON atomically.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb"
             },
             {
               "name": "【MacOS】🧹恢复Xcode PIF构建会话.command",
@@ -467,18 +477,23 @@
             },
             {
               "name": "【MacOS】📦Pod Install离线保护.command / README.md",
-              "detail": "Usage and prerequisites. Runs the report during --preflight and pending PIF or CodeGraph work during --post-integrate. Supports --check-only.",
+              "detail": "Usage. Detects the command, skip flags and read-only mode. Update checks brew after helper confirmation.",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/README.md"
             },
             {
               "name": "【MacOS】📦Pod Install离线保护.command / jobs_pod_install_offline_guard.rb / README.md",
-              "detail": "Usage and prerequisites. Recognizes install, handles preflight tasks and forwards the interaction mode. Update checks brew after the helper prompt.",
+              "detail": "Usage. Schedules pending PIF and CodeGraph actions after integration. Supports read-only checks. No graph is written before resolution.",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/README.md"
             },
             {
               "name": "【MacOS】🔍查询Xcode工程依赖关系.command / README.md",
-              "detail": "Usage and prerequisites. Scans podspecs and produces PodspecDependencyReport with analysis, Mermaid, Graphviz and an interactive HTML graph.",
+              "detail": "Usage. Select a project and invoke the offline graph generator. Supports a read-only check. The website displays the result.",
               "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/README.md"
+            },
+            {
+              "name": "generate_graph.rb / README.md",
+              "detail": "Documents the JSON schema, edge direction and offline checks.",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md"
             },
             {
               "name": "【MacOS】🧹恢复Xcode PIF构建会话.command / README.md",
@@ -644,7 +659,7 @@
             },
             {
               "name": "interaction_workflow_test.rb",
-              "detail": "Tests report, PIF and CodeGraph execution, read-only checks, interactive skips and failure handling.",
+              "detail": "Checks for no preflight writes and tests PIF and CodeGraph failure, skip and read-only handling.",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/Tests/interaction_workflow_test.rb/interaction_workflow_test.rb"
             },
             {
@@ -654,7 +669,7 @@
             },
             {
               "name": "【MacOS】🔍查询Xcode工程依赖关系.command / network_regression.rb",
-              "detail": "Isolates Homebrew network probes and failures encountered when generating the dependency report.",
+              "detail": "Checks declarations, locked versions, repeatability and error handling without network access.",
               "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/network_regression.rb/network_regression.rb"
             },
             {
@@ -724,7 +739,7 @@
             },
             {
               "name": "【MacOS】📦Pod Install离线保护.command / interaction_workflow_test.rb / README.md",
-              "detail": "Usage and prerequisites. Tests report, PIF and CodeGraph execution, read-only checks, interactive skips and failure handling.",
+              "detail": "Usage. Checks for no preflight writes and tests PIF and CodeGraph failure, skip and read-only handling.",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/Tests/interaction_workflow_test.rb/README.md"
             },
             {
@@ -734,7 +749,7 @@
             },
             {
               "name": "【MacOS】🔍查询Xcode工程依赖关系.command / network_regression.rb / README.md",
-              "detail": "Usage and prerequisites. Isolates Homebrew network probes and failures encountered when generating the dependency report.",
+              "detail": "Usage. Checks declarations, locked versions, repeatability and error handling without network access.",
               "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/network_regression.rb/README.md"
             }
           ]
@@ -1429,7 +1444,7 @@
       "sections": [
         {
           "title": "Filter inventory",
-          "text": "The Swift repository manages its own attributes and tools. Its Markdown manifest registers 288 paths, with 267 dynamic tables of contents and 21 line counts only. The root and each of the 79 components use a single AGENTS.md to keep the relevant site sections in sync with code changes.",
+          "text": "The Swift repository manages its own attributes and tools. Its Markdown manifest registers 292 paths, with 271 dynamic tables of contents and 21 line counts only. The root and each of the 79 components use a single AGENTS.md to keep the relevant site sections in sync with code changes.",
           "items": [
             {
               "name": "jobs-markdown-toc / clean",
@@ -1448,7 +1463,7 @@
             },
             {
               "name": "jobs-pages / Site scope",
-              "detail": "The .gitattributes file marks approved site files. The build uses those attributes to keep the rest of the Swift project, local test logs and build artifacts out of the published site.",
+              "detail": "The .gitattributes file marks approved site files. The build uses those attributes to keep the rest of the Swift project, local test logs and build artifacts out of the published site. Only 官网/Dependencies/graph.json is published from the dependency directory. The build checks each source path.",
               "path": ".gitattributes"
             },
             {

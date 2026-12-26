@@ -543,7 +543,7 @@ Mac 和 iPhone 连入同一 Wi‑Fi 后，在本工程根目录启动 WebSocket 
       --no-repo-update
   ```
 
-  `Podfile` 跳过 Flutter 环境准备、SPM 验证、Unity 缓存清理、第三方兼容源码补丁；依赖解析、正常 Flutter Pod 配置、Xcode 工程集成及安装后的 PIF 解锁仍执行。纯净模式同时跳过前置报告、集成后可选辅助任务和公共 Specs 测速，保留 CocoaPods 自身的下载和重试日志。`--no-repo-update` 跳过安装前的源更新，仍可能创建缺失的源并获取需要的规格，不保证完全离线。
+  `Podfile` 跳过 Flutter 环境准备、SPM 验证、Unity 缓存清理、第三方兼容源码补丁；依赖解析、正常 Flutter Pod 配置、Xcode 工程集成及安装后的 PIF 解锁仍执行。两种模式成功后都同步官网依赖图。纯净模式跳过集成后可选辅助任务和公共 Specs 测速，保留 CocoaPods 自身的下载和重试日志。`--no-repo-update` 跳过安装前的源更新，仍可能创建缺失的源并获取需要的规格，不保证完全离线。
 
   换电脑后若 `Generated.xcconfig` / `flutter_export_environment.sh` 仍指向旧 SDK 或 module，先按[换电脑排查](./Scripts/ScriptsByPods/【MacOS】拉取Flutter侧三方资源.sh/README.md#machine-migration)正常运行准备流程；`JOBS_POD_INSTALL_PURE=1` 会跳过配置修复，不能用于恢复失效的 Flutter 路径。
 
@@ -2206,7 +2206,7 @@ INFOPLIST_KEY_CFBundleName = $(PRODUCT_NAME)
 
 脚本优先读取 Xcode 本次调用的 `XcodeWorkspacePath`，再读取 `XcodeProjectPath`；在当前工程及仓库边界内的祖先目录寻找最近的 `Podfile`，不遍历其它子工程。没有工程上下文或找不到 `Podfile` 时停止；`Pods`、`.swiftpm` 生成工程及明确声明为非 iOS 的 Podfile 会被拒绝。动态 Ruby DSL 不会在确认前执行或求值，未知平台仍须核对终端展示的目标。
 
-终端先列出工程、Podfile 路径和两种模式的差异，等你选择时只提示一次按键。**直接回车启动基础安装，精确输入大写 `YES` 后回车启动完整流程。两种模式均会自动解锁 PIF。**其它输入、Ctrl+C 或输入结束（EOF）均取消；选择从真实终端的 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。基础模式只运行 `pod install`，不先运行 `pod --version`，跳过附加网络 / 选源探测、源码归档回退、依赖报告、CodeGraph 及本工程其它可选辅助脚本；正常依赖声明、必要的 Flutter Ruby 加载、`post_install` 内联工程配置和工程集成仍由 Podfile 执行，不代表无钩子或离线安装。完整模式保留原有 `pod --version` 检查与安装流程，辅助任务继续按目标 Podfile 的配置、既有环境开关及各自确认执行；`YES` 不代替子脚本的危险操作确认。
+终端先列出工程、Podfile 路径和两种模式的差异，等你选择时只提示一次按键。**直接回车启动基础安装，精确输入大写 `YES` 后回车启动完整流程。两种模式均会自动解锁 PIF。**其它输入、Ctrl+C 或输入结束（EOF）均取消；选择从真实终端的 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。基础模式只运行 `pod install`，不先运行 `pod --version`，跳过附加网络 / 选源探测、源码归档回退、CodeGraph 及本工程其它可选辅助脚本；正常依赖声明、必要的 Flutter Ruby 加载、`post_install` 内联工程配置和工程集成仍由 Podfile 执行，不代表无钩子或离线安装。完整模式保留原有 `pod --version` 检查与安装流程，辅助任务继续按目标 Podfile 的配置、既有环境开关及各自确认执行；`YES` 不代替子脚本的危险操作确认。
 
 在支持彩色的交互终端中，Pod Install 和 Pod Update 的确认提示为红色加粗，成功的步骤整行显示为绿色加粗。最终结论按失败、跳过、成功的顺序判定，分别显示红色 `[ERROR]`、黄色 `[SKIP]`、绿色 `[OK]`，保留命令退出码。终端用绿色下划线标出下载源和代理地址，警告与错误行也保留这个标记。「下载出口」后紧跟的地址使用蓝色下划线。手动终端、Xcode、Sourcetree 与 Finder 的显示和纯文本日志规则见[终端输出说明](./Scripts/ScriptsByPods/jobs_pod_output.rb/README.md)。
 
@@ -2218,7 +2218,7 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 [当前工程 Pod Update](<./Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>)与 Pod Install 并列保存在 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/`，内含自包含脚本及 README，随工程整体复制。空回车仅执行基础 `pod update`，精确输入大写 `YES` 才检查 `pod --version` 并走目标 Podfile 对 update 的现有完整流程；其它输入、EOF 或 Ctrl+C 取消。它不指定 Pod 名称，会按 Podfile 允许范围重新解析全部依赖，可能更新 `Pods/`、`Podfile.lock` 和工作空间。
 
-完整更新或单独运行脚本时，若出现「恢复 Xcode PIF 构建会话」提示，直接回车恢复，非空输入（含空格）或输入结束均取消本次恢复。依赖报告、CodeGraph 及 Flutter 和 Unity 辅助脚本的选项会单独占一行，在下一行输入。CodeGraph 工具维护与报告导出默认跳过，项目建图默认执行，全量重建仍须输入 `YES`。
+完整更新或单独运行脚本时，若出现「恢复 Xcode PIF 构建会话」提示，直接回车恢复，非空输入（含空格）或输入结束均取消本次恢复。CodeGraph 及 Flutter 和 Unity 辅助脚本的选项会单独占一行，在下一行输入。CodeGraph 工具维护与报告导出默认跳过，项目建图默认执行，全量重建仍须输入 `YES`。
 
 基础更新复用上述四个进程级跳过开关，保留必要依赖声明与工程配置；完整更新保留已有环境开关、实际 update 钩子及子脚本确认，不强制触发仅限 install 的前置任务。入口不加入 App target、Podfile 钩子或构建动作；独立日志为系统临时目录的 `jobs-xcode-pod-update.log.*`，保留真实退出码。可用 `--check --xcode-path` 只读定位。
 
@@ -2228,7 +2228,7 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 **安装前后：入口与行为**
 
-网络探测、依赖报告和可选辅助任务适用于未设置跳过开关的普通终端安装，或本手动入口选择 `YES` 的完整模式。基础模式跳过可选增强，仍通过 Podfile 生成本地 Swift Package 清单并执行必要的工程配置。
+网络探测和可选辅助任务适用于未设置跳过开关的普通终端安装，或本手动入口选择 `YES` 的完整模式。基础模式跳过可选增强，仍通过 Podfile 生成本地 Swift Package 清单并执行必要的工程配置。
 
 源码网络适配由 [CocoaPods 网络适配包](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>)管理。Podfile 先同步运行 `JobsCocoaPodsNetwork.apply!`，用 `AMPopTip 4.12.0` 的真实 Git tag 查询测试显式代理、原链路及已启用系统代理；默认每轮最多 6 秒，系统候选并发。验证过的代理仅写入当前进程环境，后续 Git / curl / CocoaPods 继承，退出恢复；不执行 PAC、不猜代理端口、不改系统代理、Git 配置文件或 shell profile。
 
@@ -2244,14 +2244,14 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 适配器只在当前进程映射锁文件公共源，保留锁定版本、校验和及私有源；不删除 Pods / 锁文件，不自动升级或二次安装。两条线路均失败时尝试锁文件源、已有缓存或默认 CDN，脚本异常时告警并继续 CocoaPods 自身流程，<font color=red>**不能保证离线安装成功。**</font>迁移时保留 `Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/` 整包与 Podfile 的加载代码。
 
-[Podfile](./Podfile) 顶部加载 `./Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb`，在依赖解析前同步运行同包调度器的 `--preflight`；`post_integrate` 同步运行 `--post-integrate`。前置报告和 CodeGraph 沿用终端确认。终端、Finder 右键 Pod Install 和 Xcode Behaviors 共用 Podfile 收尾。工作区集成完成后自动解锁，无须再次确认。纯净模式、跳过可选任务及无交互终端都照常执行。遇到活动构建时最多等待 30 秒，空闲后自动继续。等待超时或恢复失败时，安装返回非零并显示诊断。详见[本地脚本保护说明](<./Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/README.md>)。
+[Podfile](./Podfile) 顶部加载 `./Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb`，用于识别命令和交互模式。`post_integrate` 同步运行 `--post-integrate`，CodeGraph 沿用终端确认。终端、Finder 右键 Pod Install 和 Xcode Behaviors 共用 Podfile 收尾。工作区集成完成后自动解锁，无须再次确认。纯净模式、跳过可选任务及无交互终端都照常执行。遇到活动构建时最多等待 30 秒，空闲后自动继续。等待超时或恢复失败时，安装返回非零并显示诊断。详见[本地脚本保护说明](<./Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/README.md>)。
 
 | 时机 | 挂载脚本 / 入口 | 实际行为、交互与产物 |
 | --- | --- | --- |
 | `pod install` 启动及成功退出 | [本地包清单生成](./Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/README.md) | 基础、完整和无交互安装均同步运行。启动读取现有沙盒，成功退出后根据本次锁文件刷新本地适配包、单库清单和根汇总包。[生成清单](<./.项目相关报告/本地 Swift Package 生成清单.md>)记录各库的适配状态。`JobsMobileDB` 仅通过本地 Pod 接入，不参与清单生成。摘要写入安装终端，生成失败仅告警 |
 | `pod install` / `pod update` 读取 Podfile 时，公共 Specs 选源前 | [CocoaPods 网络适配](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>)同步探测并注册归档回退 | 验证当前链路与已有代理，供本次下载继承。Cache 可对原仓库换路克隆一次，只有已审发布请求可回退官方归档。退出后不保留代理配置 |
 | `pod install` / `pod update` 读取 Podfile 时，`source` 声明前 | [CocoaPods 源自动选择](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md>)同步测速 | 测试当前网络并决定本次公共 Specs 源；结果与理由写入系统临时日志 |
-| `pod install` 读取 Podfile 时，依赖解析前 | `--preflight` → [查询工程依赖关系](<./Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>) | 回车确认后用 `dot` 试绘 PNG。在线且 [**Homebrew**](https://brew.sh/) 可用时，自动补装或修复 [**Graphviz**](https://graphviz.org/)。扫描本地 podspec，更新 `./PodspecDependencyReport/` 中的报告与关系图，可选择打开产物 |
+| `pod install` 和 `pod update` 成功退出时 | [依赖数据生成器](./Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/README.md) | 精简与完整模式都在当前 Ruby 进程中读取 Podspec 和最新锁文件，离线同步[官网依赖数据中心](./官网/Dependencies/graph.json)。显式跳过、只读、安装失败和缺锁时保留旧文件 |
 | `pod install` 集成完成后，`post_integrate` | [恢复 PIF 构建会话](<./Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) 的 `--pod-install-hook` | 遇到活动构建时最多等待 30 秒。空闲后同步回收当前用户在所选 Xcode 中的空闲 GUI 构建服务，并用 `xcodebuild -list` 验证工作区。等待超时或恢复失败时安装返回非零，诊断写入系统临时目录 |
 | PIF 流程结束后，同一前台收尾 | [CodeGraph 初始化脚本](./Scripts/ScriptsByPods/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command) | 完整工具链体检、经确认补齐缺失组件、建立 / 更新代码地图并导出 Markdown；等待结束并显示真实状态，工程锁避免并发更新 |
 
@@ -2259,17 +2259,17 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 | 值 | 行为 |
 | --- | --- |
-| `interactive`（默认） | 保留终端自述和业务确认；没有 TTY 时明确跳过辅助写任务，管道中的回车 / `YES` 不算授权 |
-| `check-only` | 只读检查，不安装、不生成依赖报告、不建图或导出；兼容 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1` |
-| `skip` | 跳过前置和收尾辅助任务 |
+| `interactive`（默认） | 保留终端自述和业务确认；没有 TTY 时跳过交互式任务，内联依赖同步照常执行，管道中的回车 / `YES` 不算授权 |
+| `check-only` | 只读检查，不安装、不更新依赖图、不建图或导出；兼容 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1` |
+| `skip` | 跳过辅助任务及官网依赖同步 |
 
-`JOBS_POD_INSTALL_HOOK`、`JOBS_SKIP_README` 和 `CODEGRAPH_AUTO_INIT` 描述可选脚本的调用上下文。依赖报告和 CodeGraph 保留各自的回车确认、取消和输入结束处理。
+`JOBS_POD_INSTALL_HOOK`、`JOBS_SKIP_README` 和 `CODEGRAPH_AUTO_INIT` 描述可选脚本的调用上下文。CodeGraph 保留回车确认、取消和输入结束处理。
 
-依赖报告会复用能渲染 PNG 的 `dot`。在线时，缺少 Graphviz 会自动执行 `brew install graphviz`，已安装但未链接时优先执行 `brew link --formula graphviz`，不覆盖已有文件。安装损坏时先核查公式及依赖的活动版本，必要时定向重装并复检。安装 Homebrew、执行全局维护和升级已通过检查的 Homebrew 版 Graphviz 均单独询问，回车跳过，非空输入后回车执行。跳过升级不影响补装或修复。离线时只复用现有工具。维护失败会告警，仍生成 [**Markdown**](https://markdown.cn) 和 HTML，继续执行 `pod install`。
+开发者可在[依赖图谱](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#graph)切换声明与实际锁定结果，筛选直接和传递第三方，查看上下游与版本。AI 可直接读取[同源 JSON](./官网/Dependencies/graph.json)或复制当前节点摘要。生成失败告警并保留旧文件，手动复核使用[生成器的只读检查](./Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md)。提交前先看差异，推送后由 Pages 构建。
 
 手动选择工程时，拖入路径提示的 `←` 返回自述；Homebrew 安装位置页的 `←` 返回安装确认。返回会放弃当前页输入。 Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安装确认页按 `←` 返回自述。 复用已有 Homebrew 时，首次软件源更新选择也可以返回自述。已发现旧索引需要全量重建时，可在精确 `YES` 提示按 `←` 返回地图更新选择。已经尝试增量同步后出现的失败确认沿用恢复流程。
 
-同一次 Pod 操作只检查一次 Homebrew。`pod install` 复用前置依赖报告的检查结果。`pod update` 没有前置报告，确认进入 Flutter / Unity 流程后用 `brew --prefix` 核对可执行文件和前缀。该结果仅在当前进程及子任务间传递。Xcode Behaviors、工程目录终端、Sourcetree 和 Finder 进入相同的 Podfile 辅助流程时都遵循这一规则。
+依赖数据同步只使用 Ruby 标准库。`pod update` 时，确认进入 Flutter / Unity 流程后用 `brew --prefix` 核对可执行文件和前缀。该结果仅在当前进程及子任务间传递。Xcode Behaviors、工程目录终端、Sourcetree 和 Finder 进入相同的 Podfile 辅助流程时都遵循这一规则。
 
 Unity 分卷合并不再弹出 Homebrew / `fzf` 自检页。需要在多个子卷目录间选择且缺少 `fzf` 时，才会询问是否通过已验证的 Homebrew 安装。CodeGraph 复用有效路径，跳过 `brew config`、`brew doctor` 及软件源更新询问。独立执行或路径失效时，CodeGraph 仍会自行检查。FVM 升级与 `brew cleanup` 继续分别确认。
 
@@ -2283,7 +2283,7 @@ CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 
 
 `post_install` 还会执行 Podfile 内的构建配置与兼容性修补；`post_integrate` 同时维护 Pods 工程中的 `Podfile` / `Podfile.deps` 引用。这些是 Podfile 内联逻辑，外置收尾脚本的实际调用点是 `post_integrate`。
 
-设置 `JOBS_POD_INSTALL_PURE=1` 或 `JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1` 时，前置依赖报告和安装后的可选辅助任务均跳过；Podfile / Podfile.deps 展示引用与正常工程集成仍按各自内联逻辑维护，不另起报告或地图写任务。
+设置 `JOBS_POD_INSTALL_PURE=1` 或 `JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1` 时，跳过安装后的可选外部任务；Podfile / Podfile.deps 展示引用与正常工程集成仍按各自内联逻辑维护，成功退出时仍在当前进程同步依赖图。
 
 **Swift 额外安装准备**
 
@@ -2391,7 +2391,7 @@ CocoaPods 生成的 `[CP] Check Pods Manifest.lock`、`[CP] Embed Pods Framework
 
 - 公共 Specs 选源：系统临时目录中的 `jobs-cocoapods-source-<工程路径摘要>.log`，具体路径随安装输出展示；记录网络测试结果、耗时与选择理由。
 - 安装前置输出：直接显示在当前安装终端，手动安装入口还会将其写入该入口的完整日志；不再单独派生后台总日志。
-- 调度汇总与索引日志：系统临时目录中的 `【MacOS】📦Pod Install离线保护.<工程摘要>.log`、`codegraph_init.<工程摘要>.log`；PIF 与依赖报告脚本另有各自日志，前台执行结果与日志同时可见。
+- 调度汇总与索引日志：系统临时目录中的 `【MacOS】📦Pod Install离线保护.<工程摘要>.log`、`codegraph_init.<工程摘要>.log`；PIF 另有日志，依赖数据同步结果直接显示在安装终端。
 - IPA 留存：Xcode 构建日志与系统临时目录中的 `save_device_ipa_after_build.log`。
 - 排查时先确认触发入口，再检查对应日志；目录中存在脚本，不代表它已被当前 Podfile、target 或 Scheme 挂载。
 

@@ -103,7 +103,7 @@
       "sections": [
         {
           "title": "Podfile.deps 管理依赖",
-          "text": "在 3ce81d24 的清单中，排除注释后共有 135 条 pod 声明。这个数字包含子规格与条件分支，独立库数量以依赖图为准。清单只定义四个分组方法。",
+          "text": "Podfile.deps 的四个方法共有 136 条有效 pod 声明，包含子规格和条件分支。查看依赖图谱时，锁定结果按根 Pod 合并。",
           "code": "pod 'JobsNetworking',       :path => 'JobsByPods/JobsNetworking@Pods', :testspecs => ['Stability']\npod 'JobsNetworking/Async', :path => 'JobsByPods/JobsNetworking@Pods'\npod 'JobsNetworking/AF5',   :path => 'JobsByPods/JobsNetworking@Pods'",
           "items": [
             {
@@ -119,7 +119,7 @@
               "detail": "集中管理常用网络、存储、UI、媒体及响应式框架。Texture/Core 与 TextureSwiftSupport 指向本地手工维护的第三方目录。"
             },
             {
-              "name": "byJobs · 81 条",
+              "name": "byJobs · 82 条",
               "detail": "以 :path 指向自建组件，按需选用 Networking、Refresher 等子规格。JobsRustOCR 还需本地 Podspec 和 XCFramework 的 Info.plist 同时存在。",
               "path": "Podfile.deps"
             }
@@ -176,16 +176,16 @@
         {
           "title": "YES · 完整流程",
           "text": "包装器先检查 pod --version，随后交给工程的 Podfile。YES 保留各项交互和已有环境开关。进入 Flutter 与 Unity、升级 SDK、清理缓存和执行测试仍有各自的选择。",
-          "diagram": "flowchart TD\n  A[\"大写 YES · 检查 CocoaPods\"] --> B{\"选择的命令\"}\n  B -->|install| I[\"前置报告可选 · 生成 SPM 清单\"]\n  B -->|update| N[\"网络适配 · 下载回退 · Specs 选源\"]\n  I --> N\n  N --> D{\"Flutter / Unity 辅助流程？\"}\n  D -->|回车| F[\"准备 Flutter · 必要时 pub get\"]\n  D -->|跳过| H[\"检查现有 helper 与路径\"]\n  F --> H\n  H --> P[\"加载可用模块与依赖 · 解析下载\"]\n  P --> V{\"pre_install · SPM 验证\"}\n  V -->|执行失败| X[\"中止集成\"]\n  V -->|通过或跳过| U[\"已允许且检测到 Unity 时处理缓存和资源\"]\n  U --> K[\"post_install · 构建配置\"]\n  K --> L[\"post_integrate · 修复双文件引用\"]\n  L -->|install| R{\"自动 PIF 恢复与核验\"}\n  R -->|失败| E[\"安装返回非零\"]\n  R -->|成功| Z[\"可选 CodeGraph · 项目 Skills\"]\n  Z --> Y[\"成功退出时刷新 SPM 清单\"]\n  L -->|update| Q[\"交互式 PIF 与 CodeGraph 可选\"]",
+          "diagram": "flowchart TD\n  A[\"大写 YES · 检查 CocoaPods\"] --> B{\"选择的命令\"}\n  B -->|install| I[\"生成 SPM 清单\"]\n  B -->|update| N[\"网络适配 · 下载回退 · Specs 选源\"]\n  I --> N\n  N --> D{\"Flutter / Unity 辅助流程？\"}\n  D -->|回车| F[\"准备 Flutter · 必要时 pub get\"]\n  D -->|跳过| H[\"检查现有 helper 与路径\"]\n  F --> H\n  H --> P[\"加载可用模块与依赖 · 解析下载\"]\n  P --> V{\"pre_install · SPM 验证\"}\n  V -->|执行失败| X[\"中止集成\"]\n  V -->|通过或跳过| U[\"已允许且检测到 Unity 时处理缓存和资源\"]\n  U --> K[\"post_install · 构建配置\"]\n  K --> L[\"post_integrate · 修复双文件引用\"]\n  L -->|install| R{\"自动 PIF 恢复与核验\"}\n  R -->|失败| E[\"安装返回非零\"]\n  R -->|成功| Z[\"可选 CodeGraph · 项目 Skills\"]\n  Z --> G[\"成功退出 · 读取锁文件并同步依赖数据\"]\n  L -->|update| Q[\"交互式 PIF 与 CodeGraph 可选\"]\n  Q --> G\n  G -->|install| Y[\"刷新 SPM 清单\"]",
           "items": [
             {
-              "name": "Install 专属准备",
-              "detail": "在依赖解析前运行 --preflight，前台询问是否生成 PodspecDependencyReport。报告读取当时可用的 Podspec，时间上早于本次锁文件写入。",
-              "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/【MacOS】📦Pod Install离线保护.command"
+              "name": "两种命令共用的依赖数据",
+              "detail": "成功退出时读取本次 Podfile.lock 和本地声明，更新官网依赖图。无需安装绘图工具。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb"
             },
             {
               "name": "Update 的范围",
-              "detail": "入口不带具体 Pod 名，按当前声明重新解析全部可更新依赖。没有前置报告、两轮清单生成及项目 Skills 安装。使用前检查锁文件差异。",
+              "detail": "入口不带具体 Pod 名，按当前声明重新解析全部可更新依赖。不执行两轮清单生成和项目 Skills 安装。使用前检查锁文件差异。",
               "path": "Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command"
             },
             {
@@ -196,8 +196,8 @@
         },
         {
           "title": "回车 · 精简流程",
-          "text": "包装器直接运行 pod install 或 pod update。关闭额外测速、源码归档回退、交互式 Flutter 与 Unity 维护、SPM 编译验证、依赖报告、CodeGraph 和 Skills。CocoaPods 仍可能联网下载。",
-          "diagram": "flowchart TD\n  A[\"空回车 · 跳过版本预检\"] --> B{\"选择的命令\"}\n  B -->|install| I[\"按现有沙盒生成清单\"]\n  B -->|update| U[\"按声明更新全部兼容依赖\"]\n  I --> H{\"现有 Flutter 配置健康？\"}\n  U --> H\n  H -->|是| F[\"加载 Flutter Pods\"]\n  H -->|否| S[\"内存占位 · 跳过 Flutter 集成\"]\n  F --> P[\"依赖解析与下载\"]\n  S --> P\n  P --> K[\"FMDB 与宿主设置 · 集成工程\"]\n  K --> L[\"恢复 Podfile 和依赖清单引用\"]\n  L -->|install| R{\"自动 PIF 恢复与核验\"}\n  R -->|失败| E[\"安装返回非零\"]\n  R -->|成功| Y[\"成功退出时刷新 SPM 清单\"]\n  L -->|update| Q[\"结束 · 跳过 PIF 辅助流程\"]",
+          "text": "包装器直接运行 pod install 或 pod update。关闭额外测速、源码归档回退、交互式 Flutter 与 Unity 维护、SPM 编译验证、CodeGraph 和 Skills。CocoaPods 仍可能联网下载。两种命令都保留进程内的依赖数据同步。",
+          "diagram": "flowchart TD\n  A[\"空回车 · 跳过版本预检\"] --> B{\"选择的命令\"}\n  B -->|install| I[\"按现有沙盒生成清单\"]\n  B -->|update| U[\"按声明更新全部兼容依赖\"]\n  I --> H{\"现有 Flutter 配置健康？\"}\n  U --> H\n  H -->|是| F[\"加载 Flutter Pods\"]\n  H -->|否| S[\"内存占位 · 跳过 Flutter 集成\"]\n  F --> P[\"依赖解析与下载\"]\n  S --> P\n  P --> K[\"FMDB 与宿主设置 · 集成工程\"]\n  K --> L[\"恢复 Podfile 和依赖清单引用\"]\n  L -->|install| R{\"自动 PIF 恢复与核验\"}\n  R -->|失败| E[\"安装返回非零\"]\n  R -->|成功| Y[\"成功退出时刷新 SPM 清单\"]\n  L -->|update| Q[\"跳过 PIF 辅助流程\"]\n  Q --> G\n  G -->|install| Y[\"刷新 SPM 清单\"]",
           "code": "JOBS_POD_INSTALL_PURE=1\nJOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1\nJOBS_POD_NETWORK_ADAPT=0\nJOBS_POD_GITHUB_ARCHIVE_FALLBACK=0",
           "items": [
             {
@@ -262,7 +262,12 @@
               "path": "Scripts/ScriptsByAI.command/ScriptsByAI.command"
             },
             {
-              "name": "04 / 刷新 SwiftPM 清单",
+              "name": "04 / 官网依赖数据中心",
+              "detail": "post_integrate 注册退出回调。install 与 update 成功后，用 Ruby 标准库同步 官网/Dependencies/graph.json。只读、跳过、失败和缺少锁文件都保留旧数据。导出失败仅告警。",
+              "path": "Podfile"
+            },
+            {
+              "name": "05 / 刷新 SwiftPM 清单",
               "detail": "成功退出时再执行一次生成器，让根产品和组件清单使用本次安装的锁定版本。若安装已失败，退出回调跳过刷新。",
               "path": "Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/jobs_podspec_to_spm.rb"
             },
@@ -299,7 +304,7 @@
     {
       "id": "scripts",
       "title": "Scripts 文件索引",
-      "intro": "按提交 3ce81d24 逐项整理 177 个已跟踪文件，包括 106 个脚本、配置和测试资料，以及 71 份说明。复制工具时保留同名目录里的相对依赖。",
+      "intro": "这里按用途整理安装、跨端、开发机和测试相关的 179 项脚本与说明。复制工具时请保留目录结构。",
       "sections": [
         {
           "title": "Pods 安装与维护",
@@ -382,18 +387,23 @@
             },
             {
               "name": "jobs_pod_install_offline_guard.rb",
-              "detail": "识别真实 install，准备前置任务并透传交互方式。update 在确认辅助流程后单独检查 brew。",
+              "detail": "识别真实命令和只读、跳过开关。update 在确认辅助流程后复用 brew 检查结果。",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb"
             },
             {
               "name": "【MacOS】📦Pod Install离线保护.command",
-              "detail": "用 --preflight 调度依赖报告，用 --post-integrate 调度未完成的 PIF 和 CodeGraph。支持 --check-only。",
+              "detail": "集成后调度未完成的 PIF 和 CodeGraph，支持只读检查。解析前不再写图。",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/【MacOS】📦Pod Install离线保护.command"
             },
             {
               "name": "【MacOS】🔍查询Xcode工程依赖关系.command",
-              "detail": "扫描工程 Podspec，输出 PodspecDependencyReport 分析、Mermaid、Graphviz 与可交互 HTML 图。",
+              "detail": "手动选择工程并调用离线生成器，支持只读校验。依赖结果由官网展示。",
               "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/【MacOS】🔍查询Xcode工程依赖关系.command"
+            },
+            {
+              "name": "generate_graph.rb",
+              "detail": "离线解析声明和锁文件，校验路径、循环、版本和依赖方向。原子更新官网唯一的 JSON 底稿。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb"
             },
             {
               "name": "【MacOS】🧹恢复Xcode PIF构建会话.command",
@@ -467,18 +477,23 @@
             },
             {
               "name": "【MacOS】📦Pod Install离线保护.command / README.md",
-              "detail": "说明该工具的运行条件和调用方式。用 --preflight 调度依赖报告，用 --post-integrate 调度未完成的 PIF 和 CodeGraph。",
+              "detail": "使用说明。识别真实命令和只读、跳过开关。update 在确认辅助流程后复用 brew 检查结果。",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/README.md"
             },
             {
               "name": "【MacOS】📦Pod Install离线保护.command / jobs_pod_install_offline_guard.rb / README.md",
-              "detail": "使用说明。识别真实 install，准备前置任务并透传交互方式。update 在确认辅助流程后单独检查 brew。",
+              "detail": "使用说明。集成后调度未完成的 PIF 和 CodeGraph，支持只读检查。解析前不再写图。",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/README.md"
             },
             {
               "name": "【MacOS】🔍查询Xcode工程依赖关系.command / README.md",
-              "detail": "说明该工具的运行条件和调用方式。扫描工程 Podspec，输出 PodspecDependencyReport 分析、Mermaid、Graphviz 与可交互 HTML 图。",
+              "detail": "使用说明。手动选择工程并调用离线生成器，支持只读校验。依赖结果由官网展示。",
               "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/README.md"
+            },
+            {
+              "name": "generate_graph.rb / README.md",
+              "detail": "说明 JSON 结构、边的方向和离线校验。",
+              "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md"
             },
             {
               "name": "【MacOS】🧹恢复Xcode PIF构建会话.command / README.md",
@@ -644,7 +659,7 @@
             },
             {
               "name": "interaction_workflow_test.rb",
-              "detail": "测试报告、PIF、CodeGraph 的前后台边界、只读模式、交互跳过与失败传播。",
+              "detail": "核验安装前无写入和集成后 PIF、CodeGraph 的只读、跳过、交互与失败处理。",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/Tests/interaction_workflow_test.rb/interaction_workflow_test.rb"
             },
             {
@@ -654,7 +669,7 @@
             },
             {
               "name": "【MacOS】🔍查询Xcode工程依赖关系.command / network_regression.rb",
-              "detail": "隔离验证生成依赖报告时的 Homebrew 网络探测与失败处理。",
+              "detail": "在禁网环境检查声明、锁文件、重复执行、错误保护和路径边界。",
               "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/network_regression.rb/network_regression.rb"
             },
             {
@@ -724,7 +739,7 @@
             },
             {
               "name": "【MacOS】📦Pod Install离线保护.command / interaction_workflow_test.rb / README.md",
-              "detail": "使用说明。测试报告、PIF、CodeGraph 的前后台边界、只读模式、交互跳过与失败传播。",
+              "detail": "使用说明。核验安装前无写入和集成后 PIF、CodeGraph 的只读、跳过、交互与失败处理。",
               "path": "Scripts/ScriptsByPods/【MacOS】📦Pod Install离线保护.command/Tests/interaction_workflow_test.rb/README.md"
             },
             {
@@ -734,7 +749,7 @@
             },
             {
               "name": "【MacOS】🔍查询Xcode工程依赖关系.command / network_regression.rb / README.md",
-              "detail": "给出独立测试命令与覆盖边界。隔离验证生成依赖报告时的 Homebrew 网络探测与失败处理。",
+              "detail": "使用说明。在禁网环境检查声明、锁文件、重复执行、错误保护和路径边界。",
               "path": "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/Tests/network_regression.rb/README.md"
             }
           ]
@@ -1429,7 +1444,7 @@
       "sections": [
         {
           "title": "过滤功能清单",
-          "text": "Swift 子仓独立维护属性和工具。Markdown 清单登记 288 个文件，其中 267 个含动态目录，21 个仅统计行数。根目录和 79 个组件各用一份 AGENTS.md 维护规约，代码变化时按差异更新对应官网内容。",
+          "text": "Swift 子仓独立维护属性和工具。Markdown 清单登记 292 个文件，其中 271 个含动态目录，21 个仅统计行数。根目录和 79 个组件各用一份 AGENTS.md 维护规约，代码变化时按差异更新对应官网内容。",
           "items": [
             {
               "name": "jobs-markdown-toc / clean",
@@ -1448,7 +1463,7 @@
             },
             {
               "name": "jobs-pages / 站点范围",
-              "detail": "通过 .gitattributes 为官网发布流程标记允许的文件。构建按属性筛选，避免将整个 Swift 工程、开发机测试日志和 build 产物打进站点。",
+              "detail": "通过 .gitattributes 为官网发布流程标记允许的文件。构建按属性筛选，避免将整个 Swift 工程、开发机测试日志和 build 产物打进站点。依赖数据仅放行 官网/Dependencies/graph.json，构建时核对每个声明的来源。",
               "path": ".gitattributes"
             },
             {

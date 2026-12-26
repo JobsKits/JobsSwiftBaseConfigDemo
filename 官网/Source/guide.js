@@ -1,11 +1,13 @@
 import { chapters as english } from '../Data/engineering.en.json'
 import { $, $$, btn, icon, t, tr, zh, src, esc, copy } from './common.js'
-import { pods, rubric } from '../Data/pods.json'
+import { pods as records, rubric } from '../Data/pods.json'
+import { catalog } from './catalog.js'
 import { groups } from '../Data/routes.json'
 import { chapters as articles } from '../Data/engineering.json'
-import { showGraph } from './graph.js'
+import { graph, showGraph } from './graph.js'
 import { charts, refreshCharts, figure } from './charts.js'
 export { refreshCharts }
+const pods = catalog(records, graph)
 export const count = pods.filter((x) => !x.external).length
 const components = Math.round((pods.reduce((sum, p) => sum + p.score, 0) / count) * 0.25)
 const criteria = [
@@ -20,8 +22,8 @@ const criteria = [
     'architecture',
     18,
     20,
-    'App、Widget、共享层和本地包边界清楚。依赖报告仍有静态兜底解析，跨端集成提高了配置成本。',
-    'Separate App, Widget and shared targets. Static fallback parsing and cross-platform setup add work.',
+    'App、Widget、共享层和本地包边界清楚。动态 Podspec 表达式需要人工复核，跨端集成增加配置成本。',
+    'Separate App, Widget and shared targets. Dynamic podspec expressions require review and cross-platform setup adds work.',
   ],
   [
     'lab',
@@ -87,7 +89,7 @@ function review() {
     criteria
       .map(([id, n, max, cn, en]) => `<a href="#${id}">${meter(t(id), n, max, tr(cn, en))}</a>`)
       .join('') +
-    `<p class="note">${tr('优先改进项包括刷新巡检源码映射、减少 Podspec 静态兜底、补充 Unity 和硬件真机回归记录。', 'Priorities include refreshing route paths, reducing fallback parsing and documenting device checks.')}</p>`
+    `<p class="note">${tr('优先改进项包括刷新巡检源码映射、核对动态 Podspec 声明、补充 Unity 和硬件真机回归记录。', 'Priorities include refreshing route paths, checking dynamic podspecs and documenting device checks.')}</p>`
   )
 }
 function directory() {
@@ -237,11 +239,11 @@ function engineering(root, id, slug) {
   }
   charts()
 }
-export function renderArticle(id, slug) {
+export function renderArticle(id, slug, mode) {
   const root = $('#article')
   for (const chart of $$('.chart')) chart.cleanup?.()
   if (id === 'pods') showPods(root, slug)
-  else if (id === 'graph') showGraph(root, slug)
+  else if (id === 'graph') showGraph(root, slug, mode)
   else if (id === 'review') root.innerHTML = review()
   else engineering(root, id, slug)
 }

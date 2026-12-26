@@ -619,7 +619,7 @@ h1 span {
   filter: brightness(1.09);
 }
 .ios-pop {
-  z-index: 2;
+  z-index: 3;
   position: absolute;
   right: 18px;
   top: 102px;
@@ -629,12 +629,28 @@ h1 span {
   box-shadow: 0 6px 30px #0002;
   overflow: hidden;
 }
-input.ios-pop {
-  padding: 12px;
-  top: 51px;
+.ios-search {
+  position: absolute;
+  top: 55px;
   left: 18px;
-  border: 1px solid #ddd;
-  width: 366px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ios-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  background: #f2f2f7;
+  color: inherit;
+  border: 0;
+  border-radius: 12px;
+}
+.ios-search button {
+  min-width: 44px;
+  min-height: 44px;
+  color: #006ddd;
 }
 .screen h3 {
   margin: 55px 0 20px;
@@ -1166,43 +1182,44 @@ dialog::backdrop {
   height: calc(92dvh - 124px);
 }
 #lab {
-  width: min(1230px, 96vw);
-  height: min(960px, 94dvh);
-  max-height: 96dvh;
-  max-width: 98vw;
+  padding: 12px 0 40px;
+  border-bottom: 1px solid var(--line);
 }
 .lab-bar {
-  height: 64px;
-  border-bottom: 1px solid var(--line);
   justify-content: space-between;
-  padding: 0 22px;
   position: sticky;
-  top: 0;
+  top: var(--top);
   z-index: 5;
   background: var(--paper);
+  padding: 12px 0;
+  margin-bottom: 12px;
 }
 .lab-bar h2 {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 19px;
+  font-size: 24px;
   letter-spacing: 0;
+}
+.lab-bar h2 svg {
+  color: var(--accent);
 }
 .lab-content {
   display: grid;
-  height: calc(100% - 64px);
-  grid-template-columns: 25% 50% 25%;
-  overflow: hidden;
+  gap: clamp(16px, 2vw, 34px);
+  height: clamp(490px, calc(100svh - var(--top) - 148px), 764px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
 }
 .route-picker {
-  border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 20px 14px;
-  overflow: hidden;
+  min-width: 0;
 }
 #route-results {
+  overscroll-behavior-y: auto;
+  scroll-padding: 5px;
   min-height: 0;
   flex: 1;
 }
@@ -1218,6 +1235,7 @@ dialog::backdrop {
   font-family: monospace;
 }
 #device {
+  border-radius: 20px;
   background: radial-gradient(ellipse, var(--tint), var(--soft));
   overflow: hidden;
   min-width: 0;
@@ -1236,7 +1254,7 @@ dialog::backdrop {
   right: -11px;
 }
 #experience {
-  padding: 28px;
+  padding: 4px;
   align-self: center;
   overflow-wrap: anywhere;
   max-height: 100%;
@@ -1356,9 +1374,6 @@ footer .brand {
   #podlist {
     height: calc(100dvh - 300px);
   }
-  #experience {
-    padding: 14px;
-  }
 }
 @media (max-width: 1010px) {
   :root {
@@ -1417,14 +1432,12 @@ footer .brand {
     width: 23px;
   }
   #lab .lab-content {
+    height: auto;
     grid-template-columns: minmax(200px, 35%) 1fr;
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
-  .route-picker {
-    grid-row: 1/3;
+    grid-template-rows: clamp(470px, calc(100svh - var(--top) - 145px), 735px) auto;
   }
   #experience {
-    max-height: 145px;
+    grid-column: 1/-1;
     width: 100%;
     text-align: center;
   }
@@ -1566,39 +1579,30 @@ footer .brand {
     padding: 8px 12px;
     font-size: 14px;
   }
+  #lab {
+    padding: 4px 0 24px;
+  }
   .lab-bar {
-    height: 52px;
-    padding: 0 8px;
+    padding: 7px 0;
+    margin-bottom: 5px;
   }
   .lab-bar h2 {
-    font-size: 15px;
-    gap: 3px;
-  }
-  #lab {
-    width: 100vw;
-    max-width: 100vw;
-    height: 100dvh;
-    max-height: 100dvh;
-    border-radius: 0;
-    border: 0;
+    font-size: 17px;
+    gap: 5px;
   }
   #lab .lab-content {
-    height: calc(100dvh - 52px);
     display: flex;
     flex-direction: column;
+    gap: 12px;
   }
   #device {
-    flex: 1;
-    min-height: 315px;
+    height: clamp(420px, calc(100svh - var(--top) - 204px), 700px);
   }
   .route-picker {
     display: grid;
-    grid-template-columns: 52% 1fr;
-    grid-template-rows: 36px auto;
-    padding: 8px 12px 5px;
-    gap: 5px;
-    border: 0;
-    flex-shrink: 0;
+    grid-template-columns: 52% minmax(0, 1fr);
+    grid-template-rows: 38px auto;
+    gap: 8px;
   }
   .route-picker select,
   .field {
@@ -1621,19 +1625,18 @@ footer .brand {
     display: none;
   }
   #experience {
-    max-height: 100px;
-    padding: 6px 10px;
+    padding: 0;
   }
   #experience h3,
   #experience p,
   #experience .lab-pager,
   #experience .source {
-    font-size: 12px;
-    margin: 2px 5px;
+    font-size: 14px;
+    margin: 3px 5px;
   }
   .lab-pager button {
-    height: 27px;
-    width: 32px;
+    height: 38px;
+    width: 38px;
   }
   .lab-bar button {
     width: 33px;
@@ -1688,7 +1691,6 @@ footer .brand {
 #nav {
   position: relative;
 }
-#lab:focus-visible,
 #large:focus-visible {
   outline: none;
 }
@@ -1704,6 +1706,7 @@ footer .brand {
 }
 #device .screen .ios-list {
   touch-action: pan-y;
+  overscroll-behavior-y: auto;
 }
 @media (max-width: 730px) {
   .actions a {

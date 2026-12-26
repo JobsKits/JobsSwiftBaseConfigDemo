@@ -1,8 +1,12 @@
-// node Tools/home-gestures.mjs [构建目录或 https://站点地址]，默认使用脚本相邻的 Dist。
+// node Tools/home-gestures.mjs [构建目录或 https://站点地址]，默认使用官网根入口。
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
+
+const { groups } = JSON.parse(readFileSync(new URL('../Data/routes.json', import.meta.url)))
+const targets = groups.flatMap((g) => g.entries.map((e) => '#lab/' + e.id))
 
 // CSS3D 的屏幕是一个透视四边形。用浏览器实际渲染的四角求投影，独立于站点的逆变换实现。
 function projection({ border, width, height }) {
@@ -27,6 +31,7 @@ function projection({ border, width, height }) {
 
 async function verify(browser, site, root, touch) {
   const label = root + (touch ? ' touch' : ' mouse')
+  const stage = root === '#stage'
   const page = await browser.newPage({
     locale: 'zh-CN',
     viewport: touch ? { width: 390, height: 900 } : { width: 1360, height: 900 },
@@ -40,13 +45,14 @@ async function verify(browser, site, root, touch) {
       document.addEventListener(
         type,
         (event) => {
-          const target = event.target.closest('button, a') ?? event.target
+          // 触摸抬起即切屏，原控件被移除时 lostpointercapture 会发到 document。
+          const target = event.target.closest?.('button, a') ?? event.target
           events.push([
             Math.round(event.timeStamp),
             type,
             event.pointerType,
             event.pointerId,
-            target.className?.toString(),
+            target.className?.toString() ?? target.nodeName,
             event.clientX,
             event.clientY,
           ])
@@ -64,9 +70,27 @@ async function verify(browser, site, root, touch) {
   const screen = el('.screen')
   const menu = el('[data-act="drawer"]')
   const pose = () => el('.iphone').evaluate((phone) => phone.style.transform)
-  const click = (locator) => (touch ? locator.tap() : locator.click())
+  const peer = page.locator(stage ? '#device' : '#stage')
+  const peerClock = peer.locator('button.ios-clock')
+  const pageState = () =>
+    page.evaluate(() => ({
+      url: location.href,
+      scrollY,
+      lab: document.querySelector('#lab').dataset.demo,
+    }))
+  let anchor
   const frame = () =>
     page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+  async function stationary() {
+    if (!stage) return
+    await frame()
+    assert.deepEqual(await pageState(), anchor, label + ' 顶部操作不应跳转、滚动或切换下方示例')
+  }
+  async function click(locator) {
+    if (touch) await locator.tap()
+    else await locator.click()
+    await stationary()
+  }
   async function settled() {
     await frame()
     await el('.screen:not([data-animating])').waitFor()
@@ -121,18 +145,129 @@ async function verify(browser, site, root, touch) {
     await el('.drawer-shade').waitFor({ state: open ? 'visible' : 'hidden' })
   }
   async function route(id) {
-    await page.waitForFunction(
-      (id) => location.hash === '#lab/' + id && document.querySelector('#lab').open,
-      id,
-    )
-    await page.locator('#device .ios-back').waitFor()
+    if (stage) {
+      await page.locator(`#stage[data-demo="${id}"]`).waitFor()
+      await stationary()
+    } else {
+      await page.waitForFunction(
+        (id) => location.hash === '#lab/' + id && document.querySelector('section#lab')?.dataset.demo === id,
+        id,
+      )
+    }
+    await el('.ios-back').waitFor()
+  }
+  async function back() {
+    await click(el('.ios-back'))
+    await page.locator(root + '[data-demo="RootListVC"] .ios-surface .ios-list').waitFor()
+    await settled()
+    if (!stage) assert.equal(new URL(page.url()).hash, '#lab/RootListVC')
   }
   async function home() {
-    await click(page.locator('#lab .lab-bar [data-act="' + (root === '#stage' ? 'close' : 'home') + '"]'))
-    if (root === '#stage') await page.locator('#lab').waitFor({ state: 'hidden' })
+    if (stage) await back()
+    else {
+      await click(page.locator('#lab .lab-bar [data-act="home"]'))
+      await page.waitForSelector('section#lab[data-demo="RootListVC"]')
+      await screen.scrollIntoViewIfNeeded()
+    }
     await clock.waitFor()
-    await screen.scrollIntoViewIfNeeded()
     await settled()
+  }
+  async function directory() {
+    const more = el('[data-act="more"]')
+    const fold = el('[data-act="expand"]')
+    const open = el('.ios-group [aria-expanded="true"]')
+    const links = el('.ios-list a')
+    const input = el('.ios-search input')
+    const list = el('.ios-list')
+    const offset = () => list.evaluate((node) => node.scrollTop)
+    async function toggle(expand) {
+      await click(more)
+      assert.equal(await fold.textContent(), expand ? '全部展开' : '全部收缩')
+      // 必须经过真实命中测试。旧版的 elementFromPoint 正确，鼠标却穿透到了列表。
+      await click(fold)
+      assert.equal(await peer.locator('.ios-list a').count(), 0, label + ' 展开状态应相互独立')
+      assert.equal(await el('.ios-pop').count(), 0)
+      assert.equal(await open.count(), expand ? groups.length : 0)
+      assert.deepEqual(await links.evaluateAll((nodes) => nodes.map((a) => a.hash)), expand ? targets : [])
+    }
+    await toggle(true)
+    await toggle(false)
+    await click(more)
+    await click(more)
+    assert.equal(await el('.ios-pop').count(), 0)
+    await click(more)
+    await page.keyboard.press('Escape')
+    assert.equal(await el('.ios-pop').count(), 0)
+    await click(more)
+    await click(el('[data-group="4"]'))
+    assert.equal(await el('.ios-pop').count(), 0)
+    assert.equal(await open.count(), 0)
+    await click(el('[data-group="1"]'))
+    assert.equal(await open.count(), 1)
+    await toggle(false)
+    await click(el('[data-group="1"]'))
+    await list.evaluate((node) => (node.scrollTop = 80))
+    await click(more)
+    await click(el('[data-act="find"]'))
+    assert(await input.isVisible())
+    assert(!(await clock.isVisible()))
+    await input.fill('  Label  ')
+    assert.equal(await el('[data-group="5"]').getAttribute('aria-expanded'), 'true')
+    if (stage) await page.keyboard.press('Tab')
+    else await click(page.locator('#route-search'))
+    assert(await peer.locator('.ios-search').isHidden(), label + ' 搜索应相互独立')
+    assert.equal(await input.inputValue(), '  Label  ')
+    await input.fill('第三方数据库')
+    assert.equal(await links.count(), 4)
+    await input.fill('jobsCoredatademovc')
+    assert.equal(await links.count(), 1)
+    await click(links)
+    await route('JobsCoreDataDemoVC')
+    await back()
+    assert.equal(await input.inputValue(), 'jobsCoredatademovc')
+    await click(el('[data-act="cancel-search"]'))
+    assert.equal(await offset(), 80)
+    assert.equal(await open.getAttribute('data-group'), '1')
+    assert(await clock.isVisible())
+
+    const settings = async () => {
+      await click(more)
+      await click(el('.ios-pop a'))
+      await route('RootListSettingsVC')
+    }
+    const collapse = el('[role="switch"][aria-label="返回首页时收缩分组"]')
+    await settings()
+    await back()
+    assert.equal(await open.count(), 1)
+    assert.equal(await offset(), 80)
+    await settings()
+    await click(collapse)
+    await back()
+    await click(links.first())
+    await route(groups[1].entries[0].id)
+    await back()
+    assert.equal(await open.count(), 1)
+    assert.equal(await offset(), 80)
+    await settings()
+    assert.equal(await collapse.getAttribute('aria-checked'), 'false')
+    await click(collapse)
+    await click(el('[data-pref="returnToTop"]'))
+    await back()
+    await click(links.first())
+    await route(groups[1].entries[0].id)
+    await back()
+    assert.equal(await open.count(), 0)
+    assert.equal(await offset(), 80)
+    await settings()
+    assert.equal(await el('[data-pref="returnToTop"]').textContent(), '返回：保持原样')
+    await click(el('[data-pref="returnToTop"]'))
+    await back()
+    await click(el('[data-group="1"]'))
+    await click(links.first())
+    await route(groups[1].entries[0].id)
+    await back()
+    assert.equal(await open.count(), 0)
+    assert.equal(await offset(), 0)
   }
   async function moveClock(side, x, y, endX, endY) {
     const point = await plane('.screen')
@@ -145,9 +280,12 @@ async function verify(browser, site, root, touch) {
     }
     await drag((await plane('.ios-clock'))(), point(x, y), () => near(point(x, y), '拖动'))
     await settled()
+    await stationary()
     assert.equal(page.url(), url, label + ' 拖动浮钟不应跳转')
     assert.equal(await pose(), before, label + ' 拖动浮钟不应旋转手机')
     await near(point(endX, endY), '吸附')
+    const position = (node) => node.evaluate((el) => getComputedStyle(el).transform)
+    assert.equal(await position(peerClock), await position(clock), label + ' 浮钟吸附位置未同步')
   }
   try {
     console.log('检查', label)
@@ -155,7 +293,10 @@ async function verify(browser, site, root, touch) {
     await clock.waitFor()
     await screen.scrollIntoViewIfNeeded()
     await settled()
+    anchor = await pageState()
+    assert.equal(await page.locator(root).getAttribute('data-demo'), 'RootListVC')
 
+    await directory()
     const initial = await pose()
     await click(menu)
     await drawer(true)
@@ -181,10 +322,15 @@ async function verify(browser, site, root, touch) {
 
     await moveClock('左', 111, 430, 57, 430)
     const front = await pose()
-    await page.locator(root).focus()
+    await page.locator(root).evaluate((node) => node.focus({ preventScroll: true }))
     for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight')
     await frame()
     assert.notEqual(await pose(), front, label + ' 方向键未旋转')
+    for (const count of [targets.length, 0]) {
+      await click(el('[data-act="more"]'))
+      await click(el('[data-act="expand"]'))
+      assert.equal(await el('.ios-list a').count(), count, label + ' 旋转后菜单操作')
+    }
     await moveClock('右', 292, 456, 345, 456)
     await moveClock('上', 201, 145, 201, 87)
     await moveClock('下', 201, 751, 201, 808)
@@ -199,13 +345,27 @@ async function verify(browser, site, root, touch) {
     assert(await clock.isVisible(), label + ' 长按松手前浮钟不应消失')
     await pointer('End')
     await clock.waitFor({ state: 'hidden' })
+    assert(await peerClock.isHidden(), label + ' 长按隐藏应同步至另一部手机')
     await click(menu)
     await drawer(true)
     await click(el('.ios-drawer a[href="#lab/RootListSettingsVC"]'))
     await route('RootListSettingsVC')
-    await click(page.locator('#device [data-pref="clock"]'))
+    await click(el('[data-pref="clock"]'))
     await home()
     assert(await clock.isVisible(), label + ' 设置未恢复浮钟')
+    assert(await peerClock.isVisible(), label + ' 恢复浮钟应同步至另一部手机')
+    if (stage) {
+      // 在下方已打开同一路由时，手动滚回顶部再操作，不能触发文档的同锚点重定位。
+      await page.evaluate(() => (location.hash = '#lab/RootListSettingsVC'))
+      await page.waitForSelector('#lab[data-demo="RootListSettingsVC"] #device .ios-back')
+      await screen.evaluate((node) => node.scrollIntoView({ block: 'center' }))
+      await settled()
+      anchor = await pageState()
+      await click(el('[data-act="more"]'))
+      await click(el('.ios-pop a'))
+      await route('RootListSettingsVC')
+      await back()
+    }
     assert.deepEqual(errors, [])
     console.log('通过', label)
   } catch (error) {
@@ -213,7 +373,9 @@ async function verify(browser, site, root, touch) {
       .evaluate(
         (root) => ({
           hash: location.hash,
-          open: document.querySelector('#lab')?.open,
+          demo: document.querySelector(root)?.dataset.demo,
+          lab: document.querySelector('#lab')?.dataset.demo,
+          scrollY,
           clock: document
             .querySelector(root + ' .ios-clock')
             ?.getBoundingClientRect()
@@ -239,7 +401,7 @@ export async function verifyHomeGestures(browser, site) {
 if (import.meta.main) {
   const dest = process.argv[2]
   const site = !dest
-    ? new URL('../Dist/index.html', import.meta.url)
+    ? new URL('../index.html', import.meta.url)
     : dest.startsWith('https://')
       ? new URL(dest)
       : pathToFileURL(join(resolve(dest), 'index.html'))

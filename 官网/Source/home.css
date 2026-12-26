@@ -27,7 +27,7 @@
 .ios-clock > * {
   pointer-events: none;
 }
-.screen:has(input.ios-pop) .ios-clock {
+.ios-surface:has(.ios-search:not([hidden])) :is(.ios-header, .ios-clock, .ios-fuse, .ios-spin, .drawer-edge) {
   visibility: hidden;
 }
 .drawer-edge,
@@ -137,4 +137,35 @@
   background: white;
   font-size: 16px;
   justify-content: start;
+}
+.home-pref::after {
+  content: '';
+  position: absolute;
+  inset: 0 -37px 0 -20px;
+}
+.home-collapse {
+  background: white;
+}
+.home-collapse::before {
+  content: '';
+  width: 63px;
+  height: 28px;
+  border-radius: 14px;
+  background: #e5e5ea;
+}
+.home-collapse[aria-checked='true']::before {
+  background: #34c759;
+}
+.home-collapse::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  width: 37px;
+  height: 24px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 1px 3px #0002;
+}
+.home-collapse[aria-checked='true']::after {
+  left: 29px;
 }

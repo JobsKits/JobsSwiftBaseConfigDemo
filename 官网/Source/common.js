@@ -287,3 +287,15 @@ export function localize() {
 }
 export const t = (k) => locales[lang][1].split('|')[keys.indexOf(k)] || k
 localize()
+
+// Only the lower playground has shareable URL routes. The hero owns its navigation.
+export function goLab(id, origin) {
+  const stage = origin?.closest('#stage')
+  if (stage) {
+    stage.dispatchEvent(new CustomEvent('demo', { detail: id }))
+    return
+  }
+  const hash = '#lab/' + id
+  if (location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange'))
+  else location.hash = hash
+}

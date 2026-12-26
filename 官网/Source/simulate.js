@@ -1,21 +1,13 @@
-import { esc, read, save, locales } from './common.js'
-let dispose
-export function cleanup() {
-  dispose?.()
-  dispose = null
-}
+import { esc, read, save, locales, goLab } from './common.js'
 const storage = new Map()
 const pos = (x, y, w, h) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px`
 export function activate(root, item, links, special) {
   const id = item.id
-  if (special) {
-    dispose = special(root, id)
-    return
-  }
+  if (special) return special(root, id)
   let timer,
     amount = 0,
     reverse = false
-  dispose = () => clearInterval(timer)
+  let messageTimer
   const create = (tag, style, html = '') => {
     const el = document.createElement(tag)
     el.style.cssText = 'position:absolute;' + style
@@ -31,7 +23,8 @@ export function activate(root, item, links, special) {
   const toast = (text) => {
     label.textContent = text
     label.style.display = 'flex'
-    setTimeout(() => (label.style.display = 'none'), 1600)
+    clearTimeout(messageTimer)
+    messageTimer = setTimeout(() => (label.style.display = 'none'), 1600)
   }
   const world = id === 'RootWorldClockVC'
   const clock =
@@ -99,7 +92,7 @@ export function activate(root, item, links, special) {
   function action(l, el) {
     switch (l.action) {
       case 'open':
-        location.hash = 'lab/' + l.id
+        goLab(l.id, root)
         break
       case 'language': {
         const picker = create(
@@ -121,13 +114,17 @@ export function activate(root, item, links, special) {
       case 'toggle': {
         const active = el.dataset.on !== 'true'
         el.dataset.on = active
+        if (id === 'RootListSettingsVC') {
+          el.setAttribute('aria-checked', String(active))
+          save('collapse', String(active))
+          break
+        }
         el.style.background = active ? '#31c960' : '#ddd'
         el.textContent = active ? '✓' : '—'
         if (world) {
           save('hour', active ? '24' : '12')
           showClock()
         } else if (slider) slider.disabled = !active
-        else save('collapse', String(active))
         break
       }
       case 'refresh':
@@ -182,8 +179,19 @@ export function activate(root, item, links, special) {
   }
   root.querySelectorAll('.hot').forEach((el, i) => {
     const link = links[i]
-    if (link.action === 'toggle')
+    if (link.action === 'toggle') {
       el.dataset.on = world ? String(read('hour') === '24') : slider ? 'true' : read('collapse', 'true')
+      if (id === 'RootListSettingsVC') {
+        el.style.cssText = pos(298, 485, 73, 46)
+        el.classList.add('home-collapse')
+        el.setAttribute('role', 'switch')
+        el.setAttribute('aria-checked', el.dataset.on)
+      }
+    }
     el[link.action === 'slider' ? 'oninput' : 'onclick'] = () => action(link, el)
   })
+  return () => {
+    clearInterval(timer)
+    clearTimeout(messageTimer)
+  }
 }

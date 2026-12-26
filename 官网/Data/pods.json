@@ -25,19 +25,12 @@
       "module": "BRPickerViewSwift",
       "code": "pod 'BRPickerViewSwift', :path => 'JobsByPods/BRPickerViewSwift@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/临时项目页面/编辑个人资料/VC/LGOEditProfileDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 87,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 12
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -47,8 +40,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -76,18 +68,12 @@
       "module": "JobsAdvancedMessageList",
       "code": "pod 'JobsAdvancedMessageList', :path => 'JobsByPods/JobsAdvancedMessageList@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/临时项目页面/经典的消息页面/MessageListDemoVC.swift",
-      "dependencies": [
-        "JobsListCellContextMenu",
-        "JobsListCellSwipeActions"
-      ],
       "external": false,
-      "score": 98,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 30,
-        "依赖成本": 13
+        "自动测试": 30
       },
       "tests": 5,
       "evidence": {
@@ -97,8 +83,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -126,24 +111,12 @@
       "module": "JobsAppDoor",
       "code": "pod 'JobsAppDoor', :path => 'JobsByPods/JobsAppDoor@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@注册登陆（JobsAppDoor）/Demo@注册登陆（JobsAppDoor）.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsCountdownButton",
-        "JobsInheritance",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftCountryCodeCtrl",
-        "JobsSwiftDSL",
-        "JobsSwiftGraphicCaptcha",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 82,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 7
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -153,8 +126,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -182,15 +154,12 @@
       "module": null,
       "code": "pod 'JobsAppIconRibbon', :path => 'JobsByPods/JobsAppIconRibbon@Pods'",
       "example": "JobsByPods/JobsAppIconRibbon@Pods/README.md",
-      "dependencies": [],
       "external": false,
-      "score": 70,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 0,
-        "依赖成本": 15
+        "自动测试": 0
       },
       "tests": 0,
       "evidence": {
@@ -200,8 +169,7 @@
         "buildConfig": true,
         "docs": true,
         "snippet": true,
-        "stability": false,
-        "inReport": true
+        "stability": false
       }
     },
     {
@@ -229,18 +197,12 @@
       "module": "JobsAsyncMediaGrid",
       "code": "pod 'JobsAsyncMediaGrid', :path => 'JobsByPods/JobsAsyncMediaGrid@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@JobsAsyncUIKit/朋友圈/帖子/JobsAsyncUIKitMomentCell.swift",
-      "dependencies": [
-        "JobsAsyncUIKit",
-        "JobsMediaGrid"
-      ],
       "external": false,
-      "score": 83,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 15,
-        "依赖成本": 13
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -250,8 +212,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -279,15 +240,12 @@
       "module": "JobsAsyncUIKit",
       "code": "pod 'JobsAsyncUIKit', :path => 'JobsByPods/JobsAsyncUIKit@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@JobsAsyncUIKit/JobsAsyncUIKitDemoVC.swift",
-      "dependencies": [],
       "external": false,
-      "score": 100,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 30,
-        "依赖成本": 15
+        "自动测试": 30
       },
       "tests": 9,
       "evidence": {
@@ -297,8 +255,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -326,21 +283,12 @@
       "module": "JobsAudioRecorder",
       "code": "pod 'JobsAudioRecorder', :path => 'JobsByPods/JobsAudioRecorder@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsAudioRecorder/JobsAudioRecorderDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsFuseAnimation",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "JobsSwiftTimer"
-      ],
       "external": false,
-      "score": 80,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 10
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -349,9 +297,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -379,22 +326,12 @@
       "module": "JobsAvatarHistory",
       "code": "pod 'JobsAvatarHistory', :path => 'JobsByPods/JobsAvatarHistory@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@下拉头像历史/JobsAvatarDemoMediaView/JobsAvatarDemoMediaView.swift",
-      "dependencies": [
-        "BMPlayer",
-        "JobsByUIKit",
-        "JobsPhotoSourceSheet",
-        "JobsSwiftDSL",
-        "JobsSwiftTimer",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 89,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 30,
-        "依赖成本": 9
+        "文档": 15,
+        "自动测试": 30
       },
       "tests": 4,
       "evidence": {
@@ -403,9 +340,8 @@
         "hostImports": 2,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -433,15 +369,12 @@
       "module": "JobsAvatarInitials",
       "code": "pod 'JobsAvatarInitials', :path => 'JobsByPods/JobsAvatarInitials@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@JobsAsyncUIKit/朋友圈/帖子/JobsAsyncUIKitMomentCell.swift",
-      "dependencies": [],
       "external": false,
-      "score": 85,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 15
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -450,9 +383,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -480,15 +412,12 @@
       "module": "JobsBluetooth",
       "code": "pod 'JobsBluetooth', :path => 'JobsByPods/JobsBluetooth@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsBluetooth/JobsBluetoothDemoVC.swift",
-      "dependencies": [],
       "external": false,
-      "score": 90,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 15
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -498,8 +427,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -527,35 +455,12 @@
       "module": "JobsBy3rdTools",
       "code": "pod 'JobsBy3rdTools', :path => 'JobsByPods/JobsBy3rdTools@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [
-        "BMPlayer",
-        "GKNavigationBarSwift",
-        "JXSegmentedView",
-        "JobsByUIKit",
-        "JobsInheritance",
-        "JobsScale",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBaseTools",
-        "JobsSwiftDSL",
-        "JobsSwiftMetalKit",
-        "JobsSwiftStandardLibrary",
-        "JobsSwiftTools",
-        "JobsTextTools",
-        "Kingfisher",
-        "MJRefresh",
-        "SDWebImage",
-        "SnapKit",
-        "SwiftEntryKit",
-        "YTKNetwork"
-      ],
       "external": false,
-      "score": 65,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 15,
-        "依赖成本": 0
+        "文档": 15,
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -564,9 +469,8 @@
         "hostImports": 45,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -594,17 +498,12 @@
       "module": "JobsByPDFKit",
       "code": "pod 'JobsByPDFKit', :path => 'JobsByPods/JobsByPDFKit@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@PDF.swift",
-      "dependencies": [
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 79,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 15,
-        "依赖成本": 14
+        "文档": 15,
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -613,9 +512,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -643,17 +541,12 @@
       "module": "JobsByPhotosUI",
       "code": "pod 'JobsByPhotosUI', :path => 'JobsByPods/JobsByPhotosUI@Pods', :testspecs => ['Stability']",
       "example": "JobsByPods/JobsByPhotosUI@Pods/Tests/JobsByPhotosUIStabilityTests/JobsByPhotosUIStabilityTests.swift",
-      "dependencies": [
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 76,
       "breakdown": {
         "打包": 20,
         "宿主接入": 12,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 14
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -662,9 +555,8 @@
         "hostImports": 0,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -692,19 +584,12 @@
       "module": "JobsByQuartzCore",
       "code": "pod 'JobsByQuartzCore', :path => 'JobsByPods/JobsByQuartzCore@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@抽奖轮盘/LuckyWheelView.swift",
-      "dependencies": [
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 77,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 15,
-        "依赖成本": 12
+        "文档": 15,
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -713,9 +598,8 @@
         "hostImports": 3,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -743,50 +627,22 @@
       "module": "JobsByUIKit",
       "code": "pod 'JobsByUIKit', :path => 'JobsByPods/JobsByUIKit@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreText/CoreTextLearningDemoVC.swift",
-      "dependencies": [
-        "ESPullToRefresh",
-        "GKNavigationBarSwift",
-        "JobsByQuartzCore",
-        "JobsGetWindow",
-        "JobsImageTools",
-        "JobsNavBar",
-        "JobsScale",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "JobsSwiftTimer",
-        "JobsTextTools",
-        "JobsViewPush",
-        "Jobsl10n",
-        "Kingfisher",
-        "NSObject+Rx",
-        "RxCocoa",
-        "RxRelay",
-        "RxSwift",
-        "SVGKit",
-        "SkeletonView",
-        "SnapKit",
-        "lottie-ios"
-      ],
       "external": false,
-      "score": 70,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 0
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
         "package": true,
         "script": false,
-        "hostImports": 318,
+        "hostImports": 319,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -814,18 +670,12 @@
       "module": "JobsByWebKit",
       "code": "pod 'JobsByWebKit', :path => 'JobsByPods/JobsByWebKit@Pods', :testspecs => ['Stability']",
       "example": "JobsByPods/JobsByWebKit@Pods/Tests/JobsByWebKitStabilityTests/JobsByWebKitStabilityTests.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 70,
       "breakdown": {
         "打包": 20,
         "宿主接入": 12,
-        "文档": 10,
-        "自动测试": 15,
-        "依赖成本": 13
+        "文档": 15,
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -834,9 +684,51 @@
         "hostImports": 0,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
+      }
+    },
+    {
+      "name": "JobsCallKit",
+      "category": "系统能力",
+      "summary": "用 JobsCallCenter 把 VoIP 邀请交给系统来电界面，协调 CallKit、PushKit 和音频会话。",
+      "features": [
+        "按 UUID 跟踪接听、静音和挂断，识别重复邀请与过期来电。",
+        "可模拟远端先挂断，真实锁屏接听、令牌更新和推送需在真机核验。"
+      ],
+      "usage": "在主线程持有 JobsCallCenter，先注册回调，再用 reportIncoming(_:completion:) 上报来电。结束时向 end(_:reason:) 传入相同 UUID。接收真实 VoIP 推送还需配置签名、推送能力和 Voice over IP 后台模式，在启动时调用 startVoIP()。",
+      "en": {
+        "category": "System services",
+        "summary": "Use JobsCallCenter to present system calls and coordinate CallKit, PushKit and the audio session.",
+        "features": [
+          "Track answer, mute and end events by UUID, rejecting duplicate or expired invitations.",
+          "Simulate a remote hangup locally. Verify lock-screen calls, token changes and live pushes on a device."
+        ],
+        "usage": "Keep JobsCallCenter on the main thread. Register callbacks before reportIncoming(_:completion:) and reuse the UUID for end(_:reason:). For live VoIP pushes, configure signing, push notifications and the Voice over IP background mode, then call startVoIP() at launch."
+      },
+      "folder": "JobsByPods/JobsCallKit@Pods",
+      "spec": "JobsByPods/JobsCallKit@Pods/JobsCallKit.podspec",
+      "version": "1.0.0",
+      "ios": "14.0",
+      "module": "JobsCallKit",
+      "code": "pod 'JobsCallKit', :path => 'JobsByPods/JobsCallKit@Pods', :testspecs => ['Stability']",
+      "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsCallKit/JobsCallKitDemoVC.swift",
+      "external": false,
+      "breakdown": {
+        "打包": 20,
+        "宿主接入": 20,
+        "文档": 15,
+        "自动测试": 30
+      },
+      "tests": 8,
+      "evidence": {
+        "package": true,
+        "script": false,
+        "hostImports": 1,
+        "buildConfig": false,
+        "docs": true,
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -864,17 +756,12 @@
       "module": "JobsContactIndex",
       "code": "pod 'JobsContactIndex', :path => 'JobsByPods/JobsContactIndex@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@联系人字母索引/JobsContactIndexDemoVC.swift",
-      "dependencies": [
-        "JobsAvatarInitials"
-      ],
       "external": false,
-      "score": 89,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 25,
-        "依赖成本": 14
+        "文档": 15,
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -883,9 +770,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -913,20 +799,12 @@
       "module": "JobsCountdownButton",
       "code": "pod 'JobsCountdownButton', :path => 'JobsByPods/JobsCountdownButton@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@倒计时.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "JobsSwiftTimer"
-      ],
       "external": false,
-      "score": 81,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 11
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -935,9 +813,8 @@
         "hostImports": 2,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -965,15 +842,12 @@
       "module": "JobsCryptoKit",
       "code": "pod 'JobsCryptoKit', :path => 'JobsByPods/JobsCryptoKit@Pods', :testspecs => ['Stability']",
       "example": "JobsByPods/JobsCryptoKit@Pods/Tests/JobsCryptoStabilityTests/JobsCryptoStabilityTests.swift",
-      "dependencies": [],
       "external": false,
-      "score": 87,
       "breakdown": {
         "打包": 20,
         "宿主接入": 12,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 15
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -983,8 +857,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1012,21 +885,12 @@
       "module": "JobsDebugPanel",
       "code": "pod 'JobsDebugPanel', :path => 'JobsByPods/JobsDebugPanel@Pods', :configurations => ['Debug'], :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsInheritance",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 80,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 10
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1035,9 +899,8 @@
         "hostImports": 4,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1065,21 +928,12 @@
       "module": "JobsEmptyView",
       "code": "pod 'JobsEmptyView', :path => 'JobsByPods/JobsEmptyView@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@PromiseKit/PromiseKitDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 75,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 15,
-        "依赖成本": 10
+        "文档": 15,
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -1088,9 +942,8 @@
         "hostImports": 6,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1118,22 +971,12 @@
       "module": "JobsFuseAnimation",
       "code": "pod 'JobsFuseAnimation', :path => 'JobsByPods/JobsFuseAnimation@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "JobsSwiftTimer",
-        "SnapKit",
-        "lottie-ios"
-      ],
       "external": false,
-      "score": 79,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 15,
-        "依赖成本": 9
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -1143,8 +986,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1172,21 +1014,12 @@
       "module": "JobsGestureUnlock",
       "code": "pod 'JobsGestureUnlock', :path => 'JobsByPods/JobsGestureUnlock@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@九宫格手势解锁/Demo@九宫格手势解锁.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 80,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 10
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1195,9 +1028,8 @@
         "hostImports": 3,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1225,17 +1057,12 @@
       "module": "JobsGetWindow",
       "code": "pod 'JobsGetWindow', :path => 'JobsByPods/JobsGetWindow@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityLandscapeDemoVC/JobsOCParityLandscapeDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftBlock"
-      ],
       "external": false,
-      "score": 84,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 14
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1244,9 +1071,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1274,18 +1100,12 @@
       "module": "JobsIconfont",
       "code": "pod 'JobsIconfont', :path => 'JobsByPods/JobsIconfont@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontCacheDemoVC.swift",
-      "dependencies": [
-        "JobsImageTools",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 88,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 13
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1295,8 +1115,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1324,18 +1143,12 @@
       "module": "JobsImageRotation",
       "code": "pod 'JobsImageRotation', :path => 'JobsByPods/JobsImageRotation@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@JobsImageRotation/JobsImageRotationDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftDSL",
-        "JobsSwiftTimer"
-      ],
       "external": false,
-      "score": 88,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 13
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1345,8 +1158,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1374,21 +1186,12 @@
       "module": "JobsImageTools",
       "code": "pod 'JobsImageTools', :path => 'JobsByPods/JobsImageTools@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@抽奖轮盘/LuckyWheelView.swift",
-      "dependencies": [
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "Kingfisher",
-        "SDWebImage"
-      ],
       "external": false,
-      "score": 80,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 10
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1397,9 +1200,8 @@
         "hostImports": 9,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1427,39 +1229,22 @@
       "module": "JobsInheritance",
       "code": "pod 'JobsInheritance', :path => 'JobsByPods/JobsInheritance@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreText/CoreTextLearningDemoVC.swift",
-      "dependencies": [
-        "GKNavigationBarSwift",
-        "JobsByUIKit",
-        "JobsByWebKit",
-        "JobsNavBar",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "JobsSwiftDebugTools",
-        "JobsSwiftFoundation",
-        "JobsSwiftStandardLibrary",
-        "JobsToast",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 73,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 3
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
         "package": true,
         "script": false,
-        "hostImports": 181,
+        "hostImports": 182,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1487,15 +1272,12 @@
       "module": "JobsListCellContextMenu",
       "code": "pod 'JobsListCellContextMenu', :path => 'JobsByPods/JobsListCellContextMenu@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/临时项目页面/经典的消息页面/MessageListDemoVC.swift",
-      "dependencies": [],
       "external": false,
-      "score": 85,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 15
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1504,9 +1286,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1534,15 +1315,12 @@
       "module": "JobsListCellSwipeActions",
       "code": "pod 'JobsListCellSwipeActions', :path => 'JobsByPods/JobsListCellSwipeActions@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/临时项目页面/经典的消息页面/MessageCell.swift",
-      "dependencies": [],
       "external": false,
-      "score": 80,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 15,
-        "依赖成本": 15
+        "文档": 15,
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -1551,9 +1329,8 @@
         "hostImports": 2,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1581,18 +1358,12 @@
       "module": "JobsLocalNotification",
       "code": "pod 'JobsLocalNotification', :path => 'JobsByPods/JobsLocalNotification@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@本地通知/LocalNotificationDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftTools"
-      ],
       "external": false,
-      "score": 88,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 13
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1602,8 +1373,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1631,21 +1401,12 @@
       "module": "JobsLuckyEnvelopeRain",
       "code": "pod 'JobsLuckyEnvelopeRain', :path => 'JobsByPods/JobsLuckyEnvelopeRain@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@红包雨/Demo@红包雨.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "JobsSwiftTimer",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 80,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 10
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1654,9 +1415,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1684,22 +1444,12 @@
       "module": "JobsMarqueeView",
       "code": "pod 'JobsMarqueeView', :path => 'JobsByPods/JobsMarqueeView@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@跑马灯轮播图.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "JobsSwiftTimer",
-        "Kingfisher",
-        "SDWebImage"
-      ],
       "external": false,
-      "score": 84,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 9
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1709,8 +1459,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1738,19 +1487,12 @@
       "module": "JobsMediaGrid",
       "code": "pod 'JobsMediaGrid', :path => 'JobsByPods/JobsMediaGrid@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@JobsAsyncUIKit/朋友圈/帖子/AsyncMomentsContent.swift",
-      "dependencies": [
-        "JobsPhotoSourceSheet",
-        "JobsSwiftDSL",
-        "SDWebImage"
-      ],
       "external": false,
-      "score": 97,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 30,
-        "依赖成本": 12
+        "自动测试": 30
       },
       "tests": 4,
       "evidence": {
@@ -1760,8 +1502,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1789,15 +1530,12 @@
       "module": "JobsMobileDBKit",
       "code": "pod 'JobsMobileDB', :path => 'JobsByPods/JobsMobileDB@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@JobsMobileDB/JobsMobileDBDemoStore.swift",
-      "dependencies": [],
       "external": false,
-      "score": 80,
       "breakdown": {
         "打包": 10,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 15
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1807,8 +1545,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1836,21 +1573,12 @@
       "module": "JobsNavBar",
       "code": "pod 'JobsNavBar', :path => 'JobsByPods/JobsNavBar@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@网页加载互动.swift",
-      "dependencies": [
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "SnapKit",
-        "SwiftMessages"
-      ],
       "external": false,
-      "score": 80,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 10
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -1859,9 +1587,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1889,19 +1616,12 @@
       "module": "JobsNetworking",
       "code": "pod 'JobsNetworking', :path => 'JobsByPods/JobsNetworking@Pods', :testspecs => ['Stability']\npod 'JobsNetworking/Async', :path => 'JobsByPods/JobsNetworking@Pods'\npod 'JobsNetworking/AF5', :path => 'JobsByPods/JobsNetworking@Pods'",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoBaseVC.swift",
-      "dependencies": [
-        "Alamofire",
-        "JobsSwiftDSL",
-        "PromiseKit"
-      ],
       "external": false,
-      "score": 92,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 12
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -1911,8 +1631,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -1940,15 +1659,12 @@
       "module": "JobsPhotoSourceSheet",
       "code": "pod 'JobsPhotoSourceSheet', :path => 'JobsByPods/JobsPhotoSourceSheet@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityPostDraftDemoVC/JobsOCParityPostDraftDemoVC.swift",
-      "dependencies": [],
       "external": false,
-      "score": 95,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 30,
-        "依赖成本": 15
+        "文档": 15,
+        "自动测试": 30
       },
       "tests": 4,
       "evidence": {
@@ -1957,9 +1673,8 @@
         "hostImports": 2,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -1987,21 +1702,12 @@
       "module": "JobsProgressBar",
       "code": "pod 'JobsProgressBar', :path => 'JobsByPods/JobsProgressBar@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@倒计时倒计时Layer/Demo@系统进度条+倒计时JobsTimer+进度（方向）模式/JobsSysProgressDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "JobsSwiftTimer",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 85,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 10
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2011,8 +1717,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2040,15 +1745,12 @@
       "module": "JobsRustOCR",
       "code": "pod 'JobsRustOCR', :path => 'JobsByPods/JobsRustOCR@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@RustOCR/JobsOCRSDKAdapter.swift",
-      "dependencies": [],
       "external": false,
-      "score": 90,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 25,
-        "依赖成本": 15
+        "文档": 15,
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -2057,9 +1759,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2087,18 +1788,12 @@
       "module": "JobsScale",
       "code": "pod 'JobsScale', :path => 'JobsByPods/JobsScale@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [
-        "JobsGetWindow",
-        "JobsSwiftBlock"
-      ],
       "external": false,
-      "score": 83,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 13
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2107,9 +1802,8 @@
         "hostImports": 38,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2137,19 +1831,12 @@
       "module": "JobsScreenCapture",
       "code": "pod 'JobsScreenCapture', :path => 'JobsByPods/JobsScreenCapture@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsScreenCapture/JobsScreenshotProtectionDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 87,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 12
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2159,8 +1846,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2188,28 +1874,12 @@
       "module": "JobsSwiftAppTools",
       "code": "pod 'JobsSwiftAppTools', :path => 'JobsByPods/JobsSwiftAppTools@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [
-        "JobsBy3rdTools",
-        "JobsByUIKit",
-        "JobsInheritance",
-        "JobsScale",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBaseTools",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "JobsSwiftTools",
-        "JobsTextTools",
-        "SnapKit",
-        "SwiftEntryKit"
-      ],
       "external": false,
-      "score": 73,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 3
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2218,9 +1888,8 @@
         "hostImports": 11,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2248,29 +1917,22 @@
       "module": "JobsSwiftBaseDefines",
       "code": "pod 'JobsSwiftBaseDefines', :path => 'JobsByPods/JobsSwiftBaseDefines@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreText/CoreTextLearningDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftBlock",
-        "JobsTextTools"
-      ],
       "external": false,
-      "score": 93,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 30,
-        "依赖成本": 13
+        "文档": 15,
+        "自动测试": 30
       },
       "tests": 8,
       "evidence": {
         "package": true,
         "script": false,
-        "hostImports": 315,
+        "hostImports": 316,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2298,26 +1960,12 @@
       "module": "JobsSwiftBaseTools",
       "code": "pod 'JobsSwiftBaseTools', :path => 'JobsByPods/JobsSwiftBaseTools@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@JobsTimerMgr/Demo@JobsTimerMgr.swift",
-      "dependencies": [
-        "Alamofire",
-        "JobsByUIKit",
-        "JobsGetWindow",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "NSObject+Rx",
-        "RxCocoa",
-        "RxSwift",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 75,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 5
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2326,9 +1974,8 @@
         "hostImports": 9,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2356,19 +2003,12 @@
       "module": "JobsSwiftBlock",
       "code": "pod 'JobsSwiftBlock', :path => 'JobsByPods/JobsSwiftBlock@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@YTKNetwork/YTKBaseRequest+DSL.swift",
-      "dependencies": [
-        "Kingfisher",
-        "Moya",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 82,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 12
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2377,9 +2017,8 @@
         "hostImports": 8,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2407,18 +2046,12 @@
       "module": "JobsSwiftCalendar",
       "code": "pod 'JobsSwiftCalendar', :path => 'JobsByPods/JobsSwiftCalendar@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftCalendar/JobsSwiftCalendarDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 88,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 13
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2428,8 +2061,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2457,20 +2089,12 @@
       "module": "JobsSwiftComment",
       "code": "pod 'JobsSwiftComment', :path => 'JobsByPods/JobsSwiftComment@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@JobsSwiftComment/JobsSwiftCommentDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 81,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 11
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2479,9 +2103,8 @@
         "hostImports": 3,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2509,22 +2132,12 @@
       "module": "JobsSwiftCountryCodeCtrl",
       "code": "pod 'JobsSwiftCountryCodeCtrl', :path => 'JobsByPods/JobsSwiftCountryCodeCtrl@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftCountryCodeCtrl/JobsSwiftCountryCodeCtrlDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "Jobsl10n",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 79,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 15,
-        "依赖成本": 9
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -2534,8 +2147,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2563,36 +2175,22 @@
       "module": "JobsSwiftDSL",
       "code": "pod 'JobsSwiftDSL', :path => 'JobsByPods/JobsSwiftDSL@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreText/CoreTextLearningDemoVC.swift",
-      "dependencies": [
-        "BMPlayer",
-        "GKNavigationBarSwift",
-        "JobsGetWindow",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsTextTools",
-        "RxCocoa",
-        "RxSwift",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 81,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 6
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
         "package": true,
         "script": false,
-        "hostImports": 291,
+        "hostImports": 292,
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2620,19 +2218,12 @@
       "module": "JobsSwiftDebugTools",
       "code": "pod 'JobsSwiftDebugTools', :path => 'JobsByPods/JobsSwiftDebugTools@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsToast"
-      ],
       "external": false,
-      "score": 77,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 15,
-        "依赖成本": 12
+        "文档": 15,
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -2641,9 +2232,8 @@
         "hostImports": 3,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2671,15 +2261,12 @@
       "module": "JobsSwiftDeviceGuard",
       "code": "pod 'JobsSwiftDeviceGuard', :path => 'JobsByPods/JobsSwiftDeviceGuard@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.swift",
-      "dependencies": [],
       "external": false,
-      "score": 95,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 15
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -2689,8 +2276,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2718,21 +2304,12 @@
       "module": "JobsSwiftExcel",
       "code": "pod 'JobsSwiftExcel', :path => 'JobsByPods/JobsSwiftExcel@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftExcel/JobsSwiftExcelDemoCell.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "JobsSwiftUILabelScrolling",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 90,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 10
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -2742,8 +2319,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2771,18 +2347,12 @@
       "module": "JobsSwiftFoundation",
       "code": "pod 'JobsSwiftFoundation', :path => 'JobsByPods/JobsSwiftFoundation@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@UIKIit朋友圈ByGKPhotoBrowser/View/MomentPostCell.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 83,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 13
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2791,9 +2361,8 @@
         "hostImports": 4,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2821,18 +2390,12 @@
       "module": "JobsSwiftGraphicCaptcha",
       "code": "pod 'JobsSwiftGraphicCaptcha', :path => 'JobsByPods/JobsSwiftGraphicCaptcha@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftGraphicCaptcha/JobsSwiftGraphicCaptchaDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 88,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 13
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2842,8 +2405,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2871,19 +2433,12 @@
       "module": "JobsSwiftLinkageMenuView",
       "code": "pod 'JobsSwiftLinkageMenuView', :path => 'JobsByPods/JobsSwiftLinkageMenuView@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@补充资料与示例/Demo@首页联动切换子页面/JobsSwiftLinkageMenuViewDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 82,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 12
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2892,9 +2447,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -2922,19 +2476,12 @@
       "module": "JobsSwiftMarkdown",
       "code": "pod 'JobsSwiftMarkdown', :path => 'JobsByPods/JobsSwiftMarkdown@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@富文本／普通文本处理/Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 87,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 12
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2944,8 +2491,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -2973,18 +2519,12 @@
       "module": "JobsSwiftMetalKit",
       "code": "pod 'JobsSwiftMetalKit', :path => 'JobsByPods/MetalKit@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@PNPlayer/Demo@PNPlayer.swift",
-      "dependencies": [
-        "JobsSwiftBlock",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 83,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 13
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -2993,9 +2533,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -3023,20 +2562,12 @@
       "module": "JobsSwiftNumberStepper",
       "code": "pod 'JobsSwiftNumberStepper', :path => 'JobsByPods/JobsSwiftNumberStepper@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftNumberStepper/JobsSwiftNumberStepperDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 86,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 11
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3046,8 +2577,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3075,20 +2605,12 @@
       "module": "JobsSwiftOpen",
       "code": "pod 'JobsSwiftOpen', :path => 'JobsByPods/JobsSwiftOpen@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@打开模块.swift",
-      "dependencies": [
-        "GKNavigationBarSwift",
-        "JobsByUIKit",
-        "JobsInheritance",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 86,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 11
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3098,8 +2620,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3127,15 +2648,12 @@
       "module": "JobsSwiftPatch",
       "code": "pod 'JobsSwiftPatch', :path => 'JobsByPods/JobsSwiftPatch@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftPatch/JobsSwiftPatchDemoVC.swift",
-      "dependencies": [],
       "external": false,
-      "score": 90,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 25,
-        "依赖成本": 15
+        "文档": 15,
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -3144,9 +2662,8 @@
         "hostImports": 2,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -3174,24 +2691,12 @@
       "module": "JobsSwiftRefresher",
       "code": "pod 'JobsSwiftRefresher', :path => 'JobsByPods/JobsSwiftRefresher@Pods', :testspecs => ['Stability']\npod 'JobsSwiftRefresher/Lottie', :path => 'JobsByPods/JobsSwiftRefresher@Pods'\npod 'JobsSwiftRefresher/SDWebImage', :path => 'JobsByPods/JobsSwiftRefresher@Pods'",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsFuseAnimation",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "SDWebImage",
-        "SnapKit",
-        "lottie-ios"
-      ],
       "external": false,
-      "score": 82,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 7
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3201,8 +2706,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3230,21 +2734,12 @@
       "module": "JobsSwiftSearcher",
       "code": "pod 'JobsSwiftSearcher', :path => 'JobsByPods/JobsSwiftSearcher@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "Jobsl10n",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 90,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 10
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -3254,8 +2749,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3283,23 +2777,12 @@
       "module": "JobsSwiftSplash",
       "code": "pod 'JobsSwiftSplash', :path => 'JobsByPods/JobsSwiftSplash@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsCountdownButton",
-        "JobsInheritance",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "JobsSwiftOpen",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 83,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 8
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3309,8 +2792,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3338,17 +2820,12 @@
       "module": "JobsSwiftStandardLibrary",
       "code": "pod 'JobsSwiftStandardLibrary', :path => 'JobsByPods/JobsSwiftStandardLibrary@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@网页加载互动.swift",
-      "dependencies": [
-        "JobsSwiftBaseDefines"
-      ],
       "external": false,
-      "score": 89,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 25,
-        "依赖成本": 14
+        "文档": 15,
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -3357,9 +2834,8 @@
         "hostImports": 2,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -3387,17 +2863,12 @@
       "module": "JobsSwiftTaskCenter",
       "code": "pod 'JobsSwiftTaskCenter', :path => 'JobsByPods/JobsSwiftTaskCenter@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@任务中枢/TaskCenterComponentDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftTimer"
-      ],
       "external": false,
-      "score": 84,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 14
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3406,9 +2877,8 @@
         "hostImports": 2,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -3436,15 +2906,12 @@
       "module": "JobsSwiftTimer",
       "code": "pod 'JobsSwiftTimer', :path => 'JobsByPods/JobsSwiftTimer@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [],
       "external": false,
-      "score": 95,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 15
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -3454,8 +2921,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3483,17 +2949,12 @@
       "module": "JobsSwiftTimerMgr",
       "code": "pod 'JobsSwiftTimerMgr', :path => 'JobsByPods/JobsSwiftTimerMgr@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [
-        "JobsSwiftTimer"
-      ],
       "external": false,
-      "score": 94,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 14
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -3503,8 +2964,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3532,24 +2992,12 @@
       "module": "JobsSwiftTools",
       "code": "pod 'JobsSwiftTools', :path => 'JobsByPods/JobsSwiftTools@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Flutter/Demo@Flutter.swift",
-      "dependencies": [
-        "Flutter",
-        "FlutterPluginRegistrant",
-        "JobsByPhotosUI",
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "JobsToast"
-      ],
       "external": false,
-      "score": 82,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 7
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3559,8 +3007,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3588,18 +3035,12 @@
       "module": "JobsSwiftUILabelScrolling",
       "code": "pod 'JobsSwiftUILabelScrolling', :path => 'JobsByPods/JobsSwiftUILabelScrolling@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@UILabel文字滚动/UILabelScrollingDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftDSL",
-        "JobsSwiftTimer"
-      ],
       "external": false,
-      "score": 88,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 13
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3609,8 +3050,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3638,15 +3078,12 @@
       "module": "JobsSwiftWebSocket",
       "code": "pod 'JobsSwiftWebSocket', :path => 'JobsByPods/JobsSwiftWebSocket@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift",
-      "dependencies": [],
       "external": false,
-      "score": 90,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 15
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3656,8 +3093,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3685,23 +3121,12 @@
       "module": "JobsSwiftWorker",
       "code": "pod 'JobsSwiftWorker', :path => 'JobsByPods/JobsSwiftWorker@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@节流防抖/JobsWorkerDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftRefresher",
-        "JobsSwiftTaskCenter",
-        "JobsSwiftTimer",
-        "Jobsl10n",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 88,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 8
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
@@ -3711,8 +3136,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3740,15 +3164,12 @@
       "module": "JobsTextTools",
       "code": "pod 'JobsTextTools', :path => 'JobsByPods/JobsTextTools@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [],
       "external": false,
-      "score": 85,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 20,
-        "依赖成本": 15
+        "文档": 15,
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3757,9 +3178,8 @@
         "hostImports": 74,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -3787,21 +3207,12 @@
       "module": "JobsToast",
       "code": "pod 'JobsToast', :path => 'JobsByPods/JobsToast@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@功能列表根目录/Demo@功能列表根目录.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 75,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 15,
-        "依赖成本": 10
+        "文档": 15,
+        "自动测试": 15
       },
       "tests": 1,
       "evidence": {
@@ -3810,9 +3221,8 @@
         "hostImports": 52,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -3840,18 +3250,12 @@
       "module": "JobsViewPush",
       "code": "pod 'JobsViewPush', :path => 'JobsByPods/JobsViewPush@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@JobsViewPush/JobsViewPushDemoVC.swift",
-      "dependencies": [
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL"
-      ],
       "external": false,
-      "score": 88,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 13
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3861,8 +3265,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3890,19 +3293,12 @@
       "module": "JobsVoicePlayback",
       "code": "pod 'JobsVoicePlayback', :path => 'JobsByPods/JobsVoicePlayback@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 92,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
-        "文档": 10,
-        "自动测试": 30,
-        "依赖成本": 12
+        "文档": 15,
+        "自动测试": 30
       },
       "tests": 5,
       "evidence": {
@@ -3911,9 +3307,8 @@
         "hostImports": 1,
         "buildConfig": false,
         "docs": true,
-        "snippet": false,
-        "stability": true,
-        "inReport": true
+        "snippet": true,
+        "stability": true
       }
     },
     {
@@ -3941,20 +3336,12 @@
       "module": "JobsWalletCard",
       "code": "pod 'JobsWalletCard', :path => 'JobsByPods/JobsWalletCard@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@钱包卡片效果/Demo@钱包卡片效果.swift",
-      "dependencies": [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines",
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
       "external": false,
-      "score": 86,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 20,
-        "依赖成本": 11
+        "自动测试": 20
       },
       "tests": 2,
       "evidence": {
@@ -3964,8 +3351,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -3993,26 +3379,22 @@
       "module": "Jobsl10n",
       "code": "pod 'Jobsl10n', :path => 'JobsByPods/Jobsl10n@Pods', :testspecs => ['Stability']",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreText/CoreTextLearningDemoVC.swift",
-      "dependencies": [],
       "external": false,
-      "score": 95,
       "breakdown": {
         "打包": 20,
         "宿主接入": 20,
         "文档": 15,
-        "自动测试": 25,
-        "依赖成本": 15
+        "自动测试": 25
       },
       "tests": 3,
       "evidence": {
         "package": true,
         "script": false,
-        "hostImports": 161,
+        "hostImports": 162,
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": true,
-        "inReport": true
+        "stability": true
       }
     },
     {
@@ -4040,14 +3422,7 @@
       "module": "AsyncDisplayKit",
       "code": "pod 'Texture/Core', :path => 'JobsByPods/ManualBySwiftPods@Pods/Texture'",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@Texture/Demo@ASDisplayNode.swift",
-      "dependencies": [
-        "IGListDiffKit",
-        "IGListKit",
-        "PINRemoteImage",
-        "Yoga"
-      ],
       "external": true,
-      "score": null,
       "breakdown": {},
       "tests": 0,
       "evidence": {
@@ -4057,8 +3432,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": false,
-        "stability": false,
-        "inReport": true
+        "stability": false
       }
     },
     {
@@ -4086,12 +3460,7 @@
       "module": "TextureSwiftSupport",
       "code": "pod 'TextureSwiftSupport', :path => 'JobsByPods/ManualBySwiftPods@Pods/TextureSwiftSupport'",
       "example": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift",
-      "dependencies": [
-        "Descriptors",
-        "Texture"
-      ],
       "external": true,
-      "score": null,
       "breakdown": {},
       "tests": 0,
       "evidence": {
@@ -4101,8 +3470,7 @@
         "buildConfig": false,
         "docs": true,
         "snippet": true,
-        "stability": false,
-        "inReport": true
+        "stability": false
       }
     }
   ],
@@ -4146,1390 +3514,11 @@
     {
       "name": "依赖成本",
       "max": 15,
-      "rule": "按报告的直接依赖数计。0 项得 15 分，每项扣 1 分，最低为 0 分。报告无记录时本项暂记 0 分。",
+      "rule": "按 Podspec 声明的直接依赖数计。0 项得 15 分，每项扣 1 分，最低为 0 分。未收录时本项暂记 0 分。",
       "en": {
         "name": "Dependency cost",
         "rule": "Start at 15 and subtract one per direct dependency, down to zero. Unreported modules receive zero here."
       }
     }
-  ],
-  "graph": {
-    "nodes": [
-      "Alamofire",
-      "BMPlayer",
-      "BRPickerViewSwift",
-      "Descriptors",
-      "ESPullToRefresh",
-      "Flutter",
-      "FlutterPluginRegistrant",
-      "GKNavigationBarSwift",
-      "IGListDiffKit",
-      "IGListKit",
-      "JXSegmentedView",
-      "JobsAdvancedMessageList",
-      "JobsAppDoor",
-      "JobsAppIconRibbon",
-      "JobsAsyncMediaGrid",
-      "JobsAsyncUIKit",
-      "JobsAudioRecorder",
-      "JobsAvatarHistory",
-      "JobsAvatarInitials",
-      "JobsBluetooth",
-      "JobsBy3rdTools",
-      "JobsByPDFKit",
-      "JobsByPhotosUI",
-      "JobsByQuartzCore",
-      "JobsByUIKit",
-      "JobsByWebKit",
-      "JobsContactIndex",
-      "JobsCountdownButton",
-      "JobsCryptoKit",
-      "JobsDebugPanel",
-      "JobsEmptyView",
-      "JobsFuseAnimation",
-      "JobsGestureUnlock",
-      "JobsGetWindow",
-      "JobsIconfont",
-      "JobsImageRotation",
-      "JobsImageTools",
-      "JobsInheritance",
-      "JobsListCellContextMenu",
-      "JobsListCellSwipeActions",
-      "JobsLocalNotification",
-      "JobsLuckyEnvelopeRain",
-      "JobsMarqueeView",
-      "JobsMediaGrid",
-      "JobsMobileDB",
-      "JobsNavBar",
-      "JobsNetworking",
-      "JobsPhotoSourceSheet",
-      "JobsProgressBar",
-      "JobsRustOCR",
-      "JobsScale",
-      "JobsScreenCapture",
-      "JobsSwiftAppTools",
-      "JobsSwiftBaseDefines",
-      "JobsSwiftBaseTools",
-      "JobsSwiftBlock",
-      "JobsSwiftCalendar",
-      "JobsSwiftComment",
-      "JobsSwiftCountryCodeCtrl",
-      "JobsSwiftDSL",
-      "JobsSwiftDebugTools",
-      "JobsSwiftDeviceGuard",
-      "JobsSwiftExcel",
-      "JobsSwiftFoundation",
-      "JobsSwiftGraphicCaptcha",
-      "JobsSwiftLinkageMenuView",
-      "JobsSwiftMarkdown",
-      "JobsSwiftMetalKit",
-      "JobsSwiftNumberStepper",
-      "JobsSwiftOpen",
-      "JobsSwiftPatch",
-      "JobsSwiftRefresher",
-      "JobsSwiftSearcher",
-      "JobsSwiftSplash",
-      "JobsSwiftStandardLibrary",
-      "JobsSwiftTaskCenter",
-      "JobsSwiftTimer",
-      "JobsSwiftTimerMgr",
-      "JobsSwiftTools",
-      "JobsSwiftUILabelScrolling",
-      "JobsSwiftWebSocket",
-      "JobsSwiftWorker",
-      "JobsTextTools",
-      "JobsToast",
-      "JobsViewPush",
-      "JobsVoicePlayback",
-      "JobsWalletCard",
-      "Jobsl10n",
-      "Kingfisher",
-      "MJRefresh",
-      "Moya",
-      "NSObject+Rx",
-      "PINRemoteImage",
-      "PromiseKit",
-      "RxCocoa",
-      "RxRelay",
-      "RxSwift",
-      "SDWebImage",
-      "SVGKit",
-      "SkeletonView",
-      "SnapKit",
-      "SwiftEntryKit",
-      "SwiftMessages",
-      "Texture",
-      "TextureSwiftSupport",
-      "YTKNetwork",
-      "Yoga",
-      "lottie-ios"
-    ],
-    "edges": [
-      [
-        "BRPickerViewSwift",
-        "JobsByUIKit"
-      ],
-      [
-        "BRPickerViewSwift",
-        "JobsSwiftDSL"
-      ],
-      [
-        "BRPickerViewSwift",
-        "SnapKit"
-      ],
-      [
-        "FlutterPluginRegistrant",
-        "Flutter"
-      ],
-      [
-        "JobsAdvancedMessageList",
-        "JobsListCellContextMenu"
-      ],
-      [
-        "JobsAdvancedMessageList",
-        "JobsListCellSwipeActions"
-      ],
-      [
-        "JobsAppDoor",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsAppDoor",
-        "JobsCountdownButton"
-      ],
-      [
-        "JobsAppDoor",
-        "JobsInheritance"
-      ],
-      [
-        "JobsAppDoor",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsAppDoor",
-        "JobsSwiftCountryCodeCtrl"
-      ],
-      [
-        "JobsAppDoor",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsAppDoor",
-        "JobsSwiftGraphicCaptcha"
-      ],
-      [
-        "JobsAppDoor",
-        "SnapKit"
-      ],
-      [
-        "JobsAsyncMediaGrid",
-        "JobsAsyncUIKit"
-      ],
-      [
-        "JobsAsyncMediaGrid",
-        "JobsMediaGrid"
-      ],
-      [
-        "JobsAudioRecorder",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsAudioRecorder",
-        "JobsFuseAnimation"
-      ],
-      [
-        "JobsAudioRecorder",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsAudioRecorder",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsAudioRecorder",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsAvatarHistory",
-        "BMPlayer"
-      ],
-      [
-        "JobsAvatarHistory",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsAvatarHistory",
-        "JobsPhotoSourceSheet"
-      ],
-      [
-        "JobsAvatarHistory",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsAvatarHistory",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsAvatarHistory",
-        "SnapKit"
-      ],
-      [
-        "JobsBy3rdTools",
-        "BMPlayer"
-      ],
-      [
-        "JobsBy3rdTools",
-        "GKNavigationBarSwift"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JXSegmentedView"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsInheritance"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsScale"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsSwiftBaseTools"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsSwiftMetalKit"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsSwiftStandardLibrary"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsSwiftTools"
-      ],
-      [
-        "JobsBy3rdTools",
-        "JobsTextTools"
-      ],
-      [
-        "JobsBy3rdTools",
-        "Kingfisher"
-      ],
-      [
-        "JobsBy3rdTools",
-        "MJRefresh"
-      ],
-      [
-        "JobsBy3rdTools",
-        "SDWebImage"
-      ],
-      [
-        "JobsBy3rdTools",
-        "SnapKit"
-      ],
-      [
-        "JobsBy3rdTools",
-        "SwiftEntryKit"
-      ],
-      [
-        "JobsBy3rdTools",
-        "YTKNetwork"
-      ],
-      [
-        "JobsByPDFKit",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsByPhotosUI",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsByQuartzCore",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsByQuartzCore",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsByQuartzCore",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsByUIKit",
-        "ESPullToRefresh"
-      ],
-      [
-        "JobsByUIKit",
-        "GKNavigationBarSwift"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsByQuartzCore"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsGetWindow"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsImageTools"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsNavBar"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsScale"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsTextTools"
-      ],
-      [
-        "JobsByUIKit",
-        "JobsViewPush"
-      ],
-      [
-        "JobsByUIKit",
-        "Jobsl10n"
-      ],
-      [
-        "JobsByUIKit",
-        "Kingfisher"
-      ],
-      [
-        "JobsByUIKit",
-        "NSObject+Rx"
-      ],
-      [
-        "JobsByUIKit",
-        "RxCocoa"
-      ],
-      [
-        "JobsByUIKit",
-        "RxRelay"
-      ],
-      [
-        "JobsByUIKit",
-        "RxSwift"
-      ],
-      [
-        "JobsByUIKit",
-        "SVGKit"
-      ],
-      [
-        "JobsByUIKit",
-        "SkeletonView"
-      ],
-      [
-        "JobsByUIKit",
-        "SnapKit"
-      ],
-      [
-        "JobsByUIKit",
-        "lottie-ios"
-      ],
-      [
-        "JobsByWebKit",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsByWebKit",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsContactIndex",
-        "JobsAvatarInitials"
-      ],
-      [
-        "JobsCountdownButton",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsCountdownButton",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsCountdownButton",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsCountdownButton",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsDebugPanel",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsDebugPanel",
-        "JobsInheritance"
-      ],
-      [
-        "JobsDebugPanel",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsDebugPanel",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsDebugPanel",
-        "SnapKit"
-      ],
-      [
-        "JobsEmptyView",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsEmptyView",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsEmptyView",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsEmptyView",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsEmptyView",
-        "SnapKit"
-      ],
-      [
-        "JobsFuseAnimation",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsFuseAnimation",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsFuseAnimation",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsFuseAnimation",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsFuseAnimation",
-        "SnapKit"
-      ],
-      [
-        "JobsFuseAnimation",
-        "lottie-ios"
-      ],
-      [
-        "JobsGestureUnlock",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsGestureUnlock",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsGestureUnlock",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsGestureUnlock",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsGestureUnlock",
-        "SnapKit"
-      ],
-      [
-        "JobsGetWindow",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsIconfont",
-        "JobsImageTools"
-      ],
-      [
-        "JobsIconfont",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsImageRotation",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsImageRotation",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsImageTools",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsImageTools",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsImageTools",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsImageTools",
-        "Kingfisher"
-      ],
-      [
-        "JobsImageTools",
-        "SDWebImage"
-      ],
-      [
-        "JobsInheritance",
-        "GKNavigationBarSwift"
-      ],
-      [
-        "JobsInheritance",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsInheritance",
-        "JobsByWebKit"
-      ],
-      [
-        "JobsInheritance",
-        "JobsNavBar"
-      ],
-      [
-        "JobsInheritance",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsInheritance",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsInheritance",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsInheritance",
-        "JobsSwiftDebugTools"
-      ],
-      [
-        "JobsInheritance",
-        "JobsSwiftFoundation"
-      ],
-      [
-        "JobsInheritance",
-        "JobsSwiftStandardLibrary"
-      ],
-      [
-        "JobsInheritance",
-        "JobsToast"
-      ],
-      [
-        "JobsInheritance",
-        "SnapKit"
-      ],
-      [
-        "JobsLocalNotification",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsLocalNotification",
-        "JobsSwiftTools"
-      ],
-      [
-        "JobsLuckyEnvelopeRain",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsLuckyEnvelopeRain",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsLuckyEnvelopeRain",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsLuckyEnvelopeRain",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsLuckyEnvelopeRain",
-        "SnapKit"
-      ],
-      [
-        "JobsMarqueeView",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsMarqueeView",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsMarqueeView",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsMarqueeView",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsMarqueeView",
-        "Kingfisher"
-      ],
-      [
-        "JobsMarqueeView",
-        "SDWebImage"
-      ],
-      [
-        "JobsMediaGrid",
-        "JobsPhotoSourceSheet"
-      ],
-      [
-        "JobsMediaGrid",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsMediaGrid",
-        "SDWebImage"
-      ],
-      [
-        "JobsNavBar",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsNavBar",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsNavBar",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsNavBar",
-        "SnapKit"
-      ],
-      [
-        "JobsNavBar",
-        "SwiftMessages"
-      ],
-      [
-        "JobsNetworking",
-        "Alamofire"
-      ],
-      [
-        "JobsNetworking",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsNetworking",
-        "PromiseKit"
-      ],
-      [
-        "JobsProgressBar",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsProgressBar",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsProgressBar",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsProgressBar",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsProgressBar",
-        "SnapKit"
-      ],
-      [
-        "JobsScale",
-        "JobsGetWindow"
-      ],
-      [
-        "JobsScale",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsScreenCapture",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsScreenCapture",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsScreenCapture",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsBy3rdTools"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsInheritance"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsScale"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsSwiftBaseTools"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsSwiftTools"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "JobsTextTools"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftAppTools",
-        "SwiftEntryKit"
-      ],
-      [
-        "JobsSwiftBaseDefines",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsSwiftBaseDefines",
-        "JobsTextTools"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "Alamofire"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "JobsGetWindow"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "NSObject+Rx"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "RxCocoa"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "RxSwift"
-      ],
-      [
-        "JobsSwiftBaseTools",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftBlock",
-        "Kingfisher"
-      ],
-      [
-        "JobsSwiftBlock",
-        "Moya"
-      ],
-      [
-        "JobsSwiftBlock",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftCalendar",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftCalendar",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftComment",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftComment",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftComment",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftComment",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftCountryCodeCtrl",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftCountryCodeCtrl",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftCountryCodeCtrl",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsSwiftCountryCodeCtrl",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftCountryCodeCtrl",
-        "Jobsl10n"
-      ],
-      [
-        "JobsSwiftCountryCodeCtrl",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftDSL",
-        "BMPlayer"
-      ],
-      [
-        "JobsSwiftDSL",
-        "GKNavigationBarSwift"
-      ],
-      [
-        "JobsSwiftDSL",
-        "JobsGetWindow"
-      ],
-      [
-        "JobsSwiftDSL",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftDSL",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsSwiftDSL",
-        "JobsTextTools"
-      ],
-      [
-        "JobsSwiftDSL",
-        "RxCocoa"
-      ],
-      [
-        "JobsSwiftDSL",
-        "RxSwift"
-      ],
-      [
-        "JobsSwiftDSL",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftDebugTools",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftDebugTools",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftDebugTools",
-        "JobsToast"
-      ],
-      [
-        "JobsSwiftExcel",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftExcel",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftExcel",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftExcel",
-        "JobsSwiftUILabelScrolling"
-      ],
-      [
-        "JobsSwiftExcel",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftFoundation",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftFoundation",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftGraphicCaptcha",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftGraphicCaptcha",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftLinkageMenuView",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftLinkageMenuView",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftLinkageMenuView",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftMarkdown",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftMarkdown",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftMarkdown",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftMetalKit",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsSwiftMetalKit",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftNumberStepper",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftNumberStepper",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftNumberStepper",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftNumberStepper",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftOpen",
-        "GKNavigationBarSwift"
-      ],
-      [
-        "JobsSwiftOpen",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftOpen",
-        "JobsInheritance"
-      ],
-      [
-        "JobsSwiftOpen",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftRefresher",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftRefresher",
-        "JobsFuseAnimation"
-      ],
-      [
-        "JobsSwiftRefresher",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftRefresher",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsSwiftRefresher",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftRefresher",
-        "SDWebImage"
-      ],
-      [
-        "JobsSwiftRefresher",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftRefresher",
-        "lottie-ios"
-      ],
-      [
-        "JobsSwiftSearcher",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftSearcher",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftSearcher",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftSearcher",
-        "Jobsl10n"
-      ],
-      [
-        "JobsSwiftSearcher",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftSplash",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftSplash",
-        "JobsCountdownButton"
-      ],
-      [
-        "JobsSwiftSplash",
-        "JobsInheritance"
-      ],
-      [
-        "JobsSwiftSplash",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftSplash",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftSplash",
-        "JobsSwiftOpen"
-      ],
-      [
-        "JobsSwiftSplash",
-        "SnapKit"
-      ],
-      [
-        "JobsSwiftStandardLibrary",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftTaskCenter",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsSwiftTimerMgr",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsSwiftTools",
-        "Flutter"
-      ],
-      [
-        "JobsSwiftTools",
-        "FlutterPluginRegistrant"
-      ],
-      [
-        "JobsSwiftTools",
-        "JobsByPhotosUI"
-      ],
-      [
-        "JobsSwiftTools",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftTools",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftTools",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsSwiftTools",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftTools",
-        "JobsToast"
-      ],
-      [
-        "JobsSwiftUILabelScrolling",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsSwiftUILabelScrolling",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsSwiftWorker",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsSwiftWorker",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsSwiftWorker",
-        "JobsSwiftRefresher"
-      ],
-      [
-        "JobsSwiftWorker",
-        "JobsSwiftTaskCenter"
-      ],
-      [
-        "JobsSwiftWorker",
-        "JobsSwiftTimer"
-      ],
-      [
-        "JobsSwiftWorker",
-        "Jobsl10n"
-      ],
-      [
-        "JobsSwiftWorker",
-        "SnapKit"
-      ],
-      [
-        "JobsToast",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsToast",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsToast",
-        "JobsSwiftBlock"
-      ],
-      [
-        "JobsToast",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsToast",
-        "SnapKit"
-      ],
-      [
-        "JobsViewPush",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsViewPush",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsVoicePlayback",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsVoicePlayback",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsVoicePlayback",
-        "SnapKit"
-      ],
-      [
-        "JobsWalletCard",
-        "JobsByUIKit"
-      ],
-      [
-        "JobsWalletCard",
-        "JobsSwiftBaseDefines"
-      ],
-      [
-        "JobsWalletCard",
-        "JobsSwiftDSL"
-      ],
-      [
-        "JobsWalletCard",
-        "SnapKit"
-      ],
-      [
-        "Texture",
-        "IGListDiffKit"
-      ],
-      [
-        "Texture",
-        "IGListKit"
-      ],
-      [
-        "Texture",
-        "PINRemoteImage"
-      ],
-      [
-        "Texture",
-        "Yoga"
-      ],
-      [
-        "TextureSwiftSupport",
-        "Descriptors"
-      ],
-      [
-        "TextureSwiftSupport",
-        "Texture"
-      ]
-    ],
-    "internal": [
-      "BRPickerViewSwift",
-      "Flutter",
-      "FlutterPluginRegistrant",
-      "JobsAdvancedMessageList",
-      "JobsAppDoor",
-      "JobsAppIconRibbon",
-      "JobsAsyncMediaGrid",
-      "JobsAsyncUIKit",
-      "JobsAudioRecorder",
-      "JobsAvatarHistory",
-      "JobsAvatarInitials",
-      "JobsBluetooth",
-      "JobsBy3rdTools",
-      "JobsByPDFKit",
-      "JobsByPhotosUI",
-      "JobsByQuartzCore",
-      "JobsByUIKit",
-      "JobsByWebKit",
-      "JobsContactIndex",
-      "JobsCountdownButton",
-      "JobsCryptoKit",
-      "JobsDebugPanel",
-      "JobsEmptyView",
-      "JobsFuseAnimation",
-      "JobsGestureUnlock",
-      "JobsGetWindow",
-      "JobsIconfont",
-      "JobsImageRotation",
-      "JobsImageTools",
-      "JobsInheritance",
-      "JobsListCellContextMenu",
-      "JobsListCellSwipeActions",
-      "JobsLocalNotification",
-      "JobsLuckyEnvelopeRain",
-      "JobsMarqueeView",
-      "JobsMediaGrid",
-      "JobsMobileDB",
-      "JobsNavBar",
-      "JobsNetworking",
-      "JobsPhotoSourceSheet",
-      "JobsProgressBar",
-      "JobsRustOCR",
-      "JobsScale",
-      "JobsScreenCapture",
-      "JobsSwiftAppTools",
-      "JobsSwiftBaseDefines",
-      "JobsSwiftBaseTools",
-      "JobsSwiftBlock",
-      "JobsSwiftCalendar",
-      "JobsSwiftComment",
-      "JobsSwiftCountryCodeCtrl",
-      "JobsSwiftDSL",
-      "JobsSwiftDebugTools",
-      "JobsSwiftDeviceGuard",
-      "JobsSwiftExcel",
-      "JobsSwiftFoundation",
-      "JobsSwiftGraphicCaptcha",
-      "JobsSwiftLinkageMenuView",
-      "JobsSwiftMarkdown",
-      "JobsSwiftMetalKit",
-      "JobsSwiftNumberStepper",
-      "JobsSwiftOpen",
-      "JobsSwiftPatch",
-      "JobsSwiftRefresher",
-      "JobsSwiftSearcher",
-      "JobsSwiftSplash",
-      "JobsSwiftStandardLibrary",
-      "JobsSwiftTaskCenter",
-      "JobsSwiftTimer",
-      "JobsSwiftTimerMgr",
-      "JobsSwiftTools",
-      "JobsSwiftUILabelScrolling",
-      "JobsSwiftWebSocket",
-      "JobsSwiftWorker",
-      "JobsTextTools",
-      "JobsToast",
-      "JobsViewPush",
-      "JobsVoicePlayback",
-      "JobsWalletCard",
-      "Jobsl10n",
-      "Texture",
-      "TextureSwiftSupport"
-    ],
-    "source": "PodspecDependencyReport/PodspecDependencies.md",
-    "internalEdgeCount": 215,
-    "date": "2026-12-17 17:12:59",
-    "fallback": 64,
-    "cycles": 0
-  }
+  ]
 }

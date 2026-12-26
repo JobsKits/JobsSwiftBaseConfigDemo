@@ -72,7 +72,7 @@
     "JobsBySwiftPackageManager/README.md",
     "JobsBySwiftPackageManager/SwiftPackageDependence使用指南🧭.md/SwiftPackageDependence使用指南🧭.md",
     "JobsSwiftBaseConfigDemo/启动入口/JobsDeviceLaunchGate/README.md",
-    "PodspecDependencyReport/PodspecDependencies.md",
+    "Scripts/ScriptsByPods/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md",
     "README.md",
     "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md",
     "Scripts/ScriptsByDevTools/【MacOS】⏬双击下载Hammerspoon热键配置.command/README.md",

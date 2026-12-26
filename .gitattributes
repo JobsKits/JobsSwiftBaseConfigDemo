@@ -71,7 +71,7 @@
 "/JobsBySwiftPackageManager/README.md" filter=jobs-markdown-toc
 "/JobsBySwiftPackageManager/SwiftPackageDependence\344\275\277\347\224\250\346\214\207\345\215\227\360\237\247\255.md/SwiftPackageDependence\344\275\277\347\224\250\346\214\207\345\215\227\360\237\247\255.md" filter=jobs-markdown-toc
 "/JobsSwiftBaseConfigDemo/\345\220\257\345\212\250\345\205\245\345\217\243/JobsDeviceLaunchGate/README.md" filter=jobs-markdown-toc
-"/PodspecDependencyReport/PodspecDependencies.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByPods/\343\200\220MacOS\343\200\221\360\237\224\215\346\237\245\350\257\242Xcode\345\267\245\347\250\213\344\276\235\350\265\226\345\205\263\347\263\273.command/generate_graph.rb/README.md" filter=jobs-markdown-toc
 "/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByDevTools/\343\200\220MacOS\343\200\221\342\217\254\345\217\214\345\207\273\344\270\213\350\275\275Hammerspoon\347\203\255\351\224\256\351\205\215\347\275\256.command/README.md" filter=jobs-markdown-toc
@@ -300,6 +300,7 @@
 "/官网/Source/*.js" jobs-pages
 "/官网/Source/*.css" jobs-pages
 "/官网/Data/*.json" jobs-pages
+"/官网/Dependencies/graph.json" jobs-pages
 "/官网/Media/JobsAppIcon.webp" jobs-pages
 "/官网/Media/Screens/*.webp" jobs-pages
 # jobs-pages:end

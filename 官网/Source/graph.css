@@ -2,9 +2,15 @@
   container-type: inline-size;
   --graph-edge: color-mix(in srgb, var(--ink) 47%, var(--paper));
   --graph-blue: #17699a;
+  --graph-green: #087459;
+  --graph-kind: var(--graph-blue);
 }
 html[data-theme='night'] .graph-shell {
   --graph-blue: #80c9fc;
+  --graph-green: #69dcc1;
+}
+.graph-shell [data-kind='transitive'] {
+  --graph-kind: var(--graph-green);
 }
 .graph-shell :is(button, input, select) {
   font: inherit;
@@ -16,9 +22,71 @@ html[data-theme='night'] .graph-shell {
   padding: 0;
   background: none;
 }
-.graph-shell :is(input, select, button, a, [tabindex]):focus-visible {
+.graph-shell :is(input, select, button, a, [tabindex], summary):focus-visible {
   outline: solid 2px var(--accent);
   outline-offset: -2px;
+}
+.graph-header,
+.graph-modes,
+.graph-modes a,
+.graph-download,
+.graph-identity,
+.graph-data button {
+  display: flex;
+  align-items: center;
+}
+.graph-header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 21px;
+  gap: 10px 18px;
+}
+.graph-modes {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 560;
+}
+.graph-modes a {
+  min-height: 39px;
+  justify-content: center;
+  border-radius: 9px;
+  padding: 6px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+.graph-modes a:hover,
+.graph-download:hover,
+.graph-data button:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+.graph-modes a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.graph-shell .graph-download,
+.graph-shell .graph-data button {
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 11px;
+  color: var(--graph-blue);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 530;
+}
+.graph-intro,
+.graph-missing {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.graph-missing {
+  background: var(--tint);
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 8px;
 }
 .graph-filters {
   display: flex;
@@ -93,8 +161,10 @@ html[data-theme='night'] .graph-shell {
 .graph-results p {
   color: var(--muted);
 }
-.graph-results small {
-  flex-shrink: 0;
+.graph-results a > small {
+  max-width: 44%;
+  text-align: right;
+  line-height: 1.3;
 }
 .graph-results a:is(:hover, :focus, [aria-current]) {
   background: var(--soft);
@@ -165,7 +235,7 @@ html[data-theme='night'] .graph-shell {
 }
 .graph-legend span + span::before,
 .graph-neighbors a.graph-ext::before {
-  background: var(--graph-blue);
+  background: var(--graph-kind);
 }
 .graph-tools {
   border: 1px solid var(--line);
@@ -235,11 +305,15 @@ html[data-theme='night'] .graph-shell {
   fill: var(--ink);
 }
 .graph-node.graph-outside text {
-  fill: var(--graph-blue);
+  fill: var(--graph-kind);
 }
 .graph-node.graph-outside rect {
-  stroke: var(--graph-blue);
+  stroke: var(--graph-kind);
   stroke-dasharray: 5 3;
+}
+.graph-node-version {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 .graph-node.graph-current rect {
   fill: var(--ink);
@@ -296,6 +370,22 @@ html[data-theme='night'] .graph-shell {
 .graph-name {
   margin: 26px 0 14px;
 }
+.graph-identity {
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.graph-identity small,
+.graph-neighbors small {
+  color: var(--muted);
+}
+.graph-version {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
 .graph-shell .graph-name h3,
 .graph-shell .graph-sources h3 {
   margin: 0;
@@ -345,6 +435,39 @@ html[data-theme='night'] .graph-shell {
   border-color: var(--accent);
   color: var(--accent);
 }
+.graph-data {
+  margin-top: 20px;
+  position: relative;
+  font-size: 14px;
+  color: var(--muted);
+}
+.graph-data details {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.graph-shell .graph-data button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 1px solid var(--line);
+}
+.graph-data summary {
+  min-height: 38px;
+  padding: 7px 0;
+  margin-right: 160px;
+}
+.graph-data pre {
+  margin: 10px 0 0;
+  padding: 16px;
+  max-height: 320px;
+  overflow: auto;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
 .graph-sources {
   margin-top: 26px;
   padding-top: 24px;
@@ -359,6 +482,25 @@ html[data-theme='night'] .graph-shell {
 }
 
 @container (width < 610px) {
+  .graph-header {
+    gap: 4px;
+  }
+  .graph-modes {
+    width: 100%;
+    font-size: 14px;
+    align-items: stretch;
+  }
+  .graph-modes a {
+    flex: auto;
+    padding-inline: 7px;
+    line-height: 1.35;
+  }
+  .graph-shell .graph-download {
+    margin-left: auto;
+  }
+  .graph-intro {
+    margin-top: 4px;
+  }
   .graph-filters {
     flex-wrap: wrap;
   }
@@ -370,6 +512,7 @@ html[data-theme='night'] .graph-shell {
   }
   .graph-shell select {
     flex: auto;
+    max-width: 100%;
     padding: 0 6px;
   }
   .graph-tabs {
@@ -409,7 +552,18 @@ html[data-theme='night'] .graph-shell {
     padding: 10px;
   }
 }
+@container (width < 390px) {
+  .graph-shell .graph-data button {
+    position: static;
+  }
+  .graph-data summary {
+    margin-right: 0;
+  }
+}
 @container (width < 360px) {
+  .graph-modes {
+    font-size: 13px;
+  }
   .graph-tools button {
     width: 30px;
   }

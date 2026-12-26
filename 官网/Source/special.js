@@ -1,3 +1,4 @@
+import { goLab } from './common.js'
 import './special.css'
 
 const routes = {
@@ -1055,7 +1056,7 @@ function alerts({ box, button, toast }) {
         input.autocomplete = 'off'
         input.ariaLabel = '示例文本'
         text.after(input)
-        input.focus()
+        input.focus({ preventScroll: true })
       }
       if (i === 2) content.style.marginTop = '480px'
       if (i === 3) content.style.marginBottom = '50px'
@@ -1480,7 +1481,7 @@ function audio({ box, button, toast }) {
   }
 }
 
-function voice({ button, box, later }) {
+function voice({ root, button, box, later }) {
   let active = false,
     position = 0,
     rate = 1
@@ -1528,7 +1529,7 @@ function voice({ button, box, later }) {
     }
     later(tick, 200)
   }
-  button(119, 780, 164, 52, '录制语音', () => (location.hash = 'lab/JobsAudioRecorderDemoVC'))
+  button(119, 780, 164, 52, '录制语音', () => goLab('JobsAudioRecorderDemoVC', root))
   paint()
   tick()
 }

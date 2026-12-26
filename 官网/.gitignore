@@ -1,2 +1,9 @@
 /node_modules/
 /Dist/
+
+# 官网根入口的本机构建产物。
+/site.css
+/site.js
+/mermaid.min.js
+/licenses.txt
+/swift.svg

@@ -103,6 +103,11 @@ export default {
     '保留 WKWebView 配置的兼容导入路径。|通过 JobsSwiftDSL 调整增量渲染、用户代理与媒体策略。|桥接层只转出扩展，网页视图的生命周期由宿主管理。|导入 WebKit，先配置 WKWebViewConfiguration 再创建网页视图。宿主设置导航代理并在销毁时清理注册的脚本消息处理器。',
     'Preserve the older import path for WKWebView configuration.|Adjust incremental rendering, user agent and media behavior through JobsSwiftDSL.|The bridge exposes extensions while the host owns the view lifecycle.|Import WebKit and configure WKWebViewConfiguration before creating the view. Set navigation delegates and remove registered message handlers during teardown.',
   ),
+  JobsCallKit: note(
+    'system',
+    '用 JobsCallCenter 把 VoIP 邀请交给系统来电界面，协调 CallKit、PushKit 和音频会话。|按 UUID 跟踪接听、静音和挂断，识别重复邀请与过期来电。|可模拟远端先挂断，真实锁屏接听、令牌更新和推送需在真机核验。|在主线程持有 JobsCallCenter，先注册回调，再用 reportIncoming(_:completion:) 上报来电。结束时向 end(_:reason:) 传入相同 UUID。接收真实 VoIP 推送还需配置签名、推送能力和 Voice over IP 后台模式，在启动时调用 startVoIP()。',
+    'Use JobsCallCenter to present system calls and coordinate CallKit, PushKit and the audio session.|Track answer, mute and end events by UUID, rejecting duplicate or expired invitations.|Simulate a remote hangup locally. Verify lock-screen calls, token changes and live pushes on a device.|Keep JobsCallCenter on the main thread. Register callbacks before reportIncoming(_:completion:) and reuse the UUID for end(_:reason:). For live VoIP pushes, configure signing, push notifications and the Voice over IP background mode, then call startVoIP() at launch.',
+  ),
   JobsContactIndex: note(
     'lists',
     '给通讯录加上按字母和拼音跳转的侧边索引。|索引显示实际可用分组，支持触觉反馈和 VoiceOver 调节。|姓名可以按拼音首字母分组，重音字符归并到基础字母。|用 JobsContactIndexView.updateAvailable 同步分组，在选中回调中滚动列表，手动滚动时调用 showSelection。也可直接使用 JobsIndexedContactsViewController。',

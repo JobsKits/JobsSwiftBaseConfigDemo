@@ -63,7 +63,7 @@ export function mountPhone(root, screen, expanded = false) {
   const resize = new ResizeObserver(fit)
   resize.observe(root)
   fit()
-  const home = screen.querySelector('.ios-surface') && mountHomeGestures(screen, phone, camera, renderer.domElement)
+  let home = screen.querySelector('.ios-surface') && mountHomeGestures(screen, phone, camera, renderer.domElement)
   const reset = () => {
     yaw = 0
     pitch = 0
@@ -75,7 +75,7 @@ export function mountPhone(root, screen, expanded = false) {
       !e.isPrimary ||
       e.button ||
       e.target.closest('.ios-clock, .drawer-edge, .ios-drawer, .drawer-shade, .drawer-page, input, textarea') ||
-      (expanded && e.target.closest('.screen')) ||
+      ((expanded || !home) && e.target.closest('.screen')) ||
       (!expanded && e.pointerType === 'touch')
     )
       return
@@ -126,6 +126,18 @@ export function mountPhone(root, screen, expanded = false) {
   for (const [type, fn] of Object.entries(bindings)) root.addEventListener(type, fn, true)
   return {
     reset,
+    show(next) {
+      home?.destroy()
+      screen.replaceWith(next)
+      screen = next
+      home = screen.querySelector('.ios-surface') && mountHomeGestures(screen, phone, camera, renderer.domElement)
+      start = null
+      moved = false
+      if (expanded) {
+        yaw = pitch = 0
+        render()
+      }
+    },
     destroy() {
       home?.destroy()
       resize.disconnect()

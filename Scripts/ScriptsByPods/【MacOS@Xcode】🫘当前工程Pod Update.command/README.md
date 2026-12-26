@@ -40,7 +40,7 @@
 - 在当前工程的祖先目录寻找最近的 `Podfile`，不越过最近仓库边界或用户主目录，不递归其它子工程。内置 `.xcodeproj/project.xcworkspace` 会归一到所属 `.xcodeproj`；拒绝 Pods / Swift Package 生成工程及明确非 iOS 声明。
 - 确认前不调用 `pod` 或写更新日志；平台判断只读 Podfile 文本，不执行 [**Ruby**](https://www.ruby-lang.org) 来猜测动态配置。无可交互输入时，用私有一次性启动器把精确目标交给 [**Terminal**](https://support.apple.com/guide/terminal/welcome/mac)，启动器使用后删除，选择从 `/dev/tty` 读取。
 - 基础模式仅为本次 `pod update` 子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0`、`JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`；开关沿用工程已有名称，不修改父终端、全局环境或持久设置。公共源适配器仍保留本地锁源与声明，跳过附加测速。
-- 两种模式均保留正常依赖声明、必要的 Ruby helper、Podfile 内联工程配置与集成。基础模式不等于关闭全部钩子或保证离线；完整模式不注入上述四项，用户已有的禁用开关仍生效，`YES` 不代替子脚本自身的危险操作确认。
+- 两种模式成功后都在进程内同步[官网依赖数据](../../../官网/Dependencies/graph.json)。两种模式均保留正常依赖声明、必要的 Ruby helper、Podfile 内联工程配置与集成。基础模式不等于关闭全部钩子或保证离线；完整模式不注入上述四项，用户已有的禁用开关仍生效，`YES` 不代替子脚本自身的危险操作确认。
 - 实际辅助任务由 Podfile 对 `update` 的既有条件决定：仅针对 `install` 的前置流程不会被本入口强制触发。入口不修改 Podfile、不添加 Build Phase / Scheme 自动动作、不额外执行 `pod install` 或工具链安装升级。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、Xcode 登记与日常使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

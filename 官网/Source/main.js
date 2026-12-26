@@ -1,6 +1,6 @@
 import { $, $$, read, save, t, icon, esc, external, repo, btn, localize, locales, lang } from './common.js'
-import { mountPhone, waves } from './scene.js'
-import { homeScreen, openLab, closeLab, entries } from './lab.js'
+import { waves } from './scene.js'
+import { initStage, openLab, initLab, entries } from './lab.js'
 import { renderArticle, chapters, count, score, refreshCharts } from './guide.js'
 import { groups } from '../Data/routes.json'
 const dark = matchMedia('(prefers-color-scheme:dark)')
@@ -19,11 +19,10 @@ dark.addEventListener('change', () => {
 })
 waves()
 $('#apple').innerHTML = icon('Apple', 17)
-const stage = mountPhone($('#stage'), homeScreen(true))
-const labId = 'RootListVC'
+const stage = initStage()
 const nav = ['home', 'lab', 'pods', 'graph', 'docs', 'review']
 const label = (id) => (id === 'pods' ? 'JobsByPods' : t(id))
-let current = 'home'
+let current = 'pods', slug, mode
 const navGroup = (id) => (nav.includes(id) ? id : 'docs')
 function menus() {
   const options = (key, choices, selected, symbol) => `<div class="choose">
@@ -73,6 +72,7 @@ function chrome() {
     '<a href="./licenses.txt" target="_blank" rel="noopener">Licenses</a>'
   $('#jump').innerHTML = btn('up', 'ArrowUp', t('home')) + btn('down', 'ArrowDown', t('next'))
   menus()
+  initLab()
   update()
 }
 function dismiss() {
@@ -107,7 +107,7 @@ document.addEventListener('click', (e) => {
   const target = e.target.closest('a,button')
   const open = target?.getAttribute('aria-expanded') === 'true'
   dismiss()
-  if (!target) return
+  if (!target || e.defaultPrevented) return
   const { pick, choice, act } = target.dataset
   if (pick && !open) {
     target.setAttribute('aria-expanded', 'true')
@@ -141,33 +141,31 @@ function update() {
   $('#jump').hidden = document.documentElement.scrollHeight <= innerHeight + 1
   $('[data-act="up"]').disabled = scrollY <= 1
   $('[data-act="down"]').disabled = atEnd
-  const active = $('#lab').open
-    ? 'lab'
-    : $('#stats').getBoundingClientRect().bottom > header.offsetHeight + 140
-      ? 'home'
-      : navGroup(current)
+  const lab = $('#lab').getBoundingClientRect()
+  const line = header.offsetHeight + 100
+  const active = lab.top > line ? 'home' : lab.bottom > line ? 'lab' : navGroup(current)
   if ($('#nav .active')?.dataset.nav !== active) {
     $$('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.nav === active))
     reveal($('#nav .active'))
   }
 }
 function route(scroll = true) {
-  const [key, slug, mode] = location.hash.slice(1).split('/')
-  if (key === 'lab') {
-    if (!$('#article').children.length) renderArticle('pods')
-    openLab(slug || labId)
-    update()
-    return
+  const [key, name, view] = location.hash.slice(1).split('/')
+  const reading = key && key !== 'home' && key !== 'lab'
+  if (key === 'lab' && name) openLab(name)
+  if (reading) {
+    current = chapters.some(([id]) => id === key) ? key : key === 'docs' ? 'architecture' : 'pods'
+    slug = name
+    mode = view
   }
-  if (location.hash !== '#lab') save('previous', location.hash || '#home')
-  closeLab()
-  current = chapters.some(([id]) => id === key) ? key : key === 'docs' ? 'architecture' : 'pods'
-  renderArticle(current, slug, mode)
-  $$('#toc a').forEach((a) => a.classList.toggle('active', a.dataset.section === current))
-  reveal($('#toc .active'))
+  if (reading || !scroll || !$('#article').children.length) {
+    renderArticle(current, slug, mode)
+    $$('#toc a').forEach((a) => a.classList.toggle('active', a.dataset.section === current))
+    reveal($('#toc .active'))
+  }
   if (scroll) {
     if (!key || key === 'home') window.scrollTo(0, 0)
-    else $('#library').scrollIntoView()
+    else $(reading ? '#library' : '#lab').scrollIntoView()
   }
   update()
 }

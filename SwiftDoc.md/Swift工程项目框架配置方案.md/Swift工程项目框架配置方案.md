@@ -3930,7 +3930,7 @@ private lazy var collectionView: UICollectionView = UICollectionView(frame: .zer
 ├── Scripts/ScriptsByDevTools/      # 开发机环境与效率脚本
 ├── Podfile                         # 安装策略、脚本、Build Settings、安装钩子
 ├── Podfile.deps                    # 外部依赖与 Jobs 本地 Pod 声明
-├── PodspecDependencyReport/        # 自动生成的 Pod 依赖分析产物
+├── 官网/Dependencies/graph.json  # 声明与锁定的依赖数据
 ├── SwiftDoc.md/                    # 可直接复用的 Swift 工程文档
 └── .github/workflows/              # CI
 ```
@@ -3972,7 +3972,7 @@ flowchart TD
 
 - 自建 API 的唯一权威源是 `JobsByUIKit`、`JobsSwiftDSL` 等当前实现；README、本文和 CodeSnippets 都是消费说明。
 - 文件位于 `JobsByPods/` 不代表一定属于 Jobs。文件头、版权、上游路径或仓库历史显示为第三方时仍然排除。
-- 依赖关系以 `*.podspec` 和自动生成的 `PodspecDependencyReport` 为证据；文档不维护第二份全量依赖图。
+- 依赖关系以 `*.podspec` 、`Podfile.lock` 和[官网依赖数据](../../官网/Dependencies/graph.json)为证据；文档不维护第二份全量依赖图。
 - 未执行 `pod install` 时，不手工修改 `Podfile.lock`、Pods 工程和安装后生成的报告。
 
 ## <span id="jobs-toc-heading-105" data-jobs-toc="v2">七、启动、根容器与全局 UI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -4276,7 +4276,7 @@ private func execute(
 
 ### <span id="jobs-toc-heading-130" data-jobs-toc="v2">10.5、依赖图、CodeGraph 与 CI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `PodspecDependencyReport` 在安装后生成 Markdown、Mermaid、DOT、PNG 和交互 HTML，并检查 Pod 间循环依赖。
+- `pod install` 与 `pod update` 成功后离线同步 `官网/Dependencies/graph.json`，检查声明中的循环依赖。[依赖图谱](https://jobskits.github.io/JobsSwiftBaseConfigDemo/#graph)提供双向查询、版本与第三方筛选。
 - 仓库存在 `.codegraph/` 时，理解符号和调用路径优先使用 CodeGraph；索引是辅助证据，编译器和测试仍是正确性门禁。
 - GitHub Actions 使用 workspace + App scheme 构建 iOS Simulator，并打包 `.app`；本地仅打开 `.xcodeproj` 不能代表集成构建成功。
 - CI 应保持依赖安装、构建命令和产物路径可复现，避免写死个人证书、Cookie、Token 或开发机缓存。

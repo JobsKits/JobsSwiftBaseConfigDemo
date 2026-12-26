@@ -1,4 +1,5 @@
 import { build } from 'esbuild'
+import { catalog } from '../Source/catalog.js'
 import { siSwift } from 'simple-icons'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, lstatSync, writeFileSync, copyFileSync } from 'node:fs'
@@ -11,10 +12,28 @@ const read = (file) => readFileSync(join(site, file), 'utf8')
 const data = (name) => JSON.parse(read('Data/' + name + '.json'))
 const { screens } = data('screens')
 const { groups } = data('routes')
-const { rubric, pods, graph } = data('pods')
+const { rubric, pods: records } = data('pods')
+const graphFile = 'Dependencies/graph.json'
+const graph = JSON.parse(read(graphFile))
+assert.equal(graph.schemaVersion, 1)
+for (const layer of [graph, graph.resolved].filter(Boolean)) {
+  const nodes = new Set(layer.nodes)
+  assert.equal(nodes.size, layer.nodes.length)
+  assert.equal(new Set(layer.edges.map((edge) => JSON.stringify(edge))).size, layer.edges.length)
+  for (const [from, to] of layer.edges) assert(nodes.has(from) && nodes.has(to) && from !== to)
+}
+const internal = new Set(graph.internal)
+assert.equal(graph.internalEdgeCount, graph.edges.filter(([a, b]) => internal.has(a) && internal.has(b)).length)
+for (const p of records) assert(internal.has(p.name), 'Missing Podspec in dependency data: ' + p.name)
+if (graph.resolved) {
+  const { direct, nodes, versions } = graph.resolved
+  assert(direct.every((name) => nodes.includes(name)))
+  assert(nodes.every((name) => typeof versions[name] === 'string' && versions[name]))
+}
+const pods = catalog(records, graph)
 const publicFiles = ['index.html', 'style.css', 'Media/JobsAppIcon.webp', ...screens.map((s) => s.image)]
 const pages = process.argv.includes('--pages')
-const dest = pages ? resolve(process.env.RUNNER_TEMP, 'swift-site') : join(site, 'Dist')
+const dest = pages ? resolve(process.env.RUNNER_TEMP, 'swift-site') : site
 const git = (args, input) => execFileSync('git', args, { cwd: root, input, maxBuffer: 32e6 })
 const bundle = await build({
   absWorkingDir: site,
@@ -33,7 +52,7 @@ const inputs = Object.keys(bundle.metafile.inputs).filter((name) => !name.starts
 const files = [...publicFiles, ...inputs]
 for (const name of files) {
   assert(
-    /^(index\.html|style\.css|Source\/[\w.-]+\.(js|css)|Data\/[\w.-]+\.json|Media\/JobsAppIcon\.webp|Media\/Screens\/[\w-]+\.webp)$/.test(
+    /^(index\.html|style\.css|Source\/[\w.-]+\.(js|css)|Data\/[\w.-]+\.json|Dependencies\/graph\.json|Media\/JobsAppIcon\.webp|Media\/Screens\/[\w-]+\.webp)$/.test(
       name,
     ),
     name,
@@ -71,7 +90,6 @@ for (const p of pods)
       rubric.reduce((n, r) => n + p.breakdown[r.name], 0),
       p.score,
     )
-for (const edge of graph.edges) for (const n of edge) assert(graph.nodes.includes(n), n)
 for (const lang of ['engineering', 'engineering.en']) {
   const chapters = data(lang).chapters
   assert.equal(chapters.length, 7)
@@ -82,10 +100,17 @@ for (const lang of ['engineering', 'engineering.en']) {
       .every((s) => s.diagram),
   )
 }
-mkdirSync(dest, { recursive: !pages })
-for (const file of publicFiles) {
-  mkdirSync(dirname(join(dest, file)), { recursive: true })
-  copyFileSync(join(site, file), join(dest, file))
+if (pages) {
+  assert(graph.resolved, 'Pages requires a lockfile snapshot')
+  const trackedSpecs = git(['ls-files', '-z', '--', '*.podspec', '*.podspec.json']).toString().split('\0').filter(Boolean)
+  for (const spec of graph.specs) {
+    assert(trackedSpecs.includes(spec.path), 'Untracked Podspec in public graph: ' + spec.path)
+  }
+  mkdirSync(dest)
+  for (const file of [...publicFiles, graphFile]) {
+    mkdirSync(dirname(join(dest, file)), { recursive: true })
+    copyFileSync(join(site, file), join(dest, file))
+  }
 }
 for (const file of bundle.outputFiles) writeFileSync(file.path, file.contents)
 copyFileSync(join(site, 'node_modules/mermaid/dist/mermaid.min.js'), join(dest, 'mermaid.min.js'))

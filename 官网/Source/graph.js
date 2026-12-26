@@ -1,17 +1,45 @@
-import { graph, pods } from '../Data/pods.json'
-import { esc, icon, src, t, tr } from './common.js'
+import graphText from '../Dependencies/graph.json' with { type: 'text' }
+import { pods } from '../Data/pods.json'
+import { copy, esc, icon, src, t, tr } from './common.js'
 import './graph.css'
 
-const { nodes, edges, internal } = graph
-const local = new Set(internal)
-const catalog = new Set(pods.map((p) => p.name))
-const graphLink = (name) => '#graph/' + encodeURIComponent(name)
+// Share one copy of the exact published bytes between the catalog, chart and offline download.
+export const graph = JSON.parse(graphText)
+const local = new Set(graph.internal)
+const catalog = new Map(pods.map((p) => [p.name, p]))
+const specs = new Map(graph.specs.map((spec) => [spec.name, spec.path]))
+const roots = new Set(graph.resolved?.direct)
+const graphLink = (name, installed) => '#graph/' + encodeURIComponent(name) + (installed ? '/installed' : '')
 const podLink = (name) => '#pods/' + encodeURIComponent(name)
 const neighbors = (name, links) => [
   links.filter(([, to]) => to === name).map(([from]) => from),
   links.filter(([from]) => from === name).map(([, to]) => to),
 ]
 const clamp = (value, max) => Math.max(-max, Math.min(value, max))
+
+function graphView(installed) {
+  const data = installed ? graph.resolved : graph
+  // Directness is relative to the app's DEPENDENCIES, not the selected Pod.
+  const kind = (name) => {
+    if (local.has(name)) return 'internal'
+    if (!installed) return 'external'
+    return roots.has(name) ? 'direct' : 'transitive'
+  }
+  const labels = {
+    internal: tr('仓库内', 'Internal'),
+    external: tr('外部', 'External'),
+    direct: tr('直接第三方', 'Direct third-party'),
+    transitive: tr('传递第三方', 'Transitive third-party'),
+  }
+  return {
+    nodes: data?.nodes ?? [],
+    edges: data?.edges ?? [],
+    kind,
+    labels,
+    version: (name) => data?.versions?.[name],
+    href: (name) => graphLink(name, installed),
+  }
+}
 
 // The transformed surface is a child of the fixed viewport. No document-level listeners.
 export function attachPanZoom(viewport, surface, { onZoom } = {}) {
@@ -133,22 +161,25 @@ export function attachPanZoom(viewport, surface, { onZoom } = {}) {
   return { reset, zoom }
 }
 
-function card(name, x, y, width, main = false, more = 0) {
+function card(view, name, x, y, width, main = false, more = 0) {
   const height = main ? 54 : 41
   const text = more ? tr('再看 ' + more + ' 项', more + ' more') : name
   const size = Math.min(main ? 16 : 14, (width - 22) / (text.length * 0.57))
-  const href = more ? '' : main && catalog.has(name) ? podLink(name) : graphLink(name)
+  const href = more ? '' : main && catalog.has(name) ? podLink(name) : view.href(name)
+  const version = !more && view.version(name)
   const style = main ? 'graph-current' : more ? 'graph-extra' : local.has(name) ? '' : 'graph-outside'
-  const cell = `<g class="graph-node ${style}" transform="translate(${x},${y})">
+  const cell = `<g class="graph-node ${style}" data-kind="${view.kind(name)}" transform="translate(${x},${y})">
+    <title>${esc(text)}${version ? ' · ' + esc(version) : ''}</title>
     <rect x="${-width / 2}" y="${-height / 2}" rx="9" width="${width}" height="${height}"/>
-    <text font-size="${size.toFixed(1)}" text-anchor="middle" dy=".34em">${esc(text)}</text>
+    <text font-size="${size.toFixed(1)}" text-anchor="middle" y="${version ? -7 : 0}" dy=".34em">${esc(text)}</text>
+    ${version ? `<text class="graph-node-version" text-anchor="middle" y="${main ? 15 : 12}">${esc(version)}</text>` : ''}
     </g>`
   if (main && !catalog.has(name)) return cell
   return `<a tabindex="-1" ${more ? 'href="#graph-neighbors" data-more=""' : 'href="' + href + '"'}>${cell}</a>`
 }
 
 // Focus view has two layouts. All names remain available below, including dense fan-in.
-function focusChart(name, sides, mobile) {
+function focusChart(view, name, sides, mobile) {
   const id = mobile ? 'graph-tip-v' : 'graph-tip-h'
   const width = mobile ? 406 : 822
   const cap = 6
@@ -157,7 +188,7 @@ function focusChart(name, sides, mobile) {
   const cx = width / 2
   const cy = mobile ? 63 + rows[0] * 55 : height / 2
   const title = tr('箭头指向依赖项', 'Arrows point to dependencies')
-  const cards = [card(name, cx, cy, 224, true)]
+  const cards = [card(view, name, cx, cy, 224, true)]
   const paths = []
   sides.forEach((group, side) => {
     const total = Math.min(cap, group.length)
@@ -185,7 +216,7 @@ function focusChart(name, sides, mobile) {
         route = `M${start} ${cy} C${middle} ${cy},${middle} ${y},${end} ${y}`
       }
       paths.push(`<path d="${route}" marker-${side ? 'end' : 'start'}="url(#${id})"/>`)
-      cards.push(card(group[i], x, y, mobile ? 182 : 218, false, more))
+      cards.push(card(view, group[i], x, y, mobile ? 182 : 218, false, more))
     }
   })
   return `<svg class="graph-focus ${mobile ? 'graph-portrait' : 'graph-wide'}" viewBox="0 0 ${width} ${height}" aria-label="${title}">
@@ -195,11 +226,13 @@ function focusChart(name, sides, mobile) {
 }
 
 // Arrange all vertices around the same circle so isolated Pods remain selectable.
-function network(vertices, links) {
+function network(view, vertices, links) {
+  const radius = Math.max(460, (vertices.length * 20) / (2 * Math.PI))
+  const extent = radius + Math.max(256, ...vertices.map((v) => v.length * 9 + 30))
   const spots = new Map(
     vertices.map((pod, i) => {
       const theta = (i / vertices.length) * Math.PI * 2 - Math.PI / 2
-      return [pod, { x: Math.cos(theta) * 460, y: Math.sin(theta) * 460, angle: (theta * 180) / Math.PI }]
+      return [pod, { x: Math.cos(theta) * radius, y: Math.sin(theta) * radius, angle: (theta * 180) / Math.PI }]
     }),
   )
   const curves = links.map(([a, b]) => {
@@ -210,20 +243,21 @@ function network(vertices, links) {
   const labels = vertices.map((vertex) => {
     const { x, y, angle } = spots.get(vertex)
     const left = x < 0
-    return `<a href="${graphLink(vertex)}" tabindex="-1" data-pod="${esc(vertex)}"
+    const version = view.version(vertex)
+    return `<a href="${view.href(vertex)}" tabindex="-1" data-pod="${esc(vertex)}" data-kind="${view.kind(vertex)}"
       transform="translate(${x} ${y}) rotate(${angle + (left ? 180 : 0)})">
-      <title>${esc(vertex)}</title>
-      <circle r="8" fill="${local.has(vertex) ? 'var(--ink)' : 'var(--graph-blue)'}"/>
+      <title>${esc(vertex)}${version ? ' · ' + esc(version) : ''} · ${view.labels[view.kind(vertex)]}</title>
+      <circle r="8" fill="${local.has(vertex) ? 'var(--ink)' : 'var(--graph-kind)'}"/>
       <text x="${left ? -16 : 16}" dy=".34em" text-anchor="${left ? 'end' : 'start'}">${esc(vertex)}</text>
     </a>`
   })
-  return `<svg class="graph-network" viewBox="-716 -716 1432 1432" aria-label="${t('graph')}">
+  return `<svg class="graph-network" viewBox="-${extent} -${extent} ${2 * extent} ${2 * extent}" aria-label="${t('graph')}">
     <defs><marker id="graph-net-tip" viewBox="0 0 10 10" refX="13" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>
     <g fill="none">${curves.join('')}</g>${labels.join('')}
   </svg>`
 }
 
-function search(section, name) {
+function search(section, name, view) {
   const field = section.querySelector('input')
   const results = section.querySelector('.graph-results')
   const close = () => {
@@ -232,12 +266,13 @@ function search(section, name) {
   }
   function update() {
     const term = field.value.trim().toLowerCase()
-    const matches = nodes.filter((n) => n.toLowerCase().includes(term))
+    const matches = view.nodes.filter((n) => n.toLowerCase().includes(term))
     results.innerHTML =
       matches
         .map(
-          (n) => `<a href="${graphLink(n)}" ${n === name ? 'aria-current="page"' : ''}>
-      <span>${esc(n)}</span><small>${local.has(n) ? tr('仓库内', 'Internal') : tr('外部', 'External')}</small></a>`,
+          (n) => `<a href="${view.href(n)}" data-kind="${view.kind(n)}" ${n === name ? 'aria-current="page"' : ''}>
+      <span>${esc(n)}${view.version(n) ? ` <small>${esc(view.version(n))}</small>` : ''}</span>
+      <small>${view.labels[view.kind(n)]}</small></a>`,
         )
         .join('') || `<p>${t('noMatch')}</p>`
     results.hidden = false
@@ -268,99 +303,179 @@ function search(section, name) {
   }
 }
 
-export function showGraph(root, slug) {
-  const name = nodes.find((n) => n === slug || encodeURIComponent(n) === slug) || 'JobsImageTools'
+function modeTabs(name, installed) {
+  const modeLink = (key, active, title) =>
+    `<a data-graph-mode="${key}" href="${graphLink(name, key === 'installed')}"${active ? ' aria-current="page"' : ''}>${title}</a>`
+  return `<div class="graph-header">
+    <nav class="graph-modes" aria-label="${tr('依赖数据来源', 'Dependency source')}">
+      ${modeLink('declared', !installed, tr('Podspec 声明', 'Podspec declarations'))}
+      ${modeLink('installed', installed, tr('实际安装', 'Installed') + ' · Podfile.lock')}
+    </nav>
+    <a class="graph-download" href="./Dependencies/graph.json" download="graph.json">${icon('ArrowDown', 16)}${tr('下载', 'Download')} graph.json</a>
+  </div>`
+}
+
+function downloadOffline(event) {
+  // Chrome can navigate to a sibling file: URL even when its link has a download attribute.
+  event.preventDefault()
+  const link = document.createElement('a')
+  link.download = event.currentTarget.download
+  const url = URL.createObjectURL(new Blob([graphText], { type: 'application/json' }))
+  link.href = url
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+function evidence(name, installed) {
+  const pod = catalog.get(name)
+  const count = graph.internal.length
+  const found = graph.internal.filter((n) => catalog.has(n)).length
+  const fallback = graph.fallback
+    ? tr(`其中 ${graph.fallback} 份 Podspec 采用静态解析，可能遗漏动态声明。`,
+        `Static parsing of ${graph.fallback} specs may miss dynamic declarations.`)
+    : ''
+  const notes = installed
+    ? tr(
+        '直接引入的第三方 Pod 列在 Podfile.lock 的 DEPENDENCIES 中，其余第三方 Pod 经其他依赖传递引入。筛选按箭头指向的 Pod 分类。版本取自 PODS，子规格合并到主 Pod。',
+        'Direct third-party Pods appear in DEPENDENCIES in Podfile.lock. Other third-party Pods are transitive. Filters classify the target of each arrow. Versions come from PODS, with subspecs grouped by root Pod.',
+      )
+    : tr(
+        `仓库内的 ${count} 个 Pod 中，${found} 个可在 JobsByPods 查看。声明包含可选子规格。检测到 ${graph.cycles} 处跨 Pod 循环。${fallback}`,
+        `${found} of ${count} internal Pods have JobsByPods entries. Declarations include optional subspecs. The graph contains ${graph.cycles} cross-Pod cycles. ${fallback}`,
+      )
+  const cycles = !installed && graph.cyclePaths?.length
+    ? `<details><summary>${tr('查看循环路径', 'Show cycle paths')}</summary>
+       ${graph.cyclePaths.map((path) => `<p>${esc(Array.isArray(path) ? path.join(' → ') : path)}</p>`).join('')}</details>`
+    : ''
+  return `<div class="graph-sources">
+    <h3>${tr('数据来源', 'Data sources')}</h3>
+    <p>${notes}</p>
+    ${cycles}
+    <div class="links">${src(pod?.spec, name + '.podspec')}${src('Podfile.lock')}</div>
+  </div>`
+}
+
+function summary(view, name, installed) {
+  const [dependents, dependencies] = neighbors(name, view.edges)
+  const present = view.nodes.includes(name)
+  return JSON.stringify({
+    schemaVersion: graph.schemaVersion,
+    mode: installed ? 'installed' : 'declared',
+    source: installed ? 'Podfile.lock' : 'Podspec',
+    name,
+    present,
+    kind: present ? view.kind(name) : null,
+    version: view.version(name) ?? null,
+    podspec: specs.get(name) ?? catalog.get(name)?.spec ?? null,
+    dependencies,
+    dependents,
+  }, null, 2)
+}
+
+function nodeDetails(view, name, installed, sides, kinds) {
+  const version = view.version(name)
+  const pod = catalog.has(name)
+    ? `<a href="${podLink(name)}">${tr('组件详情', 'Pod details')}${icon('ArrowUpRight', 15)}</a>`
+    : ''
+  const node = (n) => `<a href="${view.href(n)}" title="${view.labels[view.kind(n)]}" data-kind="${view.kind(n)}" class="${local.has(n) ? '' : 'graph-ext'}">
+    ${esc(n)}${view.version(n) ? ` <small>${esc(view.version(n))}</small>` : ''}</a>`
+  const groups = sides.map((group, i) => `<div>
+    <b>${kinds[i]} · ${group.length}</b>
+    ${group.length ? group.map(node).join('') : '<span>—</span>'}
+  </div>`)
+  return `<div class="graph-name">
+    <div class="graph-identity">
+      <h3>${esc(name)}</h3>
+      ${version ? `<span class="graph-version">${esc(version)}</span>` : ''}
+      ${view.nodes.includes(name) ? `<small>${view.labels[view.kind(name)]}</small>` : ''}
+    </div>
+    ${pod}
+  </div>
+  <div class="graph-neighbors" tabindex="-1">${groups.join('')}</div>
+  <div class="graph-data">
+    <button type="button" data-graph="copy">${icon('Copy', 15)}${tr('复制节点 JSON', 'Copy node JSON')}</button>
+    <details><summary>${tr('查看完整节点摘要', 'Inspect the full node summary')}</summary>
+      <pre tabindex="0"><code>${esc(summary(view, name, installed))}</code></pre>
+    </details>
+  </div>`
+}
+
+export function showGraph(root, slug, mode) {
+  const installed = mode === 'installed'
+  const view = graphView(installed)
+  const { nodes, edges, kind, labels } = view
+  const requested = [...graph.nodes, ...(graph.resolved?.nodes ?? []), ...catalog.keys()]
+    .find((n) => n === slug || encodeURIComponent(n) === slug)
+  const name = requested || (nodes.includes('JobsImageTools') ? 'JobsImageTools' : nodes[0] || graph.nodes[0] || '')
+  const source = installed ? 'installed' : 'declared'
+  root.innerHTML = `<h2>${t('graph')}</h2>
+    <section class="graph-shell" data-mode="${source}">${modeTabs(name, installed)}</section>`
+  const shell = root.querySelector('.graph-shell')
+  if (location.protocol === 'file:') shell.querySelector('.graph-download').onclick = downloadOffline
+  if (!nodes.length) {
+    shell.insertAdjacentHTML('beforeend', `<p class="deck" role="status">${installed
+      ? tr('当前没有可用的 Podfile.lock 安装记录。可切换到 Podspec 声明查看依赖。', 'No installation data is available from Podfile.lock. Switch to Podspec declarations to inspect dependencies.')
+      : tr('当前没有可用的 Podspec 声明。', 'No Podspec declarations are available.')}</p>`)
+    return
+  }
   const label = tr('查找 Pod', 'Find a Pod')
   const kinds = [tr('被依赖', 'Used by'), tr('直接依赖', 'Depends on')]
-  const extras = internal.filter((n) => !catalog.has(n))
-  const missing = pods.filter((p) => !local.has(p.name)).map((p) => p.name)
   const total = nodes.length
-  const inside = internal.length
   const count = edges.length
-  const legend = tr('仓库内', 'Internal')
-  const outside = tr('外部', 'External')
-  const focus = tr('单个 Pod', 'Focus')
-  const all = tr('全局图谱', 'Network')
+  const internalEdge = ([from, to]) => local.has(from) && local.has(to)
+  const legend = installed ? ['internal', 'direct', 'transitive'] : ['internal', 'external']
+  const scope = {
+    all: tr('全部依赖', 'All edges'),
+    internal: tr('仓库内依赖', 'Internal edges'),
+    external: tr('外部依赖', 'External edges'),
+  }
+  if (installed) {
+    scope.direct = labels.direct
+    scope.transitive = labels.transitive
+  }
+  const filtered = {
+    all: edges,
+    internal: edges.filter(internalEdge),
+    external: edges.filter((edge) => !internalEdge(edge)),
+  }
+  if (installed) {
+    for (const key of ['direct', 'transitive'])
+      filtered[key] = edges.filter(([, to]) => kind(to) === key)
+  }
+  const internalCount = installed ? filtered.internal.length : graph.internalEdgeCount
+  const missing = !nodes.includes(name)
   const tool = (key, glyph, text) =>
     `<button type="button" data-graph="${key}" title="${text}" aria-label="${text}">${icon(glyph, 17)}</button>`
-  root.innerHTML = `<h2>${t('graph')}</h2>
-    <p class="deck">${tr(
-      '报告记录了 ' +
-        total +
-        ' 个节点和 ' +
-        count +
-        ' 条直接依赖，其中 ' +
-        graph.internalEdgeCount +
-        ' 条连接仓库内的 Pod。箭头从使用方指向依赖项。',
-      'The report maps ' +
-        total +
-        ' nodes and ' +
-        count +
-        ' direct dependencies, including ' +
-        graph.internalEdgeCount +
-        ' internal edges. Arrows point from consumers to dependencies.',
-    )}</p>
-    <section class="graph-shell">
+  shell.insertAdjacentHTML('beforeend', `
+      <p class="graph-intro">${tr(
+        `${total} 个节点，${count} 条直接依赖，其中 ${internalCount} 条连接仓库内的 Pod。箭头从使用方指向依赖项。`,
+        `${total} nodes and ${count} direct dependencies, including ${internalCount} internal edges. Arrows point from consumers to dependencies.`,
+      )}</p>
+      ${missing ? `<p class="graph-missing" role="status"><b>${esc(name)}</b> ${installed
+        ? tr('未出现在 Podfile.lock 中。', 'does not appear in Podfile.lock.')
+        : tr('未出现在 Podspec 声明图中。', 'does not appear in the Podspec graph.')}</p>` : ''}
       <div class="graph-filters">
         <div class="graph-query">${icon('Search', 17)}<input type="search" placeholder="${label} · ${total}" aria-label="${label}" aria-controls="graph-hits" aria-expanded="false" autocomplete="off">
           <div class="graph-results" id="graph-hits" hidden></div>
         </div>
         <select aria-label="${tr('依赖范围', 'Edge filter')}">
-          <option value="all">${tr('全部依赖', 'All edges')} · ${count}</option>
-          <option value="internal">${tr('仓库内依赖', 'Internal edges')} · ${graph.internalEdgeCount}</option>
-          <option value="external">${tr('外部依赖', 'External edges')} · ${count - graph.internalEdgeCount}</option>
+          ${Object.entries(scope).map(([key, text]) => `<option value="${key}">${text} · ${filtered[key].length}</option>`).join('')}
         </select>
         <div class="graph-tabs">
-          <button type="button" aria-pressed="true" data-view="focus">${focus}</button>
-          <button type="button" aria-pressed="false" data-view="network">${all}</button>
+          <button type="button" aria-pressed="true" data-view="focus">${tr('单个 Pod', 'Focus')}</button>
+          <button type="button" aria-pressed="false" data-view="network">${tr('全局图谱', 'Network')}</button>
         </div>
       </div>
       <div class="graph-frame">
         <div class="graph-bar">
-          <div class="graph-legend"><span>${legend} ${inside}</span><span>${outside} ${total - inside}</span></div>
+          <div class="graph-legend">${legend.map((key) => `<span data-kind="${key}">${labels[key]} ${nodes.filter((n) => kind(n) === key).length}</span>`).join('')}</div>
           <div class="graph-tools">${tool('out', 'Minus', t('zoomOut'))}<output>100%</output>${tool('in', 'Plus', t('zoomIn'))}${tool('fit', 'ScanLine', t('reset'))}</div>
         </div>
         <div class="graph-viewport" tabindex="0" aria-label="${tr('可拖动和缩放的依赖图', 'Pan and zoom dependency graph')}"><div class="graph-surface"></div></div>
         <div class="graph-caption"></div>
       </div>
       <div class="graph-detail"></div>
-      <div class="graph-sources">
-        <h3>${tr('报告与当前工程', 'Report and project')}</h3>
-        <p>${esc(graph.date)} · ${tr(
-          '报告收录 ' +
-            inside +
-            ' 份 Podspec，其中 ' +
-            graph.fallback +
-            ' 份使用静态解析。记录的跨 Pod 循环为 ' +
-            graph.cycles +
-            ' 处。',
-          'The snapshot includes ' +
-            inside +
-            ' Podspecs, with ' +
-            graph.fallback +
-            ' parsed statically and ' +
-            graph.cycles +
-            ' reported cycles.',
-        )}</p>
-        <p>${tr(
-          '仓库内节点中，' +
-            (inside - extras.length) +
-            ' 个对应 JobsByPods。' +
-            (extras.length ? extras.join('、') + ' 也计入仓库内节点。' : '') +
-            (missing.length ? '本次清单中尚未进入报告的组件有 ' + missing.join('、') + '。' : '') +
-            '图中包含可选子规格，静态解析可能遗漏动态声明。核对本次安装的实际版本与依赖请查看 Podfile.lock。',
-          inside -
-            extras.length +
-            ' internal nodes match JobsByPods. ' +
-            (extras.length ? 'The report also counts ' + extras.join(', ') + ' as internal. ' : '') +
-            (missing.length ? 'Missing from the report: ' + missing.join(', ') + '. ' : '') +
-            'Optional subspecs appear here and static parsing may miss dynamic declarations. See Podfile.lock for resolved versions and dependencies.',
-        )}</p>
-        <div class="links">${src(graph.source, tr('分析报告', 'Report'))}${src(graph.source.replace('.md', '_all.dot'), 'Graphviz DOT')}${src(graph.source.replace('.md', '_all.mmd'), 'Mermaid')}${src('Podfile.lock')}</div>
-      </div>
-    </section>`
-
-  const shell = root.querySelector('.graph-shell')
+      ${evidence(name, installed)}`)
   const viewport = shell.querySelector('.graph-viewport')
   const surface = shell.querySelector('.graph-surface')
   const caption = shell.querySelector('.graph-caption')
@@ -372,12 +487,10 @@ export function showGraph(root, slug) {
       output.textContent = Math.round(z * 100) + '%'
     },
   })
-  search(shell.querySelector('.graph-query'), name)
+  search(shell.querySelector('.graph-query'), name, view)
   let global = false
-  const linksFor = () =>
-    edges.filter(([, to]) => select.value === 'all' || local.has(to) === (select.value === 'internal'))
   function highlight(vertex) {
-    const [incoming, outgoing] = neighbors(vertex, linksFor())
+    const [incoming, outgoing] = neighbors(vertex, filtered[select.value])
     const active = new Set([vertex, ...incoming, ...outgoing])
     for (const path of surface.querySelectorAll('[data-from]')) {
       path.classList.toggle('graph-highlight', path.dataset.from === vertex || path.dataset.to === vertex)
@@ -386,24 +499,23 @@ export function showGraph(root, slug) {
       anchor.classList.toggle('graph-highlight', active.has(anchor.dataset.pod))
       anchor.classList.toggle('graph-selected', anchor.dataset.pod === vertex)
     }
-    caption.textContent = `${vertex}  ·  ${kinds[0]} ${incoming.length}  ·  ${kinds[1]} ${outgoing.length}`
+    const version = view.version(vertex)
+    caption.textContent = `${vertex}${version ? ' · ' + version : ''}  ·  ${kinds[0]} ${incoming.length}  ·  ${kinds[1]} ${outgoing.length}`
   }
   function render() {
-    const links = linksFor()
+    const links = filtered[select.value]
     const sides = neighbors(name, links)
-    const vertices =
-      select.value === 'all'
-        ? nodes
-        : nodes.filter((n) =>
-            select.value === 'internal' ? local.has(n) : links.some((pair) => pair.includes(n)),
-          )
     viewport.classList.toggle('graph-global', global)
     if (global) {
-      surface.innerHTML = network(vertices, links)
-      highlight(vertices.includes(name) ? name : vertices[0])
+      const connected = new Set(links.flat())
+      const vertices = nodes.filter((n) => select.value === 'all' || connected.has(n) ||
+        kind(n) === select.value || (select.value === 'external' && !local.has(n)))
+      surface.innerHTML = network(view, vertices, links)
+      if (vertices.length) highlight(vertices.includes(name) ? name : vertices[0])
+      else caption.textContent = t('noMatch')
     } else {
       const empty = !sides[0].length && !sides[1].length
-      surface.innerHTML = focusChart(name, sides, false) + focusChart(name, sides, true)
+      surface.innerHTML = focusChart(view, name, sides, false) + focusChart(view, name, sides, true)
       caption.textContent = empty
         ? tr('当前范围内没有直接关联', 'No direct connections in this scope')
         : tr(
@@ -411,13 +523,7 @@ export function showGraph(root, slug) {
             'Select a node to refocus. Drag to pan and scroll or pinch to zoom.',
           )
     }
-    detail.innerHTML = `<div class="graph-name"><h3>${esc(name)}</h3>${catalog.has(name) ? `<a href="${podLink(name)}">${tr('组件详情', 'Pod details')}${icon('ArrowUpRight', 15)}</a>` : ''}</div>
-      <div class="graph-neighbors" tabindex="-1">${sides
-        .map(
-          (group, i) => `<div><b>${kinds[i]} · ${group.length}</b>
-        ${group.length ? group.map((n) => `<a href="${graphLink(n)}" class="${local.has(n) ? '' : 'graph-ext'}">${esc(n)}</a>`).join('') : '<span>—</span>'}</div>`,
-        )
-        .join('')}</div>`
+    detail.innerHTML = nodeDetails(view, name, installed, sides, kinds)
     camera.reset()
   }
   surface.onmouseover = (event) => {
@@ -439,6 +545,7 @@ export function showGraph(root, slug) {
         item.setAttribute('aria-pressed', String(button === item))
       render()
     }
+    if (button.dataset.graph === 'copy') copy(detail.querySelector('code').textContent)
     if (button.dataset.graph === 'in') camera.zoom(1.3)
     if (button.dataset.graph === 'out') camera.zoom(1 / 1.3)
     if (button.dataset.graph === 'fit') camera.reset()

@@ -1,5 +1,5 @@
 import { MathUtils, Matrix4, Object3D, Plane, Raycaster, Vector2, Vector3 } from 'three'
-import { icon, read, save } from './common.js'
+import { icon, read, save, goLab } from './common.js'
 import './home.css'
 
 // The hero and the larger lab share a single simulated app session.
@@ -29,6 +29,13 @@ export function homeSettings(screen) {
     }
     screen.append(row)
   }
+  const returnToTop = () => read('returnToTop', 'true') === 'true'
+  toggle(
+    'returnToTop',
+    170,
+    () => '返回：' + (returnToTop() ? '回顶部并刷新' : '保持原样'),
+    () => save('returnToTop', String(!returnToTop())),
+  )
   toggle(
     'clock',
     222,
@@ -237,7 +244,7 @@ export function mountHomeGestures(screen, phone, camera, viewport) {
     ignoreClick = false
     const isClock = clock.contains(e.target)
     if (!isClock && !e.target.closest('.drawer-edge, .drawer-shade, .ios-drawer')) return
-    if (find('input.ios-pop')) return
+    if (find('.ios-pop, .ios-search:not([hidden])')) return
     const start = point(e)
     if (!start) return
     if (isClock) dock?.()
@@ -292,7 +299,7 @@ export function mountHomeGestures(screen, phone, camera, viewport) {
       } else if (!cancelled && e.pointerType === 'touch') {
         // A tap can be retargeted when the browser synthesizes click after a drag.
         ignoreClick = true
-        location.hash = 'lab/RootWorldClockVC'
+        goLab('RootWorldClockVC', screen)
       }
     } else if (moved) {
       const velocity = (delta * 1000) / Math.max(1, elapsed)
@@ -334,11 +341,12 @@ export function mountHomeGestures(screen, phone, camera, viewport) {
       e.stopImmediatePropagation()
       return
     }
+    // 菜单打开时，点外侧只负责关闭菜单。
+    if (find('.ios-pop')) return
     if (target === trigger || target === shade || target === clock || target?.dataset.panel) {
       e.stopImmediatePropagation()
-      find('.ios-pop')?.remove()
       if (target === trigger) setDrawer(!opened, !e.detail)
-      else if (target === clock) location.hash = 'lab/RootWorldClockVC'
+      else if (target === clock) goLab('RootWorldClockVC', screen)
       else {
         setDrawer(false, !e.detail)
         if (target.dataset.panel) panel(target.dataset.panel)

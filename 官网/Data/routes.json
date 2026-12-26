@@ -244,6 +244,19 @@
           ]
         },
         {
+          "id": "JobsCallKitDemoVC",
+          "title": "CallKit · PushKit",
+          "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsCallKit/JobsCallKitDemoVC.swift",
+          "modules": [
+            "Jobsl10n",
+            "JobsByUIKit",
+            "JobsCallKit",
+            "JobsSwiftDSL",
+            "JobsInheritance",
+            "JobsSwiftBaseDefines"
+          ]
+        },
+        {
           "id": "JobsBluetoothDemoVC",
           "title": "📶 JobsBluetooth 全能力 Demo",
           "path": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsBluetooth/JobsBluetoothDemoVC.swift",

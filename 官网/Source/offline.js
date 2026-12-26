@@ -5,6 +5,7 @@ const pages = {
   JobsSandboxDemoVC: ['沙箱 / 逻辑目录隔离', sandbox],
   WCDBDemoVC: ['WCDB', database],
   JobsScreenshotProtectionDemoVC: ['禁止截屏', protection],
+  JobsCallKitDemoVC: ['CallKit · PushKit', callKit],
   JobsWebSocketDemoVC: ['WebSocket 双向通信', socket],
   JobsDebugPanelDemoVC: ['JobsDebugPanel', debug],
   UnityDemoVC: ['Unity', unity],
@@ -187,6 +188,73 @@ function protection({ add, btn }) {
       '\n网页不拦截实际截图，也不写入相册。'
   }
   update()
+}
+
+function callKit({ add, btn }) {
+  const guide =
+    '点按来电按钮后，网页会模拟系统来电界面。练习只记录接听、挂断和静音操作，不拨号，不采集声音。\n\n' +
+    '仅在本机模拟载荷，无需推送证书，不会发送真实推送。有效样本模拟来电，过期样本直接拒绝。本机演示通话最多持续 30 秒。'
+  const details = add('output', 25, 129, 352, 449, guide)
+  details.dataset.testid = 'jobs.callkit.status'
+  Object.assign(details.style, { fontSize: '17px', lineHeight: '1.2', userSelect: 'text', overflow: 'auto' })
+  function control(name, y, height, title, tap) {
+    const el = btn(20, y, 362, height, title, tap)
+    el.dataset.testid = 'jobs.callkit.' + name
+    Object.assign(el.style, { fontSize: '16px', fontWeight: '500', borderRadius: '12px', color: '#000' })
+    return el
+  }
+
+  let timeout,
+    phase = 'idle'
+  const call = control('call', 598, 48, '', () => (phase === 'idle' ? incoming() : finish()))
+  const valid = control('valid', 656, 46, '模拟有效 VoIP 来电', incoming)
+  const expired = control('expired', 712, 46, '模拟过期 VoIP 来电', () => show('邀请已过期，已拒绝'))
+  // 基座的 UIBackgroundModes 只有 audio，注册入口仅展示真机配置提示。
+  control('voip', 768, 52, '注册 VoIP 推送', () => show('请在签名的真机工程启用推送和后台 VoIP。'))
+
+  // 以屏内控件代替系统来电面板，不访问通话、推送或麦克风接口。
+  const panel = add('div', 20, 416, 362, 152)
+  Object.assign(panel.style, { borderRadius: '24px', background: '#242428', color: 'white' })
+  const caller = add('strong', 16, 16, 330, 25, '本机来电练习', 'jso-center')
+  const state = add('span', 16, 43, 330, 22, '', 'jso-center')
+  const hangup = btn(16, 86, 158, 48, '拒接', () => finish(), 'jso-danger')
+  const answer = btn(188, 86, 158, 48, '接听', answerOrMute, 'jso-confirm')
+  panel.append(caller, state, hangup, answer)
+  function show(message) {
+    details.textContent = message ? message + '\n\n' + guide : guide
+    details.scrollTop = 0
+  }
+  function update(next, message) {
+    phase = next
+    const on = phase !== 'idle'
+    panel.hidden = !on
+    hangup.textContent = phase === 'ringing' ? '拒接' : '挂断'
+    answer.textContent = phase === 'ringing' ? '接听' : phase === 'muted' ? '取消静音' : '静音'
+    state.textContent = on ? message : ''
+    details.style.height = on ? '267px' : '449px'
+    valid.disabled = expired.disabled = on
+    call.textContent = on ? '结束通话' : '演示系统来电'
+    call.style.color = 'white'
+    call.style.background = on ? '#ff3b30' : '#0088ff'
+    show(message)
+  }
+  function incoming() {
+    if (phase !== 'idle') return
+    update('ringing', '等待接听')
+    timeout = setTimeout(() => finish('已到 30 秒，演示结束'), 30000)
+  }
+  function answerOrMute() {
+    if (phase === 'idle') return
+    if (phase === 'connected') update('muted', '已静音')
+    else update('connected', '已接听')
+  }
+  function finish(message = '已结束') {
+    clearTimeout(timeout)
+    if (panel.contains(document.activeElement)) call.focus({ preventScroll: true })
+    update('idle', message)
+  }
+  update('idle')
+  return () => clearTimeout(timeout)
 }
 
 function socket({ add, btn, input, once }) {

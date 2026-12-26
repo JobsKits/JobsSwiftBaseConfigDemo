@@ -290,7 +290,7 @@ function multi({ scroll, box, button, layer, later }) {
         '关闭',
         () => {
           panel.remove()
-          wisdom.focus()
+          wisdom.focus({ preventScroll: true })
         },
         '',
         panel,
@@ -309,7 +309,7 @@ function multi({ scroll, box, button, layer, later }) {
         box('b', 20, 70 + i * 85, 336, 24, heading, '', panel)
         box('div', 20, 95 + i * 85, 336, 46, detail, '', panel)
       })
-      close.focus()
+      close.focus({ preventScroll: true })
     },
     'jw-hot',
     layer,

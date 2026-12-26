@@ -1,4 +1,4 @@
-import { icon, read, save } from './common.js'
+import { icon, read, save, goLab } from './common.js'
 import './modules.css'
 
 const demos = {
@@ -287,7 +287,7 @@ function platform({ box, rows, log }) {
   function open(registered) {
     if (!signedIn) return record('已拒绝打开：请先登录教学账号。')
     if (!registered) return record('已拒绝打开：appId 未注册。')
-    location.hash = 'lab/JobsMicroApplicationDemoVC'
+    goLab('JobsMicroApplicationDemoVC', description)
   }
   const [login] = rows(
     180,

@@ -37,13 +37,13 @@
 
 安装与更新共用 [终端输出说明](jobs_pod_output.rb/README.md) 中的 `jobs_pod_output.rb`。移动工程时保留同名目录，项目根目录终端、Xcode、Sourcetree 与 Finder 入口均可使用它。
 
-本次安装复用依赖报告确认的 Homebrew 路径。更新时，用户确认进入 Flutter / Unity 辅助流程后只查一次 `brew --prefix`。Unity 分卷脚本不再重复询问自检，CodeGraph 复用有效结果。详见[工程配置说明](../../README.md)。
+[官网依赖数据](../../官网/Dependencies/graph.json)在两种模式的安装和更新成功后由 [Ruby 生成器](./【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md)离线同步。更新时，用户确认进入 Flutter / Unity 辅助流程后只查一次 `brew --prefix`。Unity 分卷脚本不再重复询问自检，CodeGraph 复用有效结果。详见[工程配置说明](../../README.md)。
 
 ## 三、<span id="build-support">集成、测试与缓存管理</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 * [恢复 Xcode PIF 构建会话](<./【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>)由 `pod install` 的 `post_integrate` 同步调用。集成成功后自动解锁并验证，失败时安装返回非零。
 * [本地包清单生成](./jobs_podspec_to_spm.rb/README.md)在 `pod install` 启动及成功退出时同步运行，基础模式也执行。脚本生成本地适配包、各库清单和根汇总包，生成失败仅告警。仅通过 [**CocoaPods**](https://cocoapods.org/) 接入的 `JobsMobileDB` 不参与生成。
-* [Pod Install 本地脚本保护](<./【MacOS】📦Pod Install离线保护.command/README.md>)在完整模式中按各自提示前台同步执行：前置阶段处理依赖报告，`post_integrate` 在 PIF 解锁完成后按可选模式运行 [CodeGraph 初始化脚本](./【MacOS】codegraph_init.command/README.md)，完整体检工具链并更新 `.codegraph` 索引和 Markdown。Homebrew 没有该官方 CodeGraph 对应 formula，缺失 / 损坏的 Node/npm 优先通过 Brew 的 `node@24` 补齐，CLI 使用官方 npm 包 `@colbymchenry/codegraph` 与用户独立前缀；已有健康 CLI 不升级。`JOBS_SKIP_CODEGRAPH=1` 跳过，显式离线或 `CODEGRAPH_ALLOW_INSTALL=0` 禁止工具安装。日志为系统临时目录中按工程摘要隔离的 `codegraph_init.<工程摘要>.log`；工程锁控制并发，主流程等待辅助任务、索引和导出结束。子任务失败仅告警，不改变 CocoaPods 自身安装结果；基础模式跳过这些可选辅助任务。
+* [Pod Install 本地脚本保护](<./【MacOS】📦Pod Install离线保护.command/README.md>)在完整模式中按各自提示前台同步执行：`post_integrate` 在 PIF 解锁完成后按可选模式运行 [CodeGraph 初始化脚本](./【MacOS】codegraph_init.command/README.md)，完整体检工具链并更新 `.codegraph` 索引和 Markdown。Homebrew 没有该官方 CodeGraph 对应 formula，缺失 / 损坏的 Node/npm 优先通过 Brew 的 `node@24` 补齐，CLI 使用官方 npm 包 `@colbymchenry/codegraph` 与用户独立前缀；已有健康 CLI 不升级。`JOBS_SKIP_CODEGRAPH=1` 跳过，显式离线或 `CODEGRAPH_ALLOW_INSTALL=0` 禁止工具安装。日志为系统临时目录中按工程摘要隔离的 `codegraph_init.<工程摘要>.log`；工程锁控制并发，主流程等待辅助任务、索引和导出结束。子任务失败仅告警，不改变 CocoaPods 自身安装结果；基础模式跳过这些可选辅助任务。
 
 * [Unity 缓存清理](./【MacOS】清理Unity缓存.sh/README.md)在 [Podfile](../../Podfile) 的 `pre_install` 阶段按需运行。进入 Flutter / Unity 辅助流程后，编译中间目录与 `Library` 缓存分别展示实际路径。直接回车清理，输入任意字符后回车跳过，EOF 跳过。基础模式不清理。`brew cleanup` 单独询问。
 
